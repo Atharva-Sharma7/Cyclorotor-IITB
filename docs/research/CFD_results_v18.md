@@ -1,6 +1,6 @@
 # CFD Results v18: wall-resolved 2D URANS of the CAD v18 rotor, and the 3D thrust/power band
 
-Date: 2026-11-13. Status: **production result final; grid-convergence (GCI) run in progress** (medium mesh started 2026-11-13 00:33 UTC, 8 revolutions, ETA ≈ 17:30–21:30 UTC 13 Nov). Until the GCI is in, the numerical uncertainty is the planned allowance of ±5 % on thrust and ±8 % on power (§4). §4 and the headline block in `handover/cfd-production.md` will be updated when the medium run ends.
+Date: 2026-11-13. Status: **production result final; grid-convergence (GCI), 1880 rpm and time-step runs scheduled** (the medium-mesh GCI run, the 1880 rpm O-grid point and the time-step and outer-corrector checks are set up in `cfd/og_medium/`, `cfd/og_1880/` and `cfd/og_checks/` and are run by the team after the 13 Nov hand-over (`HANDOFF.md` §4 step 1; ≈ 21 h, ≈ 10 h and ≈ 3.5 h each on 8 cores)). Until the GCI is in, the numerical uncertainty is the planned allowance of ±5 % on thrust and ±8 % on power (§4). §4 and the headline block in `handover/cfd-production.md` will be updated when the medium run ends.
 Supersedes `CFD_results_v16.md` for thrust, power and FM at rated speed. The template tables for the report are in `CFD_template_tables.md`.
 **Verification vs validation (applies to every statement below).** Each section and check carries one of two labels.
 - **[Verification: numerics]** asks whether the equations of the 2D model are solved accurately. This covers cycle convergence, y⁺, signal noise, the grid GCI, the time-step check, the post-processing regression, and model-to-model cross-checks.
@@ -102,7 +102,7 @@ The total force carries two kinds of high-frequency content, both numerical:
 
 All changes are inside the ± 5 % / ± 8 % numerical band. They are carried in §4 as a separate line.
 
-**Check queued.** Two 2-revolution restarts from the converged production state run after the 1880 rpm case, at the same mesh, rpm and motion (`cfd/og_checks/`):
+**Check scheduled.** Two 2-revolution restarts from the converged production state, at the same mesh, rpm and motion (`cfd/og_checks/`):
 - **(a)** maxCo 6: the time-step check, §4.
 - **(b)** 6 outer correctors.
 
@@ -137,7 +137,7 @@ LOM-1 (`tools/cyclo/aero.py`) is a single-streamtube momentum model with quasi-s
 | Thrust direction (phase) | **CFD**, ± 10° | Captures wake skew and blade–wake interaction; the 2D section has no 3D inflow | LOM-1 is off by 25° in the other direction (105° vs 81°); not used for direction |
 | Per-blade loads vs azimuth (structure, linkage) | **CFD** only | Quasi-steady loads miss the dynamic-stall peaks | — |
 | Trends and ranking in quick sweeps (rpm, eccentricity, chord) | **LOM-1**, spot-checked by CFD | Seconds per point; the CFD confirms the ranking (e 14/15/16 at 1880 rpm) | CFD at chosen points |
-| Scaling with rpm | **CFD points** + T ∝ rpm², P ∝ rpm³ | The two CFD points (1880 wall-function, 2284 wall-resolved) follow it within 5 %; the 1880 O-grid point is queued | LOM-1 gives the same exponents |
+| Scaling with rpm | **CFD points** + T ∝ rpm², P ∝ rpm³ | The two CFD points (1880 wall-function, 2284 wall-resolved) follow it within 5 %; the 1880 O-grid point is scheduled | LOM-1 gives the same exponents |
 | 3D end and tip effects | **neither**; literature factors (§5) | 2D CFD excludes them; LOM-1's span-efficiency factor is assumed, not computed | Bench test |
 
 ### 3.6 Published-level check (figure f6) [Validation: vs measured data; level check on different rotors only]
@@ -156,8 +156,8 @@ Everything in this section bounds the error of the 2D numerical solution. None o
 |---|---|---|---|
 | Cycle statistics (std of last 4 rev means / √2) | 0.47 % | 0.98 % | §3.1 |
 | Signal filtering sensitivity | 1.1 % | 1.6 % | §3.3a (inside the allowance below) |
-| Time step (production maxCo 12 vs restart at maxCo 6, 2 revolutions) | queued, `cfd/og_checks/dtcheck` | | ETA ≈ 04:30–08:30 UTC 14 Nov |
-| Grid (GCI, Celik et al. 2008, Fs = 3, coarse vs medium r = 1.34) | **in progress**; allowance 5 % | allowance 8 % | medium run `cfd/og_medium/` |
+| Time step (production maxCo 12 vs restart at maxCo 6, 2 revolutions) | scheduled, `cfd/og_checks/dtcheck` | | set-up ready |
+| Grid (GCI, Celik et al. 2008, Fs = 3, coarse vs medium r = 1.34) | **scheduled**; allowance 5 % | allowance 8 % | medium run `cfd/og_medium/` |
 | Combined U_num (RSS) used in the band | **5.0 %** | **8.1 %** | `summary_v18.json` |
 
 - **Medium mesh** (`cfd/og_medium/`, 446,196 cells, 8 revolutions): built with `cfd/og_medium/remesh.py` at refinement 1.414 in layers, first-cell height and cell sizes. The surface count is 180 instead of 212, because 212 produced inverted cells at the blunt trailing-edge corners. The effective cell-count ratio is therefore r = (446196/248194)^½ = 1.34.
@@ -165,8 +165,8 @@ Everything in this section bounds the error of the 2D numerical solution. None o
 - **Time-step independence (cheapest valid check).** Restart production from its converged state (t = 0.3152 s, revolution 12) on the same mesh with the Courant limit halved (maxCo 12 → 6, so 0.03–0.14° per step), and run 2 revolutions.
   - Compare the second restart revolution with production revolutions 11–12. A restart avoids repeating the 12-revolution spin-up.
   - The motion tables were regenerated with the same generator for 15 revolutions; they match production to 0.0002° over the overlap. The two-step smoke test ran cleanly.
-  - Cost ≈ 3.6 h on 8 cores. It is queued automatically after the 1880 rpm case (`cfd/og_checks/chain_checks.sh`), followed by the 6-outer-corrector restart (≈ 3.5 h).
-  - **ETAs:** medium mesh ≈ 17:30–21:30 UTC 13 Nov; 1880 rpm ≈ 01:00–05:00 UTC 14 Nov; time-step check ≈ 04:30–08:30 UTC 14 Nov; outer-corrector check ≈ 08:00–12:00 UTC 14 Nov.
+  - Cost ≈ 3.6 h on 8 cores. It runs after the 1880 rpm case (`cfd/og_checks/chain_checks.sh`), followed by the 6-outer-corrector restart (≈ 3.5 h).
+  - **Schedule:** all four runs are set up and are run by the team after the 13 Nov hand-over (`HANDOFF.md` §4 step 1). Until then the ± 5 % / ± 8 % allowance applies.
   - A difference of under 2 % in mean thrust and power counts as time-step independent, and the difference enters U_num.
 
 ## 5. 2D → 3D band [Validation basis: published factors and measurements on other rotors; not validated for this rotor]

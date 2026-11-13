@@ -1,12 +1,15 @@
 # Handover: CFD production (aerodynamic analysis, Stage 2 deliverable 3)
 
-Updated 2026-11-13 06:15 IST (00:45 UTC). Owner: cfd-production session.
+Updated 2026-11-13 13:20 IST (07:50 UTC). Owner: cfd-production session.
 
 **Status**
 - **Final:** the wall-resolved production run.
-- **Running:** the medium-mesh grid-convergence run, started 2026-11-13 00:33 UTC, 8 revolutions (endTime 0.21016 s), ETA ≈ 17:30–21:30 UTC 13 Nov; GCI compares revs 7–8 on both grids. When it ends, the GCI replaces the ± 5 % / ± 8 % numerical allowance and `gci_percent` below is filled. The central values change only if the GCI shows a grid trend.
-- **Queued after it:** the 1880 rpm O-grid point, 8 revolutions (endTime 0.25532 s), ≈ 7–8 h, ETA ≈ 01:00–05:00 UTC 14 Nov; reported as the revs 7–8 mean, no correction factor.
-- **Queued after 1880 (verification):** 2-revolution restarts from the converged production state (`cfd/og_checks/`): time step at maxCo 6, ETA ≈ 04:30–08:30 UTC 14 Nov; then 6 outer correctors, ETA ≈ 08:00–12:00 UTC 14 Nov.
+- **Stopped at the 13 Nov hand-over (WSL removed on this laptop):** the medium-mesh GCI run (was ≈ 37 % done), the 1880 rpm point and the two check restarts. No partial results are used.
+- **To run (team, `HANDOFF.md` §4 step 1):**
+  - medium mesh `cfd/og_medium/`: 8 revolutions, endTime 0.2101576182 s, ≈ 21 h; GCI compares revs 7–8 on both grids and replaces the ± 5 % / ± 8 % allowance;
+  - 1880 rpm `cfd/og_1880/`: 8 revolutions, endTime 0.2553191489 s, ≈ 10 h; report the revs 7–8 mean, no correction factor;
+  - checks `cfd/og_checks/`: time step at maxCo 6, then 6 outer correctors, 2-revolution restarts from the converged production state (production time 0.3152364273), ≈ 3.5 h each.
+- The production final-time state lived only inside WSL, so the two check restarts need the production case re-run first (`cfd/og_prod/`, 12 revolutions, ≈ 9 h). The production results themselves (force histories, logs, summary, fields) are kept in `cfd/results/cyclo2d_og_prod/`.
 
 ## Headline (machine-readable)
 
@@ -14,7 +17,7 @@ Updated 2026-11-13 06:15 IST (00:45 UTC). Owner: cfd-production session.
 # cfd-production headline, v18 rotor, hover, e_eff = 14 mm (slot pre-set ~10.7-11.1 mm), rho 1.2
 source: docs/research/CFD_results_v18.md
 case: cyclo2d_prod (2D URANS, wall-resolved O-grid 248k cells, k-omega SST, OpenFOAM v14, 12 rev)
-status: production final; GCI pending (medium mesh running)
+status: production final; GCI pending (medium-mesh run scheduled)
 # every {low, high} pair is the numeric min / max of the band; the pessimistic design case is
 # (thrust low, rpm high, power high, FM low)
 rpm_rated: 2284
@@ -31,7 +34,7 @@ FM_rotor: {central: 0.50, low: 0.34, high: 0.74}           # A = 2Rb = 0.055 m^2
 FM_shaft: {central: 0.45, low: 0.31, high: 0.66}
 FM_2d: 0.72
 thrust_direction_deg: 80.9                                 # from +x toward +y; design axis 90; treat as +-10 deg
-gci_percent: {thrust: null, power: null}                   # pending medium mesh; allowance used: 5.0 / 8.1
+gci_percent: {thrust: null, power: null}                   # pending medium-mesh run; allowance used: 5.0 / 8.1
 numerical_uncertainty_percent: {thrust: 5.0, power: 8.1}
 cycle_stat_uncertainty_percent: {thrust: 0.47, power: 0.98}
 wall_resolved_vs_wallfunction_thrust_percent: +5           # C-10: not lower
