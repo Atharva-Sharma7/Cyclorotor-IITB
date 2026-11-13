@@ -22,3 +22,6 @@ render/*/out/
 Bills/
 submission/*.zip
 *.vhdx
+
+# fresh clone used to set up the GitHub remote
+Cyclorotor-IITB/
