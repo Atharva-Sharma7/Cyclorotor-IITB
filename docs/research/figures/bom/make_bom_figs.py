@@ -81,7 +81,7 @@ mcol = _cadcols[-1][1] if _cadcols and _cadcols[-1][0] >= 19 else "mass_v19_proj
 CADV = _cadcols[-1][0] if mcol != "mass_v19_projected_g" else None
 CADT = _cadcols[-1][2] if CADV else None; CADL = CADT.replace("_", ".") if CADV else None
 PREVT = _cadcols[-2][2] if CADV and len(_cadcols) > 1 else None; PREVL = PREVT.replace("_", ".") if PREVT else None
-FINAL = bool(CADV and CADV > 21)   # v21.1+: design point 2490 rpm, 14.68 N central / 13.21 N low edge, floor 2.625 (design_point.json)
+FINAL = bool(CADV and CADV > 21)   # v21.1+: thrust and rpm read from design_point.json, floor 2.625
 RPM = None
 if FINAL:   # read the final design point; nothing typed by hand
     import json as _json
@@ -131,7 +131,7 @@ title(fig, f"Module mass by subsystem: {total:.1f} g", f"{state}; from {os.path.
 save(fig, "fig_bom_mass_by_subsystem")
 
 # ---- F2 mass history (left) + v18 -> v19 bridge (right, zoomed; totals as level markers, not bars) ----
-LIM = T_L / (FLOOR * G) * 1000  # 489.5 g at 12 N / 2.5; 513.2 g at 13.21 N / 2.625 (v21.1)
+LIM = T_L / (FLOOR * G) * 1000  # 489.5 g at 12 N / 2.5; v21.1 limit from design_point.json low edge at 2.625
 hist = [("v15", 707.0), ("v16", 457.3), ("v17", 458.8), ("v18", 460.9)]
 NL = chr(10)
 V19 = 465.5
@@ -254,7 +254,7 @@ ax.spines["left"].set_visible(True); ax.spines["bottom"].set_color(AXIS)
 S4 = "#eda100"
 THR = [(12.5, S3), (12.0, S1), (10.0, S2)]
 if FINAL:
-    THR = [(T_C, S4), (T_L, S3), (12.0, S1), (10.0, S2)]   # v21.1: 2490 rpm central / low edge (design_point.json)
+    THR = [(T_C, S4), (T_L, S3), (12.0, S1), (10.0, S2)]   # v21.1: rated-rpm central / low edge (design_point.json)
 elif CADV and CADV >= 21:
     THR = [(13.27, S4)] + THR          # v21 design point S, 2400 rpm (cad_v21_report.md)
 for T, c in THR:

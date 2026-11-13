@@ -274,3 +274,11 @@ Sources:
 ## CAD 10:50 re-export with the slot stop (13 Nov, 11:05)
 - Matrix, register and test plan swept to **502.6 g, 79 solids, geometric 474.1, T/W 2.978 / 2.680** (`design_point.json` 10:15+), margins +2.1 % / +7.2 % / −2.6 % vs 2.625 / 2.5 / 2.75, headroom 10.6 g, hard T/W threshold 12.32 N. The 08:38 values (501.6 g, 77 solids) stay only where labelled as that export.
 - evidence_repro: the solid count is now checked against the mass CSV count column (no typed 77/79), and no mass or T/W is typed in the checks. The T/W scan also flags a module mass of 499–506 g next to a T/W when it differs from the JSON; for "old → new" pairs only the new value counts. Repo result: 16/17 PASS. The only failure is `Stage2_CycloProp_Report.docx` (09:20 build: 501.6 g and 2.986 / 2.687 in 5 paragraphs).
+
+## 12:30 (13 Nov), final refresh
+- Sources: `design_point.json` 12:00 (2480 ± 25 rpm, 505.1 g, T/W 2.937 / 2.642, ≈ 3.3 g headroom), CAD rev 6 CSV/STEP 12:14 (83 solids, spar root plugs), FEA_template_tables FINAL (spar 2.28 / 4.55 / fatigue 5.05; crank arm ≥ 4.2, pin edge 1.63 singular, crank-pin coupon gate; vibration 10.2 % over 2455–2505 rpm), `BOM_v21_1.csv` 12:21 (Rs 85,239 / 47,538, 505.05 g).
+- Risk register v2.1: new R44 weight growth during build (3×4 = 12 → 2×3 = 6; weigh-in gate per part; fallback M2 lever, then rpm within the window). Counts: High before 20, Medium residual 14. R43 window e_eff 14.0–14.5 mm at 2480 rpm, pre-set 12.42 mm. Figures regenerated.
+- Test plan v2.1: BT-3 adds the spar root-plug bond coupon and the crank-pin press-fit coupon (10⁶ cycles at ±35 N); BT-2 / BT-5b weigh-in gate (R44).
+- Evidence matrix: F1–F16 rewritten to the final values, new F17 (R44); C1, C2, V&V on rev 6.
+- `evidence_repro.py`: rated rpm read from `design_point.json`; thrust applies k_couple_rated; FEA FINAL checks for spar, crank and vibration added (boss checks stay at the 2490 rpm FEA speed, conservative). Result 18/19; the only failure is `Stage2_CycloProp_Report.docx` (old 501.6 g, 2.986 / 2.687).
+- Values computed at 2490 rpm (bosses, kinetic energy, bushing p·v, 4P cycles) are kept and labelled conservative for 2480 rpm.

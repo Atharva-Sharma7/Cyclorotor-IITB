@@ -3,7 +3,7 @@
 Date: 2026-11-13, revision 3. This revision covers the final design, CAD v21.1 (`cad_v21_1_report.md`, `design_point.json`), and replaces revision 2, which was written for the v18/v19 module.
 
 **Design point and main parts:**
-- 79 solids; 502.6 g (CSV 10:50, with the adjustable eccentric stop); rated 2490 rpm;
+- 83 solids; 505.1 g (CAD rev 6, CSV 12:14, with the spar root plugs and the adjustable eccentric stop; rev 5 was 502.6 g); rated 2480 ± 25 rpm (`design_point.json`, final);
 - shaft: CFRP 20 × 17.5, on two SKF 61804-2RS1 bearings at 70 mm span;
 - drive: Gates 2MGT 12 mm 130T belt on an 88T PA-CF / hubless 16T 7075 pulley pair, motor on 4 Al M3 standoffs, T-Motor V2812 KV925 motor, iFlight BLITZ E55 ESC;
 - actuator: Pololu #5200 380:1 gearmotor with encoder and DRV8838 driver (380:1 chosen over 298:1 for a 2.1× margin to the max-efficiency point);
@@ -22,11 +22,11 @@ All values are design intent. Stage 2 is a report-only submission, so nothing he
 | Class | Unique parts | Pieces | Mass (g) | Who |
 |---|---|---|---|---|
 | Composite, made in house | 8 (blade, 2 spiders, 2 side plates, motor pad, pad root, boss doubler) | 14 | 122.6 | team, vacuum bag in the college lab; CNC routing outsourced |
-| CFRP tube/strip, bought and cut | 5 (spar, shaft, standoff, rod, strut) | 15 | 105.0 | team (cut, bond); rods CNC-routed |
+| CFRP tube/strip, bought and cut | 6 (spar, shaft, standoff, rod, strut, spar root plug) | 19 | 107.5 | team (cut, bond); rods CNC-routed |
 | Machined metal | 11 (crank, 2 hubs, cartridge, spigot, crank pin, actuator output shaft, turntable insert, strut collar, strut foot, hubless 16T pulley) | 19 | 79.1 | outsourced CNC (Karkhana.io or a local VMC/lathe shop); pins on the college lathe |
 | PA-CF FDM | 2 (turntable 68T, shaft pulley 88T) | 2 | 17.5 | in-house Bambu printer or print service |
 | Bought, used as supplied | motor, actuator, 3 shaft/turntable bearings, 8 rod-eye bearings, 8 bushings, eccentric dowel, eccentric-stop set screw + jam nut, 4 motor standoffs, 7075 pinion; ESC, wiring, belt, fasteners, hall index | 29 solids + 5 purchased items | 178.4 | catalogue |
-| **Total (CAD v21.1)** | | **79 solids + 5 purchased** | **502.6** (CAD prints 502.6) | |
+| **Total (CAD v21.1 rev 6)** | | **83 solids + 5 purchased** | **505.1** (CAD prints 505.1) | |
 
 The number of unique made parts is kept low on purpose:
 - both spiders come from one CNC program;
@@ -42,6 +42,9 @@ The number of unique made parts is kept low on purpose:
    - Cut 270 mm long and trim to 250 after cure.
    - Drill the spar channel Ø8.1 at 25 % c through a guide tube in a printed cradle.
 2. **Spar:** cut the custom roll-wrapped 8 × 6.4 tube to 287 mm with a diamond wheel, keeping the ends square within 0.1 mm. Scuff with 120 grit and degrease with IPA.
+   - **Spar root plug (CAD rev 6):** cut 4 × 20 mm from the pultruded 6.45 × 4.01 tube, sand the OD to **Ø6.35 h9** (bond gap 0.025–0.04 mm per side in the Ø6.4 bore), abrade and wipe with IPA.
+   - Butter the plug and the bore with **3M DP490** (or Loctite EA 9466) from the 2:1 cartridge (applicator E3) and push it in with the **plug-depth rod F10** until its face is **flush with the blade-root plane (z 4 → 24, inside the blade)**, where the FEA root peak sits. Wipe the squeeze-out from the bore, cure 24 h at room temperature before layup.
+   - Weigh the spar before and after: plug + bond ≈ 0.65 g each (plug 0.61 g CAD).
 3. **Layup (wet, in the closed mould T1):**
    - Release with wax plus PVA.
    - Lay 2 plies of 1K/spread-tow fabric per mould half: outer ply at 0/90, inner ply at ±45 for torsion.
@@ -93,7 +96,7 @@ Process tolerances: profile ±0.2 mm (mould); spar position relative to the prof
 | StrutCollar, StrutFoot ×3 | 6061-T6 | lathe + mill; collar lugs at r 25.5 | strut sockets coaxial to the strut line ±0.2° |
 | TurntableSpigot | 6061-T6 bar | lathe; M3 tapped base; hollow | Ø10 k6 (+0.010/+0.001) for the 61800 inner ring |
 | TurntableInsert_6061 | 6061-T6 | lathe + mill; knurled OD pressed into the PA-CF disc | Ø19 M7 bearing seat; **eccentric slot 10–16 mm for the Ø4 pin, bore 4 H7**, pre-set at 12.4 mm; M3 tapped hole for the adjustable eccentric stop (set screw + jam nut) |
-| CrankPin_1..4 | Ø4 hardened dowel (≥ 50 HRC) | college lathe: cut to the rod-layer lengths (drawing sheet 5); M2.5 thread at the crank end; e-clip groove at the rod end | Ø4 h6 |
+| CrankPin_1..4 | Ø4 hardened dowel (≥ 50 HRC) | college lathe: cut to the rod-layer lengths (drawing sheet 5); M2.5 thread at the crank end; e-clip groove at the rod end | Ø4 **m6** (press fit in the crank, rev 6) |
 | ServoOutputShaft | Ø3 silver steel | lathe; flat for the pinion; coupling to the Pololu 3 mm D-shaft | Ø3 h6; run-out ≤ 0.03 |
 | ServoPinion_m0.8_15T_7075 | bought 7075-T6 hard-anodised pinion | re-bore to 3 H7; set screw onto the D-flat | run-out ≤ 0.03 |
 
@@ -106,7 +109,7 @@ Process tolerances: profile ±0.2 mm (mould); spar position relative to the prof
   - Print a Ø3.1 pocket at r ≈ 20 mm for the hall-index magnet, bond the magnet in and mark its polarity.
 - **ShaftPulley_2MGT_88T:**
   - 88T 2MGT profile (PD 56.02), **14 mm face** with flanges for the 12 mm belt; bore 20.05.
-  - Bond to the shaft and add a Ø1.5 cross-pin as a backup. The shaft torque is 1.33 N·m (347.6 W at 2490 rpm), which gives 0.15 MPa on the ≈ 880 mm² bond against ≈ 5 MPa allowable [CALC].
+  - Bond to the shaft and add a Ø1.5 cross-pin as a backup. The shaft torque is 1.32 N·m (343.4 W at 2480 rpm), which gives 0.15 MPa on the ≈ 880 mm² bond against ≈ 5 MPa allowable [CALC].
   - Confirm the tooth profile with the Gates distributor when the belt is ordered.
 - **Motor standoffs** (bought, not printed): 4 Al M3 male-female standoffs Ø5.5 × 32.8 mm, faced to length and matched within 0.05 mm, on the V2812 Ø19 square pattern (two in the motor-arm plane). FOS 4.9 at ±311 N per post (drivetrain-select). They lift the motor so its pulley sits in the belt plane (z 347–361). They replaced the 18.4 mm PA-CF riser in the 08:36 re-export.
 
@@ -120,9 +123,9 @@ Process tolerances: profile ±0.2 mm (mould); spar position relative to the prof
 | 61800-2RS1 inner ring on TurntableSpigot | Ø10 | k6 / bearing bore, light interference | press + Loctite 638 | rod loads rotate at 1P relative to both rings |
 | 61800-2RS1 outer ring in turntable insert | Ø19 | M7 (0/−0.021) | press + Loctite 641; 10 mm wave-washer preload; grease | rotating load on the outer ring; preload against false brinelling |
 | PivotBushing in spider | Ø11 | housing H7 (+0.018/0); iglidur press-fit interference per igus | press with a stepped mandrel; Loctite 638 on the flange | the press fit closes the bushing ID to its running size |
-| Spar in PivotBushing (running) | Ø8 | spar 8 h9 (0/−0.036) after sorting; bushing ID after pressing ≈ E10 | **greased** (lithium/PTFE) at assembly and every session | p·v ≤ 0.63 MPa·m/s at 2490 rpm [CALC: 0.49 at 2290 scaled with rpm³, before the lighter v19–v21 blades] against ≈ 0.68 greased; clearance 0.025–0.10 mm |
+| Spar in PivotBushing (running) | Ø8 | spar 8 h9 (0/−0.036) after sorting; bushing ID after pressing ≈ E10 | **greased** (lithium/PTFE) at assembly and every session | p·v ≤ 0.63 MPa·m/s at 2480 rpm [CALC: 0.49 at 2290 scaled with rpm³, before the lighter v19–v21 blades] against ≈ 0.68 greased; clearance 0.025–0.10 mm |
 | Crank on spar | Ø8.05 | bond gap 0.025 + Ø1.5 cross-pin | structural epoxy cured in gauge F8, then drill and pin | the spar wall is 0.8 mm, so a clamp would crush it; crank Goodman factor 1.52 |
-| Crank pin in crank | Ø4 | H7 / h6 + M2.5 nut | Loctite 243 on the nut | positive retention against walking pins |
+| Crank pin in crank (rev 6) | Ø4 | **H7 (4.000–4.012) / m6** press fit (p6 also allowed), 0.5 × 45° chamfer at the bore exit on the pin face only; M2.5 nut kept as backup | **Loctite 648** on the pin, Loctite 243 on the nut | Goodman 1.63 at the bonded pin-exit edge; positive retention against walking pins |
 | 684ZZ outer ring in rod eye (crank end) | Ø9 | eye 9 H7 reamed in the CFRP boss | Loctite 638 / epoxy | the load is fixed relative to the rod |
 | 684ZZ inner ring on crank pin | Ø4 | pin h6 / bore 0/−0.008, transition | Loctite 641 (removable); e-clip | oscillating motion at 1P |
 | Eccentric pin in turntable insert | **Ø4** | H7 / m6, transition; **7 mm engagement in Al** | light press + Loctite 638 | 107 MPa at 60 N on the CAD arm, FOS 3.59 |
@@ -144,6 +147,7 @@ Process tolerances: profile ±0.2 mm (mould); spar position relative to the prof
 | T1 | 2-part blade mould with spar locating bushes at 25 % c | 2.1 | PA-CF/PETG print, epoxy-surfaced and sanded, or sealed CNC MDF |
 | T2/F4 | Spider stack reaming plate (4 pivot bores + centre) | 2.2 | printed, with steel drill bushes |
 | T2/F5 | **Rotor cage jig:** two end plates holding the spiders 258.0 mm apart (inner faces), a **Ø20** centre mandrel, four Ø8 ground dummy spars on R 110 | 5, SA2 | Al or printed plates on 3 steel rods |
+| F10 | **Spar-root-plug depth rod** (rev 6): Ø6.0 ground rod with a set collar; sets each plug face flush with the blade-root plane (z 4) from the spar end per drawing sheet 5 | 2.1 step 2 | printed collar on a 6 mm silver-steel rod |
 | T2/F6 | Standoff bonding jig: V-block with end stops at the drawing length | 2.3 | printed + Al angle |
 | T2/F7 | Rod jig: two Ø4 ground pins at 115.08 c-c | 2.3 | Al plate, reamed |
 | T2/F8 | Crank-angle gauge (sets the crank relative to the blade chord while the bond cures) | SA3 | printed |
@@ -151,7 +155,8 @@ Process tolerances: profile ±0.2 mm (mould); spar position relative to the prof
 | T3 | Blade knife-edge CG fixture; rotor balance rig (accelerometer + IR tacho + microcontroller) | 2.1, 6 | printed + electronics |
 | T4 | Hot-wire cutter + NACA templates | 2.1 | NiCr wire, bench PSU, Al templates |
 | T5 | Dial indicator 0.01 mm + magnetic stand: shaft run-out, axial play, eccentric pre-set and stop setting | 3, I-4, I-6, SA5 | bought (Rs 1,755); build equipment, not in the module cost |
-| T6 | Digital stroboscope 50–20,000 FPM: blade tracking and pitch at speed, rpm check against the 2490 ± 25 governor | I-8 | bought (Rs 9,191); build equipment, not in the module cost |
+| E3 | 3M EPX Plus II 50 ml manual applicator for the DP490 / EA 9466 cartridges | 2.1, SA2, SA3 | bought (Rs 11,179); build equipment, not in the module cost |
+| T6 | Digital stroboscope 50–20,000 FPM: blade tracking and pitch at speed, rpm check against the 2480 ± 25 governor | I-8 | bought (Rs 9,191); build equipment, not in the module cost |
 
 ## 5. Assembly sequence
 
@@ -167,7 +172,7 @@ Each sub-assembly (SA) is built and inspected on its own. Final assembly goes to
 5. Grease each spar in its bushings and turn every blade through ±45° by hand to spread the grease.
 
 **SA3 Pitch linkage:**
-1. Press the CrankPins into the Cranks and nut them; the pin lengths match the rod layers (blades 1–4).
+1. Coat each CrankPin with **Loctite 648** and press it into the Ø4 H7 crank bore (m6 press fit, from the chamfered pin face) on an arbor press, then nut it; the pin lengths match the rod layers (blades 1–4). Cure 24 h before the rods are loaded.
 2. Bond each crank onto its spar end below the lower spider, with gauge F8 setting the crank-to-chord angle. After cure, drill and fit the Ø1.5 cross-pin.
 3. Bond the bearings into the rod eyes in jig F7 (684ZZ at the crank end, MR84ZZ at the eccentric end). The jig holds the 115.08 mm centre distance.
 4. Fit the rods, 684ZZ inner ring onto the crank pins with Loctite 641: rod 1 on top, then each rod in 5 mm steps down. Fit the e-clips.
@@ -220,20 +225,20 @@ Each sub-assembly (SA) is built and inspected on its own. Final assembly goes to
 Later modules take ≈ 25 h once the jigs exist. At a notional Rs 300/h this is about Rs 13,500 for the first module and Rs 7,500 for each later one. Labour is **not** in the cash totals of `BOM_v21_1.csv`.
 
 ## 6. Balancing
-The target is **ISO 21940-11 G6.3 minimum, G2.5 desired** at the rated **2490 rpm** (Ω = 260.8 rad/s). The rotating mass is **214.0 g** (CAD v21.1, including the 8 rod-eye bearings and the 88T pulley).
+The target is **ISO 21940-11 G6.3 minimum, G2.5 desired** at the rated **2480 rpm** (Ω = 259.7 rad/s). The rotating mass is **216.4 g** (CAD v21.1, including the 8 rod-eye bearings and the 88T pulley).
 
 | Grade | e_per (µm) | U_per total (g·mm) | Per plane (spider) | Equivalent at R = 110 mm per plane |
 |---|---|---|---|---|
-| G6.3 | 24.2 | 5.2 | 2.6 | **0.024 g** |
+| G6.3 | 24.3 | 5.2 | 2.6 | **0.024 g** |
 | G2.5 | 9.6 | 2.1 | 1.0 | **0.009 g** |
 
 [CALC] e_per = G × 1000 / Ω.
 
 Steps:
-1. **Component level:** match the blades within ±0.02 g with the CG on the pivot (I-3). Weigh the cranks, rods and crank pins and match each set within ±0.02 g. A 1 g mismatch at R 110 alone gives 7.5 N of 1P force at 2490 rpm.
+1. **Component level:** match the blades within ±0.02 g with the CG on the pivot (I-3). Weigh the cranks, rods and crank pins and match each set within ±0.02 g. A 1 g mismatch at R 110 alone gives 7.4 N of 1P force at 2480 rpm.
 2. **Static:** put the rotor cage (SA2 + SA3, before final assembly) on the shaft ends over two horizontal knife-edges. Add putty at the spider rims until the rotor stays put at any angle.
 3. **Dynamic, two planes, in the module:**
-   - Run up at 600, 1000, 1500, 2000 and 2490 rpm, passing quickly through any resonance on the Campbell diagram (`window_v21.py`, drivetrain-select).
+   - Run up at 600, 1000, 1500, 2000 and 2480 rpm, passing quickly through any resonance on the Campbell diagram (`window_v21.py`, drivetrain-select).
    - Accelerometers go on both side plates. The once-per-rev signal comes from the ESC eRPM telemetry plus an IR mark on the pulley.
    - Use the influence-coefficient method: put a 0.1 g trial mass at the upper, then the lower, spider rim and solve for the correction masses.
    - Fix the corrections with tungsten putty under epoxy at the spider bosses.
@@ -243,14 +248,14 @@ Steps:
 | Id | When | What | Accept |
 |---|---|---|---|
 | I-1 | incoming | tube OD/ID (micrometer at 3 points); bearing part numbers (61804-2RS1, 61800-2RS1, MR84ZZ, 684ZZ); dowel hardness (file test); bushing size; **V2812 shaft diameter and thread, screw pattern**; Pololu encoder counts; belt width and tooth count | per §3; sort the spars into the h9 band by OD |
-| I-2 | incoming and after making | **weigh every part** (0.01 g for blades, pins and rods; 0.1 g for the rest) and log it against `mass_ledger_v21_1.md` | update the ledger. CAD 502.6 g; **alarm if the module projects above 513 g (T/W < 2.625 at 13.21 N)**, then take mass back from blade ballast and the fastener and adhesive allowance |
+| I-2 | incoming and after making | **weigh every part** (0.01 g for blades, pins and rods; 0.1 g for the rest) and log it against `mass_ledger_v21_1.md` | update the ledger. CAD 505.1 g; **hard budget 508.4 g (T/W < 2.625 at 13.09 N above it, only 3.3 g over CAD): alarm as soon as the projection passes it**, then take mass back from blade ballast and the fastener and adhesive allowance |
 | I-3 | after each blade | mass, chordwise CG, twist (blade on a surface plate, height gauge at both ends), tap test for voids | ±0.02 g set match; CG at 25 % c ±0.3 mm; twist < 0.2° |
 | I-4 | after CNC | pivot circle R and bore spacing (pin gauges and calipers on a printed check plate); H7 bores with pin gauges; cartridge seat coaxiality on a mandrel | R 110 ±0.05; go/no-go; ≤ 0.01 |
 | I-5 | after bonding | standoff and strut lengths matched; rod c-c 115.08 ±0.05; hub/spider bond fillets complete | per §3 |
 | I-6 | after final assembly | shaft run-out at the lower hub ≤ 0.1 mm TIR (dial gauge); axial play 0.1–0.2 mm; plates parallel within 0.2 mm across the standoffs; blade gaps ≥ 3.5 mm; pulleys aligned | as stated |
 | I-7 | after final assembly | pitch schedule by hand at eccentric 0/90/180/270° | +39.87 / −23.37 ±0.5° at the 12.4 mm pre-set |
 | I-7b | before first spin | **motor bench duty test** (V2812 with no prop airflow): 5 min at the rated point (≈ 26 A phase, 82 % throttle), 60 s at the high edge; measure Ri and case temperature | case ≤ 80 °C [HYP] |
-| I-8 | first spin | containment shroud and remote throttle. Ramp over 30 s to 1000 rpm, tap test, then 2490 rpm with the governor at ± 25 rpm. **Proof spin at 2620 rpm (1.05 × rated) for 60 s** before thrust tests. The usual 1.2 × proof is not used, because the fold limit is 2720 rpm (`design_point.json`) | no contact, no bond cracks, 1P within §6 |
+| I-8 | first spin | containment shroud and remote throttle. Ramp over 30 s to 1000 rpm, tap test, then 2480 rpm with the governor at ± 25 rpm. **Proof spin at 2604 rpm (1.05 × rated) for 60 s** before thrust tests. The usual 1.2 × proof is not used, because the fold limit is 2720 rpm (`design_point.json`) | no contact, no bond cracks, 1P within §6 |
 | I-9 | every session | visual check of the bonds; pivot play by hand; **re-grease the pivots**; rod-eye bearing roughness by hand; pin e-clips; belt; fasteners. Log the hours and the motor temperature after each run | blade life limit 5 h until fatigue-tested |
 
 ## 8. DFM status at v21.1
@@ -294,6 +299,8 @@ Lead times are typical figures [HYP] unless the BOM row cites a stock note. "Nee
 | 2 | PivotBushing (iglidur J) ×8 (+8 spares) | igus India | 1–2 weeks | 20 Nov (SA2) | turn from iglidur J bar |
 | 2 | Rohacell 51 IG-F core sheets (12 and 14 mm), dense pad-root core | Evonik India distributor | 2–3 weeks | 19 Nov (panels) | PVC foam 45–60 kg/m³ / XPS |
 | 2 | Custom roll-wrapped spars 8 × 6.4 | TNT Ecomp / Indian Robo Store | 2–3 weeks | 19 Nov (blades) | stock 8 × 6 (+6.9 g; FOS rises) |
+| **1: import** | SparRootPlug stock: DragonPlate pultruded tube .254 × .158 in × 24 in (+1 spare stick) | DragonPlate, import | 1–2 weeks + customs | 18 Nov (plugs bonded before blade layup) | none at the right size in India (6 × 4 is 0.35 mm under the bore); order with the 3M DP490 |
+| **1: import** | 3M DP490 50 ml (+1 spare) and EPX applicator E3; Loctite 648 50 ml | RS Components UK (DP490), Henkel India / IndiaMART (648) | 1–2 weeks + customs; 648 2–5 days | 18 Nov | Loctite EA 9466 (Silmid UK) for DP490 |
 | 3 | CFRP tubes 20 × 17.5, 6 × 5, 4.5 × 2.5; CFRP plates 0.3, 0.5 and 1.5 mm | TNT Ecomp / Indian Robo Store / Carbonmatrix | 3–7 days | 18 Nov | — |
 | 3 | CNC parts (cranks, hubs, 77 mm cartridge, collar, feet, spigot, insert, hubless 16T pulley) and panel routing | Karkhana.io / local VMC | 5–7 days from drawing | 25 Nov | college workshop lathe for the turned parts |
 | 3 | 7075 m 0.8 15T pinion, 4 Al M3 male-female standoffs, hall sensor + magnets, dowels, fasteners, grease, adhesives | rcmumbai / robu.in / Moglix / industrybuying | 2–5 days | 22 Nov | — |

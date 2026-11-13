@@ -432,7 +432,7 @@ def main():
         if s6:
             insert_before(anchor, [""], size=4)
             sp_ = docx.text.paragraph.Paragraph(anchor._p.getprevious(), T[14]._parent)
-            pics_after(sp_, [(s6, 3.9)], "Thrust against rotor speed with the offset–speed coupling: the 12.4 mm slot pre-set opens to 13.99 mm at «RPM» rpm, so the rated thrust is unchanged and 10 N needs «RPM10» rpm (figures/summary/s6; design_margin_study.md §9.7)", "coupled")
+            pics_after(sp_, [(s6, 3.9)], f"Thrust against rotor speed with the offset–speed coupling: the {PRESET} mm slot pre-set opens to {float(FINAL.get('e_eff_rated_mm', 14.0)):.2f} mm at «RPM» rpm, so the rated thrust is unchanged and 10 N needs «RPM10» rpm (figures/summary/s6; design_margin_study.md §9.7)", "coupled")
 
     # ---- 6 kinematics
     p = para_starting(d, "Describe the final pitch-control mechanism")

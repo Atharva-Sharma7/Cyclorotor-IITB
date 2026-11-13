@@ -132,6 +132,8 @@ Use listed prices with sources. The #5200 mass is an **estimate** (Pololu publis
 - Search the text for stale strings: 2490, 501.6, 502.6, 2.986, 2.687, #5198, XL330, 6802, "9 mm" belt.
 - `evidence_repro.py` must give 17/17.
 
+**Status 13 Nov 12:53:** the final report is built (54 pages, evidence_repro 19/19). One wording fix is left for the next rebuild: pages 12 and 31 say the #5200 is a "drop-in for the #5198 modelled in the CAD", but the CAD now labels the #5200 itself. Change it to "same body as the #5198 used in earlier revisions".
+
 ### Step 5: Submission package v2
 - Run `python tools/package_submission.py --build --max-deck-mb 1 --tag v2`.
 - It extracts the zip into a clean folder, runs `reproduce.py` (pytest + evidence_repro) and records the result in the README. It refuses to finish on any failure. The expected size is about 100 MB.
