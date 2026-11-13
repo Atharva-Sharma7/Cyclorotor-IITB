@@ -1,0 +1,24 @@
+# regenerable solver output and case folders (hundreds of MB)
+tools/fea/runs/
+cfd/*/
+!cfd/results/
+# installer and caches
+*.exe
+__pycache__/
+.pytest_cache/
+# AutoCAD lock and backup files
+*.dwl
+*.dwl2
+*.bak
+# animation frames (the MP4/GIF and the six stills are kept)
+docs/showcase/frames/frame_*.png
+# local Claude Code settings
+.claude/settings.local.json
+
+# cloud render outputs (frames are regenerable; keep the MP4 elsewhere)
+render/*/out/
+
+# personal finance records and large binaries not needed by the teammate
+Bills/
+submission/*.zip
+*.vhdx

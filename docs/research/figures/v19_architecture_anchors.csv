@@ -1,0 +1,13 @@
+label,px,py,size_w,size_h
+"Blades: 4 x NACA 0015, c 70, span 250, foam + CFRP",617.8,389.1,1500,742
+"Upper / lower spiders: CFRP sandwich, pivot circle 220",717.1,254.1,1500,742
+"Four-bar: 7075 cranks + CFRP rods (693ZZ / MR85ZZ eyes)",596.9,578.3,1500,742
+"Eccentric turntable: PA-CF m0.8 68T + 6061 insert, slot e 10-16",692.5,591.4,1500,742
+"Vectoring servo XL330-M288 + 15T pinion",738,634.6,1500,742
+"Side plates: CFRP sandwich, 3 arms",756.7,254.3,1500,742
+"Lower side plate",756.7,650.1,1500,742
+"Motor T-Motor V2812 KV925 + 16T pulley",810.6,176.9,1500,742
+"Belt drive 2MGT 9 mm, 72T/16T = 4.5:1 (belt not modelled)",696.4,146.4,1500,742
+"Main bearings 2 x 6802 at 50 mm in 6061 cartridge",704.4,182.6,1500,742
+"Mounting interface: standoff bosses on plate arms (M3)",776.5,283.2,1500,742
+"CFRP standoffs 6 x 4 (3 off)",776.5,437,1500,742

@@ -1,0 +1,34 @@
+item,mass_g,count,material_or_basis,group
+Cyclorotor_module_v21_1,505.1,4,v21.1 CAD volumes x densities + 28.5 g purchased,modules
+BATTERY,560.0,1,LIPO,battery
+POD,221.4,1,CFRP,structure
+XBEAM,140.6,6,CFRP,structure
+BEAM_IN,138.0,2,CFRP,structure
+BEAM_OUT,138.0,2,CFRP,structure
+SKID,90.0,2,CFRP,structure
+CABLES,89.6,4,CABLE,structure
+BRACKET,69.4,16,AL,structure
+FC,32.0,1,PCB,electronics
+GPS,32.0,1,PCB,electronics
+TUBE_FUSE,31.1,2,CFRP,structure
+LEG,23.7,6,CFRP,structure
+PDB,20.0,1,PCB,electronics
+RX,10.0,1,PCB,electronics
+FOOT,7.5,4,RUBBER,structure
+POST,6.5,8,AL,structure
+ESC,0.0,4,PCB,electronics
+Wiring_connectors_not_modelled,40.0,1,[HYP] adder,adders
+Frame_joints_fasteners,60.0,1,[HYP] adder,adders
+
+modules_x4_g,2020.3
+airframe_structure_g,955.7
+electronics_g,94.0
+battery_g,560.0
+adders_g,100.0
+AUW_g,3730.0
+weight_N,36.58
+thrust_per_module_N,9.14
+rpm_per_module,1965.00
+max_thrust_N,58.72
+margin_T_over_W,1.61
+shaft_power_hover_W_4modules,684.00

@@ -1,0 +1,834 @@
+{
+ "anchor": {
+  "kind": "production",
+  "ref": 2284.0,
+  "source": "production CFD 3D band (cfd-production.md; cfd/results/cyclo2d_og_prod/summary_v18.json 'band': T3D 11.12 / 12.36 / 13.66 N, P_shaft 210 / 268 / 333 W at 2284 rpm; T scaled with rpm^2, P with rpm^3)",
+  "T": {
+   "c": 12.359499999999999,
+   "lit_lo": 11.120999745942052,
+   "lit_hi": 13.663333615619942,
+   "cons_lo": 11.120999745942052,
+   "cons_hi": 13.663333615619942
+  },
+  "P": {
+   "c": 268.20000000000005,
+   "hi": 332.7509051992883,
+   "lo": 210.05362947579692
+  }
+ },
+ "mass": {
+  "version": 21,
+  "path": "cad/cyclorotor_v21_mass_breakdown.csv",
+  "total": 477.4,
+  "standoff_sum": 14.01,
+  "standoff_6x4": false,
+  "spar_sum": 32.26,
+  "spar_8x6": false,
+  "shaft": 38.28,
+  "shaft_15x13": false,
+  "crank": 14.01,
+  "crank_10x4": false,
+  "esc": "ESC_BLITZ_E55",
+  "esc_A": 55.0
+ },
+ "base_mass": 477.4,
+ "e15": {
+  "T_gain": [
+   0.005828252990105032,
+   0.010432549299133509
+  ],
+  "P_pen_lom": 0.0992323598260264,
+  "k_mean": 1.1482167667009733,
+  "k_peak": 1.241871243406306,
+  "k_rod": 1.0211576911183764,
+  "k_tau": 1.4655153369063278,
+  "top": 49.71807728406146,
+  "bot": -29.50793299675501,
+  "mean": 6.305765888412422,
+  "mu": [
+   72.22485933489355,
+   147.32495322516718
+  ]
+ },
+ "windows": {
+  "v21": {
+   "label": "15 x 11.5, 6802, span 50 (v21)",
+   "dm": 0.0,
+   "safe": [
+    1900,
+    2500,
+    2550
+   ],
+   "margin": [
+    10.4,
+    7.6,
+    5.0,
+    2.5,
+    0.1,
+    2.1,
+    0.8,
+    1.4,
+    3.4,
+    5.4,
+    7.2,
+    9.0,
+    10.7,
+    10.8,
+    8.6
+   ],
+   "c_total": 0.06452549157142858,
+   "vm35": 45.89612659715674,
+   "fea_fold125": 2595.0
+  },
+  "s15x13": {
+   "label": "15 x 13, 6802, span 50",
+   "dm": -15.1,
+   "safe": [
+    2200,
+    2250,
+    2300,
+    2350,
+    2400,
+    2450,
+    2500,
+    2550
+   ],
+   "margin": [
+    1.2,
+    1.3,
+    3.7,
+    5.9,
+    8.0,
+    10.0,
+    11.9,
+    13.7,
+    15.4,
+    17.0,
+    17.7,
+    15.3,
+    13.0,
+    10.8,
+    8.6
+   ],
+   "c_total": 0.08454010992857142,
+   "vm35": 72.02819832196316,
+   "fea_fold125": 2420.0
+  },
+  "s15x12_5": {
+   "label": "15 x 12.5, 6802, span 50",
+   "dm": -9.8,
+   "safe": [
+    2300,
+    2350,
+    2400,
+    2450,
+    2500,
+    2550
+   ],
+   "margin": [
+    2.8,
+    0.3,
+    2.1,
+    0.2,
+    2.5,
+    4.7,
+    6.7,
+    8.7,
+    10.5,
+    12.3,
+    13.9,
+    15.3,
+    13.0,
+    10.8,
+    8.6
+   ],
+   "c_total": 0.07531161121428573,
+   "vm35": 59.745362404909656,
+   "fea_fold125": 2490.0
+  },
+  "v21_span70": {
+   "label": "15 x 11.5, 6802, span 70",
+   "dm": 11.1,
+   "safe": [
+    1900,
+    2500,
+    2550
+   ],
+   "margin": [
+    12.5,
+    9.7,
+    7.0,
+    4.4,
+    2.0,
+    0.3,
+    0.4,
+    1.8,
+    3.8,
+    5.7,
+    7.6,
+    9.4,
+    11.0,
+    10.8,
+    8.6
+   ],
+   "c_total": 0.06505150814285714,
+   "vm35": 45.72350175698903,
+   "fea_fold125": 2585.0
+  },
+  "s17x14": {
+   "label": "17 x 14, 61803, span 50",
+   "dm": 0.1,
+   "safe": [
+    2050,
+    2100
+   ],
+   "margin": [
+    4.1,
+    6.6,
+    9.0,
+    11.3,
+    10.8,
+    8.3,
+    5.8,
+    3.5,
+    1.3,
+    0.7,
+    2.7,
+    1.7,
+    0.3,
+    2.1,
+    3.9
+   ],
+   "c_total": 0.05328626940714286,
+   "vm35": 39.17089926477806,
+   "fea_fold125": 2745.0
+  },
+  "s17x14_span70": {
+   "label": "17 x 14, 61803, span 70",
+   "dm": 11.2,
+   "safe": [
+    2050,
+    2100,
+    2150
+   ],
+   "margin": [
+    6.0,
+    7.8,
+    9.5,
+    11.1,
+    12.6,
+    11.9,
+    9.4,
+    7.0,
+    4.7,
+    2.5,
+    0.5,
+    1.5,
+    0.3,
+    1.6,
+    3.4
+   ],
+   "c_total": 0.0529085245,
+   "vm35": 38.98548707367339,
+   "fea_fold125": 2750.0
+  },
+  "s20x17": {
+   "label": "20 x 17, 61804, span 50",
+   "dm": 31.2,
+   "safe": [
+    2350,
+    2400,
+    2450
+   ],
+   "margin": [
+    1.2,
+    3.2,
+    1.5,
+    0.5,
+    2.4,
+    4.2,
+    5.9,
+    7.5,
+    9.1,
+    10.6,
+    12.0,
+    11.2,
+    9.0,
+    6.9,
+    4.9
+   ],
+   "c_total": 0.03949333795714286,
+   "vm35": 27.47751011617713,
+   "fea_fold125": null
+  },
+  "s20x17_span70": {
+   "label": "20 x 17, 61804, span 70",
+   "dm": 42.5,
+   "safe": [
+    2400,
+    2450,
+    2500,
+    2550
+   ],
+   "margin": [
+    3.4,
+    1.3,
+    0.7,
+    1.3,
+    0.6,
+    2.4,
+    4.2,
+    5.9,
+    7.5,
+    9.1,
+    10.5,
+    12.0,
+    13.0,
+    10.8,
+    8.6
+   ],
+   "c_total": 0.03812106021428571,
+   "vm35": 27.295649467630085,
+   "fea_fold125": null
+  },
+  "s20x18": {
+   "label": "20 x 18, 61804, span 50",
+   "dm": 16.9,
+   "safe": [
+    2200,
+    2250
+   ],
+   "margin": [
+    0.4,
+    2.2,
+    4.7,
+    6.6,
+    8.3,
+    9.9,
+    11.4,
+    10.9,
+    8.5,
+    6.2,
+    4.0,
+    2.0,
+    0.0,
+    1.9,
+    3.6
+   ],
+   "c_total": 0.047592501992857146,
+   "vm35": 38.971190941169084,
+   "fea_fold125": 2845.0
+  },
+  "s20x18_span70": {
+   "label": "20 x 18, 61804, span 70",
+   "dm": 27.2,
+   "safe": [
+    2200,
+    2250,
+    2300,
+    2350
+   ],
+   "margin": [
+    0.1,
+    2.1,
+    4.0,
+    5.8,
+    7.5,
+    9.1,
+    10.7,
+    12.1,
+    13.4,
+    11.0,
+    8.7,
+    6.5,
+    4.4,
+    2.4,
+    0.5
+   ],
+   "c_total": 0.046700641785714286,
+   "vm35": 38.74547359737133,
+   "fea_fold125": 2865.0
+  },
+  "s20x18_span90": {
+   "label": "20 x 18, 61804, span 90",
+   "dm": 37.6,
+   "safe": [
+    2200,
+    2250,
+    2300,
+    2350
+   ],
+   "margin": [
+    0.9,
+    2.8,
+    4.7,
+    6.5,
+    8.1,
+    9.7,
+    11.3,
+    12.7,
+    14.0,
+    11.6,
+    9.3,
+    7.1,
+    5.0,
+    3.0,
+    1.1
+   ],
+   "c_total": 0.047471343285714285,
+   "vm35": 38.647405956083134,
+   "fea_fold125": 2850.0
+  },
+  "s20x17_5_span70": {
+   "label": "20 x 17.5, 61804, span 70",
+   "dm": 35.0,
+   "safe": [
+    2300,
+    2350,
+    2400,
+    2450,
+    2500
+   ],
+   "margin": [
+    0.6,
+    1.4,
+    0.1,
+    1.8,
+    3.6,
+    5.4,
+    7.1,
+    8.6,
+    10.2,
+    11.6,
+    13.0,
+    13.3,
+    11.0,
+    8.8,
+    6.8
+   ],
+   "c_total": 0.041576075642857147,
+   "vm35": 31.861994014731096,
+   "fea_fold125": 2980.0
+  },
+  "s20x17_5_span90": {
+   "label": "20 x 17.5, 61804, span 90",
+   "dm": 45.8,
+   "safe": [
+    2300,
+    2350,
+    2400,
+    2450,
+    2500,
+    2550
+   ],
+   "margin": [
+    1.3,
+    0.7,
+    0.4,
+    2.3,
+    4.1,
+    5.8,
+    7.5,
+    9.1,
+    10.6,
+    12.0,
+    13.4,
+    14.5,
+    12.2,
+    10.0,
+    7.9
+   ],
+   "c_total": 0.04203062371428572,
+   "vm35": 31.7747920078809,
+   "fea_fold125": 2970.0
+  }
+ },
+ "best_per_combo": [
+  {
+   "option": "s20x17_5_span70",
+   "label": "20 x 17.5, 61804, span 70",
+   "e_eff": 14.0,
+   "lever": "M2+M4+PIN4+ROD15+STRUT",
+   "rpm": 2480,
+   "mass": 505.1,
+   "T_c": 14.56,
+   "T_lo": 13.1,
+   "TW_lo": 2.644,
+   "TW_c": 2.939,
+   "vib": 10.2,
+   "vib_rigid": 12.8,
+   "fold125": 2980,
+   "I": 25.51,
+   "hard": true,
+   "T13": true,
+   "fails": [
+    "T/W, low end of band",
+    "Motor current, central, vs 0.6 \u00d7 41.4 A (10-s rating)"
+   ]
+  }
+ ],
+ "chosen": {
+  "name": "s20x17_5_span70 | 2480 rpm | e 14 | M2+M4+PIN4+ROD15+STRUT",
+  "rows": [
+   {
+    "group": "Performance",
+    "item": "Thrust, best estimate",
+    "value": 14.556068179680342,
+    "unit": "N",
+    "limit": 12.5,
+    "kind": "min",
+    "margin_pct": 16.44854543744274,
+    "met": true
+   },
+   {
+    "group": "Performance",
+    "item": "Thrust, low end of band",
+    "value": 13.09745786869536,
+    "unit": "N",
+    "limit": 12.5,
+    "kind": "min",
+    "margin_pct": 4.779662949562868,
+    "met": true
+   },
+   {
+    "group": "Performance",
+    "item": "T/W, best estimate",
+    "value": 2.937412571536103,
+    "unit": "",
+    "limit": 2.75,
+    "kind": "min",
+    "margin_pct": 6.815002601312847,
+    "met": true
+   },
+   {
+    "group": "Performance",
+    "item": "T/W, low end of band",
+    "value": 2.6426618942548172,
+    "unit": "",
+    "limit": 2.75,
+    "kind": "min",
+    "margin_pct": -3.9032038452793683,
+    "met": false
+   },
+   {
+    "group": "Drive",
+    "item": "Motor current, central, vs 0.6 \u00d7 41.4 A (10-s rating)",
+    "value": 25.509207824098425,
+    "unit": "A",
+    "limit": 24.84,
+    "kind": "max",
+    "margin_pct": -2.6940733659356786,
+    "met": false
+   },
+   {
+    "group": "Drive",
+    "item": "ESC current vs 50 % of 55 A",
+    "value": 25.509207824098425,
+    "unit": "A",
+    "limit": 27.5,
+    "kind": "max",
+    "margin_pct": 7.23924427600573,
+    "met": true
+   },
+   {
+    "group": "Drive",
+    "item": "Motor current at the high power edge vs 0.8 \u00d7 41.4 A (10-s rating)",
+    "value": 31.408132323587733,
+    "unit": "A",
+    "limit": 33.12,
+    "kind": "max",
+    "margin_pct": 5.168682597863117,
+    "met": true
+   },
+   {
+    "group": "Drive",
+    "item": "ESC current at the high power edge vs 70 % of 55 A",
+    "value": 31.408132323587733,
+    "unit": "A",
+    "limit": 38.5,
+    "kind": "max",
+    "margin_pct": 18.420435523148747,
+    "met": true
+   },
+   {
+    "group": "Drive",
+    "item": "Belt SF at the high power edge",
+    "value": 1.5927609833923613,
+    "unit": "",
+    "limit": 1.4,
+    "kind": "min",
+    "margin_pct": 13.768641670882964,
+    "met": true
+   },
+   {
+    "group": "Drive",
+    "item": "Throttle (late 6S pack)",
+    "value": 81.58645822251556,
+    "unit": "%",
+    "limit": 85.0,
+    "kind": "max",
+    "margin_pct": 4.015931502922876,
+    "met": true
+   },
+   {
+    "group": "Drive",
+    "item": "Belt SF, central",
+    "value": 1.9761098396342909,
+    "unit": "",
+    "limit": 1.5,
+    "kind": "min",
+    "margin_pct": 31.74065597561939,
+    "met": true
+   },
+   {
+    "group": "Actuator",
+    "item": "Vectoring actuator margin",
+    "value": 2.1878911660854987,
+    "unit": "\u00d7",
+    "limit": 2.0,
+    "kind": "min",
+    "margin_pct": 9.394558304274936,
+    "met": true
+   },
+   {
+    "group": "Rotor",
+    "item": "Fold speed vs 1.10 \u00d7 rated",
+    "value": 3342.0258027829427,
+    "unit": "rpm",
+    "limit": 2728.0,
+    "kind": "min",
+    "margin_pct": 22.508277228113727,
+    "met": true
+   },
+   {
+    "group": "Rotor",
+    "item": "Fold speed, +25 % compliance, vs 1.10 \u00d7 rated",
+    "value": 2980.0,
+    "unit": "rpm",
+    "limit": 2728.0,
+    "kind": "min",
+    "margin_pct": 9.237536656891487,
+    "met": true
+   },
+   {
+    "group": "Bearings",
+    "item": "Main bearing 61804 L10 at the peak load",
+    "value": 10270.404067084617,
+    "unit": "h",
+    "limit": 500.0,
+    "kind": "min",
+    "margin_pct": 1954.0808134169233,
+    "met": true
+   },
+   {
+    "group": "Bearings",
+    "item": "Main bearing 61804 s0 at the design load",
+    "value": 5.03975646359566,
+    "unit": "",
+    "limit": 1.5,
+    "kind": "min",
+    "margin_pct": 235.9837642397107,
+    "met": true
+   },
+   {
+    "group": "Rotor",
+    "item": "Vibration margin, 1P/2P/4P/frame, supports 7.5\u201315 N/\u00b5m, rated \u00b1 25 rpm",
+    "value": 10.2,
+    "unit": "%",
+    "limit": 10.0,
+    "kind": "min",
+    "margin_pct": 2.0000000000000018,
+    "met": true
+   },
+   {
+    "group": "Composite FOS",
+    "item": "Blade spar (vs 150 MPa screen)",
+    "value": 2.2984241675338195,
+    "unit": "",
+    "limit": 2.0,
+    "kind": "min",
+    "margin_pct": 14.921208376690975,
+    "met": true
+   },
+   {
+    "group": "Composite FOS",
+    "item": "Blade skin (vs 150 MPa screen)",
+    "value": 3.7839218808686703,
+    "unit": "",
+    "limit": 2.0,
+    "kind": "min",
+    "margin_pct": 89.19609404343352,
+    "met": true
+   },
+   {
+    "group": "Composite FOS",
+    "item": "Shaft at peak load (vs 150 screen)",
+    "value": 3.087753040726184,
+    "unit": "",
+    "limit": 2.0,
+    "kind": "min",
+    "margin_pct": 54.3876520363092,
+    "met": true
+   },
+   {
+    "group": "Composite FOS",
+    "item": "Shaft at peak load (vs 240 UD fatigue est.)",
+    "value": 4.940404865161895,
+    "unit": "",
+    "limit": 2.0,
+    "kind": "min",
+    "margin_pct": 147.02024325809475,
+    "met": true
+   },
+   {
+    "group": "Composite FOS",
+    "item": "Shaft at 60 N-class design load (vs 240)",
+    "value": 3.746473689414437,
+    "unit": "",
+    "limit": 2.0,
+    "kind": "min",
+    "margin_pct": 87.32368447072186,
+    "met": true
+   },
+   {
+    "group": "Composite FOS",
+    "item": "Lower-spider boss, sub-model worst case (no bond, vs 150)",
+    "value": 3.346522416643095,
+    "unit": "",
+    "limit": 2.0,
+    "kind": "min",
+    "margin_pct": 67.32612083215474,
+    "met": true
+   },
+   {
+    "group": "Composite FOS",
+    "item": "Upper-spider boss, sub-model worst case (no bond, vs 150)",
+    "value": 2.635979120193043,
+    "unit": "",
+    "limit": 2.0,
+    "kind": "min",
+    "margin_pct": 31.798956009652144,
+    "met": true
+   },
+   {
+    "group": "Composite FOS",
+    "item": "Rods 1.5 mm wall, Euler buckling",
+    "value": 2.9855853125406475,
+    "unit": "",
+    "limit": 2.0,
+    "kind": "min",
+    "margin_pct": 49.27926562703237,
+    "met": true
+   },
+   {
+    "group": "Metal FOS",
+    "item": "Crank 7075 (Goodman)",
+    "value": 1.643171663631634,
+    "unit": "",
+    "limit": 1.5,
+    "kind": "min",
+    "margin_pct": 9.544777575442275,
+    "met": true
+   },
+   {
+    "group": "Metal FOS",
+    "item": "Crank pin \u00d84 (Goodman)",
+    "value": 2.973838286940688,
+    "unit": "",
+    "limit": 1.5,
+    "kind": "min",
+    "margin_pct": 98.25588579604585,
+    "met": true
+   },
+   {
+    "group": "Metal FOS",
+    "item": "Turntable Al insert (Goodman)",
+    "value": 1.8758162070759623,
+    "unit": "",
+    "limit": 1.5,
+    "kind": "min",
+    "margin_pct": 25.054413805064147,
+    "met": true
+   },
+   {
+    "group": "Metal FOS",
+    "item": "Eccentric pin \u00d84",
+    "value": 3.4924287200832467,
+    "unit": "",
+    "limit": 1.5,
+    "kind": "min",
+    "margin_pct": 132.8285813388831,
+    "met": true
+   },
+   {
+    "group": "Composite FOS",
+    "item": "Frame struts, Euler SF",
+    "value": 2.25,
+    "unit": "",
+    "limit": 2.0,
+    "kind": "min",
+    "margin_pct": 12.5,
+    "met": true
+   }
+  ],
+  "extra": {
+   "P_hiedge": 425.97684178275654,
+   "Tm_hi": 0.313920296399444,
+   "I_hi": 31.408132323587733,
+   "T_k080": 13.09745786869536,
+   "T_k100": 16.10556688893577,
+   "P_band": [
+    268.90379647657437,
+    425.97684178275654
+   ],
+   "rpm10": [
+    1953.9694229062047,
+    2165.829097897651
+   ],
+   "throttle": 81.58645822251556,
+   "tau_tt": 0.16302236799450817,
+   "tau_servo": 0.04230684290514918,
+   "T_c": 14.556068179680342,
+   "T_lo": 13.09745786869536,
+   "T_hi": 16.10556688893577,
+   "P": 343.3408810645053,
+   "I": 25.509207824098425,
+   "Tm": 0.2530223725279019,
+   "copper_W": 39.043181028782655,
+   "e_set": 12.421850683329158,
+   "fold": 3342.0258027829427,
+   "fold_soft": 2980.0,
+   "F_mean": 37.06120020594574,
+   "F_peak": 53.363437005396555,
+   "boss_lo": 132.96190630222657,
+   "pitch": [
+    45.7,
+    -27.13
+   ],
+   "mean_pitch": 6.13,
+   "mu": [
+    74.8,
+    144.0
+   ],
+   "rod_gain": [
+    0.0,
+    0.0
+   ],
+   "P_pen": 0.0,
+   "mass": 505.1,
+   "shaft": "20 x 17.5, 61804, span 70",
+   "c_total": 0.04257607564285715,
+   "k_couple": [
+    0.9989230091643515,
+    0.99978860079845
+   ],
+   "e_set_cad": 12.4,
+   "e_eff_actual": 13.972494998811802,
+   "vib": 0.102,
+   "vib_rigid": 0.12758470588235307,
+   "e_eff": 14.0,
+   "lever": "M2+M4+PIN4+ROD15+STRUT",
+   "option": "s20x17_5_span70"
+  }
+ }
+}

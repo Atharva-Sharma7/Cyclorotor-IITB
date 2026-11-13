@@ -1,0 +1,5 @@
+- [No keyboard takeover](feedback-no-keyboard-takeover.md) — user stopped a call that sent Esc keystrokes to AutoCAD; ask instead of driving the desktop
+- [AutoCAD MCP unattended](project-techfest-autocad-mcp.md) — user wants zero clicks; v2 server evals without .lsp files; trusted folder is the user's step; AutoCAD shared by parallel sessions
+- [Stage 2 is report-only](project-stage2-report-only.md) — fill the official docx template with CAE evidence; no hardware
+- [Report tone](feedback-report-tone.md) — confident, plain words, no placeholders, proof for every claim; never inflate numbers
+- [Render in the cloud](feedback-render-in-cloud.md) — renders go to cloud hardware at best quality, never the local GPU; render package in render/v21_1_flight/

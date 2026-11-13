@@ -1,0 +1,78 @@
+# Handover: CFD production (aerodynamic analysis, Stage 2 deliverable 3)
+
+Updated 2026-11-13 06:15 IST (00:45 UTC). Owner: cfd-production session.
+
+**Status**
+- **Final:** the wall-resolved production run.
+- **Running:** the medium-mesh grid-convergence run, started 2026-11-13 00:33 UTC, 8 revolutions (endTime 0.21016 s), ETA ≈ 17:30–21:30 UTC 13 Nov; GCI compares revs 7–8 on both grids. When it ends, the GCI replaces the ± 5 % / ± 8 % numerical allowance and `gci_percent` below is filled. The central values change only if the GCI shows a grid trend.
+- **Queued after it:** the 1880 rpm O-grid point, 8 revolutions (endTime 0.25532 s), ≈ 7–8 h, ETA ≈ 01:00–05:00 UTC 14 Nov; reported as the revs 7–8 mean, no correction factor.
+- **Queued after 1880 (verification):** 2-revolution restarts from the converged production state (`cfd/og_checks/`): time step at maxCo 6, ETA ≈ 04:30–08:30 UTC 14 Nov; then 6 outer correctors, ETA ≈ 08:00–12:00 UTC 14 Nov.
+
+## Headline (machine-readable)
+
+```yaml
+# cfd-production headline, v18 rotor, hover, e_eff = 14 mm (slot pre-set ~10.7-11.1 mm), rho 1.2
+source: docs/research/CFD_results_v18.md
+case: cyclo2d_prod (2D URANS, wall-resolved O-grid 248k cells, k-omega SST, OpenFOAM v14, 12 rev)
+status: production final; GCI pending (medium mesh running)
+# every {low, high} pair is the numeric min / max of the band; the pessimistic design case is
+# (thrust low, rpm high, power high, FM low)
+rpm_rated: 2284
+thrust_2d_at_rated_N: 13.01
+power_aero_2d_at_rated_W: 178.8
+thrust_at_rated_N: {central: 12.4, low: 11.1, high: 13.7}
+rpm_for_12N: {central: 2251, low: 2140, high: 2373}      # low/high = least/most rpm needed
+rpm_for_10N: {central: 2054, low: 1954, high: 2166}
+shaft_power_at_12N_W: {central: 257, low: 173, high: 373} # aero / 0.9 (10 % tare)
+shaft_torque_at_12N_Nm: {central: 1.09, low: 0.77, high: 1.50}
+shaft_power_at_10N_W: {central: 195, low: 132, high: 284}
+shaft_power_at_rated_W: {central: 268, low: 210, high: 333}
+FM_rotor: {central: 0.50, low: 0.34, high: 0.74}           # A = 2Rb = 0.055 m^2, aero power
+FM_shaft: {central: 0.45, low: 0.31, high: 0.66}
+FM_2d: 0.72
+thrust_direction_deg: 80.9                                 # from +x toward +y; design axis 90; treat as +-10 deg
+gci_percent: {thrust: null, power: null}                   # pending medium mesh; allowance used: 5.0 / 8.1
+numerical_uncertainty_percent: {thrust: 5.0, power: 8.1}
+cycle_stat_uncertainty_percent: {thrust: 0.47, power: 0.98}
+wall_resolved_vs_wallfunction_thrust_percent: +5           # C-10: not lower
+```
+
+## Verification status (for the report's aero section)
+- **Wording rule.** Keep verification and validation separate.
+  - **Verification (numerics):** cycle convergence, y+, signal noise, GCI, time-step check. These show only that the 2D solution is numerically reliable.
+  - **Validation (vs measured data):** at present only a CFD-vs-measured FM level check on different rotors, plus the published 2D-to-3D factors; the bench test is pending.
+  - A passed GCI is not proof of the thrust value. The YAML 3D numbers are model estimates, not validated values.
+- **Force-signal noise.** It is numerical and zero-mean: under-converged PIMPLE coupling, with the p residual stalling near 1 %. Filtering changes the means by ≤ 1.5 %, and the bursts by −0.001 % (`CFD_results_v18.md` §3.3a).
+- **Model roles.** CFD is trusted for thrust, power, direction and blade loads. LOM-1 is used for trends and as a conservative power bound (§3.5a; table also in `CFD_template_tables.md` §3a).
+- **3D band.** It is a modelling band, not a proven bound. The low edge is the lower edge of the assumed published factors. §5 lists the evidence and what could make the rotor worse. The bench test calibrates the band.
+
+## What the other sessions need
+
+- **Drivetrain.** Size for **257 W shaft / 1.09 N·m at 2251 rpm** (12 N, central) and check the pessimistic edge, **373 W / 1.50 N·m at 2373 rpm**.
+  - The v16 interim value of 223 W at 2290 rpm (in `drivetrain-select.md`) is superseded.
+  - The 2D CFD power did not change: 179 W wall-resolved vs 183 W wall-function. The increase comes from the 3D power factor for the lightened spider end frames: k_P 1.35 central, vs 1.10 in v16 (`CFD_results_v18.md` §5).
+- **Rated speed.** 2284 rpm gives 12.4 N (central), so the rated speed can stay. 12 N needs 2251 rpm central and 2373 rpm pessimistic; the latter is inside the 2400 rpm limit in `cad-v21.md`.
+- **Kinematics.**
+  - Thrust direction is 80.9° in the CFD, 9° off the 90° design axis; LOM-1 says 105°. Treat the direction as ± 10° uncertain until the bench test.
+  - The CFD represents e_eff = 14 mm. The speed scaling (T ∝ rpm²) assumes the slot pre-set holds e_eff at 14 mm at the operating speed (FEA v19 §4: pre-set ≈ 10.7–11.1 mm, trimmed on the rig).
+- **C-10.** Closed. The wall-resolved thrust is 5 % above the wall-function result at the same rpm, and power is 2 % below.
+
+## Evidence
+- **Results doc:** `docs/research/CFD_results_v18.md`.
+- **Template tables:** `docs/research/CFD_template_tables.md` (methodology, simulation matrix, sensitivity, figures, confidence statement).
+- **Figures:** `docs/research/figures/cfd_v18/`, f1–f7 plus og_prod_vorticity / _cp / _wake.
+- **Data and scripts:** `cfd/results/cyclo2d_og_prod/`: postProcessing, summary_v18.json, logs, analyse_v18.py, fig_rpm_validation.py, render/.
+- **Case folders:** `cfd/og_prod/`, `cfd/og_medium/`, `cfd/og_1880/`.
+- **Tool change:** `tools/cfd/post_forces.py` now uses time-weighted averages (results doc §6).
+
+## Remaining steps (this session)
+1. When the medium run ends:
+   - copy `postProcessing` to `cfd/results/cyclo2d_og_medium/`;
+   - run `python cfd/results/cyclo2d_og_prod/analyse_v18.py --medium cfd/results/cyclo2d_og_medium`;
+   - fill `gci_percent` and update the headline and §4 of the results doc;
+   - render the medium contours at 1/16-rev azimuths.
+2. When the 1880 rpm run ends: add the second O-grid rpm point to f5 / sensitivity (`fig_rpm_validation.py` picks it up automatically).
+3. When the check restarts end (`~/OpenFOAM/atharva-14/run/checks.status`):
+   - copy `postProcessing` to `cfd/results/cyclo2d_og_dtcheck/` and `cfd/results/cyclo2d_og_outer6/`;
+   - compare the 2nd restart revolution with production revs 11–12 (mean T and P, odd-even rms, burst count);
+   - add the time-step line to §4 and to U_num.

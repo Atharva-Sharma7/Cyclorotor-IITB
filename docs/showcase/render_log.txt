@@ -1,0 +1,4 @@
+>> (if (not ccx:render-frames) (load "C:/Users/athar/OneDrive/Desktop/Techfest/cyclocopter_sh -> ("ok" 103)
+>> (ccx:render-frames "C:/Users/athar/OneDrive/Desktop/Techfest/docs/showcase/frames/" 24 CCX -> nil
+AutoCAD step failed: nil
+exit 1

@@ -1,0 +1,19 @@
+item,value,unit,allowable_or_ratio,note
+"Spar 8x6 [+-45/0_2]s, max axial strain from FEA",854.545,microstrain,Ex_lam 77 GPa,
+Spar Tsai-Wu strength ratio (KD 0.5),3.71,-,>1.5 req.,"(45, -0.5, [np.float64(22.1), np.float64(2.1), np.float64(-8.3)])"
+Spar Tsai-Wu with crank torque 1.15 N m,2.741,-,>1.5 req.,"(-45, -0.375, [np.float64(-33.5), np.float64(5.0), np.float64(8.3)])"
+"Spider woven [0/45/0/0/45/0] t=1.50 mm, peak 85 MPa",2.875,-,>1.5 req.,"(0, -0.75, [np.float64(97.3), np.float64(-12.0), np.float64(-0.0)])"
+Spider bushing bearing stress,3.333,MPa,woven CFRP bearing ~300 (KD 0.5 -> 150),
+Sandwich face stress (from FEA),58.822,MPa,woven allowable 600*0.5 = 300,
+Face wrinkling stress (Hoff-Mautner),226.045,MPa,must exceed face stress 59,SF 3.8
+"Core shear stress (V=40 N, b=20 mm)",0.364,MPa,Rohacell 51 ~0.8,SF 2.2
+Potted-insert load per bolt,37.333,N,typical M3 potted insert in 6 mm Rohacell ~400 N [HYP],SF 10.7
+"Hub-spider adhesive shear (torque, annular face)",0.404,MPa,epoxy film ~20 (KD 0.25 -> 5),
+Spar-bushing bearing pressure,1.719,MPa,iglidur J pv/p limit ~35 MPa static [HYP],
+Bushing p*v,0.541,MPa m/s,iglidur J ~0.34 (oscillating) [HYP],"p 1.72 MPa, v 0.31 m/s"
+Rod-eye pin bearing,4.792,MPa,woven bearing 300*0.5,
+Rod-eye net tension,2.644,MPa,woven 600*0.5,
+Crank pin shear (3 mm),6.508,MPa,steel 0.58*300 = 174,
+"Eccentric pin bending (4 mm, 60 N at 18 mm)",171.887,MPa,steel ~300 (KD),
+Blade twist from tennis-racket @45 deg,0.036,deg,target < 1 deg,"M = 203 N mm, GJ = 4.04e+07 N mm^2"
+Blade twist from CG 1 mm aft of pivot,0.019,deg,target < 1 deg,"M = 110 N mm, GJ = 4.04e+07 N mm^2"

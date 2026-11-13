@@ -1,0 +1,11 @@
+shaft,S,bearings,c_mm_per_N,k_N_per_mm,e_eff_at_2290_if_set_14,fold_rpm_if_set_14,e_set_for_14_at_2290,fold_rpm_if_compensated,loop_gain_at_14
+s15,20,rigid,0.0822,12.2,none (runaway),1905.0,11.14,2595.0,0.38
+s15,20,springs 15 N/um,0.1175,8.5,none (runaway),1590.0,9.91,2415.0,0.55
+s15,40,rigid,0.0855,11.7,none (runaway),1865.0,11.02,2570.0,0.4
+s15,40,springs 15 N/um,0.0949,10.5,none (runaway),1770.0,10.69,2510.0,0.44
+s15,45,rigid,0.0867,11.5,none (runaway),1855.0,10.98,2565.0,0.4
+s15,45,springs 15 N/um,0.0943,10.6,none (runaway),1775.0,10.72,2515.0,0.44
+s15,50,rigid,0.0879,11.4,none (runaway),1840.0,10.94,2555.0,0.41
+s15,50,springs 15 N/um,0.0941,10.6,none (runaway),1780.0,10.72,2515.0,0.44
+s20,40,rigid,0.0429,23.3,16.0,2635.0,12.51,,0.2
+s20,40,springs 15 N/um,0.0523,19.1,16.81,2385.0,12.18,2945.0,0.24

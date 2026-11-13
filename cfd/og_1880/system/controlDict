@@ -1,0 +1,29 @@
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      controlDict;
+}
+
+solver          incompressibleFluid;
+startFrom       latestTime;
+startTime       0;
+stopAt          endTime;
+endTime         0.2553191489;
+deltaT          4.4326241e-05;
+writeControl    adjustableRunTime;
+writeInterval   0.001994680851;
+purgeWrite      8;
+writeFormat     binary;
+writePrecision  8;
+timeFormat      general;
+timePrecision   10;
+runTimeModifiable true;
+adjustTimeStep  yes;
+maxCo           12;
+maxDeltaT       4.4326241e-05;
+functions
+{
+    #include "forcesFunctions"
+}

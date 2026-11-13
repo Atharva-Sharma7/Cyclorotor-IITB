@@ -1,0 +1,110 @@
+part,mass_g,count,family
+Blade,89.55,4,Rotor: blades
+PitchShaft,41.51,4,Rotor: pitch spars
+MainShaft,34.26,1,"Drive: shaft, bearings, housings, hub"
+VectorBasePlate,33.53,1,"Vectoring (turntable, servo env., base)"
+LowerBearingCrossMember,30.22,1,Frame
+ControlRod,27.19,4,Pitch mechanism
+LowerSpider,27.18,1,Rotor: end spiders
+UpperSpider,27.18,1,Rotor: end spiders
+MotorMountPlate,18.81,1,Frame
+CrankShaftCollar,15.65,4,Pitch mechanism
+VectorTurntable,15.31,1,"Vectoring (turntable, servo env., base)"
+MainBearingHousing_Upper,14.53,1,"Drive: shaft, bearings, housings, hub"
+MainBearingHousing_Lower,14.53,1,"Drive: shaft, bearings, housings, hub"
+EccentricSupportPost,12.65,1,"Vectoring (turntable, servo env., base)"
+DriveHub,11.7,1,"Drive: shaft, bearings, housings, hub"
+CrankJointPin,11.7,4,Pitch mechanism
+VectorServo,11.31,1,"Vectoring (turntable, servo env., base)"
+CrankArm,10.79,4,Pitch mechanism
+EccentricSupportBase,9.33,1,"Vectoring (turntable, servo env., base)"
+MotorShaftStub,7.43,1,"Drive: shaft, bearings, housings, hub"
+RodEye,6.91,4,Pitch mechanism
+MainFrameColumn_2,5.56,1,Frame
+MainFrameColumn_1,5.56,1,Frame
+FlexibleCoupling_Lower,5.51,1,"Drive: shaft, bearings, housings, hub"
+FlexibleCoupling_Upper,5.51,1,"Drive: shaft, bearings, housings, hub"
+VectorServoPinionGear,3.55,1,"Vectoring (turntable, servo env., base)"
+FixedRodEndCollar,3.55,4,Pitch mechanism
+FixedEccentricPin,2.96,1,Pitch mechanism
+EccentricPostBaseBolt,2.8,4,"Vectoring (turntable, servo env., base)"
+UpperShaftCollar,2.76,1,"Drive: shaft, bearings, housings, hub"
+VectorTurntableGearRim,2.51,1,"Vectoring (turntable, servo env., base)"
+MainBearing_Upper,2.48,1,"Drive: shaft, bearings, housings, hub"
+MainBearing_Lower,2.48,1,"Drive: shaft, bearings, housings, hub"
+VectorTurntableBearing,2.48,1,"Vectoring (turntable, servo env., base)"
+UpperWasher,2.08,4,Rotor: pivot bearings/bushings
+LowerWasher,2.08,4,Rotor: pivot bearings/bushings
+PitchBearing_04_Lower,1.85,1,Rotor: pivot bearings/bushings
+PitchBearing_03_Lower,1.85,1,Rotor: pivot bearings/bushings
+PitchBearing_02_Lower,1.85,1,Rotor: pivot bearings/bushings
+PitchBearing_01_Lower,1.85,1,Rotor: pivot bearings/bushings
+PitchBearing_04_Upper,1.85,1,Rotor: pivot bearings/bushings
+PitchBearing_03_Upper,1.85,1,Rotor: pivot bearings/bushings
+PitchBearing_02_Upper,1.85,1,Rotor: pivot bearings/bushings
+PitchBearing_01_Upper,1.85,1,Rotor: pivot bearings/bushings
+CouplingBolt,1.78,6,"Drive: shaft, bearings, housings, hub"
+MainShaftBearingRetainer_Lower,1.71,1,"Drive: shaft, bearings, housings, hub"
+MainShaftBearingShoulder_Lower,1.71,1,"Drive: shaft, bearings, housings, hub"
+MainShaftBearingRetainer_Upper,1.71,1,"Drive: shaft, bearings, housings, hub"
+MainShaftBearingShoulder_Upper,1.71,1,"Drive: shaft, bearings, housings, hub"
+VectorBearingSpigot,1.7,1,"Vectoring (turntable, servo env., base)"
+MainBearing_Lower_InnerRace,1.54,1,"Drive: shaft, bearings, housings, hub"
+MainBearing_Upper_InnerRace,1.54,1,"Drive: shaft, bearings, housings, hub"
+VectorTurntableBearing_InnerRace,1.54,1,"Vectoring (turntable, servo env., base)"
+Bushing_04_Upper,1.44,1,Rotor: pivot bearings/bushings
+Bushing_04_Lower,1.44,1,Rotor: pivot bearings/bushings
+Bushing_03_Upper,1.44,1,Rotor: pivot bearings/bushings
+Bushing_03_Lower,1.44,1,Rotor: pivot bearings/bushings
+Bushing_02_Upper,1.44,1,Rotor: pivot bearings/bushings
+Bushing_02_Lower,1.44,1,Rotor: pivot bearings/bushings
+Bushing_01_Upper,1.44,1,Rotor: pivot bearings/bushings
+Bushing_01_Lower,1.44,1,Rotor: pivot bearings/bushings
+CouplingNut,1.16,6,"Drive: shaft, bearings, housings, hub"
+PitchBearing_03_Lower_InnerRace,1.11,1,Rotor: pivot bearings/bushings
+PitchBearing_02_Upper_InnerRace,1.11,1,Rotor: pivot bearings/bushings
+PitchBearing_02_Lower_InnerRace,1.11,1,Rotor: pivot bearings/bushings
+PitchBearing_01_Lower_InnerRace,1.11,1,Rotor: pivot bearings/bushings
+PitchBearing_04_Upper_InnerRace,1.11,1,Rotor: pivot bearings/bushings
+PitchBearing_03_Upper_InnerRace,1.11,1,Rotor: pivot bearings/bushings
+PitchBearing_01_Upper_InnerRace,1.11,1,Rotor: pivot bearings/bushings
+PitchBearing_04_Lower_InnerRace,1.11,1,Rotor: pivot bearings/bushings
+MainBearing_Upper_Ball,1.11,10,"Drive: shaft, bearings, housings, hub"
+MainBearing_Lower_Ball,1.11,10,"Drive: shaft, bearings, housings, hub"
+EccentricBearing,1.09,1,Pitch mechanism
+SpiderBolt_1_5,1.0,1,Rotor: end spiders
+SpiderBolt_1_3,1.0,1,Rotor: end spiders
+SpiderBolt_1_6,1.0,1,Rotor: end spiders
+SpiderBolt_1_4,1.0,1,Rotor: end spiders
+SpiderBolt_1_2,1.0,1,Rotor: end spiders
+SpiderBolt_1_1,1.0,1,Rotor: end spiders
+EccentricBottomWasher,0.93,1,Rotor: pivot bearings/bushings
+VectorServoOutputShaft,0.89,1,"Vectoring (turntable, servo env., base)"
+MotorMountBolt_4,0.87,1,Frame
+MotorMountBolt_3,0.87,1,Frame
+MotorMountBolt_2,0.87,1,Frame
+MotorMountBolt_1,0.87,1,Frame
+EccentricBearing_InnerRace,0.49,1,Pitch mechanism
+VectorTurntableBearing_Ball,0.33,10,"Vectoring (turntable, servo env., base)"
+MainBearingHousingBolt_Upper_4,0.28,1,"Drive: shaft, bearings, housings, hub"
+MainBearingHousingBolt_Upper_3,0.28,1,"Drive: shaft, bearings, housings, hub"
+MainBearingHousingBolt_Upper_2,0.28,1,"Drive: shaft, bearings, housings, hub"
+MainBearingHousingBolt_Upper_1,0.28,1,"Drive: shaft, bearings, housings, hub"
+MainBearingHousingBolt_Lower_4,0.28,1,"Drive: shaft, bearings, housings, hub"
+MainBearingHousingBolt_Lower_3,0.28,1,"Drive: shaft, bearings, housings, hub"
+MainBearingHousingBolt_Lower_2,0.28,1,"Drive: shaft, bearings, housings, hub"
+MainBearingHousingBolt_Lower_1,0.28,1,"Drive: shaft, bearings, housings, hub"
+EccentricBearing_Ball,0.26,8,Pitch mechanism
+PitchBearing_04_Upper_Ball,0.26,8,Rotor: pivot bearings/bushings
+PitchBearing_04_Lower_Ball,0.26,8,Rotor: pivot bearings/bushings
+PitchBearing_03_Upper_Ball,0.26,8,Rotor: pivot bearings/bushings
+PitchBearing_03_Lower_Ball,0.26,8,Rotor: pivot bearings/bushings
+PitchBearing_02_Upper_Ball,0.26,8,Rotor: pivot bearings/bushings
+PitchBearing_02_Lower_Ball,0.26,8,Rotor: pivot bearings/bushings
+PitchBearing_01_Upper_Ball,0.26,8,Rotor: pivot bearings/bushings
+PitchBearing_01_Lower_Ball,0.26,8,Rotor: pivot bearings/bushings
+UpperShaftCollar_SetScrew,0.08,1,"Drive: shaft, bearings, housings, hub"
+MainShaftBearingRetainer_Upper_SetScrew,0.07,1,"Drive: shaft, bearings, housings, hub"
+MainShaftBearingShoulder_Upper_SetScrew,0.07,1,"Drive: shaft, bearings, housings, hub"
+MainShaftBearingRetainer_Lower_SetScrew,0.07,1,"Drive: shaft, bearings, housings, hub"
+MainShaftBearingShoulder_Lower_SetScrew,0.07,1,"Drive: shaft, bearings, housings, hub"

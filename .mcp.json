@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "autocad": {
+      "type": "stdio",
+      "command": "C:\\Users\\athar\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+      "args": ["C:\\Users\\athar\\OneDrive\\Desktop\\Techfest\\autocad_mcp\\server.py"]
+    },
+    "openfoam": {
+      "type": "stdio",
+      "command": "C:\\Users\\athar\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+      "args": ["C:\\Users\\athar\\OneDrive\\Desktop\\Techfest\\openfoam_mcp\\server.py"],
+      "env": {
+        "OPENFOAM_WSL_DISTRO": "Ubuntu-24.04",
+        "OPENFOAM_BASHRC": "/opt/openfoam14/etc/bashrc"
+      }
+    }
+  }
+}

@@ -1,0 +1,2240 @@
+<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><title>CycloProp Stage 2 report (draft)</title><style>
+@page { size: A4; margin: 18mm 16mm 18mm 16mm; }
+body { font-family: 'Segoe UI', Calibri, Arial, sans-serif; font-size: 10pt; line-height: 1.38; color: #111; }
+h1 { font-size: 20pt; margin: 0 0 6pt; }
+h2 { font-size: 14pt; border-bottom: 1.5px solid #2b6cb0; padding-bottom: 2pt; margin-top: 16pt; page-break-after: avoid; }
+h3 { font-size: 11.5pt; margin-top: 12pt; page-break-after: avoid; }
+table { border-collapse: collapse; width: 100%; margin: 6pt 0 8pt; font-size: 8.6pt; page-break-inside: auto; }
+tr { page-break-inside: avoid; }
+th, td { border: 0.6pt solid #a0aec0; padding: 2.5pt 4pt; vertical-align: top; text-align: left; }
+th { background: #edf2f7; }
+figure { margin: 8pt 0 10pt; text-align: center; page-break-inside: avoid; }
+figure img { max-width: 100%; max-height: 105mm; }
+figcaption { font-size: 8.6pt; color: #333; margin-top: 3pt; }
+.pending { background: #fefcbf; border: 0.5pt solid #d69e2e; padding: 0 2pt; font-weight: 600; }
+.pagebreak { page-break-after: always; }
+.titlepage { padding-top: 40mm; }
+.titlepage h1 { font-size: 24pt; }
+.titlepage table { width: 80%; font-size: 10pt; margin-top: 18mm; }
+code { font-family: Consolas, monospace; font-size: 8.8pt; background: #f7fafc; }
+ul, ol { margin-top: 2pt; }
+.draftmark { position: fixed; top: -12mm; right: 0; font-size: 7.5pt; color: #c53030; }
+</style></head><body><div class="titlepage">
+<h1>CycloProp: Detailed Design of a Vectored Cyclorotor Module</h1>
+<p><strong>PUSHPAK Grand Challenge 2026 · Grand Challenge 2: &quot;CycloProp: Advanced UAV Propulsion Challenge&quot;</strong>
+<strong>Stage 2: Detailed Design Report</strong></p>
+<p>DRAFT v0.1 · 12 November 2026 · not for submission</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Team name</td>
+<td><span class="pending">[[TEAM NAME]]</span></td>
+</tr>
+<tr>
+<td>Team ID / registration no.</td>
+<td><span class="pending">[[TEAM ID]]</span></td>
+</tr>
+<tr>
+<td>Institute</td>
+<td><span class="pending">[[INSTITUTE]]</span></td>
+</tr>
+<tr>
+<td>Team members</td>
+<td>[[NAME 1 (role)]], [[NAME 2 (role)]], [[NAME 3 (role)]], [[NAME 4 (role)]]</td>
+</tr>
+<tr>
+<td>Faculty mentor</td>
+<td><span class="pending">[[MENTOR]]</span></td>
+</tr>
+<tr>
+<td>Contact</td>
+<td><span class="pending">[[E-MAIL]]</span></td>
+</tr>
+<tr>
+<td>Submission</td>
+<td>on or before 02 December 2026 to [[SUBMISSION ADDRESS, confirm against the registration e-mail]]</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="pagebreak"></div>
+<h2>Reading guide</h2>
+<ul>
+<li><strong>Status.</strong> This is the first full draft, assembled on 12 Nov 2026 from the project's analysis reports. Three analyses were still running when it was assembled. Their numbers are shown as <strong><code><span class="pending">[[PENDING: …]]</span></code></strong> and are listed in Appendix D.</li>
+<li><strong>Origin tags.</strong> Every number carries its origin: <strong>[CALC]</strong> our calculation, <strong>[CFD]</strong> our OpenFOAM simulation, <strong>[FEA]</strong> our CalculiX simulation, <strong>[CAD]</strong> measured on the AutoCAD model, <strong>[M]</strong> maker's datasheet, <strong>[FT]</strong> full-text literature, <strong>[HYP]</strong> an assumption still to be measured, <strong>[PLAN]</strong> a planning assumption.</li>
+<li><strong>Baseline.</strong> The module described is CAD <strong>v18</strong> (51 solids, 460.9 g) with the drive and actuator parts selected on 12 Nov 2026. These parts are being put into the CAD as <strong>v19</strong> (projected 476.7 g in BOM revision 2).</li>
+<li><strong>Length.</strong> This draft prints to 32 A4 pages (≈ 10,500 words, 15 figures): front matter pp. 1–4, Chapters 1–13 pp. 5–27, references pp. 28–29, appendices pp. 30–32. The rules state no page limit (Appendix E, question 4).</li>
+<li><strong>Inconsistencies.</strong> Where two source reports disagree, the value used here is stated and the disagreement is logged in <code>consistency_issues.md</code> (issue numbers <strong>C-n</strong> in the text).</li>
+</ul>
+<h2>Executive summary</h2>
+<p>CycloProp is a single four-blade cyclorotor module (R 110 mm, span 250 mm, chord 70 mm, NACA 0015). It is driven by one brushless motor through a 4.5 : 1 timing belt. Blade pitch comes from a four-bar linkage on an eccentric pin, giving +45.7° / −27.1°. The thrust is vectored by turning that eccentric pin about the rotor axis with a small bus servo. The structure is carbon-fibre tube and sandwich plate, designed against stiffness and resonance rather than strength.</p>
+<p><strong>Headline numbers (rated point, e = 14 mm, static hover, sea level)</strong></p>
+<table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Value</th>
+<th>Uncertainty band / note</th>
+<th>Origin</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rated thrust</td>
+<td><strong>12.0 N</strong> at ≈ 2290 rpm</td>
+<td>3D band at 2290 rpm: 11.8–12.3 N (k_T 0.95–0.99); 10.0–12.4 N (wide k_T 0.80–1.00); LOM-1: 11.8–13.5 N. <span class="pending">[[PENDING: wall-resolved CFD value and band, CFD_results_v18.md]]</span></td>
+<td>[CFD] screening + [CALC]</td>
+</tr>
+<tr>
+<td>Official 10 N</td>
+<td>reached at <strong>2050–2300 rpm</strong></td>
+<td>at or below the rated speed across the whole 3D band</td>
+<td>[CALC]</td>
+</tr>
+<tr>
+<td>Thrust capacity</td>
+<td>≈ 13.2 N at 2400 rpm; ≈ 13.7 N at 2290 rpm with the e = 15 mm slot</td>
+<td>2400 rpm is the top of the analysed vibration-safe band</td>
+<td>[CALC], [CFD]</td>
+</tr>
+<tr>
+<td>Module mass</td>
+<td><strong>476.7 g</strong> (v18 460.9 g + selected parts, projected)</td>
+<td>476.7–491.2 g (v19 projection → estimated as-built) <span class="pending">[[PENDING: CAD v19 mass]]</span></td>
+<td>[CAD] + [M] + [CALC]</td>
+</tr>
+<tr>
+<td><strong>T/W at 12 N</strong></td>
+<td><strong>2.57</strong></td>
+<td><strong>2.49–2.57</strong> over the mass band; 2.74–2.82 at 13.2 N</td>
+<td>[CALC]</td>
+</tr>
+<tr>
+<td>Mass allowed for T/W &gt; 2.5 at 12 N</td>
+<td>489.5 g</td>
+<td>margin 12.8 g at 476.7 g; −1.7 g at the as-built estimate</td>
+<td>[CALC]</td>
+</tr>
+<tr>
+<td>Rated rotor speed</td>
+<td>≈ 2290 rpm (CFD scaling gives 2284)</td>
+<td>tip speed 26.4 m/s</td>
+<td>[CFD]</td>
+</tr>
+<tr>
+<td>Shaft power at 12 N</td>
+<td><strong>≈ 223 W</strong> (0.93 N·m)</td>
+<td>202–283 W (CFD, k_P 1.0–1.4, 10 % tare); LOM-1 282–364 W. <span class="pending">[[PENDING: CFD_results_v18.md]]</span></td>
+<td>[CFD], [CALC]</td>
+</tr>
+<tr>
+<td>Electrical input at 12 N</td>
+<td>≈ 300 W (≈ 12–13 A at 6S)</td>
+<td>motor maker's test point matches the rated torque</td>
+<td>[M], [CALC]</td>
+</tr>
+<tr>
+<td>Vectoring range</td>
+<td><strong>full 360°</strong> (multi-turn servo); thrust direction φ_T = ε + φ₀, |T| constant</td>
+<td>slew 136 °/s at the turntable (±30° in 0.22 s); φ₀ ∈ [−5°, +22°], trimmed on the test stand</td>
+<td>[CALC], [CFD]</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Requirements compliance</strong></p>
+<table>
+<thead>
+<tr>
+<th>Official requirement</th>
+<th>Status in this design</th>
+<th>Chapter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Thrust ≥ 10 N</td>
+<td>Met at 2050–2300 rpm (all 3D bands); 12 N rated</td>
+<td>2</td>
+</tr>
+<tr>
+<td>T/W &gt; 2.5 (complete module)</td>
+<td>2.57 at 12 N with the selected parts; the as-built estimate (2.49) is just below the limit. Mass actions in §4.4 or a 12.5 N rating restore the margin</td>
+<td>3, 4</td>
+</tr>
+<tr>
+<td>Cyclorotor with blade-pitch variation</td>
+<td>Four-bar on eccentric: +45.70° / −27.13°</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Thrust vectoring by kinematic and performance analysis</td>
+<td>Exact 1 : 1 map (proved and unit-tested), CFD and LOM-1 agree on magnitude and side; 360° actuator</td>
+<td>5</td>
+</tr>
+<tr>
+<td>CAD and CAE-supported design</td>
+<td>AutoCAD Mechanical (51 solids, 0 collisions), OpenFOAM URANS, CalculiX FEA, Python models (36 tests)</td>
+<td>2, 5, 6, 10</td>
+</tr>
+<tr>
+<td>Build-ready design</td>
+<td>Process, fits, jigs, assembly and inspection plan; BOM with Indian suppliers</td>
+<td>8, 9</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Main open points before submission (2 Dec 2026)</strong></p>
+<ol>
+<li>Wall-resolved CFD (running) must replace the screening thrust and power numbers.</li>
+<li>The rod-force resultant overloads the main bearings at the v18 spacing. The fix (bearing centres ≥ 40 mm) is in v19; the net-load FEA check is running.</li>
+<li>The as-built mass estimate (491 g) is 1.7 g over the T/W 2.5 limit at 12 N. The blades (+10 g over CAD) are the deciding item.</li>
+</ol>
+<h3>Deliverable map</h3>
+<table>
+<thead>
+<tr>
+<th>Stage 2 item (official)</th>
+<th>Evaluation criterion (weight)</th>
+<th>Chapter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3. Aerodynamic analysis / simulation for thrust</td>
+<td>Feasibility of 10 N (15); Aerodynamic analysis quality (15)</td>
+<td>2</td>
+</tr>
+<tr>
+<td>6. Material selection and mass estimate</td>
+<td>Feasibility of T/W &gt; 2.5 (15); Materials (10)</td>
+<td>3</td>
+</tr>
+<tr>
+<td>7. Thrust-to-weight estimate</td>
+<td>Feasibility of T/W &gt; 2.5 (15)</td>
+<td>4</td>
+</tr>
+<tr>
+<td>2. Kinematic model of blade-pitch mechanism</td>
+<td>Kinematic design of pitch and vectoring (15)</td>
+<td>5</td>
+</tr>
+<tr>
+<td>4. Structural analysis</td>
+<td>Structural design and strength (15)</td>
+<td>6</td>
+</tr>
+<tr>
+<td>5. Motor, actuator, bearing, controller selection</td>
+<td>Feasibility (15 + 15); Structural (15)</td>
+<td>7</td>
+</tr>
+<tr>
+<td>8. Manufacturability and assembly plan</td>
+<td>Manufacturability, material, cost (10)</td>
+<td>8</td>
+</tr>
+<tr>
+<td>9. Bill of materials and cost</td>
+<td>Manufacturability, material, cost (10)</td>
+<td>9</td>
+</tr>
+<tr>
+<td>1. CAD model of the complete module</td>
+<td>CAD quality and packaging (5)</td>
+<td>10</td>
+</tr>
+<tr>
+<td>10. Risk assessment and mitigation</td>
+<td>Presentation and technical clarity (10)</td>
+<td>11</td>
+</tr>
+<tr>
+<td>11. Build and test plan</td>
+<td>Presentation and technical clarity (10)</td>
+<td>12</td>
+</tr>
+</tbody>
+</table>
+<div class="pagebreak"></div>
+<h2>Contents</h2>
+<ol>
+<li>Introduction, requirements and design overview</li>
+<li>Aerodynamic analysis and thrust prediction (item 3)</li>
+<li>Material selection and mass estimate (item 6)</li>
+<li>Thrust-to-weight estimate (item 7)</li>
+<li>Kinematic model of the pitch and vectoring mechanism (item 2)</li>
+<li>Structural analysis (item 4)</li>
+<li>Motor, actuator, bearing and controller selection (item 5)</li>
+<li>Manufacturability and assembly plan (item 8)</li>
+<li>Bill of materials and cost estimate (item 9)</li>
+<li>CAD model of the complete module (item 1)</li>
+<li>Risk assessment and mitigation plan (item 10)</li>
+<li>Build and test plan for the next phase (item 11)</li>
+<li>Conclusions and actions to submission
+References · Appendices A–F</li>
+</ol>
+<div class="pagebreak"></div>
+<h2>1. Introduction, requirements and design overview</h2>
+<h3>1.1 Requirements and our interpretation</h3>
+<p>The official hard requirements are: thrust ≥ 10 N; T/W &gt; 2.5 on the complete module (&quot;rotor blades, frame, pitch mechanism, motor, actuator, and associated mounting hardware&quot;); a cyclorotor with blade-pitch variation; thrust vectoring shown through kinematic and performance analysis; CAD and CAE support; and a build-ready design [1].</p>
+<p>Assumptions where the rules are silent (all to be confirmed with the organisers, Appendix E):</p>
+<ul>
+<li><strong>Operating condition:</strong> static hover thrust, sea-level ISA air (ρ = 1.225 kg/m³).</li>
+<li><strong>Module boundary:</strong> the ESC and the module wiring are <strong>counted</strong>. The battery and the controller (Raspberry Pi Pico 2, 3 g) are <strong>not counted</strong>. Counting the controller lowers T/W at 12 N from 2.57 to 2.55.</li>
+<li><strong>Strict inequality:</strong> T/W must exceed 2.5. At 12 N this caps the module at <strong>489.5 g</strong> [CALC].</li>
+<li><strong>Design point:</strong> 12 N, i.e. 20 % above the official 10 N. The 2 N margin absorbs the aerodynamic uncertainty (Chapter 2) and lets T/W &gt; 2.5 be met with a realistic mass.</li>
+</ul>
+<h3>1.2 Configuration</h3>
+<figure><img src="../research/figures/cad/v18_iso.png" alt="CAD v18 module, isometric view (AutoCAD Mechanical 2027, rotor 0°, eccentric 0°, e = 14 mm)"><figcaption><b>Figure 1.</b> CAD v18 module, isometric view (AutoCAD Mechanical 2027, rotor 0°, eccentric 0°, e = 14 mm)</figcaption></figure>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Value</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Blades</td>
+<td>4 × NACA 0015, chord 70 mm, span 250 mm, pivot at 25 % chord</td>
+<td>design recommendation [2, 3]</td>
+</tr>
+<tr>
+<td>Rotor radius (pivot circle)</td>
+<td>110 mm (c/R = 0.64)</td>
+<td>sizing sweep [CALC]</td>
+</tr>
+<tr>
+<td>Pitch mechanism</td>
+<td>four-bar: crank 25 mm, rod 115.08 mm, eccentricity 14 mm (slotted 12–16 mm)</td>
+<td>CAD v18</td>
+</tr>
+<tr>
+<td>Pitch schedule</td>
+<td>+45.70° / −27.13° (mean +6.13°, first harmonic 35.53°)</td>
+<td>[CAD], [CALC]</td>
+</tr>
+<tr>
+<td>Vectoring</td>
+<td>eccentric pin on a turntable, Dynamixel XL330-M288-T, 68T/15T spur (4.53 : 1), 360°</td>
+<td>Chapter 7</td>
+</tr>
+<tr>
+<td>Drive</td>
+<td>T-Motor Velox V2812 KV925 on 6S, Gates 2MGT 9 mm belt 72T/16T (4.5 : 1)</td>
+<td>Chapter 7</td>
+</tr>
+<tr>
+<td>Rotor structure</td>
+<td>CFRP spars 8 × 6; CFRP shaft 15 × 13; sandwich spiders 0.5/6/0.5 mm</td>
+<td>FEA (Chapter 6)</td>
+</tr>
+<tr>
+<td>Frame</td>
+<td>sandwich side plates 0.5/5/0.5 mm, three CFRP standoffs 6 × 4; module bolted at <strong>both</strong> plates</td>
+<td>FEA</td>
+</tr>
+<tr>
+<td>Overall envelope</td>
+<td>331.8 × 307.0 × 411.0 mm (v18)</td>
+<td>[CAD]</td>
+</tr>
+</tbody>
+</table>
+<p>The architecture was chosen from eight candidates (design matrix in <code>docs/research/design_architecture_matrix.csv</code>). A fixed eccentric fails the vectoring requirement. Variable eccentricity needs a second actuator. Per-blade servos cannot reach ±40° at 38 Hz. Stationary end plates add about 45 g, which the mass budget cannot carry. The servo-rotated eccentric has been flown on a UAV-scale cyclorotor [7] and needs only one small actuator.</p>
+<h3>1.3 How the design evolved</h3>
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Date</th>
+<th>Change</th>
+<th>Module mass</th>
+<th>T/W at 12 N</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v14 (inherited)</td>
+<td>—</td>
+<td>±8.5° pitch, solid Al blades, no vectoring</td>
+<td>≈ 750 g blades alone</td>
+<td>fails</td>
+</tr>
+<tr>
+<td>v15</td>
+<td>7 Nov</td>
+<td>AutoCAD rebuild of the v14-derived layout</td>
+<td>707 g</td>
+<td>1.73</td>
+</tr>
+<tr>
+<td>v16</td>
+<td>7 Nov</td>
+<td>flight layout, CFRP structure; FEA fixes (15 × 13 shaft, sandwich plates and spiders, 8 mm bushings)</td>
+<td>436.7 → 457.3 g</td>
+<td>2.68</td>
+</tr>
+<tr>
+<td>v17</td>
+<td>8 Nov</td>
+<td>Ø5 eccentric pin, belt by tooth count, load-bug fix</td>
+<td>458.8 g</td>
+<td>2.67</td>
+</tr>
+<tr>
+<td><strong>v18</strong></td>
+<td>12 Nov</td>
+<td>4P resonance fix: spider core 4 → 6 mm</td>
+<td><strong>460.9 g</strong></td>
+<td><strong>2.65</strong></td>
+</tr>
+<tr>
+<td>v19 (in progress)</td>
+<td>—</td>
+<td>selected motor/servo/ESC, 72T pulley, 45 mm cartridge with bearings ≥ 40 mm apart, rod-eye bearings, brass pinion</td>
+<td><span class="pending">[[PENDING: CAD v19; projected 476.7 g]]</span></td>
+<td><span class="pending">[[PENDING: projected 2.57]]</span></td>
+</tr>
+</tbody>
+</table>
+<h2>2. Aerodynamic analysis and thrust prediction (item 3)</h2>
+<h3>2.1 Approach</h3>
+<p>Two independent methods are used and cross-checked:</p>
+<ol>
+<li><strong>LOM-1</strong>, a single-streamtube, quasi-steady blade-element model with an elevated dynamic-stall angle (<code>tools/cyclo/aero.py</code>, <code>vectoring.lom1_solve</code>). It was calibrated on two measured UMD rotors within ±5 % on thrust [2]. Its power calibration is uncertain, so it is carried as two calibrations: optimistic (cd0 0.05) and conservative (cd0 0.12, k_d 1.5).</li>
+<li><strong>2D URANS CFD</strong> in OpenFOAM v14: k-ω SST, non-conformal sliding interfaces, with each blade driven by the <strong>exact four-bar pitch table</strong> of the CAD. A wall-resolved production run is in progress (§2.4).</li>
+</ol>
+<p>Thrust in 2D is scaled to the 250 mm span. It is then corrected to 3D with a factor k_T taken from 3D/2D cyclorotor CFD with closed ends [4] (k_T 0.95–0.99, power k_P 1.03–1.20). Because that study is at a much larger scale, a wider band k_T 0.80–1.00 and k_P 1.0–1.4 is also carried (C-9).</p>
+<h3>2.2 Screening CFD results (coarse mesh, wall functions)</h3>
+<p>Setup: Gmsh mesh of 109 k cells, far field 20 R, 1° per time step, 10 revolutions, averages over the last 2 revolutions [CFD].</p>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Linkage</th>
+<th>Pitch range</th>
+<th>2D thrust (N)</th>
+<th>Aero power (W)</th>
+<th>FM (A = 2Rb)</th>
+<th>Last-cycle change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>B0 (as built)</strong></td>
+<td>e 14, L 115.08</td>
+<td>+45.7 / −27.1°</td>
+<td><strong>8.38</strong></td>
+<td>101.5</td>
+<td><strong>0.66</strong></td>
+<td>+0.2 %</td>
+</tr>
+<tr>
+<td>E15</td>
+<td>e 15, L 114.65</td>
+<td>+47.9 / −30.6°</td>
+<td>9.59</td>
+<td>140</td>
+<td>0.58</td>
+<td>+0.6 % (still rising)</td>
+</tr>
+<tr>
+<td>E16</td>
+<td>e 16, L 114.30</td>
+<td>+50.6 / −33.8°</td>
+<td>9.47</td>
+<td>159</td>
+<td>0.51</td>
+<td>+0.8 %</td>
+</tr>
+</tbody>
+</table>
+<p>(C-6: the B0 thrust is quoted as 8.36, 8.38 and 8.40 N in different places; the spread is 0.5 %.)</p>
+<p>Findings:</p>
+<ul>
+<li><strong>E16 is dominated.</strong> It gives no more thrust than E15 for 13 % more power. The 50° top pitch is past stall onset, which agrees with the measured 45°/25° optimum of [2].</li>
+<li><strong>The as-built linkage gives 8.1 N in 3D at 1880 rpm</strong>, short of 12 N, because the four-bar has a 35.5° first harmonic and a +6.1° bias rather than a symmetric ±40°. The bias costs 12–15 % thrust in LOM-1 [CALC].</li>
+<li><strong>Decision:</strong> keep e = 14 mm and raise the rated speed to ≈ 2290 rpm (thrust ∝ rpm², power ∝ rpm³). E15 would need 2141 rpm but 28 W more shaft power. The slotted eccentric keeps e = 15 mm as a &quot;thrust-margin&quot; setting (+14 % thrust, +37 % power).</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Option, scaled to 12 N</th>
+<th>rpm</th>
+<th>Aero / shaft power (W)</th>
+<th>Centrifugal load vs 1880 rpm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>B0, e = 14 (selected)</strong></td>
+<td><strong>2284</strong></td>
+<td><strong>200 / 223</strong></td>
+<td>× 1.48</td>
+</tr>
+<tr>
+<td>E15, e = 15</td>
+<td>2141</td>
+<td>226 / 251</td>
+<td>× 1.30</td>
+</tr>
+<tr>
+<td>E16, e = 16</td>
+<td>2149</td>
+<td>261 / 290</td>
+<td>× 1.31</td>
+</tr>
+</tbody>
+</table>
+<h3>2.3 Cross-check with LOM-1</h3>
+<p>At e = 14 mm and 1880 rpm (2D), the converged LOM-1 gives <strong>9.18 N (optimistic) and 8.40 N (conservative)</strong>. The CFD gives 8.38–8.40 N, so it lies inside the LOM-1 bracket. At e = 16 the two methods agree within 1–6 %. At the rated 2290 rpm LOM-1 gives 13.6 / 12.5 N in 2D, i.e. <strong>11.8–13.5 N in 3D</strong> [CALC]. This supports 12 N at ≈ 2290 rpm from an independent method.</p>
+<p>Power is the less certain quantity. LOM-1 gives 282–364 W shaft at 2290 rpm, against 223 W from the CFD. The 2D CFD has no tip or end losses, and the screening mesh under-resolves skin friction, so both push the CFD power low.</p>
+<p>(C-7: the CFD report quotes LOM-1 as 7.8–9.2 N for &quot;the same first-harmonic schedule&quot;. That figure comes from a mean + first-harmonic fit to the pitch extremes, not from the four-bar schedule itself; the converged values for the exact schedule are used here.)</p>
+<figure><img src="figures/r1_thrust_band.png" alt="Predicted 3D thrust against rotor speed: screening CFD with two k_T bands and the LOM-1 range at 2290 rpm. Script: docs/report/figures/make_report_figs.py"><figcaption><b>Figure 2.</b> Predicted 3D thrust against rotor speed: screening CFD with two k_T bands and the LOM-1 range at 2290 rpm. Script: docs/report/figures/make_report_figs.py</figcaption></figure>
+<h3>2.4 Thrust prediction at the rated point and feasibility of 10 N</h3>
+<table>
+<thead>
+<tr>
+<th>k_T (3D/2D)</th>
+<th>3D thrust at 2290 rpm</th>
+<th>rpm for 10 N</th>
+<th>rpm for 12 N</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.00</td>
+<td>12.4 N</td>
+<td>2054</td>
+<td>2250</td>
+</tr>
+<tr>
+<td>0.97 (central)</td>
+<td>12.1 N</td>
+<td>2085</td>
+<td><strong>2284</strong></td>
+</tr>
+<tr>
+<td>0.95</td>
+<td>11.8 N</td>
+<td>2107</td>
+<td>2308</td>
+</tr>
+<tr>
+<td>0.85</td>
+<td>10.6 N</td>
+<td>2228</td>
+<td>2440</td>
+</tr>
+<tr>
+<td>0.80 (wide band, low edge)</td>
+<td>10.0 N</td>
+<td>2296</td>
+<td>2515</td>
+</tr>
+</tbody>
+</table>
+<p>[CALC from B0 2D thrust 8.38 N at 1880 rpm, T ∝ rpm².]</p>
+<ul>
+<li><strong>10 N is reached at or below the rated speed for every k_T in the band.</strong> This is the basis of the feasibility claim for the 10 N criterion.</li>
+<li><strong>12 N</strong> needs 2250–2310 rpm in the narrow band and up to ≈ 2515 rpm at the wide-band low edge. The fall-backs are: speed up to 2400 rpm (inside the analysed vibration-safe band, 13.2 N at k_T 0.97), then the e = 15 slot (+14 %). With both, 12 N is reachable down to k_T ≈ 0.80.</li>
+<li><strong>Production CFD:</strong> <span class="pending">[[PENDING: CFD_results_v18.md — wall-resolved O-grid (248 k cells, y+ ≈ 1), e = 14, 2284 rpm, 12 revolutions: 2D thrust ___ N, aero power ___ W, FM ___, 3D thrust band ___ N, GCI from the medium mesh (446 k cells) ___ %, time-step study ___]]</span>. The four plots already in <code>docs/research/figures/cfd_v18/</code> were drawn from the spin-up revolution only and are <strong>not</strong> used here (C-10).</li>
+</ul>
+<h3>2.5 Thrust direction (input to vectoring)</h3>
+<p>In the 2D CFD the mean force for B0 points <strong>+0.5° from the eccentric offset direction</strong> (Fx 8.40 N, Fy 0.07 N) [CFD]. LOM-1 puts it at +21.8° / +21.4°. The difference comes from flow curvature and wake effects that LOM-1 does not model [13]. The design therefore carries <strong>φ₀ ∈ [−5°, +22°]</strong> and trims φ₀ on the test stand (Chapter 5). (C-5: several reports still quote the raw post-processor angle &quot;89–95° from +y&quot;. It is the same result in a different frame, not a 90° offset.)</p>
+<p><span class="pending">[[PENDING: φ₀ at 2284 rpm from the wall-resolved run]]</span></p>
+<h3>2.6 Method quality and limits</h3>
+<ul>
+<li><strong>Verified:</strong> pitch tables are exact (closure &lt; 10⁻¹² m); sliding-interface coverage 1.000 throughout; blade-mean forces equal within ±5 % (periodic solution); force histories and logs archived in <code>cfd/results/</code>.</li>
+<li><strong>Still to do before final numbers (quality gates of <code>CFD_methodology.md</code> §9):</strong> y+ ≈ 1 production mesh (running), mesh study with GCI, time-step study (1° / 0.5° / 0.25°), domain-size check, validation against the Irwin et al. benchmark [5, 6], and a 3D correction from one coarse 3D run or the literature band.</li>
+<li><strong>Known limits:</strong> 2D (no tip vortices, no spider or standoff blockage); URANS on dynamic stall; one operating point per case.</li>
+</ul>
+<h2>3. Material selection and mass estimate (item 6)</h2>
+<h3>3.1 Selection criteria and choices</h3>
+<p>The design is driven by stiffness and resonance at 1P and 4P (Chapter 6), then by mass, then by what can be bought or made in India within the window to the finale, then by cost and by what a student team can make with outsourced CNC.</p>
+<table>
+<thead>
+<tr>
+<th>Part family</th>
+<th>Chosen material</th>
+<th>Main reason (evidence)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Blade shells</td>
+<td>XPS foam core (prototype) or Rohacell 31 (flight) + 2 plies 3K twill CFRP, epoxy</td>
+<td>Closed torsion box: twist 0.036° [FEA]. A printed PA-CF shell would be 2.7 × heavier; an open balsa structure twists</td>
+</tr>
+<tr>
+<td>Spars</td>
+<td>Roll-wrapped CFRP tube 8 × 6, [±45/0₂]s</td>
+<td>83 MPa at 2284 rpm, Tsai–Wu ratio ≈ 4 [FEA]. Pultruded tube is weak in torsion and cracks under the crank clamp</td>
+</tr>
+<tr>
+<td>Main shaft</td>
+<td>Roll-wrapped CFRP tube 15 × 13</td>
+<td>First cage mode 26 → 51 Hz [FEA]; matches the 6802 bore</td>
+</tr>
+<tr>
+<td>Spiders</td>
+<td>Sandwich: 0.5 mm CFRP skins + 6 mm PMI (Rohacell-51 class) core</td>
+<td>4P margin 3 % → 30 % for +1.1 g [FEA]</td>
+</tr>
+<tr>
+<td>Side plates</td>
+<td>Sandwich 0.5/5/0.5</td>
+<td>Frame mode 12 → 57.9 Hz; face stress 59 MPa; wrinkling SF 3.8 [FEA]</td>
+</tr>
+<tr>
+<td>Standoffs</td>
+<td>Pultruded CFRP tube 6 × 4</td>
+<td>Mostly axial load; cheapest CFRP in India (Rs 417–999/m)</td>
+</tr>
+<tr>
+<td>Rods</td>
+<td>CFRP strip 6 × 3 from 3 mm quasi-isotropic plate</td>
+<td>Low stresses; buckling SF ≈ 15 in compression [CALC]</td>
+</tr>
+<tr>
+<td>Cranks</td>
+<td>Al 7075-T6</td>
+<td>Fatigue SF ≥ 7 [FEA]; machinable pinch clamp</td>
+</tr>
+<tr>
+<td>Hubs, cartridge, spigot, turntable insert</td>
+<td>Al 6061-T6</td>
+<td>Holds H7 bearing seats; PA-CF creeps</td>
+</tr>
+<tr>
+<td>Pins</td>
+<td>Ø5 hardened dowel (eccentric); Ø3 ground silver steel shoulder pins (cranks)</td>
+<td>Endurance ≥ 400 MPa; shoulder form avoids the &quot;walking&quot; pins reported by [9]</td>
+</tr>
+<tr>
+<td>Pivot bushings</td>
+<td>iglidur J flange bushing, 8 mm long, <strong>greased</strong></td>
+<td>Dry p·v fails at 2290 rpm (Chapter 7) (C-12)</td>
+</tr>
+<tr>
+<td>Turntable, shaft pulley</td>
+<td>PA-CF (Bambu PAHT-CF), FDM</td>
+<td>Quick iteration; Al insert at the bearing and pin seat</td>
+</tr>
+</tbody>
+</table>
+<p>Material data are typical handbook values with a 0.5 knock-down on composite ply strengths [HYP]. Supplier datasheets and coupon tests replace them in the build phase (BT-3, Chapter 12).</p>
+<h3>3.2 Mass estimate</h3>
+<p>The v18 CAD gives the reference mass from solid volumes × a density table, plus four purchased allowances [CAD].</p>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Mass (g)</th>
+<th>Share</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CFRP tube and strip (spars, shaft, standoffs, rods)</td>
+<td>99.2</td>
+<td>21.5 %</td>
+</tr>
+<tr>
+<td>Motor + servo (v18 placeholders)</td>
+<td>89.9</td>
+<td>19.5 %</td>
+</tr>
+<tr>
+<td>Sandwich plates (side plates 46.2, spiders 19.6)</td>
+<td>65.8</td>
+<td>14.3 %</td>
+</tr>
+<tr>
+<td>Blades (4)</td>
+<td>65.2</td>
+<td>14.1 %</td>
+</tr>
+<tr>
+<td>Steel (bearings 29.7, pins 9.6)</td>
+<td>39.3</td>
+<td>8.5 %</td>
+</tr>
+<tr>
+<td>Aluminium 6061</td>
+<td>31.5</td>
+<td>6.8 %</td>
+</tr>
+<tr>
+<td>PA-CF prints</td>
+<td>15.5</td>
+<td>3.4 %</td>
+</tr>
+<tr>
+<td>Al 7075 cranks</td>
+<td>12.5</td>
+<td>2.7 %</td>
+</tr>
+<tr>
+<td>Polymer bushings</td>
+<td>5.0</td>
+<td>1.1 %</td>
+</tr>
+<tr>
+<td>Purchased allowances (ESC 10, wiring 10, belt 2, fasteners and adhesive 15)</td>
+<td>37.0</td>
+<td>8.0 %</td>
+</tr>
+<tr>
+<td><strong>CAD v18 module</strong></td>
+<td><strong>460.9</strong></td>
+<td>rotating 197.9 g</td>
+</tr>
+</tbody>
+</table>
+<p>The full ledger (30 rows, 51 solids) is in Appendix B.</p>
+<h3>3.3 From CAD v18 to the selected parts (v19)</h3>
+<p>The drive and actuator selection (Chapter 7) changes the mass by <strong>+12.9 g</strong> [M + CALC]:</p>
+<table>
+<thead>
+<tr>
+<th>Change</th>
+<th>Δ (g)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Motor V2812 (78.6 g with leads) instead of the 68 g envelope</td>
+<td>+10.6</td>
+</tr>
+<tr>
+<td>72T 11 mm shaft pulley, wider motor pulley, 9 mm belt</td>
+<td>+5.8</td>
+</tr>
+<tr>
+<td>ESC Tekko32 (5.8 g + 2 g capacitor) instead of 10 g</td>
+<td>−2.2</td>
+</tr>
+<tr>
+<td>Servo XL330 (18.0 g) instead of 21.9 g</td>
+<td>−3.9</td>
+</tr>
+<tr>
+<td>6802 pair at catalogue mass; cartridge lengthened to 45 mm</td>
+<td>−1.0</td>
+</tr>
+<tr>
+<td>6800 at catalogue mass</td>
+<td>−3.0</td>
+</tr>
+<tr>
+<td>Rod-eye ball bearings (4 × MR85ZZ, 4 × 693ZZ) and larger eyes</td>
+<td>+5.7</td>
+</tr>
+<tr>
+<td>Hall sensor, magnet, wiring</td>
+<td>+1.0</td>
+</tr>
+<tr>
+<td>Subtotal (<code>component_selection.md</code> §7)</td>
+<td><strong>473.8 g</strong></td>
+</tr>
+<tr>
+<td>Servo pinion in brass (m 0.8 15T, 3.54 g) instead of PA-CF (0.54 g)</td>
+<td>+3.0</td>
+</tr>
+<tr>
+<td><strong>Module, v19 projected (BOM revision 2)</strong></td>
+<td><strong>476.7 g</strong>; rotating 207.5 g</td>
+</tr>
+</tbody>
+</table>
+<p><span class="pending">[[PENDING: CAD v19 <code>(c19:mass)</code> total and rotating mass; projected 476.7 g]]</span></p>
+<h3>3.4 As-built estimate</h3>
+<p>Some items are known to differ from the v19 projection (<code>mass_ledger_v18.md</code> §5, revision 2) [CALC, C-2]:</p>
+<table>
+<thead>
+<tr>
+<th>Item not yet in the projection</th>
+<th>Δ (g)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Blades at the layup estimate (≈ 18.8 g each incl. LE ballast for the CG) vs CAD 16.3 g</td>
+<td>+10.0</td>
+</tr>
+<tr>
+<td>Turntable Al insert</td>
+<td>+2.0</td>
+</tr>
+<tr>
+<td>Bearing-cartridge mounting flange</td>
+<td>+1.5</td>
+</tr>
+<tr>
+<td>Real hubbed 16T motor pulley</td>
+<td>+2.6</td>
+</tr>
+<tr>
+<td>Main shaft lengthened for the taller cartridge</td>
+<td>+1.4</td>
+</tr>
+<tr>
+<td>V2812 leads trimmed to length</td>
+<td>−3.0</td>
+</tr>
+<tr>
+<td><strong>Estimated as-built module</strong></td>
+<td><strong>≈ 491.2 g</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The blades are the largest uncertainty. A blade at the CAD mass (16.3 g) keeps the module at ≈ 481 g (T/W 2.54). The first blade is therefore made and weighed early (week of 19 Nov; inspection I-2/I-3).</p>
+<h2>4. Thrust-to-weight estimate (item 7)</h2>
+<h3>4.1 Definition</h3>
+<p>T/W = T / (m g), with g = 9.80665 m/s², m the complete module mass (§1.1 boundary) and T the static hover thrust.</p>
+<h3>4.2 Result</h3>
+<table>
+<thead>
+<tr>
+<th>Mass case</th>
+<th>m (g)</th>
+<th>T/W at 10 N</th>
+<th><strong>T/W at 12 N</strong></th>
+<th>T/W at 13.2 N (2400 rpm)</th>
+<th>Thrust for T/W = 2.5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CAD v18 (placeholder motor/servo)</td>
+<td>460.9</td>
+<td>2.21</td>
+<td>2.65</td>
+<td>2.92</td>
+<td>11.30 N</td>
+</tr>
+<tr>
+<td>v18 + selected parts (<code>component_selection.md</code>)</td>
+<td>473.8</td>
+<td>2.15</td>
+<td>2.58</td>
+<td>2.84</td>
+<td>11.62 N</td>
+</tr>
+<tr>
+<td><strong>v19 projected (+ brass pinion, BOM rev. 2)</strong></td>
+<td><strong>476.7</strong></td>
+<td>2.14</td>
+<td><strong>2.57</strong></td>
+<td>2.82</td>
+<td>11.69 N</td>
+</tr>
+<tr>
+<td>Estimated as-built</td>
+<td>491.2</td>
+<td>2.08</td>
+<td>2.49</td>
+<td>2.74</td>
+<td>12.04 N</td>
+</tr>
+</tbody>
+</table>
+<p>[CALC]</p>
+<figure><img src="figures/r2_tw_vs_mass.png" alt="T/W against module mass at 10, 12 and 13.2 N. The shaded band is the mass uncertainty between the v19 projection and the as-built estimate."><figcaption><b>Figure 3.</b> T/W against module mass at 10, 12 and 13.2 N. The shaded band is the mass uncertainty between the v19 projection and the as-built estimate.</figcaption></figure>
+<ul>
+<li><strong>At the official 10 N alone, T/W &gt; 2.5 needs m &lt; 408 g.</strong> No credible module with a 360° vectoring actuator reaches that, so the design is rated at 12 N.</li>
+<li>With the selected parts, <strong>T/W = 2.57 at 12 N</strong>, which is 3 % above the limit with 12.8 g of mass margin.</li>
+<li>At the as-built estimate (491.2 g) the module is 1.7 g over the limit (T/W 2.49). The design answer is either to recover mass (§4.4) or to rate the module slightly higher: at 12.5 N (≈ 2335 rpm, inside the vibration-safe band) T/W = 2.59 at 491.2 g, and 2.5 needs only 12.04 N.</li>
+</ul>
+<h3>4.3 Combined uncertainty</h3>
+<ul>
+<li><strong>Mass uncertainty</strong> is handled by the ledger and weigh-as-you-go (I-2). The alarm level is 480 g.</li>
+<li><strong>Thrust uncertainty</strong> does not reduce T/W at rated thrust, because the controller sets the speed for the thrust. It is absorbed by speed (up to 2400 rpm) and by the e = 15 slot, at the cost of power. The power band (202–364 W shaft) is checked against the drive in Chapter 7.</li>
+<li><strong>Combined statement:</strong> T/W at the 12 N rated point is <strong>2.49–2.57</strong> [CALC]; at a 12.5 N rating it is 2.59–2.67. <span class="pending">[[PENDING: update with the v19 CAD mass and the production CFD rpm for 12 N]]</span></li>
+</ul>
+<h3>4.4 Mass actions identified (not yet applied)</h3>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Saving (g)</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Trim motor leads to length</td>
+<td>≈ 3 (already in the as-built estimate)</td>
+<td>[HYP]</td>
+</tr>
+<tr>
+<td>Crank 10 × 4 → 8 × 3 mm</td>
+<td>≈ 5</td>
+<td>FEA fatigue SF &gt; 5 at the smaller section</td>
+</tr>
+<tr>
+<td>Titanium M3/M2.5 screws</td>
+<td>≈ 1.5</td>
+<td>[HYP]</td>
+</tr>
+<tr>
+<td>Lighter hub-less 16T pulley</td>
+<td>≈ 2</td>
+<td>[HYP]</td>
+</tr>
+<tr>
+<td>Blade skin: 1 ply at mid-span with a ±45 root strip</td>
+<td>up to 8 per blade</td>
+<td>torsion must be re-checked</td>
+</tr>
+<tr>
+<td>3-blade variant (gate G1)</td>
+<td>≈ 30</td>
+<td>[CALC], aerodynamic penalty, needs CFD</td>
+</tr>
+</tbody>
+</table>
+<p>Source: <code>mass_ledger_v18.md</code> §5 (revision 2).</p>
+<h2>5. Kinematic model of the pitch and vectoring mechanism (item 2)</h2>
+<h3>5.1 Model</h3>
+<p>Each blade pivots at P = R(cos ψ, sin ψ). A crank of length a = 25 mm along the chord ends at C, and a rod of length L joins C to the eccentric pin E = e(cos ε, sin ε), where ε is the turntable angle. The closure |C − E| = L gives the crank angle φ, and the geometric pitch is θ = φ − (ψ − π/2), positive nose-out (<code>tools/cyclo/vectoring.py</code>, model KIN-V18).</p>
+<p><strong>Verification:</strong> the model reproduces <code>c18:pitch-range</code> of the CAD exactly (+45.70° / −27.13°). It matches a line-by-line port of the LISP solver to 2 × 10⁻¹⁵ rad, every row of the v17 eccentricity table to 0.006°, and the CFD pitch tables to 0.05°. The 26 kinematics tests and the full 36-test suite pass.</p>
+<h3>5.2 Pitch schedule, harmonics and rates</h3>
+<figure><img src="../research/figures/kinematics/fig01_pitch_schedule.png" alt="Pitch schedule over one revolution for the four blades (CAD-exact)"><figcaption><b>Figure 4.</b> Pitch schedule over one revolution for the four blades (CAD-exact)</figcaption></figure>
+<table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Max / min pitch</td>
+<td>+45.70° at ψ = 7.8° / −27.13° at ψ = 192.7°</td>
+</tr>
+<tr>
+<td>Harmonics θ₀ / θ₁ / θ₂ / θ₃</td>
+<td>+6.13° / 35.53° / 3.03° / 0.93°</td>
+</tr>
+<tr>
+<td>Pitch rate, acceleration at 2290 rpm</td>
+<td>9 030 °/s; 62 200 rad/s²</td>
+</tr>
+<tr>
+<td>Reduced pitch rate k_p</td>
+<td>≤ 0.21 (independent of rpm; dynamic-stall delay regime)</td>
+</tr>
+</tbody>
+</table>
+<h3>5.3 Linkage health and sensitivity</h3>
+<ul>
+<li><strong>Transmission angle</strong> 74.8°–144.0°. This is 4° outside the usual 40°–140° guideline at the top of the circle. The rod lever arm is still 59 % of the crank and there is no toggle risk (|cos| ≤ 0.71). At e = 16 it worsens to 151°, a second reason to reject e = 16.</li>
+<li><strong>Closure window:</strong> the linkage closes at every azimuth if R + e − a ≤ L ≤ R − e + a. At e = 14 this is 99–121 mm; the as-built 115.08 mm is inside. At L = 115.08 mm, e ≤ 19.9 mm.</li>
+<li><strong>Sensitivity:</strong> rod length mostly shifts the bias (<strong>+2.71° per mm</strong>); eccentricity mostly scales the amplitude (+2.86° first harmonic per mm). Rods are therefore matched to ±0.05 mm in a jig. Using a different e needs threaded rod ends (about ±1 mm) to hold the bias.</li>
+</ul>
+<figure><img src="../research/figures/kinematics/fig05_design_map_e_L.png" alt="Design map in the (e, L) plane: top and mean pitch, transmission-angle limits and the closure window"><figcaption><b>Figure 5.</b> Design map in the (e, L) plane: top and mean pitch, transmission-angle limits and the closure window</figcaption></figure>
+<h3>5.4 Thrust vectoring</h3>
+<p>Turning the turntable by Δε rotates the eccentric about the rotor axis. Every blade's schedule shifts by the same Δε in azimuth, so for an axisymmetric rotor in hover:</p>
+<p><strong>φ_T(ε) = ε + φ₀, |T(ε)| = constant</strong> (proposed EQ-VEC-001)</p>
+<p>This is exact by symmetry and holds for any aerodynamic model and any rpm. It was checked numerically to 10⁻¹². Only the offset φ₀ needs a model or a measurement: +0.5° in 2D CFD, +21.8° in LOM-1, so φ₀ ∈ [−5°, +22°]. Both methods put the thrust on the eccentric side of the rotor.</p>
+<figure><img src="../research/figures/kinematics/fig08_vectoring_map.png" alt="Vectoring map: thrust direction against turntable angle (slope 1, constant magnitude) for CFD and LOM-1"><figcaption><b>Figure 6.</b> Vectoring map: thrust direction against turntable angle (slope 1, constant magnitude) for CFD and LOM-1</figcaption></figure>
+<p><strong>Calibration (test stand):</strong> set ε = 0, measure the force direction at three speeds (e.g. 1500 / 1880 / 2290 rpm) to get φ₀(rpm), then command ε = φ_desired − φ₀(rpm).</p>
+<p><strong>Thrust magnitude</strong> is controlled in flight by rotor speed (T ∝ Ω²). The slotted eccentric gives a second, ground-set magnitude channel. In LOM-1 the gain flattens above e ≈ 13 mm while power keeps rising; e = 14 sits at the knee.</p>
+<figure><img src="../research/figures/kinematics/fig09_thrust_vs_eccentricity.png" alt="Thrust and power against eccentricity (LOM-1, two calibrations) with the CFD points"><figcaption><b>Figure 7.</b> Thrust and power against eccentricity (LOM-1, two calibrations) with the CFD points</figcaption></figure>
+<h3>5.5 Link loads and actuator demand</h3>
+<p>A moment balance about each pivot (rigid pitching assembly: m 30.3 g, I_p 9.02 × 10⁻⁶ kg·m², CG 4.96 mm aft as drawn) gives at 2290 rpm [CALC]:</p>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Rod force max / min</th>
+<th>Eccentric-pin force mean / peak</th>
+<th>Turntable torque</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Blade CG on the pivot axis</td>
+<td>+38.1 / −11.0 N</td>
+<td>34.8 / 50.4 N</td>
+<td>0 mean, ±0.14 N·m (4P, 153 Hz)</td>
+</tr>
+<tr>
+<td>CG 4.96 mm aft (as drawn)</td>
+<td>−7.1 / −46.3 N</td>
+<td>34.8 / 50.1 N</td>
+<td>same</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>The 46 N rod load reproduces the FEA crank load independently. Balancing the blade CG onto the pivot halves the rod and pivot loads, so CG ±0.3 mm is an inspection item (I-3).</li>
+<li><strong>The turntable torque has zero mean</strong>, because the inertial and centrifugal loads do no net work per revolution. The servo sees mainly a ±0.14 N·m ripple. With SF 2 the demand is 2.8 kg·cm at the turntable. The selected XL330 with 4.53 : 1 gives about 20 kg·cm, a margin of ≈ 7. Unsteady aerodynamic pitching moments are not in the model, so the turntable torque is measured on the spin rig before the servo is frozen (C-4).</li>
+</ul>
+<figure><img src="../research/figures/kinematics/fig07_link_loads.png" alt="Link loads over one revolution at 2290 rpm"><figcaption><b>Figure 8.</b> Link loads over one revolution at 2290 rpm</figcaption></figure>
+<h3>5.6 Actuator travel and rate</h3>
+<p>With the multi-turn XL330 there is no travel limit, so the full 360° is available. Slew is 136 °/s at the turntable: ±30° in 0.22 s, 90° in 0.66 s. This is ample for trim and yaw, which are slow (≪ 1 Hz). A standard 120° hobby servo through the v18 gear envelope (≈ 4.5 : 1) would give only ±13°; that option is rejected. A hall index on the turntable homes the multi-turn count at power-up.</p>
+<figure><img src="../research/figures/kinematics/fig10_actuator.png" alt="Actuator travel, torque and rate requirements against reduction ratio"><figcaption><b>Figure 9.</b> Actuator travel, torque and rate requirements against reduction ratio</figcaption></figure>
+<h2>6. Structural analysis (item 4)</h2>
+<h3>6.1 Method</h3>
+<ul>
+<li><strong>Tools:</strong> Gmsh 4.15 and CalculiX 2.23 (open source). Models: rotor cage (beams), frame (beams + lumped masses), lower spider (3D solid from the CAD STEP, 71 k nodes), crank (3D solid, 41 k nodes), and a Campbell analysis with Coriolis and centrifugal prestress.</li>
+<li><strong>Method check:</strong> a CFRP spar under centrifugal load matches the closed-form deflection within 0.3 %. Bearing reactions are taken from equilibrium, because CalculiX beam reaction output proved unreliable.</li>
+<li><strong>Loads (rated 2284–2290 rpm):</strong> centrifugal; thrust 12 N; aero torque; rod loads 46 N per spar foot (CG 5 mm aft); belt pull 100 N; eccentric resultant 60 N on the frame; 3 g lateral manoeuvre.</li>
+<li><strong>Composite checks:</strong> classical laminate theory with Tsai–Wu, ply data T300-class with a 0.5 knock-down [HYP].</li>
+</ul>
+<h3>6.2 Results at the rated speed</h3>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Result</th>
+<th>Allowable / criterion</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Spar 8 × 6</td>
+<td>83 MPa; Tsai–Wu ratio ≈ 4 (2.7 incl. crank torque, at 1880 rpm)</td>
+<td>ratio &gt; 1.5</td>
+<td>OK (C-8)</td>
+</tr>
+<tr>
+<td>Spider sandwich skins</td>
+<td>≈ 66 MPa; ratio ≈ 1.9 at the hole peak</td>
+<td>ratio &gt; 1.5</td>
+<td>OK, lowest composite margin; ply data needed</td>
+</tr>
+<tr>
+<td>Lower spider (3D solid, 1880 rpm, 1.5 mm solid version)</td>
+<td>peak 85.3 MPa at holes, p99 24 MPa</td>
+<td>150 MPa open-hole/fatigue</td>
+<td>SF 1.8 at peak</td>
+</tr>
+<tr>
+<td>Side-plate faces</td>
+<td>59 MPa; wrinkling SF 3.8; core shear SF 2.2</td>
+<td>—</td>
+<td>OK</td>
+</tr>
+<tr>
+<td>Crank 7075-T6 (3D solid)</td>
+<td>7.5 MPa (≈ 20 MPa with Kt at the pin)</td>
+<td>endurance 159 MPa</td>
+<td>fatigue SF ≥ 7; oversized</td>
+</tr>
+<tr>
+<td>Eccentric pin Ø5</td>
+<td>88 MPa at 1880 rpm, ≈ 130 MPa scaled to 2290 rpm, fully reversed</td>
+<td>hardened dowel, endurance ≥ 400 MPa</td>
+<td>OK</td>
+</tr>
+<tr>
+<td>Turntable bore (PA-CF)</td>
+<td>≈ 59 MPa embedment scaled</td>
+<td>—</td>
+<td>needs Al insert (in v19 list)</td>
+</tr>
+<tr>
+<td>Hub lateral deflection</td>
+<td>0.33 mm</td>
+<td>pitch error</td>
+<td>OK</td>
+</tr>
+<tr>
+<td>Frame misalignment, eccentric vs cartridge</td>
+<td>0.037 mm (both plates bolted)</td>
+<td>—</td>
+<td>OK</td>
+</tr>
+<tr>
+<td>Blade twist (2-ply ±45 skin)</td>
+<td>0.036°</td>
+<td>&lt; 1°</td>
+<td>OK</td>
+</tr>
+<tr>
+<td>Potted M3 inserts</td>
+<td>37 N each, SF ≈ 10</td>
+<td>—</td>
+<td>OK</td>
+</tr>
+<tr>
+<td>Hub–spider bond</td>
+<td>0.40 MPa</td>
+<td>5 MPa</td>
+<td>OK</td>
+</tr>
+<tr>
+<td>Pivot bushing p·v</td>
+<td>0.49 MPa·m/s at 2290 rpm</td>
+<td>0.34 dry / ≈ 0.68 greased</td>
+<td>OK only greased (C-12)</td>
+</tr>
+</tbody>
+</table>
+<h3>6.3 Design changes the FEA forced</h3>
+<ol>
+<li><strong>Shaft 10 × 8 → 15 × 13 CFRP.</strong> The first cage mode was 26 Hz, below 1P (critical speed at 1570 rpm). It is now 50.6 Hz.</li>
+<li><strong>Sandwich side plates and two-plate mounting.</strong> 2 mm solid plates with an upper-only mount swayed 35 mm with a 12–15 Hz first mode. Now 0.037 mm and 57.9 Hz. The vehicle must bolt the module at <strong>both</strong> side plates (interface requirement).</li>
+<li><strong>Sandwich spiders (0.5/4/0.5).</strong> These removed a backward-whirl image that coincided with 1P.</li>
+<li><strong>Spider core 4 → 6 mm (v18).</strong> Mode identification at 2284 rpm showed blades translating axially on spiders bending out of plane (185.6 Hz rotating frame). Spider bending stiffness rises with the skin separation squared, so the 4P margin went from 3 % to 30 % for +1.1 g.</li>
+<li><strong>Pivot bushing 4 → 8 mm</strong> to meet the p·v limit at 1880 rpm (and greased at 2290 rpm).</li>
+</ol>
+<h3>6.4 Rotor dynamics</h3>
+<figure><img src="figures/r3_campbell.png" alt="Cage modes in the stationary frame (Campbell with Coriolis, 6 mm spider core) against 1P, 2P and 4P; frame modes dashed; operating band shaded"><figcaption><b>Figure 10.</b> Cage modes in the stationary frame (Campbell with Coriolis, 6 mm spider core) against 1P, 2P and 4P; frame modes dashed; operating band shaded</figcaption></figure>
+<table>
+<thead>
+<tr>
+<th>rpm</th>
+<th>1P margin</th>
+<th>4P margin</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1500 (spin-up)</td>
+<td>182 %</td>
+<td>5 %</td>
+</tr>
+<tr>
+<td>1700</td>
+<td>149 %</td>
+<td>13 %</td>
+</tr>
+<tr>
+<td>2000</td>
+<td>112 %</td>
+<td>23 %</td>
+</tr>
+<tr>
+<td><strong>2284 (rated)</strong></td>
+<td><strong>75 %</strong></td>
+<td><strong>30 %</strong></td>
+</tr>
+<tr>
+<td>2400</td>
+<td>62 %</td>
+<td>30 %</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>4P crosses a cage mode near 1500 rpm and the 114 Hz frame mode at 1710 rpm. Both are passed quickly during spin-up, with no dwell.</li>
+<li>The 172 Hz frame mode is crossed by 4P at 2580 rpm, inside the 1.2 × overspeed proof (2750 rpm). The proof run ramps quickly through 2500–2650 rpm.</li>
+<li><strong>2P</strong> passes the lowest cage images (≈ 65–72 Hz) between about 2050 and 2290 rpm, and the 57.9 Hz frame mode at 1740 rpm. 2P forcing is weak for a balanced four-blade rotor. It is checked in the run-up waterfall (BT-6) (C-15).</li>
+<li>The Campbell model uses rigid bearings and frame, so real frequencies will be somewhat lower. A combined rotor + frame model and a tap test are planned.</li>
+</ul>
+<h3>6.5 Net rod-force load on the main bearings (new, being checked)</h3>
+<p>The four rods carry a steady resultant to the stationary eccentric pin: <strong>33 N nominal, 60 N design</strong> (CG 5 mm aft). The equal and opposite force acts on the rotor at the crank level, about 305–325 mm below the main bearings. The cage model did not include it, because the four spar-foot loads cancel within the rotor [CALC, C-3]:</p>
+<ul>
+<li>At the v18 bearing spacing (20 mm), the design load gives <strong>≈ 1.15 kN per bearing</strong>: L10 33 h and s0 0.96. <strong>This fails.</strong></li>
+<li>It also gives ≈ 139 MPa rotating bending in the 15 × 13 shaft at the lower bearing (82 MPa nominal).</li>
+<li><strong>Fix adopted for v19:</strong> bearing centres ≥ 40 mm apart (45 mm cartridge). Design-case L10 244 h, s0 1.87; nominal L10 ≈ 1 060 h.</li>
+</ul>
+<p><span class="pending">[[PENDING: FEA_report_v19_netload.md — rotor model with the 33/60 N resultant at z ≈ −21 mm and 40 mm bearing spacing: bearing reactions ___ N, shaft max stress ___ MPa (allowable 300 MPa), hub shift relative to the eccentric ___ mm and resulting pitch error ___°, change in the first cage modes ___ Hz]]</span></p>
+<h3>6.6 Limits</h3>
+<p>Ply, foam and bushing data are typical values; joint stiffness is bracketed, not measured; the aerodynamic load distribution is uniform; the Campbell analysis uses rigid supports. Coupon tests (BT-3) and the run-up/tap tests (BT-5, BT-6) close these.</p>
+<h2>7. Motor, actuator, bearing and controller selection (item 5)</h2>
+<h3>7.1 Duty cycle</h3>
+<table>
+<thead>
+<tr>
+<th>Point</th>
+<th>Rotor rpm</th>
+<th>Shaft power</th>
+<th>Rotor torque</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A. Rated, e = 14 (continuous, 3–5 min runs)</td>
+<td>2290</td>
+<td>223 W [CFD]</td>
+<td>0.93 N·m</td>
+</tr>
+<tr>
+<td>B. e = 15 slot at the same rpm (≤ 60 s)</td>
+<td>2290</td>
+<td>306 W [CALC]</td>
+<td>1.27 N·m</td>
+</tr>
+<tr>
+<td>C. e = 15, 12 N</td>
+<td>2141</td>
+<td>251 W [CFD]</td>
+<td>1.12 N·m</td>
+</tr>
+</tbody>
+</table>
+<p>Battery assumption: 6S at 3.5 V/cell under load (21.0 V, worst case late in the pack); belt efficiency 0.95 [HYP].</p>
+<h3>7.2 Selected parts</h3>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Part</th>
+<th>Key numbers</th>
+<th>Mass</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Motor</td>
+<td>T-Motor Velox V2812 KV925, 6S</td>
+<td>10 305 rpm, 0.218 N·m, ≈ 22 A phase at A; 62 % throttle; maker test point 300 W / 9 962 rpm matches A</td>
+<td>78.6 g</td>
+</tr>
+<tr>
+<td>Belt</td>
+<td>Gates 2MGT (GT3) 9 mm, 72T / 16T (4.5 : 1), 244 mm (122T)</td>
+<td>SF 1.95 at A, 1.43 at B; a 6 mm belt fails at B</td>
+<td>≈ 3 g</td>
+</tr>
+<tr>
+<td>ESC</td>
+<td>Holybro Tekko32 F4 45A (AM32)</td>
+<td>2.0 × the current at A; bidirectional DShot rpm telemetry</td>
+<td>5.8 g + 2 g capacitor</td>
+</tr>
+<tr>
+<td>Vectoring actuator</td>
+<td>Dynamixel XL330-M288-T, multi-turn, m 0.8 spur 68T/15T (4.53 : 1)</td>
+<td>≈ 20 kg·cm at the turntable; 360°; 136 °/s</td>
+<td>18.0 g</td>
+</tr>
+<tr>
+<td>Main bearings</td>
+<td>2 × 6802-2RS (SKF 61802-2RS1 / NTN 6802LLU), centres ≥ 40 mm</td>
+<td>design L10 244 h, s0 1.87</td>
+<td>7.4 g each</td>
+</tr>
+<tr>
+<td>Turntable bearing</td>
+<td>NSK 6800DD / SKF 61800-2RS1, wave-washer preload</td>
+<td>static duty, s0 ≈ 3.5</td>
+<td>5 g</td>
+</tr>
+<tr>
+<td>Rod eyes</td>
+<td>4 × MR85ZZ (eccentric end), 4 × 693ZZ (crank end)</td>
+<td>L10 ≥ 650 h at 68 N</td>
+<td>4.7 g</td>
+</tr>
+<tr>
+<td>Blade pivots</td>
+<td>iglidur J 8 mm, greased</td>
+<td>p·v 0.49 vs ≈ 0.68 greased</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Controller</td>
+<td>Raspberry Pi Pico 2 + hall index on the turntable</td>
+<td>DShot600, Dynamixel TTL, homing</td>
+<td>off-module (3 g)</td>
+</tr>
+</tbody>
+</table>
+<h3>7.3 Why these parts</h3>
+<ul>
+<li><strong>Motor.</strong> The v18 placeholder (MN4006 KV380 at 3.75 : 1) needs 24.7 V to reach 8 588 motor rpm and cannot run the rated point on 6S. Of six candidates, the V2812 is the lightest feasible one, is stocked in India (≈ Rs 4,600) and its maker's test point coincides with our rated torque. The MN4010 is electrically better but +44 g drops T/W to 2.42. Back-up: iFlight XING2 3110 KV900. <strong>Residual risk:</strong> the motor has no propeller airflow; copper loss ≈ 29 W at A. A 5-minute thermal bench test is planned before the motor is frozen.</li>
+<li><strong>Power band check.</strong> At the top of the LOM-1 power band (≈ 364 W shaft) the phase current rises to ≈ 36 A. That is within the ESC's 45 A but close to the motor's 10-second peak (41 A). Continuous running at the top of the band is not possible, so the production CFD power figure decides whether the motor holds (C-11). <span class="pending">[[PENDING: production CFD shaft power at 12 N]]</span></li>
+<li><strong>Vectoring actuator.</strong> The HS-5085MG placeholder makes only 3.6–4.3 kg·cm [M] and, through the 4.5 : 1 gear, covers only ±13°. The XL330 in multi-turn mode removes the travel limit and gives a large torque margin on any of the three demand estimates in the source reports (1.4–2.8 kg·cm from the link-load model, 6–12 from the earlier bound, 8.9–18 scaled) (C-4).</li>
+<li><strong>Bearings.</strong> See §6.5: the rod resultant, not the thrust, sizes the main bearings. A 61902 pair would also work but costs 16 g and drops T/W to 2.50.</li>
+<li><strong>Rod eyes.</strong> At the eccentric end each eye turns a full revolution per rotor revolution on the stationary pin. Plain-bearing p·v is 2–5 × the dry polymer limit, so miniature ball bearings are used (C-13).</li>
+</ul>
+<h2>8. Manufacturability and assembly plan (item 8)</h2>
+<h3>8.1 Make/buy split</h3>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Unique parts</th>
+<th>Pieces</th>
+<th>Who</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Composite made in house (blades, sandwich panels)</td>
+<td>4</td>
+<td>8</td>
+<td>team; vacuum bag in the college lab; CNC routing outsourced</td>
+</tr>
+<tr>
+<td>CFRP tube and strip, bought and cut</td>
+<td>4</td>
+<td>12</td>
+<td>team; rods CNC-routed</td>
+</tr>
+<tr>
+<td>Machined metal</td>
+<td>7 (incl. turntable insert)</td>
+<td>13</td>
+<td>outsourced CNC (Karkhana.io or local VMC/lathe shop); pins on the college lathe</td>
+</tr>
+<tr>
+<td>PA-CF FDM prints</td>
+<td>3</td>
+<td>3</td>
+<td>in-house printer or print service</td>
+</tr>
+<tr>
+<td>Bought as supplied</td>
+<td>bearings, bushings, dowel, motor, servo, ESC, pulley, belt, fasteners</td>
+<td>—</td>
+<td>catalogue</td>
+</tr>
+</tbody>
+</table>
+<p>Both spiders share one CNC programme; both side plates share one panel; all four blades, spars, cranks and rods are identical. This keeps the number of unique made parts low.</p>
+<h3>8.2 Key processes</h3>
+<ul>
+<li><strong>Blades:</strong> hot-wire-cut foam core; two plies of 3K twill per mould half (outer 0/90, inner ±45); closed two-part mould with spar-locating bushes at 25 % chord; vacuum bag at −0.8 bar; post-cure 60 °C × 4 h. Each blade is weighed to 0.01 g, matched within ±0.02 g, and ballasted at the leading edge until its CG is at 25 % chord ±0.3 mm.</li>
+<li><strong>Sandwich panels:</strong> bought 0.5 mm CFRP skins bonded to PMI core under vacuum (−0.6 bar, to avoid crushing the core); CNC routed with the bores reamed to H7; edges sealed; inserts potted.</li>
+<li><strong>Machined parts:</strong> both 6802 seats turned in one set-up (coaxiality ≤ 0.01 mm); crank centre distance 25.00 ± 0.02 mm; eccentric-pin bore at e = 14.00 ± 0.02 mm in the Al insert.</li>
+<li><strong>Prints:</strong> PA-CF dried 8 h at 80 °C, printed flat at 100 % infill, annealed 2 h at 80 °C, bores re-measured.</li>
+</ul>
+<h3>8.3 Critical tolerances</h3>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Tolerance</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rod centre distance 115.08 mm</td>
+<td>±0.05 mm (jig)</td>
+<td>2.7° bias per mm (Chapter 5)</td>
+</tr>
+<tr>
+<td>Pivot circle R 110 mm; upper and lower spiders coaxial</td>
+<td>±0.05 mm</td>
+<td>pitch error and unbalance</td>
+</tr>
+<tr>
+<td>6802 seats Ø24 H7; shaft journals 15 −0.005/−0.025</td>
+<td>Loctite 638/641</td>
+<td>CFRP cannot be ground to k5</td>
+</tr>
+<tr>
+<td>Spar parallel to rotor axis</td>
+<td>0.05 mm over 250 mm</td>
+<td>cage jig</td>
+</tr>
+<tr>
+<td>Shaft run-out at the lower hub</td>
+<td>≤ 0.1 mm TIR</td>
+<td>balance and pitch</td>
+</tr>
+<tr>
+<td>Gear backlash</td>
+<td>0.05–0.10 mm</td>
+<td>153 Hz torque ripple</td>
+</tr>
+</tbody>
+</table>
+<h3>8.4 Assembly sequence</h3>
+<p>Sub-assemblies <strong>SA1</strong> blades → <strong>SA2</strong> rotor cage (bonded in a jig: spiders 258.0 mm apart, dummy spars on R 110) → <strong>SA3</strong> pitch linkage (cranks set with an angle gauge) → <strong>SA4</strong> upper plate group (cartridge, bearings, motor) → <strong>SA5</strong> lower plate group (spigot, turntable, eccentric pin, servo) → <strong>SA6</strong> standoffs. Final assembly is top-down: the rotor hangs from the upper bearings as it does in flight. The rod eyes are dropped over the eccentric pin in order, the standoffs bolted, and the belt tensioned.</p>
+<p><strong>Pitch check (I-7):</strong> turning the rotor by hand in 15° steps, blade 1 must read +45.70° / −27.13° ± 0.5°, repeated at eccentric 90/180/270°. Errors are corrected by re-setting the crank angle, never by bending rods.</p>
+<h3>8.5 Balancing and inspection</h3>
+<ul>
+<li><strong>Balance target:</strong> ISO 21940-11 G6.3 minimum, G2.5 desired, at 2290 rpm. For the 199 g rotor this is 0.024 g (G6.3) or 0.009 g (G2.5) at R 110 mm per spider [CALC]. Component matching, then static balance on knife-edges, then two-plane influence-coefficient balancing in the module.</li>
+<li><strong>Inspection I-1…I-9:</strong> incoming checks, weighing of every part, blade mass/CG/twist, CNC bores, bonded lengths, run-out and axial play, pitch schedule, first spin with a 2750 rpm proof (60 s), and a per-session check. Details in <code>docs/research/manufacturing_assembly_plan.md</code> §7.</li>
+<li><strong>Labour:</strong> ≈ 44 h for the first module, ≈ 25 h for later ones with the jigs in place (not in the cash cost).</li>
+</ul>
+<h3>8.6 Design-for-manufacture changes for v19</h3>
+<p>Turntable Al insert; three-lug flange on the bearing cartridge; m 0.8 printed turntable gear (C-14); rod-eye bearings in place of eyelets; catalogue-size igus bushing; motor pulley and bearings modelled at real mass.</p>
+<h2>9. Bill of materials and cost estimate (item 9)</h2>
+<p>The BOM (<code>docs/research/BOM_v18.csv</code>, revision 2, 43 item rows) covers every CAD part, the two rod-eye bearing sets, the purchased items, consumables and tooling. Each row gives quantity, material, process, CAD v18 mass, v19 projected mass, make/buy, an Indian supplier, and prototype and 5-off prices with a source URL or a stated basis. The drive and actuation rows follow the selection in Chapter 7.</p>
+<table>
+<thead>
+<tr>
+<th>Block</th>
+<th>Prototype (first module), Rs</th>
+<th>Small batch, per module (5 modules), Rs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Parts (CAD solids + rod-eye bearings)</td>
+<td>40,829</td>
+<td>23,262</td>
+</tr>
+<tr>
+<td>Purchased (ESC, wiring, belt, fasteners, hall index)</td>
+<td>4,500</td>
+<td>3,840</td>
+</tr>
+<tr>
+<td>Consumables (resin, adhesives, retainers, bagging, putty, grease)</td>
+<td>7,900</td>
+<td>1,700</td>
+</tr>
+<tr>
+<td>Tooling / NRE (mould, jigs, balance rig, hot-wire cutter)</td>
+<td>8,000</td>
+<td>3,800 (NRE / 5)</td>
+</tr>
+<tr>
+<td><strong>Total cash</strong></td>
+<td><strong>61,229</strong></td>
+<td><strong>32,602</strong> (≈ 1,63,010 for 5)</td>
+</tr>
+<tr>
+<td>Notional labour at Rs 300/h (not in the total)</td>
+<td>13,200</td>
+<td>7,500</td>
+</tr>
+</tbody>
+</table>
+<p>The drive and actuation parts cost ≈ Rs 14,200 per prototype module: V2812 4,604; XL330 ≈ 3,500 (landed, [HYP]); Tekko32 + capacitor 2,200; belt 900; brass pinion 400; bearings (2 × 61802, 61800, 4 × MR85, 4 × 693) ≈ 2,400; pulley and hall sensor 200. Spares (the rest of the ESC 4-pack, Rs 6,393; a second motor, Rs 4,604) are outside the module cost. Revision 1 of the BOM, with placeholder motor, servo and ESC, was Rs 63,800 / 34,730.</p>
+<p><strong>Cost realism.</strong> Most prices are [HYP] estimates within the ranges of the mechanical research (Rs 35,000–60,000 for a first module before the battery). Spend to date (Rs 44,151) is software and storage only; no module hardware has been bought, so no BOM price is backed by an invoice yet. The largest unquoted blocks are the CNC parts, the sandwich panels and the roll-wrapped tubes; quotes for these are requested first. Long-lead items to order now: XL330 (import, 2–3 weeks plus customs), V2812 (thin Indian stock), Gates 9 mm belt (import), 61802 bearings (NTN ≈ 3-week backorder, so the SKF pack).</p>
+<h2>10. CAD model of the complete module (item 1)</h2>
+<h3>10.1 Model</h3>
+<ul>
+<li><strong>Tool:</strong> AutoCAD Mechanical 2027, fully parametric AutoLISP generator (<code>cyclorotor_v18.lsp</code>, commands <code>CY18</code>, <code>CY18ANGLE</code>, <code>CY18VECTOR</code>, <code>CY18MASS</code>, <code>CY18CSV</code>).</li>
+<li><strong>Content:</strong> 51 solids: 4 blades, 4 spars, 8 bushings, 2 sandwich spiders, 2 hubs, shaft, pulley, 4 cranks, 4 crank pins, 4 rods, eccentric pin, turntable gear and bearing, spigot, servo, pinion and shaft, 2 side plates, 3 standoffs, cartridge, 2 main bearings, motor and pulley.</li>
+<li><strong>Exports:</strong> DWG, STEP AP214 (961 kB), SAT, mass-breakdown CSV (<code>cad/cyclorotor_v18.*</code>). The STEP file feeds the FEA solids directly.</li>
+</ul>
+<figure><img src="../research/figures/cad/v18_front.png" alt="CAD v18 front view"><figcaption><b>Figure 11.</b> CAD v18 front view</figcaption></figure>
+<figure><img src="../research/figures/cad/v18_top.png" alt="CAD v18 top view"><figcaption><b>Figure 12.</b> CAD v18 top view</figcaption></figure>
+<h3>10.2 Verification (fresh AutoCAD session on the final file)</h3>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Parameter audit: every one of the 72 parameters the source reads is assigned</td>
+<td>none nil</td>
+</tr>
+<tr>
+<td>Material table audit: every material used has a density and a colour</td>
+<td>none missing</td>
+</tr>
+<tr>
+<td>Build</td>
+<td>51 solids</td>
+</tr>
+<tr>
+<td>Pitch range at e = 14</td>
+<td>+45.70° / −27.13° (matches the kinematic model exactly)</td>
+</tr>
+<tr>
+<td>Collision sweep, 15° steps of rotor angle at eccentric 0°, 90°, 180°, 270°</td>
+<td><strong>0 collisions</strong></td>
+</tr>
+<tr>
+<td>Mass</td>
+<td>460.9 g (geometric 423.9 + purchased 37.0); rotating 197.9 g</td>
+</tr>
+<tr>
+<td>Bounding box</td>
+<td>331.8 × 307.0 × 411.0 mm</td>
+</tr>
+</tbody>
+</table>
+<h3>10.3 Integration and packaging</h3>
+<ul>
+<li><strong>Mounting interface:</strong> three bolts at each side plate; the module must be held at both plates.</li>
+<li><strong>Rotor sweep:</strong> the blade sweep reaches r ≈ 152 mm at 45° pitch. No wiring crosses it; the ESC sits on a standoff.</li>
+<li><strong>Vehicle use:</strong> a quad-cyclocopter layout built from four modules (<code>docs/research/cyclocopter_showcase_report.md</code>) shows the packaging and control concept. It is a presentation piece only and still uses v17 modules.</li>
+</ul>
+<h3>10.4 v19</h3>
+<p><span class="pending">[[PENDING: cad_v19_report.md — v19 changes applied (72T/16T pulleys, 11 mm pulley width, motor distance 75.9 mm, V2812 envelope, 45 mm cartridge with bearings ≥ 40 mm apart, catalogue bearing masses, XL330 envelope, m 0.8 gear 68T/15T, eye radius 6 mm, purchased-mass table), solid count ___, collision sweep ___, mass ___ g, T/W at 12 N ___, bounding box ___, updated figures]]</span></p>
+<h2>11. Risk assessment and mitigation plan (item 10)</h2>
+<p>The register (<code>docs/research/risk_register.md</code>, version 1.1) holds 38 risks. Each has a cause, an effect, a likelihood × severity score before and after mitigation, an owner role, and a link to the build-and-test item that verifies it. Version 1.1 is reconciled with the drive selection, the kinematics results and BOM revision 2.</p>
+<figure><img src="../research/figures/risk/risk_matrix.png" alt="Risk matrix before mitigation and residual"><figcaption><b>Figure 13.</b> Risk matrix before mitigation and residual</figcaption></figure>
+<table>
+<thead>
+<tr>
+<th>Band</th>
+<th>Before mitigation</th>
+<th>Residual</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Critical (16–25)</td>
+<td>9</td>
+<td>0</td>
+</tr>
+<tr>
+<td>High (10–15)</td>
+<td>15</td>
+<td>1 (R1)</td>
+</tr>
+<tr>
+<td>Medium (5–9)</td>
+<td>13</td>
+<td>13</td>
+</tr>
+<tr>
+<td>Low (1–4)</td>
+<td>1</td>
+<td>24</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Top residual risks</strong></p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Risk</th>
+<th>Mitigation</th>
+<th>Before → residual</th>
+<th>Verified by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R1</td>
+<td>Mass growth past 489.5 g (the as-built estimate is at the limit, §3.4)</td>
+<td>Ledger, weigh-as-you-go, first blade weighed early, mass actions §4.4, or a 12.5 N rating</td>
+<td>20 → <strong>12</strong></td>
+<td>BT-2, BT-5</td>
+</tr>
+<tr>
+<td>R4</td>
+<td>Absolute aerodynamic prediction off by &gt; 15 %</td>
+<td>Two methods; bands, not single values; wall-resolved CFD running; speed and e = 15 margins</td>
+<td>16 → 9</td>
+<td>BT-7</td>
+</tr>
+<tr>
+<td>R35</td>
+<td>Main-bearing overload by the rod-force resultant (§6.5)</td>
+<td>Bearing centres ≥ 40 mm in v19; balanced blade CG (R36); net-load FEA</td>
+<td>25 → 8</td>
+<td>FEA v19, BT-6, BT-9</td>
+</tr>
+<tr>
+<td>R11</td>
+<td>12 N not reached at the rated speed</td>
+<td>Rated speed 2290 rpm; 4P fix in v18; speed to 2400 rpm; e = 15 slot</td>
+<td>25 → 8</td>
+<td>BT-7</td>
+</tr>
+<tr>
+<td>R2</td>
+<td>Drive: motor heating without propeller airflow (the selection closed the speed problem)</td>
+<td>V2812 + 4.5 : 1 + Tekko32; motor thermal bench BT-11 before any spin</td>
+<td>16 → 6</td>
+<td>BT-11, BT-9</td>
+</tr>
+<tr>
+<td>R12</td>
+<td>Rotor burst (9.1 J per blade at 2290 rpm, 13.1 J at 2750)</td>
+<td>Polycarbonate + steel-mesh guard proven at ≥ 26 J; exclusion zone; mechanical retention</td>
+<td>10 → 5</td>
+<td>BT-4, BT-6</td>
+</tr>
+<tr>
+<td>R38</td>
+<td>Thrust-direction offset φ₀ unknown (+0.5° CFD vs +21.8° LOM-1)</td>
+<td>Measure φ₀(rpm) at ε = 0 and store it as a trim</td>
+<td>12 → 2</td>
+<td>BT-7, BT-8</td>
+</tr>
+<tr>
+<td>R16</td>
+<td>Pivot-bushing wear (dry p·v 0.49 at 2290 rpm)</td>
+<td>Greased iglidur J; wear rig 5 h</td>
+<td>12 → 4</td>
+<td>BT-3, BT-9</td>
+</tr>
+</tbody>
+</table>
+<h2>12. Build and test plan for the next phase (item 11)</h2>
+<h3>12.1 Acceptance criteria</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Requirement</th>
+<th>Prediction</th>
+<th>Acceptance</th>
+<th>Test</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A1</td>
+<td>Thrust ≥ 10 N</td>
+<td>12 N at ≈ 2290 rpm</td>
+<td>Hard: ≥ 10 N at ≤ 2400 rpm, U(k=2) ≤ 2 %. Target: 12 N</td>
+<td>BT-7</td>
+</tr>
+<tr>
+<td>A2</td>
+<td>T/W &gt; 2.5</td>
+<td>2.57 at 12 N (476.7 g)</td>
+<td>Hard: T_meas / (m_meas g) &gt; 2.5 at the same point; mass goal ≤ 480 g</td>
+<td>BT-5, BT-7</td>
+</tr>
+<tr>
+<td>A3</td>
+<td>Vectoring</td>
+<td>φ_T = ε + φ₀</td>
+<td>slope 1.00 ± 0.05 over 360°; residual ≤ 5°; |T| variation ≤ 10 %; phase hold ±2°</td>
+<td>BT-8</td>
+</tr>
+<tr>
+<td>A4</td>
+<td>Aero model validation</td>
+<td>CFD-3D band; 223 W</td>
+<td>|T_meas − T_CFD3D| ≤ 15 %; shaft power at 12 N ≤ 280 W</td>
+<td>BT-7, BT-10</td>
+</tr>
+<tr>
+<td>A5</td>
+<td>Pitch schedule</td>
+<td>+45.70 / −27.13°</td>
+<td>within ±1° every 30°</td>
+<td>BT-5</td>
+</tr>
+<tr>
+<td>A6</td>
+<td>Structural dynamics</td>
+<td>FEA modes</td>
+<td>tap-test modes ±10 % of FEA; no resonance peak in 2000–2400 rpm; balance ≤ G6.3</td>
+<td>BT-5, BT-6</td>
+</tr>
+<tr>
+<td>A7</td>
+<td>Structural integrity</td>
+<td>spar 83 MPa etc.</td>
+<td>2750 rpm for 60 s with no damage</td>
+<td>BT-6</td>
+</tr>
+<tr>
+<td>A8</td>
+<td>Endurance and motor thermal</td>
+<td>V2812 ≈ 22 A, 0.218 N·m at rated; 30 A at the slot</td>
+<td>BT-11 bench first; then 6 × 5 min at rated + 20 start–stop cycles; thrust drift ≤ 3 %; motor and ESC ≤ 80 °C</td>
+<td>BT-11, BT-9</td>
+</tr>
+</tbody>
+</table>
+<h3>12.2 Test rig</h3>
+<figure><img src="../research/figures/testplan/test_rig_schematic.png" alt="Test rig schematic: two-axis flexure stage, load cells, torque cradle and instrumentation"><figcaption><b>Figure 14.</b> Test rig schematic: two-axis flexure stage, load cells, torque cradle and instrumentation</figcaption></figure>
+<p>A cyclorotor's thrust is a 2D vector normal to the rotor axis, so the rig measures two force components (10 kg and 5 kg beam cells via rod-end links) on a two-axis flexure stage tuned to 8–11 Hz, well below 1P (38 Hz). A cradle with a third cell measures the air-reaction torque. A rotor hall sensor and the ESC's rpm telemetry check belt slip against 4.5 : 1; an encoder on the turntable measures the vectoring phase and backlash. A watchdog trips on over-speed, hall loss, vibration or load limits, in addition to a hard-wired E-stop. The planned uncertainty is U(T) ≈ 1.2 %, U(φ) ≈ 0.3° (k = 2).</p>
+<h3>12.3 Phases and schedule</h3>
+<figure><img src="../research/figures/testplan/build_test_gantt.png" alt="Build-and-test schedule: 17 weeks from the start of prototype support (T0), 7 gates"><figcaption><b>Figure 15.</b> Build-and-test schedule: 17 weeks from the start of prototype support (T0), 7 gates</figcaption></figure>
+<table>
+<thead>
+<tr>
+<th>Phase (weeks from T0)</th>
+<th>Test</th>
+<th>Content</th>
+<th>Gate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P0 (−2 → 0)</td>
+<td>BT-1</td>
+<td>Freeze v19 drawings; order long-lead parts</td>
+<td>orders placed</td>
+</tr>
+<tr>
+<td>P1 (0 → 4)</td>
+<td>BT-2</td>
+<td>Goods-in: weigh every part, datasheets</td>
+<td>mass ≤ 480 g projected</td>
+</tr>
+<tr>
+<td>P2 (0 → 5)</td>
+<td>BT-4</td>
+<td>Rig and safety cell; calibration; guard proof ≥ 26 J; trip tests</td>
+<td>TR</td>
+</tr>
+<tr>
+<td>P3 (2 → 4)</td>
+<td>BT-11</td>
+<td>Motor thermal bench in still air: 5 min at rated, 60 s at 30 A, Ri measured</td>
+<td>motor ≤ 80 °C</td>
+</tr>
+<tr>
+<td>P3 (2 → 6)</td>
+<td>BT-3</td>
+<td>Coupons (bonds, inserts, sandwich, spar pull ≥ 714 N, pin fatigue), greased-bushing wear rig, servo bench and turntable torque</td>
+<td>—</td>
+</tr>
+<tr>
+<td>P4 (3 → 7)</td>
+<td>BT-5a</td>
+<td>Blades (6) and panels</td>
+<td>blade set matched</td>
+</tr>
+<tr>
+<td>P5 (5 → 8)</td>
+<td>BT-5b</td>
+<td>Assembly (bearing centres ≥ 40 mm); pitch, mass, balance, tap test</td>
+<td>B</td>
+</tr>
+<tr>
+<td>P6 (8 → 10)</td>
+<td>BT-6</td>
+<td>Spin tests in steps to 2400 rpm; overspeed 2750 rpm for 60 s</td>
+<td>S</td>
+</tr>
+<tr>
+<td>P7 (10 → 12)</td>
+<td>BT-7</td>
+<td>Thrust stand: rpm sweep 1800–2400, e = 14 and 15, φ₀(rpm)</td>
+<td>A</td>
+</tr>
+<tr>
+<td>P8 (12 → 13.5)</td>
+<td>BT-8</td>
+<td>Vectoring: 360° in 15° steps, 90°/180° steps, phase hold</td>
+<td>—</td>
+</tr>
+<tr>
+<td>P9 (13.5 → 15)</td>
+<td>BT-9</td>
+<td>Endurance and thermal</td>
+<td>E</td>
+</tr>
+<tr>
+<td>P10 (14 → 17)</td>
+<td>BT-10</td>
+<td>Repeats, wall-effect check, CFD/LOM comparison, v20 update</td>
+<td>F</td>
+</tr>
+</tbody>
+</table>
+<p>T0 is assumed as 4 Jan 2027 [PLAN]; the schedule moves with it. Each gate is a go/no-go review by the test lead, structures lead and safety officer.</p>
+<h3>12.4 Safety</h3>
+<p>Blade + spar ≈ 26 g at R 110 mm stores 9.1 J at 2290 rpm and 13.1 J at 2750 rpm; centrifugal load per blade is 165 N and 238 N [CALC]. Controls: polycarbonate guard with a steel-mesh liner proven by a witness-panel test; nobody within ±45° of the rotor plane while armed; remote operation; hard-wired E-stop on a contactor; staged speed envelope with no dwell in the crossing bands; signed pre-run checklist; LiPo handling rules; review with the IITB lab safety officer before the first powered run.</p>
+<h3>12.5 Budget</h3>
+<p>≈ <strong>Rs 2.2 lakh</strong> (Rs 2,22,500): rig Rs 50,000; guard upgrade, instrumentation, coupons, motor thermal bench and a ≥ 35 A power supply Rs 37,500; <strong>first module Rs 61,229 (BOM total)</strong>; spares (second rotor set, servo, pins, bearings, belt) Rs 20,000; batteries Rs 15,000; consumables, shipping and duty Rs 10,000; contingency 20 % on the non-rig lines. Prices are mostly [HYP]; labour is not included.</p>
+<h2>13. Conclusions and actions to submission</h2>
+<ol>
+<li><strong>10 N is feasible with margin.</strong> Two independent methods put 12 N at ≈ 2290 rpm. 10 N is reached at or below the rated speed for every 3D correction in the band.</li>
+<li><strong>T/W &gt; 2.5 is met at 12 N with the selected parts (2.57), but the margin is small.</strong> The as-built estimate (491 g) is 1.7 g over the limit (2.49). Mass actions worth ≈ 10 g are identified, and a 12.5 N rating gives 2.59 at the as-built mass. The first blade's weight decides which is needed.</li>
+<li><strong>Vectoring is shown exactly</strong>, not only by simulation: the thrust direction follows the turntable 1 : 1 with constant magnitude. A multi-turn servo gives 360° with a torque margin of about seven.</li>
+<li><strong>The structure is stiffness-driven.</strong> FEA forced five design changes, all now in the CAD. The remaining structural item is the rod-resultant load on the main bearings, fixed by spacing in v19 and under FEA check.</li>
+</ol>
+<p><strong>Actions before 2 Dec 2026</strong></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Action</th>
+<th>Owner (role)</th>
+<th>Feeds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Insert the wall-resolved CFD results (thrust, power, φ₀, GCI)</td>
+<td>AE</td>
+<td>Ch. 2, 4, 7</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Insert the net-load FEA (bearing loads, shaft stress, hub shift)</td>
+<td>ST</td>
+<td>Ch. 6</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Insert CAD v19 (mass, checks, figures)</td>
+<td>ME</td>
+<td>Ch. 3, 4, 10</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Replace the BOM v19-projected column with the CAD v19 mass CSV; get CNC, panel and tube quotes</td>
+<td>MF</td>
+<td>Ch. 3, 9</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Resolve the open items in <code>consistency_issues.md</code></td>
+<td>all</td>
+<td>all</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Make and weigh the first blade; decide the mass actions (§4.4) or the 12.5 N rating</td>
+<td>PM / MF</td>
+<td>Ch. 3, 4</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Ask the organisers the boundary questions (Appendix E)</td>
+<td>PM</td>
+<td>Ch. 1, 4</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Fill in team details; final proofreading; page limit check</td>
+<td>PM</td>
+<td>all</td>
+</tr>
+</tbody>
+</table>
+<div class="pagebreak"></div>
+<h2>References</h2>
+<p>Literature (numbered; keys refer to <code>docs/research/paper_library.bib</code>):</p>
+<ol>
+<li>IIT Bombay / PUSHPAK. <em>CycloProp: Advanced UAV Propulsion Challenge (PUSHPAK Grand Challenge 2026)</em>. Official page https://www.aero.iitb.ac.in/pushpak (Grand Challenge route), read 2026-11-07; third-party listing https://www.startupgrantsindia.com/competitions/cycloprop-advanced-uav-propulsion-challenge-techfest-iit-bombay. [PAPER_0416]</li>
+<li>Benedict, M. <em>Fundamental Understanding of the Cycloidal-Rotor Concept for Micro Air Vehicle Applications</em>. PhD thesis, University of Maryland, 2010. https://drum.lib.umd.edu/handle/1903/11257 [PAPER_0101]</li>
+<li>Li, H. Z., Hu, Y., Zhang, L., Sun, H. B. et al. <em>Hovering efficiency optimization of the cycloidal propeller with end plates</em>. arXiv:2512.24258, 2025. doi:10.48550/arXiv.2512.24258 [PAPER_0206]</li>
+<li>Dekterev, Ar. A., Dekterev, A. A., Dekterev, D. A., Goryunov, Y. N. <em>Investigation of the effects of end faces design on parameters of cycloidal rotor</em>. Journal of Physics: Conference Series 1105, 012029, 2018. doi:10.1088/1742-6596/1105/1/012029 [PAPER_0208]</li>
+<li>Irwin, B., Toal, D., Krishna, S. <em>A Low-Fidelity Method for Aerofoil Shape Optimisation for Curvilinear Blade Kinematics</em>. arXiv:2608.20951, 2026. doi:10.48550/arXiv.2608.20951 [PAPER_0309]</li>
+<li>Irwin, B., Toal, D. J. J., Krishna, S. <em>The Role of Dynamic Stall in Aerofoil Shape Optimisation for Curvilinear Blade Kinematics</em>. arXiv:2603.08277, 2026. doi:10.48550/arXiv.2603.08277 [PAPER_0308]</li>
+<li>Benedict, M., Runco, C. C., Coleman, D. A. <em>Cycloidal rotor micro-air vehicle</em>. US Patent 11,591,084 B2, 2023. https://patents.google.com/patent/US11591084 [PAPER_0405]</li>
+<li>Wheatley, J. B., Windler, R. <em>Wind-Tunnel Tests of a Cyclogiro Rotor</em>. NACA Technical Note 528, 1935. https://ntrs.nasa.gov/citations/19930081270 [PAPER_0202]</li>
+<li>Parsons, E. S. <em>Investigation and Characterization of a Cycloidal Rotor for Application to a Micro-Air Vehicle</em>. Master's thesis, University of Maryland, College Park, 2005. http://hdl.handle.net/1903/3068 [PAPER_0401]</li>
+<li>Benedict, M., Jarugumilli, T., Chopra, I. <em>Effect of Rotor Geometry and Blade Kinematics on Cycloidal Rotor Hover Performance</em>. Journal of Aircraft, 2013. doi:10.2514/1.C031461 [PAPER_0102]</li>
+<li>Kellen, A., Benedict, M. <em>Effect of Rotor Geometry on UAV-Scale Cycloidal Rotor Hover Performance</em>. Proc. VFS 74th Annual Forum, 2018. doi:10.4050/F-0074-2018-12682 [PAPER_0108]</li>
+<li>Halder, A., Benedict, M. <em>Role of Blade Flexibility on Cycloidal Rotor Hover Performance</em>. Journal of Aircraft, 2018. doi:10.2514/1.C034712 [PAPER_0107]</li>
+<li>Migliore, P. G., Wolfe, W. P. <em>The Effects of Flow Curvature on the Aerodynamics of Darrieus Wind Turbines</em>. West Virginia University / US DOE report ORO-5135-7717, 1980. doi:10.2172/5049529 [PAPER_0314]</li>
+<li>Kasper, K. <em>Using URANS CFD to optimize the pitching motion and path of the cycloidal rotor blades</em>. Master's thesis, University of Stuttgart, 2022. http://hdl.handle.net/11682/12825 [PAPER_0321]</li>
+<li>Benedict, M., Mullins, J., Hrishikeshavan, V., Chopra, I. <em>Development of a Quad Cycloidal-Rotor Unmanned Aerial Vehicle</em>. Journal of the American Helicopter Society, 2016. doi:10.4050/JAHS.61.022005 [PAPER_0114]</li>
+<li>Hu, Y., Tang, J., Song, B. <em>Aerodynamics Analysis of Cycloidal Rotor</em>. 28th ICAS Congress, paper 015, 2012. https://icas.org/ICAS_ARCHIVE/ICAS2012/PAPERS/015.PDF [PAPER_0205]</li>
+<li>Hu, Y., Fu, X., Zhang, H. et al. <em>Effects of blade aspect ratio and taper ratio on hovering performance of cycloidal rotor with large blade pitching amplitude</em>. Chinese Journal of Aeronautics, 32, pp. 1121–1135, 2019. doi:10.1016/j.cja.2019.01.015 [PAPER_0311]</li>
+<li>Xisto, C. M., Leger, J. A., Pascoa, J. C., Gagnon, L. et al. <em>Parametric Analysis of a Large-Scale Cycloidal Rotor in Hovering Conditions</em>. Journal of Aerospace Engineering 30(1), 2017. doi:10.1061/(ASCE)AS.1943-5525.0000658 [PAPER_0209]</li>
+<li>Gagnon, L., Quaranta, G., Schwaiger, M. <em>Open-Source 3D CFD of a Quadrotor Cyclogyro Aircraft</em>. In: OpenFOAM, Springer, pp. 373–388, 2019. doi:10.1007/978-3-319-60846-4_27 [PAPER_0313]</li>
+<li>Hwang, I. S., Hwang, C. S., Kim, S. J. <em>Structural Design of Cyclocopter Blade System</em>. 46th AIAA SDM Conference, 2005. doi:10.2514/6.2005-2020 [PAPER_0412]</li>
+</ol>
+<p>Standards and datasheets (not in the .bib): ISO 281 (bearing life); ISO 286-1 (fits); ISO 21940-11 (balance grades); Gates <em>Light Power &amp; Precision Drive Manual</em> (2MGT ratings); igus iglidur J material data; SKF/NSK bearing catalogues; T-Motor V2812, Holybro Tekko32 and ROBOTIS XL330 product pages (URLs in <code>docs/research/component_selection.md</code>).</p>
+<p>[[PENDING: cite [10]–[12], [14]–[20] in the chapters where their evidence is used, or drop them, before submission]]</p>
+<div class="pagebreak"></div>
+<h2>Appendix A. Design parameters</h2>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Parameter</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rotor</td>
+<td>blades / radius / chord / span</td>
+<td>4 / 110 mm / 70 mm / 250 mm</td>
+</tr>
+<tr>
+<td></td>
+<td>aerofoil, pivot</td>
+<td>NACA 0015, 25 % chord</td>
+</tr>
+<tr>
+<td></td>
+<td>rotation</td>
+<td>clockwise seen from the drive end</td>
+</tr>
+<tr>
+<td>Linkage</td>
+<td>crank / rod / eccentricity</td>
+<td>25 / 115.08 / 14 mm (slot 12–16)</td>
+</tr>
+<tr>
+<td></td>
+<td>pitch range, mean, 1st harmonic</td>
+<td>+45.70 / −27.13°, +6.13°, 35.53°</td>
+</tr>
+<tr>
+<td>Operating</td>
+<td>rated speed, thrust, tip speed</td>
+<td>≈ 2290 rpm, 12 N, 26.4 m/s</td>
+</tr>
+<tr>
+<td></td>
+<td>1P / 4P at rated</td>
+<td>38.2 Hz / 152.7 Hz</td>
+</tr>
+<tr>
+<td></td>
+<td>shaft power, torque</td>
+<td>≈ 223 W, 0.93 N·m</td>
+</tr>
+<tr>
+<td>Drive</td>
+<td>motor, ratio, belt</td>
+<td>V2812 KV925 6S, 4.5 : 1, Gates 2MGT 9 mm 122T</td>
+</tr>
+<tr>
+<td>Vectoring</td>
+<td>actuator, gear</td>
+<td>XL330-M288-T multi-turn, m 0.8 68T/15T</td>
+</tr>
+<tr>
+<td>Structure</td>
+<td>spar / shaft / standoff</td>
+<td>CFRP 8 × 6 / 15 × 13 / 6 × 4</td>
+</tr>
+<tr>
+<td></td>
+<td>spiders / side plates</td>
+<td>sandwich 0.5/6/0.5 / 0.5/5/0.5</td>
+</tr>
+<tr>
+<td>Mass</td>
+<td>v18 CAD / v19 projected / as-built estimate</td>
+<td>460.9 / 476.7 / 491.2 g</td>
+</tr>
+</tbody>
+</table>
+<h2>Appendix B. Mass ledger, CAD v18 (g)</h2>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Qty</th>
+<th>Material</th>
+<th>Total</th>
+<th>Rot.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Motor (MN4006 placeholder; V2812 78.6 g in v19)</td>
+<td>1</td>
+<td>—</td>
+<td>68.00</td>
+<td>N</td>
+</tr>
+<tr>
+<td>Blades</td>
+<td>4</td>
+<td>foam + 2-ply CFRP</td>
+<td>65.20</td>
+<td>Y</td>
+</tr>
+<tr>
+<td>Spars</td>
+<td>4</td>
+<td>CFRP 8 × 6</td>
+<td>39.13</td>
+<td>Y</td>
+</tr>
+<tr>
+<td>Upper side plate</td>
+<td>1</td>
+<td>sandwich 0.5/5/0.5</td>
+<td>25.14</td>
+<td>N</td>
+</tr>
+<tr>
+<td>Standoffs</td>
+<td>3</td>
+<td>CFRP 6 × 4</td>
+<td>25.05</td>
+<td>N</td>
+</tr>
+<tr>
+<td>Servo (HS-5085MG placeholder; XL330 18 g in v19)</td>
+<td>1</td>
+<td>—</td>
+<td>21.90</td>
+<td>N</td>
+</tr>
+<tr>
+<td>Main shaft</td>
+<td>1</td>
+<td>CFRP 15 × 13</td>
+<td>21.75</td>
+<td>Y</td>
+</tr>
+<tr>
+<td>Main bearings 6802 (solid model; 7.4 g each catalogue)</td>
+<td>2</td>
+<td>steel</td>
+<td>21.64</td>
+<td>N</td>
+</tr>
+<tr>
+<td>Lower side plate</td>
+<td>1</td>
+<td>sandwich</td>
+<td>21.03</td>
+<td>N</td>
+</tr>
+<tr>
+<td>Fasteners and adhesive (itemised in the ledger)</td>
+<td>—</td>
+<td>—</td>
+<td>15.00</td>
+<td>N</td>
+</tr>
+<tr>
+<td>Bearing cartridge</td>
+<td>1</td>
+<td>Al 6061</td>
+<td>14.05</td>
+<td>N</td>
+</tr>
+<tr>
+<td>Rods</td>
+<td>4</td>
+<td>CFRP 6 × 3</td>
+<td>13.28</td>
+<td>Y</td>
+</tr>
+<tr>
+<td>Cranks</td>
+<td>4</td>
+<td>Al 7075</td>
+<td>12.45</td>
+<td>Y</td>
+</tr>
+<tr>
+<td>Turntable gear</td>
+<td>1</td>
+<td>PA-CF</td>
+<td>10.57</td>
+<td>N</td>
+</tr>
+<tr>
+<td>ESC (placeholder; Tekko32 + capacitor 7.8 g in v19)</td>
+<td>1</td>
+<td>—</td>
+<td>10.00</td>
+<td>N</td>
+</tr>
+<tr>
+<td>Wiring</td>
+<td>1</td>
+<td>—</td>
+<td>10.00</td>
+<td>N</td>
+</tr>
+<tr>
+<td>Lower + upper spider</td>
+<td>2</td>
+<td>sandwich 0.5/6/0.5</td>
+<td>19.58</td>
+<td>Y</td>
+</tr>
+<tr>
+<td>Turntable bearing 6800</td>
+<td>1</td>
+<td>steel</td>
+<td>8.05</td>
+<td>N</td>
+</tr>
+<tr>
+<td>Lower + upper hub</td>
+<td>2</td>
+<td>Al 6061</td>
+<td>12.74</td>
+<td>Y</td>
+</tr>
+<tr>
+<td>Pivot bushings</td>
+<td>8</td>
+<td>iglidur J</td>
+<td>5.04</td>
+<td>Y</td>
+</tr>
+<tr>
+<td>Eccentric pin Ø5</td>
+<td>1</td>
+<td>hardened steel</td>
+<td>4.62</td>
+<td>N</td>
+</tr>
+<tr>
+<td>Shaft pulley 60T</td>
+<td>1</td>
+<td>PA-CF</td>
+<td>4.41</td>
+<td>Y</td>
+</tr>
+<tr>
+<td>Crank pins</td>
+<td>4</td>
+<td>steel</td>
+<td>4.33</td>
+<td>Y</td>
+</tr>
+<tr>
+<td>Turntable spigot</td>
+<td>1</td>
+<td>Al 6061</td>
+<td>3.18</td>
+<td>N</td>
+</tr>
+<tr>
+<td>Belt</td>
+<td>1</td>
+<td>—</td>
+<td>2.00</td>
+<td>N</td>
+</tr>
+<tr>
+<td>Motor pulley 16T</td>
+<td>1</td>
+<td>Al</td>
+<td>1.54</td>
+<td>N</td>
+</tr>
+<tr>
+<td>Servo output shaft, pinion</td>
+<td>2</td>
+<td>steel, PA-CF</td>
+<td>1.15</td>
+<td>N</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td></td>
+<td></td>
+<td><strong>460.83</strong> (CAD 460.9)</td>
+<td><strong>197.9</strong></td>
+</tr>
+</tbody>
+</table>
+<h2>Appendix C. Reproducibility</h2>
+<table>
+<thead>
+<tr>
+<th>Evidence</th>
+<th>Command or file</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kinematics, LOM-1, vectoring, link loads (36 tests)</td>
+<td><code>python -m pytest tools/tests</code>; <code>python tools/cyclo/plot_kinematics.py</code></td>
+</tr>
+<tr>
+<td>CFD case generation and post-processing</td>
+<td><code>python tools/cfd/make_cyclo2d.py &lt;case&gt; --rpm 2284 [--ogrid]</code>; <code>python tools/cfd/post_forces.py --revs_avg 2</code></td>
+</tr>
+<tr>
+<td>FEA models</td>
+<td><code>python tools/fea/&lt;model&gt;.py</code>; <code>wsl -e bash tools/fea/ccx.sh &lt;runs&gt; &lt;job&gt;</code>; <code>python tools/fea/parse_dat.py</code></td>
+</tr>
+<tr>
+<td>CAD build and checks</td>
+<td>AutoCAD Mechanical 2027: <code>APPLOAD cyclorotor_v18.lsp</code>, <code>CY18</code>; <code>(c18:param-check)</code>, <code>(c18:table-check)</code>, <code>(c18:check 5.0)</code>, <code>(c18:mass)</code></td>
+</tr>
+<tr>
+<td>Report figures r1–r3</td>
+<td><code>python docs/report/figures/make_report_figs.py</code></td>
+</tr>
+<tr>
+<td>Raw data</td>
+<td><code>cfd/results/</code>, <code>tools/fea/runs/</code>, <code>cad/cyclorotor_v18_mass_breakdown.csv</code>, <code>docs/research/figures/kinematics/results.json</code></td>
+</tr>
+</tbody>
+</table>
+<h2>Appendix D. Pending inputs (to be filled before submission)</h2>
+<table>
+<thead>
+<tr>
+<th>Placeholder</th>
+<th>Source file expected</th>
+<th>Chapter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wall-resolved CFD thrust, power, FM, φ₀, 3D band, GCI, time-step study</td>
+<td><code>docs/research/CFD_results_v18.md</code>, <code>handover/cfd-production.md</code></td>
+<td>Exec. summary, 2, 4, 7</td>
+</tr>
+<tr>
+<td>Net-load FEA: bearing reactions, shaft stress, hub shift, cage modes with 40 mm spacing</td>
+<td><code>docs/research/FEA_report_v19_netload.md</code></td>
+<td>6</td>
+</tr>
+<tr>
+<td>CAD v19: mass, collisions, bounding box, figures</td>
+<td><code>docs/research/cad_v19_report.md</code></td>
+<td>Exec. summary, 1, 3, 4, 10</td>
+</tr>
+<tr>
+<td>BOM v19 mass column from the CAD v19 mass CSV</td>
+<td><code>docs/research/BOM_v18.csv</code></td>
+<td>3, 9</td>
+</tr>
+<tr>
+<td>Team details, title page</td>
+<td>team</td>
+<td>title page</td>
+</tr>
+</tbody>
+</table>
+<h2>Appendix E. Assumptions and questions for the organisers</h2>
+<ol>
+<li>Does the module mass include the ESC (we include it), the controller (we exclude it) and the battery (we exclude it)?</li>
+<li>Is &quot;10 N&quot; static hover thrust at sea level? (assumed)</li>
+<li>Is there a rotor envelope, voltage or power limit? (none assumed; we use 6S)</li>
+<li>Is a specific CAE software, report format or page limit required?</li>
+<li>Is T/W &quot;greater than 2.5&quot; a strict inequality? (assumed strict)</li>
+</ol>
+<h2>Appendix F. Evidence index</h2>
+<table>
+<thead>
+<tr>
+<th>Chapter</th>
+<th>Primary source report (all in <code>docs/research/</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td><code>CFD_results_v16.md</code>, <code>CFD_methodology.md</code>, <code>aerodynamic_findings.md</code>, <code>kinematics_vectoring_report.md</code> §4</td>
+</tr>
+<tr>
+<td>3, 4</td>
+<td><code>mass_ledger_v18.md</code>, <code>component_selection.md</code> §7, <code>cad_v18_report.md</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>kinematics_vectoring_report.md</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>FEA_report_v16.md</code> Parts 1–3, <code>component_selection.md</code> §5.1</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>component_selection.md</code></td>
+</tr>
+<tr>
+<td>8, 9</td>
+<td><code>manufacturing_assembly_plan.md</code>, <code>BOM_v18.csv</code></td>
+</tr>
+<tr>
+<td>10</td>
+<td><code>cad_v18_report.md</code> (history in <code>cad_v15/16/17_report.md</code>)</td>
+</tr>
+<tr>
+<td>11, 12</td>
+<td><code>risk_register.md</code>, <code>build_test_plan.md</code>, <code>experimental_testing_plan.md</code></td>
+</tr>
+</tbody>
+</table>
+</body></html>

@@ -1,0 +1,80 @@
+{
+ "ladder": [
+  {
+   "I_cont": 25.8,
+   "rpm_cap": 2490,
+   "TW_low": 2.687,
+   "TW_rated": 2.986,
+   "thrust_scale": 1.0
+  },
+  {
+   "I_cont": 24.0,
+   "rpm_cap": 2400,
+   "TW_low": 2.496269415009435,
+   "TW_rated": 2.7740455799100014,
+   "thrust_scale": 0.9290172739149368
+  },
+  {
+   "I_cont": 22.0,
+   "rpm_cap": 2295,
+   "TW_low": 2.2826238568732764,
+   "TW_rated": 2.536626288285673,
+   "thrust_scale": 0.8495064595732328
+  },
+  {
+   "I_cont": 20.0,
+   "rpm_cap": 2180,
+   "TW_low": 2.059595619425493,
+   "TW_rated": 2.2887802454799115,
+   "thrust_scale": 0.7665037660682892
+  }
+ ],
+ "v3115": {
+  "dm_g": 32.60000000000001,
+  "mass_g": 534.2,
+  "TW_low": 2.523023586671658,
+  "TW_rated": 2.8037768625982777,
+  "central": {
+   "P_shaft_W": 347.5,
+   "T_rotor_Nm": 1.333,
+   "T_motor_Nm": 0.2551,
+   "I_phase_A": 25.4,
+   "n_motor": 13695,
+   "throttle": 0.817,
+   "P_cu_W": 27.6,
+   "P_elec_W": 414.7,
+   "belt_SF": null,
+   "belt_Te_N": 58.2,
+   "brg_R_N": 376,
+   "L10h": 8218
+  },
+  "high": {
+   "P_shaft_W": 431.1,
+   "T_rotor_Nm": 1.653,
+   "T_motor_Nm": 0.3165,
+   "I_phase_A": 31.2,
+   "n_motor": 13695,
+   "throttle": 0.83,
+   "P_cu_W": 41.6,
+   "P_elec_W": 516.8,
+   "belt_SF": null,
+   "belt_Te_N": 72.1,
+   "brg_R_N": 417,
+   "L10h": 6057
+  },
+  "v2812_central": {
+   "P_shaft_W": 347.5,
+   "T_rotor_Nm": 1.333,
+   "T_motor_Nm": 0.2551,
+   "I_phase_A": 25.7,
+   "n_motor": 13695,
+   "throttle": 0.819,
+   "P_cu_W": 39.7,
+   "P_elec_W": 420.3,
+   "belt_SF": null,
+   "belt_Te_N": 58.2,
+   "brg_R_N": 376,
+   "L10h": 8218
+  }
+ }
+}

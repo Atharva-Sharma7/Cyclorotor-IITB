@@ -1,0 +1,11 @@
+[["Blades", "Blades: 4 x NACA 0015, c 70, span 250"],
+ ["Upper / lower spiders", "Spiders: CFRP sandwich, pivot circle 220"],
+ ["Four-bar", "Four-bar: 7075 cranks + 1.5 mm CFRP rods"],
+ ["Eccentric turntable", "Eccentric turntable, 6061 insert, M3 stop"],
+ ["Vectoring", "Vectoring gearmotor (Pololu 380:1)"],
+ ["Side plates", "Upper / lower side plates (CFRP)"],
+ ["Motor V2812", "Motor V2812 on 4 Al standoffs"],
+ ["Belt drive", "Belt 2MGT 12 mm, 88T/16T = 5.5:1"],
+ ["Main bearings", "2 x SKF 61804, span 70, shaft 20 x 17.5"],
+ ["Plate struts", "Plate struts 3 x CFRP 4.5 x 2.5"],
+ ["Mounting interface", "Mounting: standoff bosses, M3, both plates"]]

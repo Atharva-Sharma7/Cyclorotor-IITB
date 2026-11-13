@@ -1,0 +1,115 @@
+{
+ "status": "final",
+ "design_point": "s20x17_5_span70 | 2480 rpm | e 14 | M2+M4+PIN4+ROD15+STRUT",
+ "generated_by": "tools/cyclo/optimise_v21_1.py --final",
+ "anchor": "production CFD 3D band (cfd-production.md; cfd/results/cyclo2d_og_prod/summary_v18.json 'band': T3D 11.12 / 12.36 / 13.66 N, P_shaft 210 / 268 / 333 W at 2284 rpm; T scaled with rpm^2, P with rpm^3)",
+ "rounding": "thrust, T/W and margins rounded down; mass, power, current, throttle, torque and rpm-for-10N rounded outward/up",
+ "mass_g": 505.1,
+ "mass_basis": "as built: cad/cyclorotor_v21_1_mass_breakdown.csv MODULE_TOTAL_g 505.1 g (CAD v21.1; spec 501.4 g, deviations line by line in docs/research/cad_v21_1_report.md \u00a74)",
+ "T_rated_N": 14.55,
+ "rpm_rated": 2480,
+ "P_shaft_W": 343.4,
+ "P_elec_W": 451.8,
+ "T_lit_band_N": [
+  13.09,
+  16.1
+ ],
+ "T_cons_band_N": [
+  13.09,
+  16.1
+ ],
+ "rpm_for_10N": [
+  1976,
+  2191
+ ],
+ "rpm_limit": 2480,
+ "motor_phase_A": 25.6,
+ "motor_throttle_pct": 81.6,
+ "servo_torque_Nm": 0.0424,
+ "servo_margin_x": 2.1,
+ "TW_rated": 2.937,
+ "TW_lit_low": 2.642,
+ "source": {
+  "T_rated_N": "design_margin_study.md \u00a72 (best estimate) / \u00a75 row 'Thrust, best estimate'; anchor: production CFD 3D band (cfd-production.md; cfd/results/cyclo2d_og_prod/summary_v18.json 'band': T3D 11.12 / 12.36 / 13.66 N, P_shaft 210 / 268 / 333 W at 2284 rpm; T scaled with rpm^2, P with rpm^3)",
+  "rpm_rated": "design_margin_study.md \u00a79 (joint optimisation, tools/cyclo/optimise_v21_1.py)",
+  "P_shaft_W": "design_margin_study.md \u00a72 'Power': P x (n/n_ref)^3 on the simulated geometry (no rod change, no penalty); anchor: production CFD 3D band (cfd-production.md; cfd/results/cyclo2d_og_prod/summary_v18.json 'band': T3D 11.12 / 12.36 / 13.66 N, P_shaft 210 / 268 / 333 W at 2284 rpm; T scaled with rpm^2, P with rpm^3)",
+  "P_elec_W": "design_margin_study.md \u00a72: P_shaft / 0.95 belt / 0.80 motor+ESC (report \u00a78 convention, component_selection.md \u00a71)",
+  "T_lit_band_N": "design_margin_study.md \u00a72 with the production band low/high",
+  "T_cons_band_N": "design_margin_study.md \u00a72 with the production band low/high",
+  "rpm_for_10N": "coupled_thrust.py: CFD band x (n/2284)^2 x k_e(n) with e_eff(n) from the as-set pre-set; fastest = band high with the higher LOM-1 calibration ratio, slowest = band low with the lower (rounded outward)",
+  "rpm_limit": "design_margin_study.md \u00a79: min(fold +25 % 2980 rpm / 1.1 = 2700, top of the \u2265 10 % vibration window 2480); window from tools/fea/runs/netload/window_v21.json (drivetrain-select, tools/fea/window_v21.py)",
+  "motor_phase_A": "design_margin_study.md \u00a75 'Motor phase current'; motor model component_selection.md \u00a79 (Kt 925 KV, I0 1 A, Ri 0.06 ohm [HYP])",
+  "motor_throttle_pct": "design_margin_study.md \u00a75 'Throttle (late 6S pack)'; component_selection.md \u00a79",
+  "servo_torque_Nm": "design_margin_study.md \u00a75 'Vectoring actuator': turntable peak torque 0.1630 N m (LOAD-1, kinematics_vectoring_report.md \u00a75) / (68/15 x 0.85)",
+  "servo_margin_x": "design_margin_study.md \u00a79.7 / kinematics_template_tables.md \u00a76.5: Pololu #5200 380:1 max-efficiency torque = #5198 specs-page 0.74 kg cm x 380/297.92 [HYP: same motor] = 0.0926 N m / servo_torque_Nm (turntable peak torque / (68/15 x 0.85)); Pololu: stall torque is theoretical",
+  "servo_margin_stall_x": "reference only: #5200 theoretical stall 5.0 kg cm (Pololu category table) / servo_torque_Nm",
+  "drive_package": "component_selection.md \u00a73c: 88T PA-CF 10.1 g vs 72T 8.3 g + belt 130T (+1.9 g); 9 mm -> 12 mm belt +2.8 g (belt +0.8, 16T +0.4, 88T face 11->14 mm +1.6); belt rating at the motor pulley = Gates LP&P p.17 16T/6 mm 2.07 lb-in @ 12 000 / 1.88 @ 14 000 rpm, interpolated at 13 695 rpm (2490 x 5.5) = 1.909 lb-in = 0.2157 N m, x 2.32 (12 mm width factor) x 1.00 (130T length) = 0.500 N m (drivetrain-select 13 Nov gave 0.507 at 13 450 rpm); design_margin_study.md \u00a79.4",
+  "belt_SF": "rating 0.5 N m at the 16T pulley (\u00a73c: 88T PA-CF 10.1 g vs 72T 8.3 g + belt 130T (+1.9 g); 9 mm -> 12 mm belt +2.8 g (belt +0.8, 16T +0.4, 88T face 11->14 mm +1.6); belt rating at the motor pulley = Gates LP&P p.17 16T/6 mm 2.07 lb-in @ 12 000 / 1.88 @ 14 000 rpm, interpolated at 13 695 rpm (2490 x 5.5) = 1.909 lb-in = 0.2157 N m, x 2.32 (12 mm width factor) x 1.00 (130T length) = 0.500 N m (drivetrain-select 13 Nov gave 0.507 at 13 450 rpm)) / motor torque (central, high edge)",
+  "P_shaft_band_W": "production band P_shaft high-thrust edge / low-thrust edge at 2284 rpm x (rpm/2284)^3",
+  "rotor_torque_Nm": "P_shaft (central, high power edge) / rotor angular speed",
+  "motor_phase_A_high_edge": "design_margin_study.md \u00a79: P at the high power edge / (omega x 5.5 x 0.95) / Kt + 1 A (Kt from 925 KV)",
+  "vibration_margin_pct": "as-built Campbell (CAD v21.1 rev 6, rotating 216.4 g with spar root plugs; drivetrain-select 13 Nov): worst of 1P/2P/4P/frame over 7.5-30 N/um and rated +/- 25 rpm (governor band); 2490 +/- 25 rpm would give 9.8 %",
+  "static_preset_mm": "e_eff \u2212 c_total F(e_eff) (n/2290)\u00b2, c_total from window_v21.json fold_at_2400, F = FEA F_pin_curve_v19",
+  "shaft": "handover/drivetrain-select.md 'CAD v21.1 changes' options table",
+  "TW_rated": "T_rated_N (as reported, rounded down to 0.01 N) / (mass_g / 1000 x 9.80665), rounded down to 0.001",
+  "TW_lit_low": "T_lit_band_N[0] (as reported) / (mass_g / 1000 x 9.80665), rounded down to 0.001",
+  "rpm_for_10N_fixed_e14": "same, with e fixed at 14 mm (T proportional to rpm^2), for comparison",
+  "k_couple_rated": "LOM-1 thrust ratio at e_eff(rated) from the as-set pre-set over the 14 mm target (lower, higher calibration); applied to the thrust band",
+  "governor_band_rpm": "coordinator decision 13 Nov: drivetrain-select option (a), rated 2480 +/- 25 rpm (top 2505) -> 10.2 % soft / 11.4 % frame; option (b) 2490 +/- 15 rpm rejected (governor band not verifiable without hardware)"
+ },
+ "margins_not_met": [
+  "T/W, low end of band",
+  "Motor current, central, vs 0.6 \u00d7 41.4 A (10-s rating)"
+ ],
+ "shaft": "20 x 17.5 CFRP",
+ "main_bearings": "SKF 61804-2RS1 (20 x 32 x 7)",
+ "bearing_span_mm": 70,
+ "e_eff_mm": 14.0,
+ "static_preset_mm": 12.4,
+ "mass_levers": "M2+M4+PIN4+ROD15+STRUT",
+ "vibration_margin_pct": 10.2,
+ "vibration_margin_30Nperum_pct": 12.7,
+ "fold_soft_rpm": 2980,
+ "P_shaft_band_W": [
+  268,
+  426
+ ],
+ "rotor_torque_Nm": [
+  1.322,
+  1.64
+ ],
+ "motor_phase_A_high_edge": 31.4,
+ "vectoring_actuator": "Pololu #5200 380:1 Micro Metal Gearmotor HPCB 6V, 12 CPR encoder, back connector + DRV8838",
+ "servo_margin_basis": "max-efficiency torque 0.944 kg cm (0.0926 N m), not stall",
+ "servo_margin_stall_x": 11.5,
+ "drive_package": "C: V2812 KV925 + E55 + 12 mm Gates 2MGT belt, 16T/88T 5.5:1",
+ "belt_ratio": 5.5,
+ "motor_phase_A_exact": [
+  25.51,
+  31.41
+ ],
+ "motor_current_pct_of_10s_rating": [
+  61.6,
+  75.9
+ ],
+ "belt_SF": [
+  1.97,
+  1.59
+ ],
+ "open_items": [
+  "T/W, low end of band: 2.642 vs 2.75 (-4.0 %)",
+  "Motor current, central, vs 0.6 \u00d7 41.4 A (10-s rating): 25.51 vs 24.84 (-2.7 %)"
+ ],
+ "rpm_for_10N_fixed_e14": [
+  1953,
+  2166
+ ],
+ "c_total_mm_per_N": 0.04258,
+ "e_eff_rated_mm": 13.972,
+ "k_couple_rated": [
+  0.99892,
+  0.99979
+ ],
+ "governor_band_rpm": 25.0,
+ "basis": "as-built CAD v21.1 (optimise_v21_1.py --as-built)"
+}

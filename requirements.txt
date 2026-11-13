@@ -1,0 +1,11 @@
+# Python 3.13 (Windows). Versions are the ones the project was last run with (2026-11-12).
+numpy>=2.5,<3
+scipy>=1.18
+pandas>=3.0
+matplotlib>=3.11
+pytest>=9
+gmsh>=4.15
+pillow>=12
+opencv-python>=4.10
+pywin32>=306          # AutoCAD COM automation (autocad_mcp/server.py, tools/cad, tools/showcase)
+mcp>=1.0              # MCP server SDK used by autocad_mcp/ and openfoam_mcp/
