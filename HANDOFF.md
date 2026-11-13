@@ -163,7 +163,7 @@ Put the self-tested **package v2** online, so judges can click through to every 
 
 ## 5. Setting up on your laptop
 
-1. **Clone:** `git clone <repo-url>` into a local folder. OneDrive is not required.
+1. **Clone:** `git clone https://github.com/Atharva-Sharma7/Cyclorotor-IITB.git` (private; Atharva adds you as a collaborator) into a local folder. OneDrive is not required.
 2. **Python 3.13:** `pip install -r requirements.txt` (plus `python-docx`, `pymupdf`, `matplotlib`, `numpy`, `scipy`, `pytest` if missing). Test with `python -m pytest tools/tests -q` (54 pass).
 3. **Windows tools:**
    - Microsoft Word: PDF export.
