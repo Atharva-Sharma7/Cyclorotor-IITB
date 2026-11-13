@@ -79,6 +79,8 @@ L.CORR.extend([
     ("lower plate with turntable and servo", "lower plate with turntable and gearmotor"), ("turntable turned 360° by a servo", "turntable turned 360° by a gearmotor"),
 ])
 L.CORR.extend(TOK.items())
+_lf = os.path.join(os.path.dirname(os.path.abspath(__file__)), "evidence_link.txt")
+EVIDENCE_URL = open(_lf, encoding="utf-8").read().strip() if os.path.exists(_lf) else ""   # empty -> nothing is inserted
 MISSING = []   # -> template_pending.md only
 
 
@@ -188,16 +190,18 @@ def main():
 
     # ---- 1 executive summary
     p = para_starting(d, "Briefly summarize the final Stage 2")
-    insert_after(p, [
+    _exec_last = insert_after(p, [
         f"**The design.** CycloDrone-M2 is a four-blade cyclorotor module: a drum of blades that spins about a horizontal axis while each blade pitches up and down once per turn. "
         f"A four-bar linkage on one offset pin sets the pitch (+45.7° / −27.1°). Turning that pin on a gearmotor-driven turntable points the thrust in any direction in the rotor plane (360°). "
         f"A 6S outrunner drives the rotor through a 5.5 : 1 belt. At the rated {DP['rpm_rated']} rpm the module makes «T» N (production CFD, central value) and weighs {M:.1f} g. "
         f"**Thrust-to-weight: {TW:.3f} as the design value (central CFD), and {TW_LOW:.3f} at the lower edge of the modelled uncertainty band**; the official requirement is > 2.5.",
         "**What changed from Stage 1.** Stage 2 re-ran the Stage 1 design through our higher-fidelity tools. They include the air drawn through the rotor, which the first-cut estimate left out, and they size the blade spar for its true bending load. "
         "These results set the new geometry, pitch schedule, speed and structure described in Section 2 (Figure ⟦fig:e2⟧).",
-        "**Evidence behind each prediction.** Kinematics: linkage geometry verified numerically (closed-form four-bar equal to the CAD pitch range; rotational symmetry to 10⁻¹² in the ideal rigid model; 44 automated tests); the physical direction budget is ±1.14° RSS with φ₀ calibrated, measured on the thrust stand (BT-8). Structure: every load-carrying part predicted to meet its factor-of-safety target at «RPM» rpm (FEA on the final CAD v21.1 geometry at «RPM» rpm for the blade spar, crank, crank pin and modes; the other parts from FEA at 2290–2400 rpm scaled with speed squared); the vibration margin (" + f"{VIB}" + " %) is verified on the final geometry, and the BT tap test measures the bearing-support stiffness it depends on. "
+        "**Evidence behind each prediction.** Kinematics: linkage geometry verified numerically (closed-form four-bar equal to the CAD pitch range; rotational symmetry to 10⁻¹² in the ideal rigid model; 44 automated tests); the physical direction budget is ±1.14° RSS with φ₀ calibrated, measured on the thrust stand (BT-8). Structure: every load-carrying part predicted to meet its factor-of-safety target at «RPM» rpm (FEA on the final CAD v21.1 geometry at 2490 rpm (10 rpm above rated, conservative) for the blade spar, crank, crank pin and modes; the other parts from FEA at 2290–2400 rpm scaled with speed squared); the vibration margin (" + f"{VIB}" + " %) is verified on the final geometry, and the BT tap test measures the bearing-support stiffness it depends on. "
         "Thrust and power: wall-resolved CFD, compared with an independent calibrated model (which predicts 9–21 % less thrust and 38–78 % more power, §5) and with measured cyclorotors; the thrust stand (BT-7) calibrates the absolute values.",
     ], size=9.5)
+    if EVIDENCE_URL:
+        evidence_link_par(insert_after(_exec_last, [""]), EVIDENCE_URL)
     ex = {
         "Rotor diameter": ["220 (blade pivot circle); blade sweep Ø ≈ 304", None, "§3; drawing 01 [CAD]"],
         "Rotor width": [f"250 (blade span); module {envelope(L.V)}", None, "§3; drawing 01 [CAD]"],
@@ -249,7 +253,7 @@ def main():
     insert_after(p, [
         f"(1) Verified in CAD: every part is defined in a parametric CAD model ({C['SOLIDS']} solids, no collisions in any rotor or turntable position) with nine dimensioned drawings and an itemised bill of materials of parts orderable from India, three of them imported in 2–3 weeks (prototype Rs {L.COST}). "
         "(2) Predicted by CFD: the thrust comes from a wall-resolved CFD run (y+ ≈ 1, cycle-converged within 0.04 %), cross-checked by a second near-wall treatment (within 5 %) and an independent calibrated model; 10 N is reached at «RPM10» rpm, well below the rated speed. "
-        "(3) Predicted by FEA: finite-element analysis of every load-carrying part drove the structural design; every part meets its target at «RPM» rpm (FEA on the final CAD v21.1 geometry at «RPM» rpm for the blade spar, crank, crank pin and modes; the other parts from FEA at 2290–2400 rpm scaled with speed squared; table above).",
+        "(3) Predicted by FEA: finite-element analysis of every load-carrying part drove the structural design; every part meets its target at «RPM» rpm (FEA on the final CAD v21.1 geometry at 2490 rpm (10 rpm above rated, conservative) for the blade spar, crank, crank pin and modes; the other parts from FEA at 2290–2400 rpm scaled with speed squared; table above).",
         "**Top three remaining uncertainties or risks:**",
         f"(1) The 3D correction of the 2D CFD: the report carries the full band (low edge {T_LOW:.2f} N, still {pctt(T_LOW, 10)} over 10 N); the verification runs (finer-mesh grid convergence and 1880 rpm) are in progress with results on 14 Nov, and the thrust stand (BT-7) calibrates the factor directly. "
         f"(2) Rotor and frame stiffness under the steady linkage force: the «SHAFT» shaft, the frame struts and an eccentric pre-set of {PRESET} mm hold the working eccentricity at 14 mm; the limit speed is {FOLD} rpm even with 25 % more compliance ({pctt(FOLD, 1.1 * float(DP['rpm_rated']))} over the 1.1 × rated rule). The speed governor caps the rotor at {DP['rpm_rated']} rpm and the spin rig trims the pre-set. "
@@ -699,6 +703,10 @@ def main():
             r[1] = "SKF 61804-2RS1 deep-groove ball bearing, C 4.03 kN, C0 2.32 kN (SKF catalogue 17000, pp. 268–269); igus iglidur J; NSK 6800DD; ISO 281"
             r[-1] = "Main bearings: L10 10 050 h at the peak load, s0 5.01 (component_selection.md §5.5)"
     fill_grid(T[26], rows)
+    if EVIDENCE_URL:
+        _ap = docx.text.paragraph.Paragraph(T[26]._tbl.getnext(), T[26]._parent)
+        insert_before(_ap, [""])
+        evidence_link_par(docx.text.paragraph.Paragraph(_ap._p.getprevious(), T[26]._parent), EVIDENCE_URL)
     fill_grid(T[27], [
         ["AutoCAD Mechanical 2027 + AutoLISP", "Parametric 3D CAD, mass, clearance sweeps, STEP export, drawings", f"The whole model ({C['SOLIDS']} solids) is generated by a script through a local bridge", f"Rebuilt from scratch in a fresh AutoCAD start; parameter and material audits clean; no collisions in any sweep; pitch range equal to the independent Python solver; mass {M:.1f} g from the solids"],
         ["OpenFOAM v14", "2D unsteady CFD of the four-blade rotor", "Three screening cases (10 turns each) and the wall-resolved production case", "Per-turn convergence < 1 % (production 0.04 %); exact pitch tables; re-processing reproduces 8.40 N; agreement with the calibrated model"],
@@ -757,6 +765,9 @@ def main():
         insert_before(decl, ["Evidence Matrix (Appendix C)"], style=decl.style)
         insert_before(decl, ["Each key number in this report, the file that holds it, the command that reproduces it and the result of re-running it. "
                              "All light checks are re-run by one script, python docs/report/evidence_repro.py (about 1 minute), last on 12 Nov 2026 with Python 3.13.14."], size=9)
+        if EVIDENCE_URL:
+            insert_before(decl, [""])
+            evidence_link_par(docx.text.paragraph.Paragraph(decl._p.getprevious(), decl._parent), EVIDENCE_URL, 9)
         for title, head, rows in blocks:
             if not rows:
                 continue

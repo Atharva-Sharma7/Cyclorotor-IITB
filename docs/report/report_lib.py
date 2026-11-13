@@ -506,6 +506,37 @@ def keep_headings(doc):
             p.paragraph_format.widow_control = True
 
 
+def add_hyperlink(par, url, text, size=None):
+    """Real Word hyperlink (w:hyperlink + external relationship), blue and underlined."""
+    from docx.opc.constants import RELATIONSHIP_TYPE as RT
+    r_id = par.part.relate_to(url, RT.HYPERLINK, is_external=True)
+    h = docx.oxml.OxmlElement("w:hyperlink")
+    h.set(qn("r:id"), r_id)
+    h.set(qn("w:history"), "1")
+    r = docx.oxml.OxmlElement("w:r")
+    rPr = docx.oxml.OxmlElement("w:rPr")
+    st = docx.oxml.OxmlElement("w:rStyle"); st.set(qn("w:val"), "Hyperlink"); rPr.append(st)
+    col = docx.oxml.OxmlElement("w:color"); col.set(qn("w:val"), "0563C1"); rPr.append(col)
+    u = docx.oxml.OxmlElement("w:u"); u.set(qn("w:val"), "single"); rPr.append(u)
+    if size:
+        sz = docx.oxml.OxmlElement("w:sz"); sz.set(qn("w:val"), str(int(size * 2))); rPr.append(sz)
+    r.append(rPr)
+    t = docx.oxml.OxmlElement("w:t"); t.text = text; t.set(qn("xml:space"), "preserve"); r.append(t)
+    h.append(r)
+    par._p.append(h)
+    return h
+
+
+EVIDENCE_LABEL = "Full evidence package (CAD, CFD, FEA, scripts, drawings): "
+
+
+def evidence_link_par(par, url, size=9.5):
+    """Fill an (empty) paragraph with the evidence-package line and its hyperlink."""
+    add_runs(par, "**" + EVIDENCE_LABEL + "**", size)
+    add_hyperlink(par, url, "click here", size)
+    return par
+
+
 def add_field(par, instr, size=None):
     r1 = par.add_run(); fc = docx.oxml.OxmlElement("w:fldChar"); fc.set(qn("w:fldCharType"), "begin"); r1._r.append(fc)
     r2 = par.add_run(); it = docx.oxml.OxmlElement("w:instrText"); it.set(qn("xml:space"), "preserve"); it.text = f" {instr} "; r2._r.append(it)

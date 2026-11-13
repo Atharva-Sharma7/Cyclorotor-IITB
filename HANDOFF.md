@@ -136,6 +136,14 @@ Use listed prices with sources. The #5200 mass is an **estimate** (Pololu publis
 - Run `python tools/package_submission.py --build --max-deck-mb 1 --tag v2`.
 - It extracts the zip into a clean folder, runs `reproduce.py` (pytest + evidence_repro) and records the result in the README. It refuses to finish on any failure. The expected size is about 100 MB.
 
+### Step 5b: Online evidence link (Atharva's idea)
+Put the self-tested **package v2** online, so judges can click through to every proof:
+1. Upload **only the package v2 zip** (or its extracted folder) to a **Google Drive folder set to "Anyone with the link: Viewer"**, or to a separate **public** GitHub repo holding just the package contents. **Don't make this main repo public:** it contains the un-redacted Stage 1 report and internal history. The package is already scanned clean of e-mail/phone numbers.
+2. Paste the URL into `docs/report/evidence_link.txt` (one line).
+3. Re-run the report build. The builder inserts a clickable "Full evidence package" link on the summary page, at the top of Appendix C and in §11. If the file is empty, no link appears.
+4. Rebuild package v2 so the zip carries the report with the link (the link points to a folder, so it stays valid). Re-upload, and open the link in a private browser window to check that it works without a login.
+5. The report must still stand on its own: the link is extra evidence, not a replacement. Check the competition rules for any limit on external links.
+
 ### Step 6: Team-only items (people, not Claude)
 - Fill the yellow **date** and **signature** fields in the docx and sign the declaration.
 - Confirm the AI-use statement (`11_ai_use_statement.md` / the template table).
