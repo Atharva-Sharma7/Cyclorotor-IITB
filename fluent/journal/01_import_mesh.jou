@@ -1,0 +1,20 @@
+; 01_import_mesh.jou -- Fluent 2D double precision, started with "fluent/case" as working directory.
+; Reads the mesh written by fluent/tools/mesh_fluent2d.py, checks it, joins the 5 pairs of sliding
+; interfaces, and saves an empty case. Each line is a TUI command: the same thing you can type in
+; the Fluent console, and each one has a GUI equivalent (see fluent/README.md, Step 4).
+;
+/file/read-case "../mesh/cyclo2d_v21_1.msh.gz"
+/mesh/check
+/mesh/quality
+/mesh/size-info
+;
+; Mesh interfaces: name, zone(s) on side 1, zone(s) on side 2, then answers "no" to
+; "periodic?" and "coupled?" (= an ordinary sliding interface).
+/define/mesh-interfaces/create if-rotor rotor-interface () far-interface () no no
+/define/mesh-interfaces/create if-blade1 blade-disc1 () rotor-hole1 () no no
+/define/mesh-interfaces/create if-blade2 blade-disc2 () rotor-hole2 () no no
+/define/mesh-interfaces/create if-blade3 blade-disc3 () rotor-hole3 () no no
+/define/mesh-interfaces/create if-blade4 blade-disc4 () rotor-hole4 () no no
+/define/mesh-interfaces/list
+;
+/file/write-case "cyclo_mesh.cas.h5"

@@ -1,0 +1,4 @@
+mesh/*.msh
+case/
+__pycache__/
+*.zip

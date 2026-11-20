@@ -1,0 +1,22 @@
+; 02_run.jou -- runs the case you set up in the GUI (README Steps 5-12) and saved as
+; fluent/case/cyclo_setup.cas.h5 (with libudf already built in fluent/case/libudf).
+; Batch use (no GUI, 4 cores):  fluent 2ddp -t4 -g -i ../journal/02_run.jou
+;
+/file/read-case "cyclo_setup.cas.h5"
+;
+; time step = 0.25 deg of rotor rotation at 2480 rpm: (0.25*pi/180) / 259.7050 rad/s
+/solve/set/transient-controls/time-step-size 1.680108e-05
+/solve/set/transient-controls/max-iterations-per-time-step 20
+;
+; save data every revolution (1440 steps), keep the last 3
+/file/auto-save/data-frequency 1440
+/file/auto-save/case-frequency if-case-is-modified
+/file/auto-save/retain-most-recent-files yes
+/file/auto-save/max-files 3
+/file/auto-save/root-name "cyclo_auto"
+;
+/solve/initialize/initialize-flow
+;
+; 10 revolutions = 14400 time steps (2 rev spin-up + 6 settling + 2 averaged)
+/solve/dual-time-iterate 14400 20
+/file/write-case-data "cyclo_final.cas.h5"

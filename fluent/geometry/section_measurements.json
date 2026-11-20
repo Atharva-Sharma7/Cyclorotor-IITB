@@ -1,0 +1,59 @@
+{
+ "source": "cyclorotor_v21_1.stp",
+ "z_cut_mm": 129.0,
+ "blades": {
+  "blade1": {
+   "azimuth_deg": 0,
+   "pivot_mm": [
+    110.0,
+    0.0
+   ],
+   "chord_mm": 70.0,
+   "max_thickness_mm": 10.498,
+   "pivot_fraction_of_chord": 0.25,
+   "pitch_deg_vs_cw_tangent": 45.14,
+   "max_deviation_from_naca0015_mm": 0.153,
+   "spar_bore_diameter_mm": 8.0
+  },
+  "blade2": {
+   "azimuth_deg": 90,
+   "pivot_mm": [
+    0.0,
+    110.0
+   ],
+   "chord_mm": 70.0,
+   "max_thickness_mm": 10.498,
+   "pivot_fraction_of_chord": 0.25,
+   "pitch_deg_vs_cw_tangent": 10.587,
+   "max_deviation_from_naca0015_mm": 0.153,
+   "spar_bore_diameter_mm": 8.0
+  },
+  "blade3": {
+   "azimuth_deg": 180,
+   "pivot_mm": [
+    -110.0,
+    0.0
+   ],
+   "chord_mm": 70.0,
+   "max_thickness_mm": 10.498,
+   "pivot_fraction_of_chord": 0.25,
+   "pitch_deg_vs_cw_tangent": -26.409,
+   "max_deviation_from_naca0015_mm": 0.153,
+   "spar_bore_diameter_mm": 8.0
+  },
+  "blade4": {
+   "azimuth_deg": 270,
+   "pivot_mm": [
+    -0.0,
+    -110.0
+   ],
+   "chord_mm": 70.0,
+   "max_thickness_mm": 10.498,
+   "pivot_fraction_of_chord": 0.25,
+   "pitch_deg_vs_cw_tangent": -3.92,
+   "max_deviation_from_naca0015_mm": 0.153,
+   "spar_bore_diameter_mm": 8.0
+  }
+ },
+ "shaft_outer_diameter_mm": 20.0
+}

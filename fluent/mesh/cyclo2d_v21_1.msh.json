@@ -1,0 +1,108 @@
+{
+ "cells": {
+  "farfield": {
+   "n": 20744,
+   "quads": 0
+  },
+  "rotor": {
+   "n": 71042,
+   "quads": 0
+  },
+  "blade1": {
+   "n": 39205,
+   "quads": 6622
+  },
+  "blade2": {
+   "n": 39173,
+   "quads": 6622
+  },
+  "blade3": {
+   "n": 38963,
+   "quads": 6622
+  },
+  "blade4": {
+   "n": 39287,
+   "quads": 6622
+  }
+ },
+ "faces": {
+  "interior-farfield": 30778,
+  "interior-rotor": 105611,
+  "interior-blade1": 61810,
+  "interior-blade2": 61762,
+  "interior-blade3": 61447,
+  "interior-blade4": 61933,
+  "outer": 116,
+  "far-interface": 560,
+  "rotor-interface": 560,
+  "shaft": 80,
+  "rotor-hole1": 316,
+  "blade-disc1": 316,
+  "blade1-wall": 301,
+  "rotor-hole2": 316,
+  "blade-disc2": 316,
+  "blade2-wall": 301,
+  "rotor-hole3": 316,
+  "blade-disc3": 316,
+  "blade3-wall": 301,
+  "rotor-hole4": 316,
+  "blade-disc4": 316,
+  "blade4-wall": 301
+ },
+ "level": "prod",
+ "nodes": 139971,
+ "total_cells": 248414,
+ "total_faces": 388389,
+ "flipped_cells": 13376,
+ "bl_growth_ratio": 1.13,
+ "first_cell_m": 2e-05,
+ "min_cell_area_m2": 1.4260154385450918e-09,
+ "radii_m": {
+  "shaft": 0.01,
+  "blade_disc": 0.06,
+  "rotor": 0.178,
+  "far": 2.2
+ },
+ "pitch0_deg": [
+  45.14,
+  10.587,
+  -26.409,
+  -3.92
+ ],
+ "zone_ids": {
+  "cells": {
+   "farfield": 2,
+   "rotor": 3,
+   "blade1": 4,
+   "blade2": 5,
+   "blade3": 6,
+   "blade4": 7
+  },
+  "interiors": {
+   "farfield": 10,
+   "rotor": 11,
+   "blade1": 12,
+   "blade2": 13,
+   "blade3": 14,
+   "blade4": 15
+  },
+  "boundaries": {
+   "outer": 20,
+   "far-interface": 21,
+   "rotor-interface": 22,
+   "shaft": 23,
+   "rotor-hole1": 24,
+   "blade-disc1": 28,
+   "blade1-wall": 32,
+   "rotor-hole2": 25,
+   "blade-disc2": 29,
+   "blade2-wall": 33,
+   "rotor-hole3": 26,
+   "blade-disc3": 30,
+   "blade3-wall": 34,
+   "rotor-hole4": 27,
+   "blade-disc4": 31,
+   "blade4-wall": 35
+  }
+ }
+}
