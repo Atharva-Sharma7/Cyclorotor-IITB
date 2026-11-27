@@ -1,0 +1,13 @@
+﻿Item,Value
+Software,"Ansys Fluent 2026 R1 Student, 2D double precision, 4 cores"
+Method,"Transient nested sliding mesh, 5 interfaces, compiled UDF (DEFINE_ZONE_MOTION)"
+Geometry,"4 x NACA 0015 open TE, chord 70 mm, R 110 mm, span 250 mm (scaling only), pivot 25 % c"
+Linkage,"crank 25 mm, rod 115.08 mm, e 14 mm, pitch +45.7 / -27.1 deg"
+Mesh,"248,194 cells, first cell 2e-5 m, 22 layers"
+Air,"density 1.2 kg/m3, viscosity 1.8e-5 Pa s"
+Turbulence,"k-omega SST, fully turbulent"
+Outer boundary,"pressure outlet 0 Pa, Tu 1 %, viscosity ratio 10 (README planned length scale 0.7 mm)"
+Solver,"Coupled, 2nd order transient"
+Time step,"3.360215e-05 s = 0.5 deg at full speed; 7,200 steps; 12 iterations each"
+Spin-up,"smooth, lasts 2 rated periods and turns 1 revolution; 9 revolutions in total"
+Started / finished,21 Nov 2026 12:20 / 22:53

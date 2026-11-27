@@ -1,0 +1,6 @@
+﻿Quantity,OpenFOAM at 2284,Scaled to 2480,Fluent F2,Difference
+Thrust N,13.01,15.34,15.23,-0.7 %
+Torque N m,0.7475,0.881,0.831,-5.7 %
+Power Mz x Omega W,178.8,228.9,215.8,-5.7 %
+Figure of merit,0.722,0.722,0.758,+5.0 %
+Direction deg,80.9,80.9,81.2,+0.3 deg

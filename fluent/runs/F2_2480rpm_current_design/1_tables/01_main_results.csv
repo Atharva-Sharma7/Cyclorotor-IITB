@@ -1,0 +1,14 @@
+﻿Quantity,Value,Unit
+"Thrust, 2D x 0.25 m span",15.23,N
+Fx,15.05,N
+Fy,2.33,N
+Thrust direction from +y towards +x,81.2,deg
+"Torque about the shaft, Mz",0.831,N m
+Power Mz x Omega (same definition as OpenFOAM),215.8,W
+Pitch-linkage power (not in the line above),42.9,W
+Total aerodynamic power the motor supplies,258.7,W
+Thrust / power (Mz x Omega),0.0706,N/W
+Thrust / total aerodynamic power,0.0589,N/W
+Thrust coefficient CT,0.283,-
+"Figure of merit, OpenFOAM definition",0.758,-
+"Figure of merit, including pitch power",0.632,-

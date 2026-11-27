@@ -1,0 +1,88 @@
+{
+ "rpm": 2480.0,
+ "revs_simulated": 0.8527777601333333,
+ "complete_revs": 0,
+ "avg_window_revs": [
+  -0.5,
+  0
+ ],
+ "T2D_N": NaN,
+ "Fx_N": NaN,
+ "Fy_N": NaN,
+ "direction_deg": NaN,
+ "torque_Nm": NaN,
+ "P_aero_W": NaN,
+ "P_pitch_W": NaN,
+ "power_loading_N_per_W": NaN,
+ "CT": NaN,
+ "FM2D": null,
+ "blade_mean_force_N": {
+  "1": [
+   NaN,
+   NaN
+  ],
+  "2": [
+   NaN,
+   NaN
+  ],
+  "3": [
+   NaN,
+   NaN
+  ],
+  "4": [
+   NaN,
+   NaN
+  ]
+ },
+ "blade_pitch_moment_Nm": {
+  "1": {
+   "mean": NaN,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "2": {
+   "mean": NaN,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "3": {
+   "mean": NaN,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "4": {
+   "mean": NaN,
+   "min": 0.0,
+   "max": 0.0
+  }
+ },
+ "per_rev": [],
+ "last_rev_change_pct": null,
+ "step_to_step_rms_N": NaN,
+ "band_3D": {
+  "low": {
+   "kT": 0.9,
+   "kP": 1.55,
+   "T3D": NaN,
+   "Pshaft": NaN
+  },
+  "central": {
+   "kT": 0.95,
+   "kP": 1.35,
+   "T3D": NaN,
+   "Pshaft": NaN
+  },
+  "high": {
+   "kT": 1.0,
+   "kP": 1.15,
+   "T3D": NaN,
+   "Pshaft": NaN
+  }
+ },
+ "TW_3D_at_505g": {
+  "low": NaN,
+  "central": NaN,
+  "high": NaN
+ },
+ "blade_spread_pct": NaN
+}

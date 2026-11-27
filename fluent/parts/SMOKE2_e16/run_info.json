@@ -1,0 +1,19 @@
+{
+ "tag": "SMOKE2_e16",
+ "mesh": "..\\mesh\\test_e16.msh",
+ "restart": null,
+ "libudf": null,
+ "rpm": 2480,
+ "ramp": 1,
+ "deg": 1,
+ "ecc": 0.016,
+ "iters": 8,
+ "steps": 15,
+ "parts": 3,
+ "session": 2,
+ "part_steps": [
+  5,
+  5,
+  5
+ ]
+}

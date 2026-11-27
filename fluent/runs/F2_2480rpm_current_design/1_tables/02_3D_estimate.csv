@@ -1,0 +1,4 @@
+﻿Case,k_T,k_P,3D thrust N,T/W at 505.1 g,Shaft power W (OpenFOAM definition / 0.9),"Shaft power W (with pitch power / 0.9, same k_P assumed)"
+low,0.9,1.55,13.71,2.77,372,445
+central,0.95,1.35,14.47,2.92,324,388
+high,1.0,1.15,15.23,3.07,276,331

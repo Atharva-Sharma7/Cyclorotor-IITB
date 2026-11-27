@@ -1,0 +1,21 @@
+{
+ "tag": "A_e16",
+ "mesh": "..\\mesh\\cyclo2d_e16.msh",
+ "restart": null,
+ "libudf": null,
+ "rpm": 2480,
+ "ramp": 1,
+ "deg": 1,
+ "ecc": 0.016,
+ "iters": 8,
+ "steps": 4500,
+ "parts": 5,
+ "session": 4,
+ "part_steps": [
+  900,
+  900,
+  900,
+  900,
+  900
+ ]
+}

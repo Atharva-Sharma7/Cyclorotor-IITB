@@ -1,0 +1,19 @@
+24-11-2026 17:07:22.79 started part01 of 6
+24-11-2026 17:53:31  stopped at 17:47 for the user's meeting: part01 interrupted at step 716 of 750 (Ctrl+C / window closed), not saved; double-click RUN.cmd to rerun part01
+26-11-2026 00:41:21  automatic break removed (runs until the user says stop)
+26-11-2026  0:41:22.76 started part01 of 6
+26-11-2026  1:21:52.63 finished part01 of 6
+26-11-2026  1:21:52.64 started part02 of 6
+26-11-2026  1:37:08.86 FAILED - see the newest log
+26-11-2026 01:37:15  stopped by user request; part01 saved, part02 interrupted (reruns on resume, planned 9:00)
+26-11-2026  9:35:14.78 started part02 of 6
+26-11-2026 10:12:40.94 finished part02 of 6
+26-11-2026 10:12:40.94 started part03 of 6
+26-11-2026 10:49:24.19 finished part03 of 6
+26-11-2026 10:49:24.19 started part04 of 6
+26-11-2026 11:25:43.49 finished part04 of 6
+26-11-2026 11:25:43.49 started part05 of 6
+26-11-2026 12:02:23.13 finished part05 of 6
+26-11-2026 12:02:23.14 started part06 of 6
+26-11-2026 12:39:02.85 finished part06 of 6
+26-11-2026 12:39:02.85 RUN COMPLETE

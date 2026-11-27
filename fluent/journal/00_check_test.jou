@@ -1,0 +1,9 @@
+; 00_check_test.jou - read the quick test mesh, check it, exit
+; GUI: File > Read > Mesh... ; Domain > Mesh > Check ; Domain > Mesh > Quality
+/file/start-transcript "00_check_test.trn" yes
+/file/read-case "../mesh/test_left.msh"
+/mesh/check
+/mesh/quality
+/report/summary no
+/file/stop-transcript
+/exit yes

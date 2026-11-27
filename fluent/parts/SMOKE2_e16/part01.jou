@@ -1,0 +1,93 @@
+; setup_template.jou - CycloDrone-M2 2D URANS set-up and run (tokens @...@ are filled by make_run.ps1)
+; Run: fluent 2ddp -g -t4 -i <generated journal>, working directory fluent\case
+/file/set-batch-options no yes yes no
+/file/start-transcript "part01.trn"
+
+; ---- README Step 4: mesh, check, 5 interfaces --------------------------------------------------
+; GUI: File > Read > Mesh ; Domain > Mesh > Check / Quality ; Setup > Mesh Interfaces > Auto Create
+/file/read-case "test_e16.msh"
+/mesh/check
+/mesh/quality
+/define/mesh-interfaces/create mi yes
+/mesh/check
+
+; ---- Models and material -----------------------------------------------------------------------
+; GUI: General > Time: Transient ; Models > Viscous > k-omega SST ; Materials > air (rho 1.2, mu 1.8e-5)
+/define/models/unsteady-2nd-order? yes
+/define/models/viscous/kw-sst? yes
+/define/materials/change-create air air yes constant 1.2 no no yes constant 1.8e-05 no no no
+
+; ---- UDF: compile with the built-in Clang compiler, load, run-time settings ----------------------
+; GUI: User Defined > Functions > Compiled (tick "Use Built-In Compiler") > Build > Load
+/define/user-defined/use-built-in-compiler? yes
+/define/user-defined/compiled-functions compile "libudf" yes "cyclo_motion.c" "" ""
+/define/user-defined/compiled-functions load "libudf"
+(rp-var-define 'cyclo/rpm 2480.0 'real #f)
+(rp-var-define 'cyclo/ramp-revs 1.0 'real #f)
+(rp-var-define 'cyclo/ecc 0.016 'real #f)
+(rp-var-define 'cyclo/tshift 0. 'real #f)
+(rp-var-define 'cyclo/b1wall-id 26. 'real #f)
+(rp-var-define 'cyclo/origin-mode 2. 'real #f)
+
+; ---- Cell zone motion (sliding mesh) ---------------------------------------------------------------
+; GUI: Cell Zone Conditions > rotor > Mesh Motion: on, Zone Motion Function = rotor_motion::libudf
+; GUI: Cell Zone Conditions > bladeN > Mesh Motion: on, Relative To Cell Zone = rotor,
+;      origin = pivot N, Zone Motion Function = bladeN_motion::libudf
+/define/boundary-conditions/set/fluid rotor () mgrid-motion? yes mgrid-udf-zmotion-name "rotor_motion::libudf" q
+/define/boundary-conditions/set/fluid blade1 () mgrid-motion? yes mgrid-relative-to-thread 3 mgrid-udf-zmotion-name "blade1_motion::libudf" q
+/define/boundary-conditions/set/fluid blade2 () mgrid-motion? yes mgrid-relative-to-thread 3 mgrid-udf-zmotion-name "blade2_motion::libudf" q
+/define/boundary-conditions/set/fluid blade3 () mgrid-motion? yes mgrid-relative-to-thread 3 mgrid-udf-zmotion-name "blade3_motion::libudf" q
+/define/boundary-conditions/set/fluid blade4 () mgrid-motion? yes mgrid-relative-to-thread 3 mgrid-udf-zmotion-name "blade4_motion::libudf" q
+
+; ---- Boundary conditions -----------------------------------------------------------------------------
+; GUI: Boundary Conditions > outer (pressure-outlet): 0 Pa gauge, backflow Tu 1 %, viscosity ratio 10
+; Walls (blades, shaft): default no-slip "stationary" = moving with their own zone
+/define/boundary-conditions/set/pressure-outlet outer () turb-intensity 1.0 turb-viscosity-ratio 10 q
+
+; ---- Methods and time step --------------------------------------------------------------------------
+; GUI: Methods > Coupled, 2nd order ; Run Calculation > Time Step Size
+/solve/set/p-v-coupling 24
+/solve/set/time-step 6.720430e-05
+/solve/monitors/residual/convergence-criteria 1e-4 1e-4 1e-4 1e-4 1e-4
+
+; ---- Reports: forces (x, y) and moment about the shaft axis, per blade and total ---------------------
+; GUI: Report Definitions > New > Force Report / Moment Report ; Report Files > New (every time step)
+; UNITS: force reports are N (per m depth); moment reports are COEFFICIENTS: N m = value x 0.6125 with the default
+;        reference values (1.225 kg/m3, 1 m/s, 1 m2, 1 m). post_cyclo.py --mref does this. Do not change reference values.
+/solve/report-definitions/add fx-b1 force thread-names blade1-wall () force-vector 1 0 q
+/solve/report-definitions/add fy-b1 force thread-names blade1-wall () force-vector 0 1 q
+/solve/report-definitions/add mz-b1 moment thread-names blade1-wall () mom-center 0 0 q
+/solve/report-definitions/add fx-b2 force thread-names blade2-wall () force-vector 1 0 q
+/solve/report-definitions/add fy-b2 force thread-names blade2-wall () force-vector 0 1 q
+/solve/report-definitions/add mz-b2 moment thread-names blade2-wall () mom-center 0 0 q
+/solve/report-definitions/add fx-b3 force thread-names blade3-wall () force-vector 1 0 q
+/solve/report-definitions/add fy-b3 force thread-names blade3-wall () force-vector 0 1 q
+/solve/report-definitions/add mz-b3 moment thread-names blade3-wall () mom-center 0 0 q
+/solve/report-definitions/add fx-b4 force thread-names blade4-wall () force-vector 1 0 q
+/solve/report-definitions/add fy-b4 force thread-names blade4-wall () force-vector 0 1 q
+/solve/report-definitions/add mz-b4 moment thread-names blade4-wall () mom-center 0 0 q
+/solve/report-definitions/add fx-tot force thread-names blade1-wall blade2-wall blade3-wall blade4-wall shaft () force-vector 1 0 q
+/solve/report-definitions/add fy-tot force thread-names blade1-wall blade2-wall blade3-wall blade4-wall shaft () force-vector 0 1 q
+/solve/report-definitions/add mz-tot moment thread-names blade1-wall blade2-wall blade3-wall blade4-wall shaft () mom-center 0 0 q
+/solve/report-files/add cyclo-forces file-name "forces_part01.out" report-defs flow-time fx-b1 fy-b1 mz-b1 fx-b2 fy-b2 mz-b2 fx-b3 fy-b3 mz-b3 fx-b4 fy-b4 mz-b4 fx-tot fy-tot mz-tot () frequency 1 q
+
+; ---- Kinematic check hook ---------------------------------------------------------------------------
+; GUI: User Defined > Function Hooks > Execute at End = pitch_check::libudf
+/define/user-defined/function-hooks/execute-at-end "pitch_check::libudf" ""
+
+; ---- Initialise (quiescent air, k and omega from 1 % of the pivot speed) -----------------------------
+; GUI: Initialization > Standard: velocity 0, k, omega ; Initialize
+/solve/initialize/set-defaults/k 0.12242
+/solve/initialize/set-defaults/omega 912.6
+/solve/initialize/initialize-flow
+/report/summary no
+/file/write-case "SMOKE2_e16.cas.h5"
+
+; fixed number of iterations per step: a restart rescales residuals, so do not stop on them
+/solve/monitors/residual/convergence-criteria 1e-12 1e-12 1e-12 1e-12 1e-12
+/file/auto-save/data-frequency 0
+/solve/dual-time-iterate 5 8
+/file/write-case-data "part01.cas.h5"
+(display (string-append "PART-01-" "COMPLETE"))
+/file/stop-transcript
+/exit yes
