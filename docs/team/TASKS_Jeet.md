@@ -26,9 +26,9 @@ The wind directions are fixed in Akshat's template (`fluent/wind/AXES.md`). **Do
 
 **How to run one case** (Akshat's template, `fluent/wind/AXES.md`):
 1. Each case is a ready folder: `fluent\wind\<number>\` (yours: 5, 6, 8). It holds the mesh, UDF, journals and `RUN.cmd`.
-2. Copy the folder to a short local path (for example `C:\wind\5`), and double-click `RUN.cmd`. Fluent 2026 R1 Student starts and runs it: 2495 rpm, 12 revolutions, about 4-5 h.
+2. Copy the folder to `C:\wind\<tag>` (the folder name **must** be the tag, or post-processing fails): `5` → `C:\wind\WIND5_Cp4`, `6` → `C:\wind\WIND6_Cm4`, `8` → `C:\wind\WIND8_Om45`. Double-click `RUN.cmd` inside it. Fluent 2026 R1 Student starts and runs it: 2495 rpm, 12 revolutions, about 4-5 h; it resumes if stopped.
 3. Keep the laptop plugged in, and set it to never sleep (Settings → System → Power → Sleep: Never). Run one case at a time.
-4. When it finishes, run `python fluent\wind\post_wind.py` on the folder (see `AXES.md`); it writes `forces.csv`, `summary.md` and the plots.
+4. When it finishes, from the repo folder run `python fluent\wind\post_wind.py C:\wind\WIND5_Cp4` (for the next cases, use their tag and folder number). Then copy `forces.csv`, `summary.md`, `summary.json` and the PNGs from `C:\wind\WIND5_Cp4` into `fluent\wind\5\` and commit those. **Not** the `.msh` / `.h5` files.
 5. Run your first case (5) first and send Atharva and Akshat a screenshot after the first revolution: no wind case had run before 28 Nov.
 
 **Extra for the crosswind cases:**
