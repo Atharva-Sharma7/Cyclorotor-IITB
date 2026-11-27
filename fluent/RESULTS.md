@@ -14,9 +14,10 @@ Columns: thrust T2D (N); aerodynamic power P_aero = Mz·Ω (W); blade pitching p
 | FL-C5 | blade-count study, 5 blades | 2480 | 1°/step × 8 it | 12 | 11–12 | 15.55 | 225.1 | 60.5 | 285.6 | 0.591 | 83.6° | +1.27 % |
 | FL-P33 | pivot study, 33 % chord | 2480 | 1°/step × 8 it | 9.5 | 8–9 | 14.30 | 213.8 | 26.9 | 240.7 | 0.619 | 85.9° | +1.92 % |
 | FL-F2ext | design point (v21.1 speed) + time-step check; revs 1–9 at 1°/step × 8 it, revs 10–12 as listed | 2480 | 0.5°/step × 12 it | 12 | 11–12 | 15.27 | 217.3 | 43.2 | 260.5 | 0.630 | 79.9° | +0.80 % |
+| FL-A2-2485 | v21.3 thrust point (A2), continued from F2ext | 2485 | 0.5°/step × 12 it | 15 | 14–15 | 15.62 | 223.2 | 44.0 | 267.2 | 0.636 | 79.3° | +0.28 % |
 | FL-W3 | 3 m/s wind along the thrust axis (updraft case); power still rising, FM not meaningful in a freestream | 2480 | 1°/step × 8 it | 12 | 11–12 | 15.58 | 204.3 | 33.7 | 238.0 | 0.711 | 88.5° | +2.50 % |
 
-Not yet available: FL-A2-2485, FL-A2-2495.
+Not yet available: FL-A2-2495.
 
 ## Design point for CAD v21.3 (A2)
 
@@ -24,7 +25,7 @@ The rotor geometry of v21.3 is unchanged from v21.1 (blades, R 110, chord 70, sp
 
 - **Method.** A2_2485 and A2_2495 restart from the converged F2ext state (2480 rpm, 12 revolutions, 0.5°/step × 12 iterations) and continue for 3 revolutions at the new speed with the same settings; the first revolution after the switch is discarded and revolutions 14–15 are averaged. The time step is reset to 0.5° at the new speed. `journal/make_a2_runs.py` builds the run folders; `results/post_cyclo_switch.py` post-processes them.
 - **Check.** The 10-step test `parts/A2_smoke` (2495 rpm): the rotor advances exactly 0.5° per step from 4320.000°, and the blade pitch error stays 0.000000° every step (`parts/A2_smoke/pitch_check.csv`). The force shows a one-step transient at the switch (second-order time scheme with a new step size) and settles within 2 steps.
-- Results: running (27 Nov); this file is updated when they finish.
+- **A2_2485:** T2D 15.619 N → 3D 14.84 N at k_T 0.95 (band 14.06–15.62 N); P_aero 223.2 W + P_pitch 44.0 W; T/W at 535.7 g: 2.824 central, 2.676 at k_T 0.90.
 
 ## Files
 
