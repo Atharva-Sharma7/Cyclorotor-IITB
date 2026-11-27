@@ -11,10 +11,7 @@ C = Path(sys.argv[1]).resolve()
 cas = sorted(C.glob("part[0-9][0-9].cas.h5"))[-1].name
 snaps = sorted(C.glob("snap[0-9].dat.h5"))
 assert snaps, "no snapN.dat.h5 in %s" % C
-j = ['/file/set-batch-options no yes yes no',
-     '/file/start-transcript "contours.trn"',
-     '/file/read-case "%s"' % cas,
-     '/display/set/picture/driver png',
+VIEW = ['/display/set/picture/driver png',
      '/display/set/picture/use-window-resolution? no',
      '/display/set/picture/x-resolution 1600',
      '/display/set/picture/y-resolution 1200',
@@ -23,14 +20,18 @@ j = ['/file/set-batch-options no yes yes no',
      '/views/camera/target 0 0 0',
      '/views/camera/position 0 0 2',
      '/views/camera/up-vector 0 1 0',
-     '/views/camera/field 0.9 0.675']
+        '/views/camera/field 0.9 0.675']
+j = ['/file/set-batch-options no yes yes no', '/file/start-transcript "contours.trn"']
+if not all(s.with_name("snap%s.cas.h5" % s.name[4]).exists() for s in snaps):
+    j += ['/file/read-case "%s"' % cas]                 # fallback path: data-only snapshots go into the last case
 for s in snaps:
     k = s.name[4]
     sc = s.with_name("snap%s.cas.h5" % k)
-    # case + data written together (folders built from 9222c0a+1 on): blades are at the snapshot's position.
+    # case + data written together (folders from 43df831 on): blades are at the snapshot's position.
     # Older folders have data only: read into the last case; check that snap1-3 vectors line up with the blades.
-    j += ['/file/read-case-data "%s"' % sc.name if sc.exists() else '/file/read-data "%s"' % s.name,
-          '/display/contour pressure , ,',
+    # The picture and view settings may live in the case, so they are set again after every read.
+    j += ['/file/read-case-data "%s"' % sc.name if sc.exists() else '/file/read-data "%s"' % s.name] + VIEW
+    j += ['/display/contour pressure , ,',
           '/display/save-picture "contours/snap%s_pressure.png"' % k,
           '/display/contour velocity-magnitude , ,',
           '/display/save-picture "contours/snap%s_velocity.png"' % k,
