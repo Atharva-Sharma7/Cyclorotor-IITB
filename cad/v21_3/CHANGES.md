@@ -577,3 +577,38 @@ The expected build is about 535.4 g, giving **low-edge T/W 2.503** and central 2
 - Sheet 05: the retainer collars, the hole and its fit.
 - Sheet 03: XFM-0810-08 and the Ø10.1 bore.
 - BOM rows: bushing part number, retainers.
+
+## Drawings and BOM for v21.3 (27 Nov 2026)
+
+**Drawings.**
+- **Generator:** `cad/v21_3/cyclorotor_v21_3_drawings.lsp`, a copy of the v21.1 generator. It sections the built solids and adds ActiveX dimensions.
+- **Run:** `(c211d:all ".../cad/drawings/CycloDrone-M2_RevV21.3/")` with the model built at e 14 and turntable 0°, in a **plan view** (it plots the model-space window as seen).
+- **Output** in `cad/drawings/CycloDrone-M2_RevV21.3/`: sheets 01-09 as PDF (A3) and PNG (150 dpi), plus `CycloDrone-M2_RevV21.3_drawings.dwg`.
+- **What changed on the sheets:**
+  - **Title blocks:** REV v21.3, 2026-11-27.
+  - **01:** vehicle interface (6 × M3), 525.6 g, envelope 331.8 × 312.5 × 454.5, 2495 rpm governed.
+  - **02:** spar stops.
+  - **03:** igus XFM-0810-08 and the Ø10.1 bores.
+  - **04:** axial-location rings, locating and floating bearings, and the rings in section E-E.
+  - **05:** rod 2.0 mm, equal pins, pin retainers (in the rod section), and "bore-edge check: FE re-run pending" in place of the old Goodman 1.63 claim.
+  - **06:** clamped pin (collar, M3 tail, DIN 562 nut, 0.6 N·m), pre-set 11.0-11.6 trimmed on the rig, M3 × 12 stop usable over e 10.0-16, and the gearmotor window and cradle with the gearmotor in section F-F.
+  - **07:** hole list, lower-plate tab, strut spigot joints, M3 vehicle taps. The "FOS ≥ 2 at 252 N" strut-foot claim is removed.
+  - **08:** separate lower lug ring, internal lip, locating and floating bearings.
+  - **09:** 64-row parts list from the CAD.
+- **Design point.** Sheets 01, 06 and 09 read the design point from `cad/v21_3/design_point_v21_3.json`: the v21.2 performance basis (14.58 / 13.14 N at 2485 rpm, governed 2495 ± 10) with the expected build of 535.4 g, giving T/W 2.776 / 2.502. `docs/research/design_point.json` (v21.1, 2480 rpm, 505.1 g) is left unchanged until the team picks the report basis.
+- **Check:** every sheet was looked at after plotting. Notes were moved clear of the title blocks and views. The A-A label overlap on sheet 01 is unchanged from v21.1.
+
+**BOM.**
+- **Generator:** `cad/v21_3/checks/make_bom_v21_3.py` writes `docs/research/BOM_v21_3.csv`. The v21.1 BOM is unchanged.
+- **New column:** `mass_v21_3_cad_g`. Its rows sum to **525.63 g**, matching the CAD's 525.6 g.
+- **Updated rows:** bushing, crank pin, rod, eccentric pin, set screw, pulley, spigot, collar, cartridge, struts, feet, plates, pad, pinion, gearmotor, crank.
+- **New rows:** cradle, lower lug, 2 axial rings, pin nut, 8 spar stops, 8 pin retainers, 3 standoff plugs, fasteners. Also two v21.2 parts that were missing from the v21.1 BOM: the stepped bearing spacer (6.36 g) and the panel film adhesive (7.2 g).
+- **Cost:** the prototype sums to **Rs 90,347** (v21.1: Rs 85,239) and the batch-of-5 module to Rs 52,646 (v21.1: Rs 47,538).
+  - The +Rs 5,108 is the real igus X bushings: 8 × Rs 714.54 = Rs 5,716, against Rs 608 before (igus.eu, 27 Nov).
+  - **11 lines are still "to quote"** and are left out of the total, which says so. No prices were invented.
+
+**Item 1 check against Pololu drawing 0J949** ("Micro Metal Gearmotors with 12 CPR Encoder, Back Connector", 03 Apr 2024; the PDF is in the project root, not committed):
+- **Shaft:** Ø3 D, 10.0 mm out from the gearbox face, with a Ø4.0 × 0.7 boss at the face. The pinion hub starts 1.5 mm above the face, so it clears the boss, and the shaft reaches the pinion top.
+- **Gearbox:** 12.0 × 10.0 section, L 9 for every ratio except 1000:1, OL max 32.5. This matches the window and sleeve.
+- **Encoder end:** 13.6 × 13, wider than the gearbox, but it stays below the plate.
+- **Face holes:** 2 × M1.6 tapped at ±4.5 mm from the shaft. They are an option for positive axial retention: a 0.5 mm strap across the face, under the 1.5 mm hub gap, with M1.6 heads. Today retention is by bonding the gearbox in the sleeve, which is how Pololu's brackets clamp the gearbox.
