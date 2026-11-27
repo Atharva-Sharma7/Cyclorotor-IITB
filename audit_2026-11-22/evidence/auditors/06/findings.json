@@ -1,0 +1,2309 @@
+[
+ {
+  "id": "A06-001",
+  "title": "CFD power leaves out the power that drives the blade pitch motion; shaft power is 17.4 % low and the drive margins fail",
+  "severity": "CRITICAL",
+  "type": "MISCALCULATION",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 4,
+    "location": "paragraph 'Evidence behind each prediction'",
+    "previous": "9–21 % less thrust and 38–78 % more power",
+    "corrected": "9–21 % less thrust and 17–52 % more power",
+    "action": "REPLACE"
+   },
+   {
+    "page": 5,
+    "location": "summary table, Predicted shaft power",
+    "previous": "343.4 (band 268–426)",
+    "corrected": "403.2 (band 315–501)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 5,
+    "location": "summary table, Estimated electrical power",
+    "previous": "≈ 451.8",
+    "corrected": "≈ 530.6",
+    "action": "REPLACE",
+    "replacement_text": "≈ 530.6 W at the assumed 0.80 (≈ 579 W with the motor-plus-ESC efficiency implied by the maker's bench rows, A06-006)"
+   },
+   {
+    "page": 5,
+    "location": "summary table, electrical power basis",
+    "previous": "343.4 W ÷ 0.95 belt ÷ 0.80 motor + ESC",
+    "corrected": "403.2 W ÷ 0.95 belt ÷ 0.80 motor + ESC",
+    "action": "REPLACE"
+   },
+   {
+    "page": 5,
+    "location": "margins table, Motor current high-power edge, design value",
+    "previous": "31.4 A",
+    "corrected": "36.9 A",
+    "action": "REPLACE"
+   },
+   {
+    "page": 5,
+    "location": "margins table, Motor current high-power edge, margin",
+    "previous": "+5.2 %",
+    "corrected": "−11.4 % (limit not met)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 5,
+    "location": "margins table, Motor current design point, design value",
+    "previous": "25.5 A (62 % of the 10 s rating)",
+    "corrected": "30.0 A (72.4 % of the 10 s rating)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 5,
+    "location": "margins table, Motor current design point, margin",
+    "previous": "−2.7 %",
+    "corrected": "−20.6 %",
+    "action": "REPLACE"
+   },
+   {
+    "page": 5,
+    "location": "margins table, ESC current, design value",
+    "previous": "47 % / 57 %",
+    "corrected": "54.5 % / 67.1 %",
+    "action": "REPLACE"
+   },
+   {
+    "page": 5,
+    "location": "margins table, ESC current, margin",
+    "previous": "+7.8 % / +22.5 %",
+    "corrected": "−8.9 % (limit not met) / +4.2 %",
+    "action": "REPLACE"
+   },
+   {
+    "page": 5,
+    "location": "margins table, Belt safety factor, design value",
+    "previous": "1.97 / 1.59",
+    "corrected": "1.68 / 1.36",
+    "action": "REPLACE"
+   },
+   {
+    "page": 5,
+    "location": "margins table, Belt safety factor, margin",
+    "previous": "+31.3 % / +13.5 %",
+    "corrected": "+12.5 % / −2.8 % (target not met)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 6,
+    "location": "top three risks, item (3)",
+    "previous": "At the design point it draws 25.5 A, 62 % of its only published (10 s) rating and 2.7 % above our 60 % proxy rule; the high-power edge meets the 80 % rule (+5.2 %).",
+    "corrected": "30.0 A, 72.4 %; 20.6 % above the 60 % rule; the high-power edge (36.9 A) fails the 80 % rule",
+    "action": "REWORD",
+    "replacement_text": "At the design point the motor needs about 30 A, 72 % of its only published (10 s) rating and 21 % above our 60 % proxy rule. At the high-power edge (36.9 A) it also misses the 80 % rule. The drive has to be re-sized before build."
+   },
+   {
+    "page": 6,
+    "location": "open items, Motor continuous, status",
+    "previous": "25.5 A at the design point = 62 % of the only published (10 s) rating; 2.7 % over the 60 % proxy rule",
+    "corrected": "30.0 A at the design point = 72.4 % of the only published (10 s) rating; 20.6 % over the 60 % proxy rule",
+    "action": "REPLACE"
+   },
+   {
+    "page": 8,
+    "location": "Figure 1, shaft power bar and footnote",
+    "previous": "344; power 268–426 W",
+    "corrected": "404; power 315–501 W",
+    "action": "RERUN"
+   },
+   {
+    "page": 9,
+    "location": "evolution table, Motor / actuator choice, reason",
+    "previous": "1.32 N·m at 2480 rpm, 1.64 N·m at the high-power edge",
+    "corrected": "1.553 N·m at 2480 rpm, 1.927 N·m at the high-power edge",
+    "action": "REPLACE"
+   },
+   {
+    "page": 9,
+    "location": "evolution table, Predicted power",
+    "previous": "343.4 W shaft / ≈ 451.8 W electrical",
+    "corrected": "403.2 W shaft / ≈ 530.6 W electrical",
+    "action": "REPLACE"
+   },
+   {
+    "page": 11,
+    "location": "assumption 3, Reason",
+    "previous": "Stage 2 figure of merit 0.50 (rotor, 3D, production CFD)",
+    "corrected": "0.42",
+    "action": "REPLACE"
+   },
+   {
+    "page": 11,
+    "location": "assumption 4, Reason",
+    "previous": "343.4 W shaft, ≈ 451.8 W electrical at 2480 rpm",
+    "corrected": "403.2 W shaft, ≈ 530.6 W electrical at 2480 rpm",
+    "action": "REPLACE"
+   },
+   {
+    "page": 15,
+    "location": "coupling item 2",
+    "previous": "The production CFD duty (343.4 W and 1.32 N·m at 2480 rpm; 1.64 N·m at the high-power edge) set the belt ratio to 5.5 : 1, which keeps the motor at 62 % of its short-time current and the belt above its design safety factor.",
+    "corrected": "403.2 W and 1.553 N·m; 1.927 N·m; motor at 72 %; belt 1.36 at the high-power edge, under its 1.4 target",
+    "action": "REWORD",
+    "replacement_text": "The production CFD duty, including the pitch power (403.2 W and 1.553 N·m at 2480 rpm; 1.927 N·m at the high-power edge), puts the motor at 72 % of its short-time current and the belt at 1.36 at the high-power edge, under its 1.4 target. The belt ratio and motor have to be re-sized for this duty."
+   },
+   {
+    "page": 16,
+    "location": "methodology table, Verification, near-wall comparison",
+    "previous": "agree within 5 % (thrust) and 2 % (power)",
+    "corrected": "agree within 5 % (thrust) and 4 % (power)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 16,
+    "location": "methodology table, Validation",
+    "previous": "the 3D figure of merit 0.50 lies among measured cyclorotors (0.44–0.64)",
+    "corrected": "0.42, just below the measured range 0.44–0.64",
+    "action": "REWORD",
+    "replacement_text": "the 3D figure of merit 0.42 (band 0.29–0.63) is just below the measured cyclorotors quoted (0.44–0.64)"
+   },
+   {
+    "page": 16,
+    "location": "calculation matrix, B0, output",
+    "previous": "101.9 W, FM 0.66",
+    "corrected": "112.8 W, FM 0.59",
+    "action": "REPLACE"
+   },
+   {
+    "page": 17,
+    "location": "calculation matrix, E15, output",
+    "previous": "140 W, FM 0.58",
+    "corrected": "151.6 W, FM 0.54",
+    "action": "REPLACE"
+   },
+   {
+    "page": 17,
+    "location": "calculation matrix, E16, output",
+    "previous": "159 W, FM 0.51",
+    "corrected": "169.6 W, FM 0.47",
+    "action": "REPLACE"
+   },
+   {
+    "page": 17,
+    "location": "calculation matrix, P1, output",
+    "previous": "178.8 W, FM 0.72 (2D)",
+    "corrected": "210.0 W, FM 0.61 (2D)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 17,
+    "location": "outputs table, Power prediction",
+    "previous": "2D aerodynamic power 178.8 W at 2284 rpm; 3D power factor 1.35 (band 1.15–1.55) and 10 % mechanical losses give 268 W shaft at 2284 rpm and 343.4 W at 2480 rpm (band 268–426 W). Electrical ≈ 451.8 W",
+    "corrected": "210.0 W; 315 W shaft at 2284 rpm; 403.2 W at 2480 rpm (band 315–501 W); electrical ≈ 530.6 W",
+    "action": "REPLACE"
+   },
+   {
+    "page": 17,
+    "location": "outputs table, Sensitivity",
+    "previous": "Offset 14 → 15 mm: +14 % thrust, +37 % power",
+    "corrected": "+14 % thrust, +34 % power",
+    "action": "REPLACE"
+   },
+   {
+    "page": 18,
+    "location": "confidence statement, two places",
+    "previous": "the figure of merit sits among measured cyclorotors",
+    "corrected": "the figure of merit (0.42) is just below the measured range quoted",
+    "action": "REWORD"
+   },
+   {
+    "page": 18,
+    "location": "Figure 5 (power panels) and caption",
+    "previous": "343.4 W (band 268–426 W)",
+    "corrected": "403.2 W (band 315–501 W)",
+    "action": "RERUN"
+   },
+   {
+    "page": 19,
+    "location": "paragraph 'Where the methods disagree'",
+    "previous": "within 5 % in thrust and 2 % in power ... 38–78 % more power",
+    "corrected": "within 5 % in thrust and 4 % in power; 17–52 % more power",
+    "action": "REPLACE"
+   },
+   {
+    "page": 19,
+    "location": "method table, O-grid wall-resolved, aero power",
+    "previous": "178.8",
+    "corrected": "210.0",
+    "action": "REPLACE"
+   },
+   {
+    "page": 19,
+    "location": "method table, B0 scaled, aero power",
+    "previous": "182.7",
+    "corrected": "202.2",
+    "action": "REPLACE"
+   },
+   {
+    "page": 19,
+    "location": "trust table, Aerodynamic power, other model",
+    "previous": "LOM-1 over-predicts by 38–78 %",
+    "corrected": "LOM-1 over-predicts by 17–52 %",
+    "action": "REPLACE"
+   },
+   {
+    "page": 26,
+    "location": "structural set-up, Loads applied",
+    "previous": "rotor torque 1.32 N·m (1.64 N·m high-power edge)",
+    "corrected": "rotor torque 1.553 N·m (1.927 N·m high-power edge)",
+    "action": "RERUN"
+   },
+   {
+    "page": 31,
+    "location": "section 8 selection table, Motor, reason",
+    "previous": "At 2480 rpm: 25.6 A (62 % of the short-time rating) ... 31.4 A (76 %) at the high-power edge",
+    "corrected": "30.0 A (72.4 %); 36.9 A (89.1 %) at the high-power edge",
+    "action": "REPLACE"
+   },
+   {
+    "page": 31,
+    "location": "section 8 selection table, ESC, reason",
+    "previous": "47 % of rating at the design point, 57 % at the high-power edge",
+    "corrected": "54.5 % of rating at the design point (over the 50 % rule), 67.1 % at the high-power edge",
+    "action": "REWORD"
+   },
+   {
+    "page": 31,
+    "location": "section 8 selection table, Battery, reason",
+    "previous": "Electrical input ≈ 451.8 W at the design point",
+    "corrected": "Electrical input ≈ 530.6 W at the assumed 0.80 (≈ 579 W on maker data)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 32,
+    "location": "section 8 summary table, Required shaft power",
+    "previous": "343.4",
+    "corrected": "403.2",
+    "action": "REPLACE"
+   },
+   {
+    "page": 32,
+    "location": "section 8 summary table, Required shaft power, basis",
+    "previous": "band 268–426 W",
+    "corrected": "band 315–501 W",
+    "action": "REPLACE"
+   },
+   {
+    "page": 32,
+    "location": "section 8 summary table, Estimated electrical power",
+    "previous": "≈ 451.8",
+    "corrected": "≈ 530.6",
+    "action": "REPLACE"
+   },
+   {
+    "page": 32,
+    "location": "section 8 summary table, Peak current",
+    "previous": "31.4",
+    "corrected": "36.9",
+    "action": "REPLACE"
+   },
+   {
+    "page": 32,
+    "location": "section 8 summary table, Peak current, basis",
+    "previous": "25.6 A at the design point",
+    "corrected": "30.0 A at the design point",
+    "action": "REPLACE"
+   },
+   {
+    "page": 32,
+    "location": "section 8 summary table, Motor margin",
+    "previous": "−2.7 / +5.2",
+    "corrected": "−20.6 / −11.4",
+    "action": "REPLACE"
+   },
+   {
+    "page": 39,
+    "location": "readiness table, Motor and actuator margins acceptable?",
+    "previous": "Predicted yes, with one proxy noted: motor 31.4 A at the high-power edge meets the 0.8 × 41.4 A rule (+5.2 %); 25.5 A at the design point is 2.7 % over the 0.6 × proxy",
+    "corrected": "No: 36.9 A fails the 0.8 rule (−11.4 %); 30.0 A is 20.6 % over the 0.6 rule",
+    "action": "REWORD",
+    "replacement_text": "Not yet: at 2480 rpm the motor needs 30.0 A (20.6 % over the 0.6 × proxy) and 36.9 A at the high-power edge (11.4 % over the 0.8 × rule); ESC 54.5 % of rating (rule 50 %); belt 1.68 / 1.36 (targets 1.5 / 1.4). The drive is to be re-sized."
+   },
+   {
+    "page": 39,
+    "location": "readiness table, same cell",
+    "previous": "ESC 47 % of rating; belt 1.96",
+    "corrected": "ESC 54.5 % of rating; belt 1.68 (1.36 at the high-power edge)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 39,
+    "location": "open items, Motor continuous, status",
+    "previous": "25.5 A at the design point = 62 % of the only published (10 s) rating; 2.7 % over the 60 % proxy rule",
+    "corrected": "30.0 A = 72.4 %; 20.6 % over the 60 % proxy rule",
+    "action": "REPLACE"
+   },
+   {
+    "page": 40,
+    "location": "risk R2",
+    "previous": "demand to 343 W shaft central (426 W at …",
+    "corrected": "demand to 404 W shaft central (501 W at …",
+    "action": "REPLACE"
+   },
+   {
+    "page": 40,
+    "location": "risk R4",
+    "previous": "2D 13.01 N / 178.8 W",
+    "corrected": "2D 13.01 N / 210.0 W",
+    "action": "REPLACE"
+   },
+   {
+    "page": 40,
+    "location": "risk R17",
+    "previous": "268–426 W shaft",
+    "corrected": "315–501 W shaft",
+    "action": "REPLACE"
+   },
+   {
+    "page": 48,
+    "location": "evidence F2",
+    "previous": "Shaft power 343.4 W central (268–426 W); rotor torque 1.322 / 1.640 N·m; electrical 451.8 W",
+    "corrected": "403.2 W central (315–501 W); 1.553 / 1.927 N·m; electrical 530.6 W",
+    "action": "REPLACE"
+   },
+   {
+    "page": 48,
+    "location": "evidence F2, re-run result",
+    "previous": "Yes (asserted): × (2480/2284)³ = 268.9 / 343.3 / 426.0 W",
+    "corrected": "315.8 / 403.2 / 500.2 W",
+    "action": "RERUN"
+   },
+   {
+    "page": 49,
+    "location": "evidence F5",
+    "previous": "Motor phase current 25.51 A central (61.6 % of the 41.4 A 10 s rating), 31.41 A at the high-power edge (75.9 %)",
+    "corrected": "29.94 A central (72.4 %), 36.87 A at the high-power edge (89.1 %)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 49,
+    "location": "evidence F6",
+    "previous": "SF 1.97 / 1.59; motor torque 0.2530 / 0.3139 N·m",
+    "corrected": "SF 1.68 / 1.36; motor torque 0.2971 / 0.3687 N·m",
+    "action": "REPLACE"
+   },
+   {
+    "page": 50,
+    "location": "evidence A1",
+    "previous": "101.9 W, FM 0.66",
+    "corrected": "112.8 W, FM 0.59",
+    "action": "REPLACE"
+   },
+   {
+    "page": 50,
+    "location": "evidence A2",
+    "previous": "140 W, FM 0.58",
+    "corrected": "151.6 W, FM 0.54",
+    "action": "REPLACE"
+   },
+   {
+    "page": 50,
+    "location": "evidence A3",
+    "previous": "159 W, FM 0.51",
+    "corrected": "169.6 W, FM 0.47",
+    "action": "REPLACE"
+   },
+   {
+    "page": 50,
+    "location": "evidence A6b",
+    "previous": "FM rotor 0.50 (0.34–0.74)",
+    "corrected": "FM rotor 0.42 (0.29–0.63)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 50,
+    "location": "evidence A6b, history power and torque",
+    "previous": "257 W (173–373 W), torque 1.09 N·m (0.77–1.50)",
+    "corrected": "301 W (203–438 W), torque 1.28 N·m (0.91–1.76)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 51,
+    "location": "evidence A8",
+    "previous": "13.01 N, 178.8 W, FM 0.72",
+    "corrected": "13.01 N, 210.0 W, FM 0.61",
+    "action": "REPLACE"
+   },
+   {
+    "page": 51,
+    "location": "evidence A8, comparison",
+    "previous": "(12.40 N, 182.7 W) within 5 % / 2 %",
+    "corrected": "(12.40 N, 202.2 W) within 5 % / 4 %",
+    "action": "REPLACE"
+   },
+   {
+    "page": 53,
+    "location": "verification table, near-wall row",
+    "previous": "+5 % thrust, −2 % power",
+    "corrected": "+5 % thrust, +4 % power",
+    "action": "REPLACE"
+   },
+   {
+    "page": 53,
+    "location": "verification table, CFD vs published FM",
+    "previous": "FM 0.66 (2D, no tip losses)",
+    "corrected": "FM 0.59 (2D, no tip losses)",
+    "action": "REPLACE"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "tools/cfd/post_forces.py",
+    "line": 78,
+    "previous": "P = abs(Mz * omega)",
+    "corrected": "P = omega * mean(Mz_centre) - sum over blades of mean(M_pivot * theta_dot); M_pivot = M_CofR + (c - p(t)) x F"
+   },
+   {
+    "file": "cfd/results/cyclo2d_og_prod/analyse_v18.py",
+    "line": 85,
+    "previous": "band built from r['P'] of post_forces.py",
+    "corrected": "re-run after the post_forces.py fix"
+   },
+   {
+    "file": "docs/research/CFD_results_v18.md",
+    "line": 18,
+    "previous": "178.8 W",
+    "corrected": "210.0 W"
+   },
+   {
+    "file": "docs/research/CFD_results_v18.md",
+    "line": 64,
+    "previous": "0.7475 N·m, 178.8 W",
+    "corrected": "shaft-side aerodynamic torque 0.8778 N·m, 210.0 W"
+   },
+   {
+    "file": "docs/research/design_point.json",
+    "line": null,
+    "previous": "P_shaft_W 343.4; P_shaft_band_W [268, 426]; P_elec_W 451.8; rotor_torque_Nm [1.322, 1.64]; motor_phase_A 25.6; belt_SF [1.97, 1.59]",
+    "corrected": "403.2; [315, 501]; 530.6; [1.553, 1.927]; 30.0; [1.68, 1.36]"
+   },
+   {
+    "file": "docs/research/CFD_methodology.md",
+    "line": 222,
+    "previous": "asks for the pitch power to be passed on",
+    "corrected": "it never was: compute it and add it to the power"
+   }
+  ],
+  "why_wrong": "post_forces.py takes power as Mz about the rotor centre times omega. The blades also rotate about their pivots against an aerodynamic moment, and the rotor shaft supplies that work through the stationary eccentric, so the shaft torque is larger than Mz by the mean turntable torque.",
+  "derivation": "Rigid-body power on each blade = F.v_p + M_p(-Om + theta_dot), v_p = -Om z x p. Summed and negated: P = Om sum Mz_centre - sum <M_p theta_dot>. From cfd/results/cyclo2d_og_prod/postProcessing/forces_*/0/forces.dat, last two revolutions, 250 mm span: Om Mz = 178.79 W (the report's value, reproduced exactly); pitch power = 31.16 W (7.76-7.84 W on each of the four blades); P = 209.95 W, ratio 1.1743. With the project's own chain (k_P 1.35, /0.9, x (2480/2284)^3): 403.18 W central, 500.22 W high edge, 315.77 W low. The motor, ESC and belt values use the published I0 of 1.16 A (A06-013): T = P/(w x 5.5 x 0.95) = 0.2971 / 0.3687 N m; I = T/Kt + I0 = 29.94 / 36.87 A; belt 0.5018/T = 1.689 / 1.361. Same operation on the other archived cases: 1880 rpm O-grid +16.7 %, B0 +10.7 %, E15 +8.0 %, E16 +6.6 %. If k_P is applied only to the Mz part, central = 387.7 W and high = 473.9 W: motor (28.8 / 35.0 A) and ESC (52.4 %) still fail; the high-edge belt then passes at 1.43. At the corrected power, the speeds that meet the limits are: 0.6 rule 2249 rpm, 0.8 rule 2346 rpm, ESC 50 % 2372 rpm. The low-edge T/W needs at least 2417 rpm, so no rated speed meets both.",
+  "reproduce": "python -I -B verify_pitch_power.py C:/CycloProp/Cyclorotor-IITB-main verify_pitch_power.json ; python -I -B powertrain_calc.py --standard-cases",
+  "refutation_tried": "(1) A sign or kinematics error of mine: method A uses only the case's dynamicMeshDict motion tables and -integral(f.v), with no linkage model, and gives 209.949 W against 209.953 W. (2) A wrong pivot: the four blade moments about the centre add up to forces_total to 1e-5, and the four pitch powers agree within 1 %. (3) Covered by k_P: k_P is a 3D/2D ratio. (4) Covered by the 10 % tare: PAPER_0101.md:87 says the tare was measured with the blades removed, so it has no aerodynamic pitch work. (5) Physics: thin-aerofoil pitch damping -pi rho b^3 V theta_dot predicts about 45 W, the same sign and order.",
+  "downstream": [
+   "Aerodynamics: 2D and 3D power, figure of merit (0.72 -> 0.615; 0.50 -> 0.42), power loading, LOM-1 comparison, E15/E16 ranking by power",
+   "Every powertrain row: 0.0714 A per W of shaft power at 2480 rpm; thresholds in powertrain_cases.json",
+   "ESC rule: component_selection.md 3a switches to the E80 above 27.5 A (+3.8 to +8.8 g): low-edge T/W 2.622 to 2.597, under the 2.625 floor",
+   "Structures: rotor torque and belt pull (+17 %); energy and endurance statements"
+  ]
+ },
+ {
+  "id": "A06-002",
+  "title": "Turntable torque does not average zero; pitch damping and pivot friction remove the 2x actuator margin",
+  "severity": "CRITICAL",
+  "type": "MISCALCULATION",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 5,
+    "location": "margins table, Steering actuator torque, design value",
+    "previous": "0.944 vs 0.432 kg·cm",
+    "corrected": "1.0 vs 0.980 kg·cm (frictionless pivots) / 1.358 kg·cm (greased pivots)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 5,
+    "location": "margins table, Steering actuator torque, margin",
+    "previous": "2.1× (target 2×)",
+    "corrected": "1.02× / 0.73× (target not met)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 9,
+    "location": "evolution table, Motor / actuator, reason",
+    "previous": "actuator margin 2.1× on Pololu's max-efficiency torque",
+    "corrected": "actuator margin 0.73–1.02× on Pololu's max-efficiency torque (target 2× not met)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 11,
+    "location": "open question 4, Result",
+    "previous": "Pololu #5200 380:1 gearmotor with 2.1× margin on its max-efficiency torque",
+    "corrected": "0.73–1.02× on its max-efficiency torque; actuator to be re-sized",
+    "action": "REPLACE"
+   },
+   {
+    "page": 12,
+    "location": "requirements table, Thrust vectoring, Margin",
+    "previous": "actuator 2.1× (max-efficiency basis)",
+    "corrected": "actuator 0.73–1.02× (max-efficiency basis), under the 2× target",
+    "action": "REPLACE"
+   },
+   {
+    "page": 14,
+    "location": "Figure 4, box 5",
+    "previous": "turntable τ ≤ 0.17 N·m",
+    "corrected": "turntable τ ≤ 0.52 N·m (mean 0.15–0.29 N·m)",
+    "action": "RERUN"
+   },
+   {
+    "page": 21,
+    "location": "kinematics table, Maximum actuator force/torque, value",
+    "previous": "0.163 N·m",
+    "corrected": "0.370 N·m (frictionless pivots) / 0.513 N·m (greased pivots, μ 0.09)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 21,
+    "location": "kinematics table, Maximum actuator force/torque, basis",
+    "previous": "Turntable torque peak 0.163 N·m at 2480 rpm (average ≈ 0) = 0.432 kg·cm at the gearmotor",
+    "corrected": "peak 0.370 / 0.513 N·m, average 0.154 / 0.286 N·m = 0.980 / 1.358 kg·cm peak and 0.41 / 0.76 kg·cm average",
+    "action": "REWORD",
+    "replacement_text": "Turntable torque at 2480 rpm: a steady 0.15 N·m from aerodynamic pitch damping (0.29 N·m with greased-pivot friction, μ 0.09) plus the inertial 4P ripple; peak 0.37 / 0.51 N·m = 0.98 / 1.36 kg·cm at the gearmotor through 4.53 : 1 (η 0.85)."
+   },
+   {
+    "page": 21,
+    "location": "kinematics table, same cell, margins",
+    "previous": "→ 2.1×; instantaneous limit 2.5 kg·cm → 5.8×; stall 11.5×",
+    "corrected": "→ 1.02× / 0.73×; instantaneous limit → 2.5× / 1.8×; stall 5.1× / 3.6×",
+    "action": "REPLACE"
+   },
+   {
+    "page": 21,
+    "location": "kinematics table, Operating bandwidth",
+    "previous": "Loaded turntable rate 102 °/s (#5200, 85 rpm no-load ÷ 4.53, at 8.9 % of stall): 0 → 90° in 0.93 s, 0 → 180° in 1.81 s; ±5° commands rate-limited at 3.2 Hz",
+    "corrected": "95–103 °/s against the mean load (8–15 % of stall); 0.93–1.00 s; 1.80–1.94 s; 3.0–3.2 Hz",
+    "action": "REPLACE"
+   },
+   {
+    "page": 22,
+    "location": "control table, Rotor speed, response",
+    "previous": "Direction unchanged (the shift lies along the eccentric)",
+    "corrected": "the mean tangential pin force (11–20 N) shifts the hub 0.47–0.87 mm across the eccentric, 1.9–3.6° at rated, growing with speed",
+    "action": "REWORD",
+    "replacement_text": "The steady tangential pin force also moves the hub across the eccentric (about 2–4° at rated, varying with speed and pivot friction); this is part of φ₀(rpm) and is calibrated in BT-8."
+   },
+   {
+    "page": 25,
+    "location": "actuator sizing paragraph",
+    "previous": "a turntable torque that averages zero and ripples four times per turn, with a peak of 0.163 N·m at the rated speed. Through the 4.53 : 1 gear this is 0.432 kg·cm at the gearmotor.",
+    "corrected": "mean 0.15–0.29 N·m; peak 0.37–0.51 N·m; 0.98–1.36 kg·cm at the gearmotor",
+    "action": "REWORD",
+    "replacement_text": "a turntable torque with a steady part and a four-per-turn ripple. The steady part is the pitch work per radian: 0.15 N·m from aerodynamic damping (production CFD), about 0.29 N·m with greased-pivot friction. The peak is 0.37–0.51 N·m, which is 0.98–1.36 kg·cm at the gearmotor."
+   },
+   {
+    "page": 25,
+    "location": "actuator sizing paragraph, selection",
+    "previous": "2.1× on its 0.944 kg·cm max-efficiency torque, 5.8× on the 2.5 kg·cm instantaneous limit",
+    "corrected": "0.73–1.02× on its 1.0 kg·cm max-efficiency torque, 1.8–2.5× on the 2.5 kg·cm instantaneous limit",
+    "action": "REPLACE"
+   },
+   {
+    "page": 26,
+    "location": "vectoring paragraph, last sentence",
+    "previous": "A low-backlash 7075 pinion handles the four-per-turn torque ripple",
+    "corrected": "the actuator carries a steady one-way torque plus the ripple; holding, heat and gear life are untested",
+    "action": "REWORD",
+    "replacement_text": "The actuator carries a steady one-way torque plus the four-per-turn ripple; the holding current, temperature and gear wear are to be measured on the bench before the size is frozen."
+   },
+   {
+    "page": 31,
+    "location": "section 8 selection table, Pitch actuator, reason",
+    "previous": "demand 0.432 kg·cm at the gearmotor: 2.1× on the max-efficiency torque, 5.8× on the instantaneous limit",
+    "corrected": "demand 0.98–1.36 kg·cm peak (0.41–0.76 mean): 0.73–1.02× on the max-efficiency torque, 1.8–2.5× on the instantaneous limit",
+    "action": "REPLACE"
+   },
+   {
+    "page": 32,
+    "location": "section 8 summary table, Actuator torque/force margin",
+    "previous": "2.1× (target 2×)",
+    "corrected": "0.73–1.02× (target 2×, not met)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 32,
+    "location": "section 8 summary table, Actuator margin, basis",
+    "previous": "0.944 kg·cm against the 0.432 kg·cm peak demand; 5.8× on the instantaneous limit; stall 11.5× (reference only)",
+    "corrected": "1.0 kg·cm against 0.98–1.36 kg·cm; 1.8–2.5×; stall 3.6–5.1×",
+    "action": "REPLACE"
+   },
+   {
+    "page": 39,
+    "location": "readiness table, Motor and actuator margins",
+    "previous": "actuator 2.1× (max-efficiency basis)",
+    "corrected": "actuator 0.73–1.02× (max-efficiency basis, target not met)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 39,
+    "location": "final build-readiness statement",
+    "previous": "steers its thrust through 360° with one small gearmotor by a geometric rule verified numerically",
+    "corrected": "360° steering by geometry; the selected gearmotor does not yet meet its 2× torque target",
+    "action": "REWORD",
+    "replacement_text": "steers its thrust through 360° by a geometric rule verified numerically (the gearmotor is to be re-sized for the steady pitch-damping and friction torque)"
+   },
+   {
+    "page": 44,
+    "location": "reference 14, application",
+    "previous": "2.1× margin on the max-efficiency basis at 4.53 : 1",
+    "corrected": "0.73–1.02× on the max-efficiency basis at 4.53 : 1",
+    "action": "REPLACE"
+   },
+   {
+    "page": 50,
+    "location": "evidence F14",
+    "previous": "turntable peak 0.165 N·m → 0.436 kg·cm at the gearmotor → 2.1× on the max-efficiency torque (0.94 kg·cm), 2.8× on 25 % of stall, 5.7× on the instantaneous limit",
+    "corrected": "0.370 / 0.513 N·m → 0.980 / 1.358 kg·cm → 1.02 / 0.73×; 0.85 / 0.61× on 25 % of stall current; 2.5 / 1.8×",
+    "action": "RERUN"
+   },
+   {
+    "page": 51,
+    "location": "evidence K8",
+    "previous": "Turntable peak torque 0.165 N·m ... 0.436 kg·cm at the gearmotor → 2.1× on the max-efficiency torque",
+    "corrected": "0.370–0.513 N·m; 0.98–1.36 kg·cm; 0.73–1.02×",
+    "action": "RERUN"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "tools/cyclo/vectoring.py",
+    "line": 472,
+    "previous": "M_rod = M_inert + M_cf - M_aero (LOM-1 force at an assumed x_cp; no friction)",
+    "corrected": "use M_aero(psi) from the CFD blade moment files and add M_f sign(theta_dot) for the bushings"
+   },
+   {
+    "file": "docs/research/kinematics_vectoring_report.md",
+    "line": 139,
+    "previous": "Neglected: rod inertia (3.3 g), bushing friction",
+    "corrected": "both are first-order for the turntable torque; include them"
+   },
+   {
+    "file": "docs/research/kinematics_template_tables.md",
+    "line": 91,
+    "previous": "margin 2.1 ×",
+    "corrected": "1.02 / 0.73 x"
+   },
+   {
+    "file": "docs/research/design_point.json",
+    "line": null,
+    "previous": "servo_torque_Nm 0.0424; servo_margin_x 2.1",
+    "corrected": "0.0960 / 0.1332 N m; 1.02 / 0.73"
+   }
+  ],
+  "why_wrong": "Turning the eccentric changes each blade's pitch by d theta/d az, so the mean turntable torque equals the dissipated pitch work per radian. LOAD-1 gets zero only because it has no pitch damping (force at an assumed centre of pressure) and no bushing friction.",
+  "derivation": "tau = sum M_rod d theta/d az, M_rod = I theta_dd + m x R Om^2 cos(theta) - M_aero + M_f sgn(theta_dot). Raw CFD blade moments about the moving pivots: mean 0.1303 N m at 2284 rpm = 31.16 W / 239.18 rad/s, i.e. 0.154 N m at 2480 rpm (2D, no 3D factor). Frictionless pivots: peak 0.349 N m with the project's inertia and 0.370 N m with the v21.1 masses (A06-016). Friction: igus iglidur J mu 0.09 greased (0.06-0.18 dry), r 4 mm, 227 N per blade from the mass CSV (0.49 N m peak with the report's 194 N): mean +0.132 N m, peak 0.513 N m. Gearmotor torque = tau/((68/15) x 0.85). Pololu max-efficiency torque 1.0 kg cm (A06-007): 1.021 / 0.737x. The 2x target allows only 0.189 N m at the turntable. Either omitted term fails alone: aerodynamics only 1.07-1.08x; friction only 1.25-1.34x (1.69-1.76x even at mu 0.04). Continuous part against the same 1.0 kg cm: 2.45x / 1.32x; mean current 0.25 / 0.34 A against the 0.375 A (25 % of stall) guidance, i.e. 1.5x / 1.1x, held at or near zero speed on a gearbox that is not self-locking and has no published life. Lateral hub shift = c_total x tau/e = 0.0426 x 11.0 / 20.4 N.",
+  "reproduce": "python -B turntable_combined.py C:/CycloProp/Cyclorotor-IITB-main ; python -I -B inertia_lagrange.py",
+  "refutation_tried": "Half the CFD moment still gives 1.38-1.48x without any friction. Harmonic filtering from 8 to 181 harmonics moves the peak by at most 0.01 N m. The inertial part alone reproduces the project's 0.163 N m and zero mean with two independent formulations. Using the maker's higher 1.0 kg cm and the smaller peak still fails. A higher gear efficiency (0.95) gives 1.1x. Risk R3 itself says 'unsteady aerodynamic pitch moments are not modelled', yet the risk is marked Closed-A and the report prints 'average ≈ 0'.",
+  "downstream": [
+   "Kinematics and control: phi_0(rpm), the claim that rpm does not turn the thrust, backlash budget (load is mostly one way)",
+   "Structures: eccentric pin resultant, turntable gear, pinion and pin loads; bushing wear and heat",
+   "The speed at which 2x holds is at most 1505-1772 rpm, far below rated"
+  ]
+ },
+ {
+  "id": "A06-003",
+  "title": "Throttle is computed with copper resistance only; T-Motor's own bench rows put it at about 93 %, over the 85 % limit",
+  "severity": "CRITICAL",
+  "type": "MISCALCULATION",
+  "confidence": "LIKELY",
+  "changes": [
+   {
+    "page": 5,
+    "location": "margins table, Motor throttle, design value",
+    "previous": "81.6 %",
+    "corrected": "96.9 % (93.4 % if the shaft power stayed 343.4 W)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 5,
+    "location": "margins table, Motor throttle, margin",
+    "previous": "+4.1 %",
+    "corrected": "−14.0 % (−9.8 % at 343.4 W); limit not met",
+    "action": "REPLACE"
+   },
+   {
+    "page": 31,
+    "location": "section 8 selection table, Motor, reason",
+    "previous": "81.6 % throttle at the end of the pack",
+    "corrected": "96.9 % throttle at the end of the pack (over the 85 % limit)",
+    "action": "REWORD",
+    "replacement_text": "about 97 % throttle at the end of the pack on T-Motor's bench data (over our 85 % limit); no headroom at the high-power edge"
+   },
+   {
+    "page": 32,
+    "location": "section 8 summary table, Motor margin, basis",
+    "previous": "throttle 81.6 % (limit 85 %, +3.6 %)",
+    "corrected": "throttle 96.9 % (limit 85 %, −14.0 %); high-power edge above 100 % of the 0.95 duty allowance",
+    "action": "REPLACE"
+   },
+   {
+    "page": 39,
+    "location": "readiness table, Motor and actuator margins",
+    "previous": "Throttle 81.6 %",
+    "corrected": "Throttle 96.9 % (limit 85 % not met)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 49,
+    "location": "evidence F5",
+    "previous": "throttle 81.6 % on a late 6S pack",
+    "corrected": "throttle 96.9 % on a late 6S pack (maker bench data)",
+    "action": "RERUN"
+   },
+   {
+    "page": 5,
+    "location": "margins table, row to add",
+    "previous": "(throttle at the high-power edge is not reported)",
+    "corrected": "102.9 % of the 0.95 duty allowance, 97.8 % of the 21 V bus (98.3 % / 93.4 % at 426 W)",
+    "action": "ADD"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "tools/cyclo/margin_study.py",
+    "line": 203,
+    "previous": "thr = (rpm * RATIO / KV + I * RI) / (21.0 * 0.95)",
+    "corrected": "thr = (rpm*RATIO/KV + I*R_eff) / (21.0*0.95), R_eff 0.15-0.21 ohm from the V2812 KV925 bench rows"
+   },
+   {
+    "file": "tools/fea/drivetrain_cfd_final.py",
+    "line": 35,
+    "previous": "V = n_m / kv + I * ri",
+    "corrected": "use the bench-data R_eff"
+   },
+   {
+    "file": "docs/research/component_selection.md",
+    "line": 450,
+    "previous": "V = n/KV + I·Ri; throttle = V/(21.0 × 0.95)",
+    "corrected": "R_eff from bench data"
+   },
+   {
+    "file": "docs/research/design_point.json",
+    "line": null,
+    "previous": "motor_throttle_pct 81.6",
+    "corrected": "96.9 (93.4 at 343.4 W)"
+   }
+  ],
+  "why_wrong": "At about 100 000 electrical rpm the motor-plus-ESC voltage drop is 2.5 to 3.5 times I x 0.06 ohm (commutation, inductance, ESC). The model was never tested against the maker's table, which it contradicts.",
+  "derivation": "Maker page https://www.ligpower.com/product/v2812-fpv-motor.html, KV925. At 100 % throttle (no duty assumption): T7546-3 24.7 V, 35.8 A, 17 690.8 rpm, so (24.7 - 17690.8/925)/35.8 = 0.156 ohm; GF8040-3 0.156 ohm; HQ8045-3 0.212 ohm. At 80 % (19.9 V, 24.5-25.8 A, about 15 000 rpm): 0.150 ohm. The project's model predicts 78-91 % for these three full-throttle rows. On T-Motor's two tables that print torque (2812 KV950, 3115 KV900) it predicts 82.7 % and 78.9 % at measured 100 %; those tables also confirm I_motor = I_battery/duty = T/Kt + I0 within 3 %. Our point: V = 13 640/925 + 25.67 x 0.1508 = 18.62 V = 88.7 % of 21 V = 93.3 % of 19.95 V. With the corrected power (29.94 A): 19.33 V = 92.0 % / 96.9 %. Pass needs R_eff at or below 0.086 ohm; every V2812 KV925 row from 60 to 100 % shows at least 0.142 ohm. Bound without any motor model: the maker's GF8040-3 rows interpolated to 13 640 rpm already need 17.87 V (89.6 % in the report's convention) for only about 375 W input, less than our load.",
+  "reproduce": "python -I -B motor_model_validate.py motor_model_validate.json ; python -I -B misc_checks.py ; python -I -B powertrain_calc.py",
+  "refutation_tried": "Measuring against the raw 21 V instead of 19.95 V still gives 88.7 %. The lowest drop of the related 2812 KV950 (0.111 ohm) still gives 88.2 %. The 100 % rows need no throttle-to-duty assumption. The 20-40 % rows of the KV925 table point to a small throttle dead band, so duty is slightly above the stated throttle there. Allowing for it at 80 % raises the drop to about 0.16-0.17 ohm, i.e. against the design. ESC timing on the team's build could move the value a few points: that is the one assumption, and BT-11 measures it.",
+  "downstream": [
+   "Belt ratio and KV choice: a lower ratio or higher KV raises the current",
+   "Governor headroom and the 2750 rpm proof run (A06-020)",
+   "Maximum shaft power at 2480 rpm for 85 % throttle is about 203 W on bench data; full duty at 21 V is reached at about 537 W"
+  ]
+ },
+ {
+  "id": "A06-004",
+  "title": "Fallback rung 2 (V3115) breaks the official T/W 2.5: the 534 g and 2.52 / 2.80 come from the superseded mass and speed",
+  "severity": "CRITICAL",
+  "type": "STALE",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 6,
+    "location": "open items, Motor continuous, how it closes",
+    "previous": "rung 2, the T-Motor V3115 900KV (+32.6 g, 534 g, T/W 2.52 low edge / 2.80 rated: above 2.5 but under the 2.625 floor)",
+    "corrected": "+35.2 g, 540.3 g, T/W 2.470 low edge / 2.746 rated: below the official 2.5 at the low edge",
+    "action": "REWORD",
+    "replacement_text": "a heavier motor is not a valid fallback at this thrust: the T-Motor V3115 900KV adds 35.2 g to the booked mass (540.3 g) and gives T/W 2.470 at the low edge, below the official 2.5"
+   },
+   {
+    "page": 31,
+    "location": "section 8 selection table, Motor, fallback ladder",
+    "previous": "rung 2, the T-Motor V3115 900KV (+32.6 g, 534 g, T/W 2.52 low edge / 2.80 rated: above 2.5 but under the 2.625 floor)",
+    "corrected": "+35.2 g, 540.3 g, T/W 2.470 low edge / 2.746 rated: below the official 2.5 at the low edge",
+    "action": "REWORD"
+   },
+   {
+    "page": 39,
+    "location": "open items, Motor continuous, how it closes",
+    "previous": "rung 2, the T-Motor V3115 900KV (+32.6 g, 534 g, T/W 2.52 low edge / 2.80 rated: above 2.5 but under the 2.625 floor)",
+    "corrected": "+35.2 g, 540.3 g, T/W 2.470 low edge / 2.746 rated: below the official 2.5 at the low edge",
+    "action": "REWORD"
+   },
+   {
+    "page": 39,
+    "location": "final build-readiness statement",
+    "previous": "the fallback plans show that a path exists",
+    "corrected": "no fallback rung keeps T/W above 2.5 at the low edge once the motor is changed",
+    "action": "REWORD",
+    "replacement_text": "the listed fallbacks are options to study; none is yet shown to keep the requirements and none closes an item"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/research/FEA_template_tables.md",
+    "line": 314,
+    "previous": "+32.6 g → 534 g, T/W 2.52 low / 2.80 rated",
+    "corrected": "+35.2 g → 540.3 g, T/W 2.470 / 2.746: fails 2.5"
+   },
+   {
+    "file": "tools/fea/runs/final_v21_1/motor_ladder.json",
+    "line": 34,
+    "previous": "mass_g 534.2, TW_low 2.523, TW_rated 2.804 (2490 rpm)",
+    "corrected": "540.3, 2.470, 2.746 (2480 rpm)"
+   }
+  ],
+  "why_wrong": "32.6 g is the difference to the 78.6 g catalogue motor, but the module books 76.0 g. It was added to the superseded 501.4-501.6 g module and divided into the 2490 rpm thrust (13.21 / 14.68 N).",
+  "derivation": "505.1 - 76.0 + 111.2 = 540.3 g (maker mass, https://uav-en.tmotor.com/2026/Motor_0126/1338.html). 13.09/(0.5403 x 9.80665) = 2.4705; 14.55/... = 2.7460. The 3115 does not cure the throttle either: its own bench table shows at least 0.085 ohm at 25 A, so 25.3 A needs at least 86.7 % (88.7 % at the corrected power), not the 82-83 % in FEA_template_tables.md:316. Even the printed 534 g gives 13.09/(0.534 x 9.80665) = 2.4996, below 2.5, and the report's own table on page 5 caps the mass at 533.9 g. The printed pair is reproduced exactly by 13.212 and 14.683 N (2490 rpm) at 534.2 g: 2.522 / 2.803.",
+  "reproduce": "python -I -B misc_checks.py ; python -I -B powertrain_calc.py (section [fallback])",
+  "refutation_tried": "Keeping the +32.6 g delta on the current mass still fails (537.7 g, 2.482). The reseller mass of 116.3 g is worse (2.447). Cutting both motors' leads equally still leaves at least +32.6 g.",
+  "downstream": [
+   "Risk R2 and the 'a path exists' conclusion",
+   "The 3115 is 7 mm taller (45.5 vs 38.55 mm), so the riser and belt plane also change"
+  ]
+ },
+ {
+  "id": "A06-005",
+  "title": "Speed-cap fallback is false: at 2400 rpm the low-edge T/W is 2.463, and the cap ignores the paired high-power case",
+  "severity": "HIGH",
+  "type": "MISCALCULATION",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 6,
+    "location": "open items, Motor continuous, how it closes",
+    "previous": "a speed cap, which keeps the low-edge T/W above 2.5 only down to ≈ 24.1 A continuous (≈ 2400 rpm)",
+    "corrected": "down to ≈ 2417 rpm: 28.5 A continuous with central power, 35.1 A with the high power that belongs to the low-thrust edge",
+    "action": "REWORD",
+    "replacement_text": "a speed cap cannot close this: the low-edge T/W stays above 2.5 only down to about 2417 rpm, where the motor still needs about 28.5 A (35.1 A at the high-power edge that goes with the low-thrust edge)"
+   },
+   {
+    "page": 31,
+    "location": "section 8 selection table, Motor, fallback ladder",
+    "previous": "a speed cap, which keeps the low-edge T/W above 2.5 only down to ≈ 24.1 A continuous (≈ 2400 rpm)",
+    "corrected": "down to ≈ 2417 rpm: 28.5 A (35.1 A at the paired high-power edge)",
+    "action": "REWORD"
+   },
+   {
+    "page": 39,
+    "location": "open items, Motor continuous, how it closes",
+    "previous": "a speed cap, which keeps the low-edge T/W above 2.5 only down to ≈ 24.1 A continuous (≈ 2400 rpm)",
+    "corrected": "down to ≈ 2417 rpm: 28.5 A (35.1 A at the paired high-power edge)",
+    "action": "REWORD"
+   },
+   {
+    "page": 31,
+    "location": "section 8 selection table, Motor, fallback rung 1",
+    "previous": "rung 1, a rotor-wake cooling shroud (+2–3 g) and re-test",
+    "corrected": "508.1 g as booked (T/W 2.627); 510.7 g with the listed motor mass (T/W 2.614, under the 2.625 floor)",
+    "action": "ADD",
+    "replacement_text": "rung 1, a rotor-wake cooling shroud (+2–3 g) and re-test (uses almost all of the 3.3 g headroom; under the 2.625 floor if the motor weighs its listed 78.6 g)"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/research/FEA_template_tables.md",
+    "line": 311,
+    "previous": "Below ≈ 24.1 A (≈ 2400 rpm) the low-end T/W drops under 2.5",
+    "corrected": "below 2417 rpm; 28.5 A central / 35.1 A paired high power (24.4 / 30.0 A with the old power)"
+   },
+   {
+    "file": "tools/fea/runs/final_v21_1/motor_ladder.json",
+    "line": 2,
+    "previous": "ladder built on 501.6 g, 2490 rpm, T proportional to n^2",
+    "corrected": "rebuild at 505.1 g, 2480 rpm, with e-speed coupling and paired power"
+   }
+  ],
+  "why_wrong": "The ladder uses 501.6 g and 2490 rpm without the offset-speed coupling, and pairs low-edge thrust with central power although the band defines the low-thrust edge as the high-power edge.",
+  "derivation": "T_low(n) = 13.09 (n/2480)^2 k_e(n)/k_e(2480), k_e from coupled_thrust.json. 2.5 x 4.95334 N is reached at 2416.8 rpm (the project's own design_margin_study.md 9.7 says 2417). At 2400 rpm: 2.463. Even with the report's 343.4 W the current at 2417 rpm is 24.4 A (central) and 30.0 A (paired high power). At a true 24.1 A limit with paired high power the rotor runs at 2154 rpm: 9.63 N and T/W 1.94, failing both official numbers. With the corrected power (A06-001) the two currents are 28.5 and 35.1 A.",
+  "reproduce": "python -I -B powertrain_calc.py --standard-cases (section [fallback])",
+  "refutation_tried": "Without coupling the threshold is still 2412 rpm, so 2400 rpm fails either way. Rounding '≈ 2400' cannot cover it: the statement is that 2.5 holds there and it is 2.46.",
+  "downstream": [
+   "design_margin_study.md 9.5 repeats the 24.1 A figure",
+   "Rung 1 also needs care: with the listed motor mass and a 3 g shroud the module is 510.7 g, T/W 2.614, under the 2.625 floor"
+  ]
+ },
+ {
+  "id": "A06-006",
+  "title": "Motor heat is two to three times the project's estimate and the 0.80 motor-plus-ESC efficiency is optimistic on maker data",
+  "severity": "HIGH",
+  "type": "UNSUPPORTED",
+  "confidence": "LIKELY",
+  "changes": [
+   {
+    "page": 5,
+    "location": "summary table, electrical power basis",
+    "previous": "÷ 0.80 motor + ESC",
+    "corrected": "÷ 0.73 motor + ESC (maker bench rows): ≈ 579 W (≈ 478 W if the shaft power stayed 343.4 W)",
+    "action": "REWORD"
+   },
+   {
+    "page": 11,
+    "location": "assumption 4, Reason",
+    "previous": "motor + ESC ≈ 80 %",
+    "corrected": "motor + ESC ≈ 73–76 % at this speed and torque (maker bench rows)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 17,
+    "location": "outputs table, Power prediction",
+    "previous": "motor + ESC 0.80",
+    "corrected": "motor + ESC 0.73 (≈ 579 W electrical)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 32,
+    "location": "section 8 summary table, Estimated electrical power, basis",
+    "previous": "343.4 W ÷ 0.95 belt ÷ 0.80 motor and ESC",
+    "corrected": "403.2 W ÷ 0.95 belt ÷ 0.733 motor and ESC = ≈ 579 W; battery current ≈ 27.6 A at 21 V",
+    "action": "REPLACE"
+   },
+   {
+    "page": 6,
+    "location": "top three risks, item (3)",
+    "previous": "(no loss figure given)",
+    "corrected": "≈ 154 W of motor-plus-ESC loss at the design point (≈ 116 W at 343.4 W) in still air",
+    "action": "ADD",
+    "replacement_text": "T-Motor's bench rows imply about 116–154 W of motor and ESC loss at the design point, with no propeller airflow. Our own rough thermal model puts that above the 100 °C winding limit, so a pass in BT-11 is not assumed."
+   },
+   {
+    "page": 31,
+    "location": "section 8 selection table, Motor, reason",
+    "previous": "Selected; thermal capability pending test BT-11 (risk open)",
+    "corrected": "add the heat figure and the adverse internal estimate",
+    "action": "REWORD",
+    "replacement_text": "Selected provisionally. At the design point the motor and ESC dissipate about 116–154 W (T-Motor bench data) in still air; our rough estimate exceeds the 100 °C winding limit. BT-11 decides (risk open, high)."
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "tools/cyclo/margin_study.py",
+    "line": 54,
+    "previous": "ETA_DRIVE 0.80",
+    "corrected": "0.73-0.76 at this operating point, from bench data"
+   },
+   {
+    "file": "docs/research/build_test_plan.md",
+    "line": 45,
+    "previous": "copper loss ≈ 40 / 61 W; still-air estimate 85–135 °C",
+    "corrected": "total loss about 116 / 171 W (154 / 230 W with corrected power); the 85-135 C estimate was made for 47-55 W copper plus 11 W iron"
+   }
+  ],
+  "why_wrong": "The project counts I^2 x 0.06 ohm (40 W), or 57 W with the no-load loss. The maker's bench rows show that the whole voltage drop of A06-003 is lost power, and the report omits the project's own adverse thermal estimate.",
+  "derivation": "P_in = V_motor x I_motor (equal to battery V x I at any duty). At 343.4 W shaft: 18.62 V x 25.67 A = 477.9 W for 361.4 W at the motor shaft, so eta = 0.756 and the loss is 116.5 W, against 39.5 W of copper loss (56.6 W with the no-load loss) in the project's model. With 403.2 W: 578.8 W, eta 0.733, loss 154.4 W, 27.6 A from the battery. Check on a single maker row: T7546-3 at 80 % (14 861 rpm, 25.75 A, about 0.254 N m, 511.8 W) gives eta 0.77. T-Motor's tables with measured torque give 0.58-0.73 for the related 2812 and 3115. With the project's guessed R_th of 0.8-1.5 K/W and 6 W in the ESC this is about 123-200 C at 343.4 W and 154-258 C at 403.2 W. This is a screening number only. The steady temperature needs BT-11.",
+  "reproduce": "python -I -B motor_model_validate.py motor_model_validate.json ; python -I -B powertrain_calc.py --standard-cases ; python -I -B misc_checks.py",
+  "refutation_tried": "With the lowest drop seen on the related newer motor (0.111 ohm) eta returns to 0.80 (452 W), but the V2812 KV925's own rows are 0.142-0.212 ohm. The HQ8045 rows would give eta 0.70 or lower. The torque-from-current estimate was tested independently through propeller static figure of merit (prop_fm_check.py): T-Motor's two tables with measured torque give 0.67-0.69, and the KV925 rows with torque from current give 0.64-0.69, so the estimated torque is not too low.",
+  "downstream": [
+   "Battery and supply current",
+   "Endurance claims",
+   "Motor choice: BT-11 is unlikely to pass as designed [HYP R_th]"
+  ]
+ },
+ {
+  "id": "A06-007",
+  "title": "Pololu publishes the #5200 max-efficiency point (1.0 kg cm) and mass (11 g); the report says it does not and scales them",
+  "severity": "HIGH",
+  "type": "UNSUPPORTED",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 5,
+    "location": "margins table, Steering actuator torque, design value",
+    "previous": "0.944",
+    "corrected": "1.0",
+    "action": "REPLACE",
+    "replacement_text": "1.0 kg·cm (Pololu #5200 specifications)"
+   },
+   {
+    "page": 7,
+    "location": "open items, Motor and gearmotor mass",
+    "previous": "#5200 mass not published (≈ 11 g assumed)",
+    "corrected": "#5200 11 g (Pololu specifications)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 21,
+    "location": "kinematics table, Maximum actuator force/torque",
+    "previous": "max-efficiency torque 0.944 kg·cm",
+    "corrected": "max-efficiency torque 1.0 kg·cm",
+    "action": "REPLACE"
+   },
+   {
+    "page": 25,
+    "location": "actuator sizing paragraph",
+    "previous": "0.944 kg·cm max-efficiency torque",
+    "corrected": "1.0 kg·cm max-efficiency torque",
+    "action": "REPLACE"
+   },
+   {
+    "page": 31,
+    "location": "section 8 selection table, Pitch actuator, key rating",
+    "previous": "0.94 kg·cm max-efficiency",
+    "corrected": "1.0 kg·cm max-efficiency (68 rpm, 0.40 A)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 31,
+    "location": "section 8 selection table, Pitch actuator, mass",
+    "previous": "≈ 11 g (to weigh)",
+    "corrected": "11 g (maker) + 0.3 g driver",
+    "action": "REPLACE"
+   },
+   {
+    "page": 32,
+    "location": "section 8 summary table, Actuator margin, basis",
+    "previous": "Max-efficiency torque 0.944 kg·cm",
+    "corrected": "Max-efficiency torque 1.0 kg·cm",
+    "action": "REPLACE"
+   },
+   {
+    "page": 40,
+    "location": "open items, Motor and gearmotor mass",
+    "previous": "#5200 mass not published (≈ 11 g assumed)",
+    "corrected": "#5200 11 g (Pololu specifications)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 40,
+    "location": "risk R27",
+    "previous": "(import; no published mass, weigh on receipt)",
+    "corrected": "(import; 11 g published, weigh on receipt)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 44,
+    "location": "reference 14, link",
+    "previous": "https://www.pololu.com/product/5198/specs",
+    "corrected": "https://www.pololu.com/product/5200/specs",
+    "action": "REPLACE"
+   },
+   {
+    "page": 44,
+    "location": "reference 14, application",
+    "previous": "max-efficiency torque 0.94 kg·cm (scaled from the 298:1)",
+    "corrected": "max-efficiency torque 1.0 kg·cm (maker value for the 380:1)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 50,
+    "location": "evidence F14",
+    "previous": "0.74 × 380 / 297.92 = 0.944 kg·cm",
+    "corrected": "1.0 kg·cm, read from https://www.pololu.com/product/5200/specs",
+    "action": "RERUN"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "tools/cyclo/optimise_v21_1.py",
+    "line": 99,
+    "previous": "POLOLU_MAXEFF = 0.74 * 380 / 297.92 * KGCM",
+    "corrected": "1.0 * KGCM"
+   },
+   {
+    "file": "docs/research/kinematics_template_tables.md",
+    "line": 112,
+    "previous": "Pololu publishes no mass for it",
+    "corrected": "11 g published"
+   },
+   {
+    "file": "docs/research/BOM_v21_1.csv",
+    "line": 46,
+    "previous": "no mass published, 11.0 g estimate",
+    "corrected": "11 g, maker value"
+   },
+   {
+    "file": "cyclorotor_v21_1.lsp",
+    "line": 237,
+    "previous": "publishes no mass",
+    "corrected": "publishes 11 g"
+   },
+   {
+    "file": "docs/report/evidence_repro.py",
+    "line": 294,
+    "previous": "t_eff = 0.74 * 380 / 297.92",
+    "corrected": "t_eff = 1.0"
+   },
+   {
+    "file": "docs/report/fill_template.py",
+    "line": 174,
+    "previous": "#5200 mass not published (≈ 11 g assumed)",
+    "corrected": "#5200 11 g (maker)"
+   }
+  ],
+  "why_wrong": "The #5200 and #5201 specification pages both print: 11 g, 379.17:1, maximum efficiency 30 % at 68 rpm, 1.0 kg cm, 0.40 A, 0.71 W. A maker value was replaced by an inference, and the integrity statement says the opposite of the source.",
+  "derivation": "Read 2026-11-22: https://www.pololu.com/product/5200/specs and https://www.pololu.com/product/5201/specs. Scaling by ratio is not valid between these two parts: the ratio rises 1.27x while Pololu's max-efficiency torque rises 1.35x and its stall torque 1.47x. The inference also used 380 instead of 379.17 (0.942, not 0.944). On the report's own demand the margin would be 1.0/0.4314 = 2.31x. With the corrected demand see A06-002.",
+  "reproduce": "open the two URLs",
+  "refutation_tried": "Checked that the values are on the 380:1 HPCB 6 V page itself and on its side-connector twin, not on a 12 V or HP variant. The #5198 values the project quotes (0.74 kg cm, 85 rpm, 0.42 A) are also correct for that part.",
+  "downstream": [
+   "All thresholds scale with 1.0/0.944 = 1.059",
+   "No mass change"
+  ]
+ },
+ {
+  "id": "A06-008",
+  "title": "'Maker's test point matches the rated torque within 5 % [M]' is false: T-Motor prints no torque and the point is for the old 2290 rpm duty",
+  "severity": "HIGH",
+  "type": "UNSUPPORTED",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 15,
+    "location": "methodology table, Powertrain sizing, How verified",
+    "previous": "Motor maker's test point matches the rated torque within 5 % [M]",
+    "corrected": "no such match exists at the rated point",
+    "action": "REWORD",
+    "replacement_text": "Motor model compared with T-Motor's bench rows: the nearest is T7546-3 at 80 % (14 861 rpm, 20.6 A, 511.8 W). Torque there is our own estimate from Kt (≈ 0.25 N·m) [CALC]; the maker does not print torque, and BT-11 measures it."
+   },
+   {
+    "page": 11,
+    "location": "open question 4, How addressed",
+    "previous": "Six motors, several ESCs and servos compared on maker data at the rated torque",
+    "corrected": "compared at the superseded 2290 rpm duty (0.218 N·m); only the chosen motor was re-checked at 2480 rpm",
+    "action": "REWORD",
+    "replacement_text": "Six motors, several ESCs and servos were screened on maker data at the earlier 2290 rpm duty; the chosen parts were then re-checked at 2480 rpm"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/research/component_selection.md",
+    "line": 65,
+    "previous": "≈ 0.23 N·m shaft torque at ≈ 0.8 efficiency, essentially our rated point A (0.218 N·m at 10 305 rpm)",
+    "corrected": "superseded: the rated point is 0.253-0.297 N m at 13 640 rpm; the torque was never a maker value"
+   },
+   {
+    "file": "docs/report/fill_template.py",
+    "line": 363,
+    "previous": "Powertrain sizing ... within 5 %",
+    "corrected": "replace the claim"
+   }
+  ],
+  "why_wrong": "The quoted row (HQ8045, 60 %) is 9962 rpm and 300 W electrical with no torque column. The 5 % came from an assumed 0.80 efficiency compared with the superseded 0.218 N m at 10 305 rpm.",
+  "derivation": "That row: 300 W x 0.8 / (9961.8 rpm) = 0.230 N m, which is -9.1 % against 0.2530 (and -23 % against 0.2971). From the battery current, I = 12.0/0.60 = 20 A gives T = Kt (20 - 1.16) = 0.194 N m, -23 % against 0.2530. The speed is 27 % below 13 640 rpm.",
+  "reproduce": "python -I -B misc_checks.py (test_point_HQ8045_60); maker page https://www.ligpower.com/product/v2812-fpv-motor.html",
+  "refutation_tried": "Looked for a torque column on the V2812 KV925 page: none. The T-Motor table that has torque is for a different 2812 (KV900/950, 73.4 g) and its nearest torque row (0.27 N m) is at 9530 rpm.",
+  "downstream": [
+   "Same claim in component_selection.md section 0 and 2.4"
+  ]
+ },
+ {
+  "id": "A06-009",
+  "title": "The 12 mm 130T belt is presented as an orderable 2-3 week import; the project's BOM says no such listing exists",
+  "severity": "HIGH",
+  "type": "UNSUPPORTED",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 6,
+    "location": "build-ready reason (1)",
+    "previous": "an itemised bill of materials of parts orderable from India, three of them imported in 2–3 weeks",
+    "corrected": "ESC and gearmotor are listed imports; the 12 mm 130T 2MGT belt has no listing and needs a custom-width quote",
+    "action": "REWORD",
+    "replacement_text": "an itemised bill of materials: most parts are orderable, the ESC and gearmotor are listed imports, and the 12 mm 130-tooth belt is a custom-width item still awaiting a quote and lead time"
+   },
+   {
+    "page": 39,
+    "location": "readiness table, Materials and components available?",
+    "previous": "Yes: motor in Indian stock; ESC, gearmotor and 12 mm belt imported in 2–3 weeks; standard bearings local",
+    "corrected": "Mostly: belt not listed, quote and lead time open",
+    "action": "REWORD",
+    "replacement_text": "Mostly: motor in Indian stock (4 at one seller); ESC and gearmotor listed for import; the 12 mm 130T 2MGT belt has no stock listing (custom width, quote pending); standard bearings local"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/report/fill_template.py",
+    "line": 639,
+    "previous": "ESC, gearmotor and 12 mm belt imported in 2–3 weeks",
+    "corrected": "belt: custom width, quote pending"
+   },
+   {
+    "file": "docs/research/risk_register.md",
+    "line": 143,
+    "previous": "belt treated as an ordinary import",
+    "corrected": "state that no listing exists; give a listed alternative drive"
+   }
+  ],
+  "why_wrong": "BOM_v21_1.csv item 51 (line 52) states: 'No listing exists for a 2GT/2MGT 130T belt 12 mm wide (checked 13 Nov 2026 ...)', price and 4.3 g mass are placeholders. The report turns this into a dated availability claim.",
+  "derivation": "docs/research/BOM_v21_1.csv line 52 ([QUOTE], Rs 1,500 budget held, mass [HYP]). manufacturing_assembly_plan.md:293 gives '2-4 weeks [HYP]' (not 2-3) and line 348 says 'no listing exists for it. It is made to order'. DFMA_template_tables.md:16 says the same. A web search on 2026-11-22 also found no 260-2MGT-12 listing. The 9 mm belt that is listed gives SF 1.40 / 1.13 at the report's power, so it is not a substitute.",
+  "reproduce": "read BOM_v21_1.csv line 52",
+  "refutation_tried": "Gates does make 2MGT in this length range and quotes custom widths, so the part is feasible. What is unsupported is the availability and the 2-3 weeks.",
+  "downstream": [
+   "Cost total (Rs 1,500 placeholder)",
+   "Schedule gate BT-11, which needs the real belt"
+  ]
+ },
+ {
+  "id": "A06-010",
+  "title": "Hubless M5 motor pulley: with the CAD's rotation sense the drive torque unscrews it",
+  "severity": "HIGH",
+  "type": "MISCALCULATION",
+  "confidence": "LIKELY",
+  "changes": [
+   {
+    "page": 50,
+    "location": "evidence F15",
+    "previous": "closed by design with a hubless threaded 16T 7075 pulley",
+    "corrected": "not closed: the drive torque loosens a right-hand thread at this rotation sense",
+    "action": "REWORD",
+    "replacement_text": "open: mounted with a hubless threaded 16T 7075 pulley; the rotor and motor turn clockwise seen from the shaft tip, which loosens a standard right-hand M5 thread, so a positive lock (motor mounted shaft-down, keyed or flatted hub, or a jam nut) is to be designed and tested"
+   },
+   {
+    "page": 12,
+    "location": "architecture, Drive and bearings",
+    "previous": "a hubless, threaded 16-tooth pulley",
+    "corrected": "a hubless, threaded 16-tooth pulley (anti-rotation lock still to be designed)",
+    "action": "REWORD"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/research/component_selection.md",
+    "line": 209,
+    "previous": "Thread hand: the drive torque must tighten it (the motor-side reaction torque turns the pulley against the thread)",
+    "corrected": "it loosens it: clockwise drive from the shaft tip on a right-hand thread"
+   },
+   {
+    "file": "docs/research/handover/drivetrain-select.md",
+    "line": 352,
+    "previous": "which tightens with the drive torque",
+    "corrected": "which the drive torque loosens"
+   },
+   {
+    "file": "docs/research/cad_v21_1_report.md",
+    "line": 160,
+    "previous": "the direction of rotation tightens it, to be checked",
+    "corrected": "checked: it loosens"
+   }
+  ],
+  "why_wrong": "The shaft drives clockwise (seen from its tip) and the belt holds the pulley back, so the pulley turns counter-clockwise relative to the shaft. That is the unscrewing direction of a right-hand thread.",
+  "derivation": "STEP: the trailing edge of the blade at azimuth 0 points to 135.1 deg, so the leading edge and the motion are towards -y: clockwise seen from +z (the same as vectoring.py and the CFD case, axis (0 0 -1)). The motor bell top is at z 346.95 with the shaft pointing +z, and the open toothed belt keeps the sense. A standard right-hand prop nut tightens clockwise and suits counter-clockwise motors (https://oscarliang.com/propeller-shaft-adapter-nuts-cw-ccw/). The seller lists 'Thread direction: Standard' for the KV925 (https://www.readymaderc.com/products/details/85902-t-motor-velox-v2812-7-8-long-range-fpv-racing-drone-motor-6s-925kv). The thread hand is the one assumption: T-Motor's page does not print it. Loosening torque is 0.25-0.37 N m plus the 4P ripple, for the whole of every run.",
+  "reproduce": "python -I -B step_blade_sense.py <STEP> ; python -I -B step_drive.py <STEP>",
+  "refutation_tried": "The sense cannot be reversed electrically: the aerofoils and linkage fix the rotor sense. Threadlocker and preload (about 2 N m) may hold 0.3 N m, but then they are the only retention and the stated 'tightens with the torque' reason is the reverse of the truth. A left-hand threaded motor variant would remove the finding; none is listed for this motor.",
+  "downstream": [
+   "Risk R41 status 'closed by design'",
+   "BT-11b criterion 'pulley not moved'",
+   "Any fix changes mass or rotation sense"
+  ]
+ },
+ {
+  "id": "A06-011",
+  "title": "Motor shaft, body and pulley fit come from a drawing of a different T-Motor 2812, not the selected V2812 KV925",
+  "severity": "HIGH",
+  "type": "UNSUPPORTED",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 50,
+    "location": "evidence F15",
+    "previous": "the V2812 shaft is 14 mm out of the bell (T-Motor drawing)",
+    "corrected": null,
+    "action": "REWORD",
+    "replacement_text": "the 14 mm shaft and M5 thread are taken from T-Motor's drawing of the current 2812 (KV900/950, 73.4 g); the selected V2812 KV925 (78.6 g) is listed with a 4 mm shaft, so shaft, thread, body length and pulley fit are provisional until the motor is measured"
+   },
+   {
+    "page": 12,
+    "location": "architecture, Drive and bearings",
+    "previous": "the motor stands on four aluminium standoffs that set the belt plane",
+    "corrected": null,
+    "action": "REWORD",
+    "replacement_text": "the motor stands on four aluminium standoffs that set the belt plane (length provisional: the motor envelope in CAD is from the drawing of a different 2812 variant)"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "cyclorotor_v21_1.lsp",
+    "line": 176,
+    "previous": "V2812 KV925, official 2812 drawing",
+    "corrected": "drawing is of the 2812 KV900/950; KV925 not verified"
+   },
+   {
+    "file": "docs/research/cad_v21_1_report.md",
+    "line": 71,
+    "previous": "closed by the real drawing",
+    "corrected": "open until the KV925 is measured or its drawing obtained"
+   }
+  ],
+  "why_wrong": "The cited page (uav-en.tmotor.com 1335) is for a 73.4 g, KV900/950 motor with a 5 mm shaft and 53.09 A. The selected motor's maker page gives 78.6 g, a 4 mm shaft and 41.4 A, so it is a different design.",
+  "derivation": "Maker pages read 2026-11-22: https://uav-en.tmotor.com/2026/Motor_0126/1335.html and https://www.ligpower.com/product/v2812-fpv-motor.html. Retailers give Ø41 x 33.4 mm for the KV925 (hobbyrc.co.uk) against Ø32.9 x 38.55 in CAD, and 5 mm prop shaft / 4 mm bell shaft (readymaderc). The project notes the caveat in component_selection.md:203, but the report prints the drawing as the selected motor's and calls the mount closed. The corrected dimensions need the ligpower 'Technical Drawing' image or the part itself.",
+  "reproduce": "open the URLs",
+  "refutation_tried": "The V2812 may share the M5 prop-shaft standard. That would cover the thread only, not the 14 mm length, the plain register or the body length that set the riser and belt plane.",
+  "downstream": [
+   "Riser height 32.8 mm and belt plane",
+   "Pulley bore Ø5 H7 register",
+   "Motor bearing and shaft bending (A06-012)"
+  ]
+ },
+ {
+  "id": "A06-012",
+  "title": "Motor bearings and 4 mm shaft carry a 63-91 N overhung belt load with no rating, life or stress check",
+  "severity": "MEDIUM",
+  "type": "MISSING",
+  "confidence": "NEEDS_DATA",
+  "changes": [
+   {
+    "page": 50,
+    "location": "evidence F15",
+    "previous": "Belt pull ≈ 77 N on the motor bearings at the high-power edge",
+    "corrected": "≈ 92 N at the high-power edge with the corrected power (78 N at 426 W); plus installation tension",
+    "action": "REWORD",
+    "replacement_text": "Belt pull ≈ 74 N at the design point and ≈ 92 N at the high-power edge on the motor's own bearings and shaft, before preload. T-Motor publishes neither bearing nor side-load rating; life and shaft stress are unknown until BT-11b."
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/research/build_test_plan.md",
+    "line": 87,
+    "previous": "side load ≈ 77 N (Te 60 N + Te/8)",
+    "corrected": "74 / 92 N by vector sum; add an acceptance on life, not only 2 h"
+   },
+   {
+    "file": "docs/research/component_selection.md",
+    "line": 213,
+    "previous": "≈ 77 N (Te 60 N ..., slack side Te/8)",
+    "corrected": "slack side is Te/7 at an 8:1 ratio; 78 N at 426 W, 92 N at 501 W"
+   }
+  ],
+  "why_wrong": "A propeller motor is loaded axially. Here it gets a continuous radial load outboard of the bell at 13 640 rpm, and the only check is a 2 h bench run.",
+  "derivation": "Te = T/5.093 mm; tight 8/7 Te, slack 1/7 Te, vector sum over 144 deg wrap: 62.7 / 77.8 N at 343 / 426 W and 73.6 / 91.3 N at 403 / 500 W. Illustration only, assuming 4x9x4 bearings (NSK 684: C 705 N, C0 225 N, for the listed 4 mm shaft), 14 mm span and an 11 mm overhang: front bearing 112-163 N, s0 2.0-1.4 (target 1.5), L10 305-99 h, 4 mm solid-shaft bending 110-160 MPa fully reversed. The real figures need the bearing size, span and shaft bore.",
+  "reproduce": "python -I -B misc_checks.py (motor_bearing_illustration) ; python -I -B powertrain_calc.py",
+  "refutation_tried": "The report does list the item as open (R42, BT-11b). What is missing is any number to judge it by, and the 77 N is for the superseded power.",
+  "downstream": [
+   "Motor choice",
+   "R42 score"
+  ]
+ },
+ {
+  "id": "A06-013",
+  "title": "Motor no-load current assumed 1.0 A [HYP]; T-Motor publishes 1.16 A",
+  "severity": "MEDIUM",
+  "type": "UNSUPPORTED",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 5,
+    "location": "margins table, Motor current design point",
+    "previous": "25.5 A (62 % of the 10 s rating); −2.7 %",
+    "corrected": "25.7 A (62.1 %); −3.4 % at 343.4 W (30.0 A with A06-001)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 5,
+    "location": "margins table, Motor current high-power edge",
+    "previous": "31.4 A; +5.2 %",
+    "corrected": "31.6 A; +4.6 % at 426 W (36.9 A with A06-001)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 31,
+    "location": "section 8 selection table, Motor, reason",
+    "previous": "25.6 A ... 31.4 A",
+    "corrected": "25.7 A ... 31.6 A at the report's power (30.0 / 36.9 A with A06-001)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 32,
+    "location": "section 8 summary table, Peak current and Motor margin",
+    "previous": "31.4; 25.6 A; −2.7 / +5.2",
+    "corrected": "31.6; 25.7 A; −3.4 / +4.6 (before A06-001)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 49,
+    "location": "evidence F5",
+    "previous": "25.51 A; 31.41 A",
+    "corrected": "25.67 A; 31.57 A (before A06-001)",
+    "action": "REPLACE"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "tools/cyclo/margin_study.py",
+    "line": 51,
+    "previous": "RI, I0 = 0.060, 1.0",
+    "corrected": "I0 = 1.16 (maker)"
+   },
+   {
+    "file": "tools/cyclo/optimise_v21_1.py",
+    "line": 110,
+    "previous": "I0=1.0",
+    "corrected": "I0=1.16"
+   },
+   {
+    "file": "tools/fea/drivetrain_cfd_final.py",
+    "line": 19,
+    "previous": "KV, I0, RI, ETA_B = 925.0, 1.0, 0.060, 0.95",
+    "corrected": "1.16"
+   },
+   {
+    "file": "docs/research/component_selection.md",
+    "line": 450,
+    "previous": "I0 tagged [HYP]",
+    "corrected": "1.16 A at 10 V [M]"
+   },
+   {
+    "file": "docs/report/evidence_repro.py",
+    "line": 285,
+    "previous": "Qm[k] / Kt + 1.0",
+    "corrected": "Qm / Kt + 1.16"
+   }
+  ],
+  "why_wrong": "A published maker value was replaced by a lower assumption, which also flatters every current margin.",
+  "derivation": "https://www.ligpower.com/product/v2812-fpv-motor.html: Idle Current (10V) 1.16 A. I = 0.25304/0.010324 + 1.16 = 25.67 A; high edge 31.57 A. The true loss torque at 13 640 rpm is larger than at 9250 rpm, so 1.16 A is itself a lower bound.",
+  "reproduce": "python -I -B powertrain_calc.py (default I0) and --i0 1.0 (reproduces the report)",
+  "refutation_tried": "The internal resistance really is unpublished for this variant; the idle current is not.",
+  "downstream": [
+   "Folded into every corrected current in A06-001"
+  ]
+ },
+ {
+  "id": "A06-014",
+  "title": "Margins use two conventions, some rounded in the design's favour, and the same current is printed as 25.5 A and as 25.6 A",
+  "severity": "MEDIUM",
+  "type": "INCONSISTENT",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 5,
+    "location": "margins table, ESC current, margin",
+    "previous": "+7.8 % / +22.5 %",
+    "corrected": "+7.2 % / +18.4 % on the report's currents, (limit − value)/limit (−8.9 % / +4.2 % with A06-001)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 5,
+    "location": "margins table, Motor throttle, margin",
+    "previous": "+4.1 %",
+    "corrected": "+4.0 % in the same convention (failing with A06-003)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 5,
+    "location": "margins table, Motor current high-power edge, margin",
+    "previous": "+5.2 %",
+    "corrected": "+5.1 % when rounded against the design",
+    "action": "REPLACE"
+   },
+   {
+    "page": 32,
+    "location": "section 8 summary table, Motor margin, basis",
+    "previous": "+3.6 %",
+    "corrected": "+4.0 % on the report's 81.6 % (3.6 % is the 2490 rpm value of 82.0 %)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 21,
+    "location": "kinematics table, Maximum actuator force/torque",
+    "previous": "5.8×",
+    "corrected": "5.7× (2.5/0.4314 = 5.795, rounded down)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 25,
+    "location": "actuator sizing paragraph",
+    "previous": "5.8×",
+    "corrected": "5.7×",
+    "action": "REPLACE"
+   },
+   {
+    "page": 31,
+    "location": "section 8 selection table, Pitch actuator",
+    "previous": "5.8×",
+    "corrected": "5.7×",
+    "action": "REPLACE"
+   },
+   {
+    "page": 32,
+    "location": "section 8 summary table, Actuator margin",
+    "previous": "5.8×",
+    "corrected": "5.7×",
+    "action": "REPLACE"
+   },
+   {
+    "page": 31,
+    "location": "section 8 selection table, ESC",
+    "previous": "57 %",
+    "corrected": "58 % (57.1 %, rounded up)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 32,
+    "location": "section 8 summary table, Actuator torque/force margin, unit",
+    "previous": "%",
+    "corrected": "× (ratio)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 6,
+    "location": "top three risks (3) and open items; also pages 5 and 39",
+    "previous": "25.5 A",
+    "corrected": "25.6 A, as on pages 31-32 (25.509 rounded up): one value everywhere (25.7 A with A06-013; 30.0 A with A06-001)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 5,
+    "location": "margins table, Module mass for the 2.625 floor",
+    "previous": "≤ 508.5 g; 3.4 g",
+    "corrected": "≤ 508.4 g; 3.3 g (rounded against the design, as on pages 40 and 49)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 5,
+    "location": "margins table, caption",
+    "previous": "values rounded against the design",
+    "corrected": "state the one convention",
+    "action": "REWORD",
+    "replacement_text": "margin = (limit − value)/limit for upper limits and value/limit − 1 for lower limits; rounded against the design"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/report/fill_template.py",
+    "line": 236,
+    "previous": "pctt(85, THR)  (limit/value - 1)",
+    "corrected": "(limit - value)/limit"
+   },
+   {
+    "file": "docs/report/fill_template.py",
+    "line": 237,
+    "previous": "pctt(50, ESC_C) / pctt(70, ESC_H)",
+    "corrected": "(limit - value)/limit"
+   },
+   {
+    "file": "docs/report/fill_template.py",
+    "line": 561,
+    "previous": "hard-coded '+3.6 %'",
+    "corrected": "compute it"
+   },
+   {
+    "file": "docs/report/fill_template.py",
+    "line": 159,
+    "previous": ":+.1f rounds to nearest",
+    "corrected": "round down"
+   }
+  ],
+  "why_wrong": "Motor margins use (limit − value)/limit while ESC and throttle use limit/value − 1, which is always larger. The high-edge ESC margin is overstated by 4 points.",
+  "derivation": "ESC 25.509 A against 27.5 A: 7.24 % (printed 7.8 = 27.5/25.509 - 1). 31.413 against 38.5: 18.41 % (printed 22.5). Throttle 4.02 %. Motor high edge 5.15 %. 508.498 g down to 508.4 g.",
+  "reproduce": "python -I -B misc_checks.py (margins_report_values)",
+  "refutation_tried": "margin_study.py:252 itself uses (1 − value/limit) for every upper limit, so the design documents give +6.5/+17.8 % for ESC. Only the report builder switched.",
+  "downstream": [
+   "None beyond the listed cells"
+  ]
+ },
+ {
+  "id": "A06-015",
+  "title": "Superseded 2490 / 2445 rpm powertrain and actuator values remain in text, figures and the evidence matrix",
+  "severity": "MEDIUM",
+  "type": "STALE",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 33,
+    "location": "Figure 16, header",
+    "previous": "governor cap 2490 +- 25 rpm",
+    "corrected": "governor cap 2480 ± 25 rpm",
+    "action": "RERUN"
+   },
+   {
+    "page": 33,
+    "location": "Figure 16, motor box",
+    "previous": "13 695 rpm; 0.255 / 0.317 N m",
+    "corrected": "13 640 rpm; 0.253 / 0.314 N·m (0.297 / 0.369 with A06-001)",
+    "action": "RERUN"
+   },
+   {
+    "page": 33,
+    "location": "Figure 16, belt box",
+    "previous": "rotor 2490 rpm (governor cap)",
+    "corrected": "rotor 2480 rpm (governor cap)",
+    "action": "RERUN"
+   },
+   {
+    "page": 39,
+    "location": "readiness table, Motor and actuator margins",
+    "previous": "belt 1.96",
+    "corrected": "belt 1.97 at the report's power (1.68 with A06-001)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 40,
+    "location": "risk R2",
+    "previous": "motor 13 695 rpm",
+    "corrected": "motor 13 640 rpm",
+    "action": "REPLACE"
+   },
+   {
+    "page": 44,
+    "location": "reference 12, application",
+    "previous": "our 0.255 N·m (0.317 N·m high-power edge) at 13 695 rpm",
+    "corrected": "our 0.253 N·m (0.314 N·m) at 13 640 rpm (0.297 / 0.369 N·m with A06-001)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 44,
+    "location": "reference 15, application",
+    "previous": "0.2157 N·m at 13 695 rpm × 2.32 width × 1.00 length = 0.500 N·m; belt SF 1.96 / 1.57",
+    "corrected": "0.2163 N·m at 13 640 rpm × 2.32 × 1.00 = 0.501 N·m; SF 1.98 / 1.59 (1.68 / 1.36 with A06-001)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 50,
+    "location": "evidence F14",
+    "previous": "turntable peak 0.165 N·m → 0.436 kg·cm; 5.7× on the instantaneous limit",
+    "corrected": "0.163 N·m → 0.432 kg·cm at 2480 rpm (then A06-002)",
+    "action": "RERUN"
+   },
+   {
+    "page": 51,
+    "location": "evidence K8",
+    "previous": "0.165 N·m; 0.436 kg·cm; 0.1643 / (68/15 × 0.85) = 0.0426 N·m → 7.7×",
+    "corrected": "2480 rpm values, with the arithmetic of the claim and not of the superseded #5198",
+    "action": "RERUN"
+   },
+   {
+    "page": 50,
+    "location": "evidence A6b",
+    "previous": "the drive is checked at 432 W / 1.653 N·m",
+    "corrected": "426 W / 1.640 N·m (500 W / 1.927 N·m with A06-001)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 50,
+    "location": "evidence F15, re-run result",
+    "previous": "0.305 / 0.00509 = 59.9 N; 74.9 N",
+    "corrected": "0.3139 / 0.005093 = 61.6 N; 77.8 N by vector sum (91.3 N with A06-001)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 21,
+    "location": "kinematics table, Operating bandwidth",
+    "previous": "at 8.9 % of stall",
+    "corrected": "at 8.6 % of stall (0.432/5.0; 8.9 % is the 2515 rpm value)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 25,
+    "location": "actuator sizing paragraph",
+    "previous": "the 298:1 #5198 gives only 1.6×",
+    "corrected": "the 298:1 #5198 gives only 1.7× (0.74/0.432 = 1.71; 1.6 was the 2515 rpm value)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 50,
+    "location": "evidence F14",
+    "previous": "The #5198 had 1.6× on this basis",
+    "corrected": "1.7× at 2480 rpm",
+    "action": "REPLACE"
+   },
+   {
+    "page": 10,
+    "location": "Figure 2, v21.1 row",
+    "previous": "Pololu #5198; ... Campbell ≥ 10 % at 2490 rpm",
+    "corrected": "Pololu #5200; Campbell ≥ 10 % at 2480 ± 25 rpm",
+    "action": "RERUN"
+   },
+   {
+    "page": 18,
+    "location": "Figure 5, labels inside the plots",
+    "previous": "design point 2490 rpm; 14.7 N (13.2–16.2); 348 W (272–431)",
+    "corrected": "2480 rpm; 14.55 N (13.09–16.10); 403 W (315–501) with A06-001",
+    "action": "RERUN"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/report/figures/make_template_figs.py",
+    "line": 50,
+    "previous": "13 695 rpm, 0.255 / 0.317 N m",
+    "corrected": "read design_point.json"
+   },
+   {
+    "file": "docs/report/figures/make_template_figs.py",
+    "line": 51,
+    "previous": "rotor 2490 rpm",
+    "corrected": "read design_point.json"
+   },
+   {
+    "file": "docs/report/figures/make_template_figs.py",
+    "line": 68,
+    "previous": "governor cap 2490 +- 25 rpm",
+    "corrected": "read design_point.json"
+   },
+   {
+    "file": "docs/report/fill_template.py",
+    "line": 48,
+    "previous": "S93 belt [1.96, 1.57]",
+    "corrected": "read design_point.json belt_SF"
+   },
+   {
+    "file": "docs/report/fill_template.py",
+    "line": 697,
+    "previous": "13 695 rpm ... SF 1.96 / 1.57",
+    "corrected": "regenerate"
+   },
+   {
+    "file": "docs/report/evidence_repro.py",
+    "line": 293,
+    "previous": "q_kgcm from 0.165 N m",
+    "corrected": "from design_point.json"
+   }
+  ],
+  "why_wrong": "The speed was reduced to 2480 rpm on 13 Nov, but these builders hold typed numbers. The figure now contradicts the governor limit that the vibration margin depends on.",
+  "derivation": "2480 x 5.5 = 13 640 rpm. T = 0.2530 / 0.3139 N m. Interpolated 16T rating 1.88 + 0.19 x 360/2000 = 1.914 lb in = 0.2163 N m. tau scales with rpm^2.",
+  "reproduce": "python -I -B powertrain_calc.py ; make_template_figs.py lines 50, 51, 68",
+  "refutation_tried": "Only values presented as current are listed. Rows labelled history are included only where they say 'the drive is checked at'.",
+  "downstream": [
+   "evidence_repro.py asserts the stale actuator numbers, so its PASS does not detect them"
+  ]
+ },
+ {
+  "id": "A06-016",
+  "title": "Actuator load uses the v18 blade assembly and no rod or crank-pin bearing inertia",
+  "severity": "MEDIUM",
+  "type": "STALE",
+  "confidence": "LIKELY",
+  "changes": [
+   {
+    "page": 21,
+    "location": "kinematics table, Maximum actuator force/torque",
+    "previous": "0.163 N·m; 0.432 kg·cm",
+    "corrected": "0.177 N·m; 0.469 kg·cm for the inertial part alone (0.370 / 0.513 N·m with A06-002)",
+    "action": "RERUN"
+   },
+   {
+    "page": 5,
+    "location": "margins table, Steering actuator torque",
+    "previous": "0.432 kg·cm",
+    "corrected": "0.469 kg·cm for the inertial part alone (0.980 / 1.358 with A06-002)",
+    "action": "RERUN"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "tools/cyclo/vectoring.py",
+    "line": 61,
+    "previous": "m_blade, m_spar, m_crank, m_crankpin from the v18 CSV",
+    "corrected": "v21.1 CSV, plus 684 bearing and rod"
+   },
+   {
+    "file": "tools/cyclo/margin_study.py",
+    "line": 255,
+    "previous": "tau_tt = 0.139 * k_tau * s (v18 result scaled)",
+    "corrected": "recompute"
+   }
+  ],
+  "why_wrong": "0.163 N m is the v18 LOAD-1 result (0.139 N m at 2290 rpm) times rpm squared. The v21.1 crank pin is heavier and carries a 1 g bearing and the rod's end, all at the 25 mm radius where they weigh most in the pitch inertia.",
+  "derivation": "CSV v21.1 per blade: shell 14.50, spar 8.07, plug 0.61, crank 3.50, pin 1.83, 684 bearing 1.00, rod 2.16 g. Lagrange with an exact uniform rod: 0.156 N m (pin only), 0.168 (with bearing), 0.177 N m (with rod). v18 assembly by the same code: 0.161-0.163, as the project.",
+  "reproduce": "python -I -B inertia_lagrange.py",
+  "refutation_tried": "The lighter v21.1 shell does cut the torque by 3 %, but the parts at the crank pin outweigh it. The section inertia of the skinned foam blade is still taken as uniform, as in the project: that is the one assumption.",
+  "downstream": [
+   "On the report's own basis (0.944 kg cm) the margin becomes 2.01x before any aerodynamic or friction torque",
+   "Pin and rod loads (kinematics, structures)"
+  ]
+ },
+ {
+  "id": "A06-017",
+  "title": "The evidence quotes 2.8x on '25 % of stall torque' and drops the project's own failing 1.9x on Pololu's '25 % of stall current' rule",
+  "severity": "MEDIUM",
+  "type": "UNSUPPORTED",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 50,
+    "location": "evidence F14",
+    "previous": "2.8× on 25 % of stall",
+    "corrected": "1.9–2.1× on Pololu's 25 %-of-stall-current guidance (0.61–0.85× with A06-002)",
+    "action": "REWORD",
+    "replacement_text": "1.9× on Pololu's general guidance of at most 25 % of stall current (straight-line motor model)"
+   },
+   {
+    "page": 50,
+    "location": "evidence F14, re-run result",
+    "previous": "1.25 / 0.437 = 2.86× (quoted 2.8×)",
+    "corrected": "0.83 / 0.432 = 1.93×",
+    "action": "RERUN"
+   },
+   {
+    "page": 21,
+    "location": "kinematics table, Maximum actuator force/torque, basis",
+    "previous": "(max-efficiency, instantaneous and stall only)",
+    "corrected": "add the 25 %-of-stall-current basis: 1.9× at the report's load",
+    "action": "ADD"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/report/evidence_repro.py",
+    "line": 295,
+    "previous": "asserts 1.25 (25 % of stall torque) -> 2.8",
+    "corrected": "assert the stall-current basis"
+   }
+  ],
+  "why_wrong": "Pololu's guidance is 25 % of stall current. Because of the 0.15 A no-load current that is 0.83 kg cm, not 1.25. kinematics_template_tables.md 6.5 lists exactly this row at 1.9x / 1.8x, below the 2x target, and the report leaves it out.",
+  "derivation": "0.375 A: 5.0 x (0.375-0.15)/(1.5-0.15) = 0.833 kg cm, 1.93x; through the two published points (0.15 A, 0) and (0.40 A, 1.0) it is 0.90 kg cm, 2.09x.",
+  "reproduce": "python -I -B powertrain_calc.py",
+  "refutation_tried": "The max-efficiency point is a legitimate basis and is labelled. The objection is to the substituted second basis.",
+  "downstream": [
+   "Turntable threshold for 2x on this basis: 0.158 N m"
+  ]
+ },
+ {
+  "id": "A06-018",
+  "title": "Actuator supply is drawn as '5 V / 6 V' but every rating is at 6 V, and no regulator is specified",
+  "severity": "MEDIUM",
+  "type": "INCONSISTENT",
+  "confidence": "LIKELY",
+  "changes": [
+   {
+    "page": 33,
+    "location": "Figure 16, supply box",
+    "previous": "5 V / 6 V supply (vehicle / bench)",
+    "corrected": "6 V regulated supply, ≥ 2 A (vehicle / bench)",
+    "action": "RERUN"
+   },
+   {
+    "page": 31,
+    "location": "section 8 selection table, Pitch actuator",
+    "previous": "micro gearmotor HPCB 6 V ... DRV8838 driver",
+    "corrected": "state the 6 V rail",
+    "action": "ADD",
+    "replacement_text": "needs a regulated 6 V, ≥ 2 A rail (off-module; stall 1.5 A). On 5 V the rate falls by about 17 % and the 2× margin is lost."
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/research/component_selection.md",
+    "line": 315,
+    "previous": "Use the vehicle/bench 5 V BEC",
+    "corrected": "6 V rail"
+   }
+  ],
+  "why_wrong": "A brushed motor's stall torque and speed scale with voltage, so the margins do not hold on the 5 V rail that is shown and that the older text prescribes.",
+  "derivation": "With constant friction current and stall current proportional to V, the max-efficiency torque at 5 V is about 0.86 kg cm: 1.99x on the report's own load (0.63-0.88x with A06-002). 25 % of stall current gives less. No BEC is on the E55 listing, the BOM or the mass list.",
+  "reproduce": "python -I -B powertrain_calc.py (check 'actuator x max-efficiency on peak, 5 V')",
+  "refutation_tried": "Pololu gives 6 V data only, so the 5 V number is an estimate, hence LIKELY.",
+  "downstream": [
+   "Slew rate and bandwidth at 5 V: about -17 %"
+  ]
+ },
+ {
+  "id": "A06-019",
+  "title": "The 0.06 s speed step uses the 41.4 A 10-second rating, which the specified 31.41 A limit forbids",
+  "severity": "MEDIUM",
+  "type": "MISCALCULATION",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 22,
+    "location": "control table, Rotor speed, evidence",
+    "previous": "≈ 0.06 s for a 10 % step",
+    "corrected": "≈ 0.10 s at the 31.4 A limit (≈ 0.23 s with A06-001)",
+    "action": "REPLACE"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/research/kinematics_template_tables.md",
+    "line": 141,
+    "previous": "≈ 0.77 N·m rotor torque headroom (motor 41.4 A ...) ... ≈ 0.06 s",
+    "corrected": "0.32 N m at the 31.41 A limit; 0.10 s"
+   }
+  ],
+  "why_wrong": "The firmware specification in the same report caps the current at the high-edge value, so the available headroom is 0.32 N m, not 0.77 N m.",
+  "derivation": "J = 1.8e-3 kg m^2 (rotor 1.6e-3 plus motor bell x 5.5^2); J dw/dt = Q(31.41 A) - Q_load (w/w1)^2 integrated from w1/1.1 to w1: 0.102 s; 0.23 s with 403 W. At the corrected high edge the limit cannot hold rated speed at all.",
+  "reproduce": "python -I -B powertrain_calc.py (last line)",
+  "refutation_tried": "With 1.6e-3 kg m^2 it is still 0.09 s.",
+  "downstream": [
+   "'thrust magnitude at 2-5 Hz' and the argument that fast attitude control uses the speed channel"
+  ]
+ },
+ {
+  "id": "A06-020",
+  "title": "The 2750 rpm proof run is outside the drive's voltage, belt and current limits",
+  "severity": "MEDIUM",
+  "type": "MISSING",
+  "confidence": "LIKELY",
+  "changes": [
+   {
+    "page": 41,
+    "location": "Next phase",
+    "previous": "a 2750 rpm proof run (passing the 2P crossing briefly, governor held off)",
+    "corrected": "not possible on a 21 V supply or inside the 31.41 A limit",
+    "action": "REWORD",
+    "replacement_text": "a 2750 rpm proof run on a ≥ 24 V bench supply, after the current limit, belt and motor duty for that speed have been checked (about 37 A and belt SF 1.27 at the corrected power)"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/research/build_test_plan.md",
+    "line": 135,
+    "previous": "ESC limit 31.41 A for all runs",
+    "corrected": "separate, checked limits for the proof run"
+   }
+  ],
+  "why_wrong": "Power rises by 36 % and motor speed reaches 15 125 rpm at 2750 rpm. Nothing in the drive analysis covers that point.",
+  "derivation": "P x (2750/2480)^3. At the report's power: 468.1 W, 31.3 A, 100.8 % of a 21 V bus on bench data, belt SF 1.49. At the corrected power: 549.7 W, 36.5 A (above the 31.41 A trip), 105 % of 21 V, belt SF 1.27.",
+  "reproduce": "python -I -B powertrain_calc.py --power 549.7 --power-high 682.1 --rpm 2750",
+  "refutation_tried": "A 25 V bench supply restores the voltage, but not the current or belt margin.",
+  "downstream": [
+   "Test plan BT-6"
+  ]
+ },
+ {
+  "id": "A06-021",
+  "title": "Battery current is never given; the 35 A supply and 31.41 A ESC limit mix motor and battery current",
+  "severity": "MEDIUM",
+  "type": "INCONSISTENT",
+  "confidence": "LIKELY",
+  "changes": [
+   {
+    "page": 31,
+    "location": "section 8 selection table, Battery / supply",
+    "previous": "bench supply ≥ 35 A for tests",
+    "corrected": "bench supply ≥ 40 A; battery current ≈ 27.6 A at the design point and ≈ 36.1 A at the high-power edge (22.8 / 29.5 A at the report's power)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 32,
+    "location": "section 8 summary table, Peak current, basis",
+    "previous": "Motor phase current at the high-power edge of the CFD band",
+    "corrected": "add battery current ≈ 36.1 A",
+    "action": "ADD",
+    "replacement_text": "motor (phase) current; the battery supplies ≈ 36 A at the same point (≈ 27.6 A at the design point, 21 V)"
+   },
+   {
+    "page": 7,
+    "location": "open items, Firmware limits",
+    "previous": "ESC current limit specified, not yet set",
+    "corrected": null,
+    "action": "REWORD",
+    "replacement_text": "ESC current limit to be defined as either motor or battery current (they differ by the duty ratio) and set after the bench check of what the ESC sensor reads"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/research/build_test_plan.md",
+    "line": 85,
+    "previous": "ESC current limit trips at 31.41 A",
+    "corrected": "state motor or battery amperes; at 93 % duty the two differ"
+   },
+   {
+    "file": "docs/research/build_test_plan.md",
+    "line": 187,
+    "previous": "PSU upgrade to ≥ 40 A (the report says ≥ 35 A)",
+    "corrected": "use 40 A in both"
+   }
+  ],
+  "why_wrong": "The limit was computed as motor current, but the ESC's current sensor and the bench supply normally see battery current. The test plan already asks for 40 A while the report says 35 A.",
+  "derivation": "I_battery = P_in/21 V: 22.8 / 29.5 A (343 / 426 W), 27.6 / 36.1 A (403 / 500 W), 37.3 A at the top of the governor band.",
+  "reproduce": "python -I -B powertrain_calc.py --standard-cases",
+  "refutation_tried": "The BLHeli_32 manual does not state the measuring point. That part needs a bench check. The supply figure does not.",
+  "downstream": [
+   "Wiring, connector and fuse sizing"
+  ]
+ },
+ {
+  "id": "A06-022",
+  "title": "A 35 V capacitor is specified for 6S; iFlight requires 50 V, at least 220 uF, and its mass is booked at a guessed 1.0 g",
+  "severity": "MEDIUM",
+  "type": "UNSUPPORTED",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 31,
+    "location": "section 8 selection table, ESC, mass",
+    "previous": "5.7 g",
+    "corrected": null,
+    "action": "REWORD",
+    "replacement_text": "4.7 g (maker) + ≥ 220 µF 50 V low-ESR capacitor (booked 1.0 g, to be weighed)"
+   },
+   {
+    "page": 32,
+    "location": "section 8 summary table, electronics mass",
+    "previous": "ESC 5.7",
+    "corrected": null,
+    "action": "REWORD",
+    "replacement_text": "ESC 4.7 + capacitor 1.0 (50 V part to be weighed)"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/research/BOM_v21_1.csv",
+    "line": 44,
+    "previous": "+ 35 V low-ESR capacitor (1.0 g)",
+    "corrected": "+ >= 220 uF, 50 V low-ESR capacitor; weigh"
+   },
+   {
+    "file": "docs/research/component_selection.md",
+    "line": 118,
+    "previous": "≥ 35 V low-ESR capacitor",
+    "corrected": "50 V for 6S"
+   }
+  ],
+  "why_wrong": "iFlight's E55 listing asks for at least 220 uF at 35 V for 4-5S and 50 V for 6S. A full 6S pack is 25.2 V before regenerative spikes, and the governor brakes a heavy rotor.",
+  "derivation": "https://shop.iflight.com/BLITZ-E55-Single-55A-ESC-Pro1779 and https://www.robotshop.com/products/iflight-blitz-e55-55a-single-esc (read 2026-11-22). A 220 uF 50 V low-ESR part is typically 10 x 16 mm. Its mass was not found, so the corrected mass is null until weighed.",
+  "reproduce": "open the URLs; BOM_v21_1.csv line 44",
+  "refutation_tried": "No 35 V exception for 6S is in either listing.",
+  "downstream": [
+   "Module mass: every 1 g costs 0.005 of T/W against 3.3 g of headroom"
+  ]
+ },
+ {
+  "id": "A06-023",
+  "title": "The pinion does not fit on the gearmotor shaft: it sits 18-22 mm from the gearbox face and the shaft is 10 mm; no coupler exists",
+  "severity": "MEDIUM",
+  "type": "MISSING",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 34,
+    "location": "DFMA table, Pitch mechanism",
+    "previous": "7075 pinion on the gearmotor shaft",
+    "corrected": null,
+    "action": "REWORD",
+    "replacement_text": "7075 pinion on a Ø3 extension shaft coupled to the gearmotor's 10 mm D-shaft (coupler and shaft support to be detailed and weighed)"
+   },
+   {
+    "page": 12,
+    "location": "architecture, Thrust steering",
+    "previous": "turns it through a 15-tooth pinion",
+    "corrected": null,
+    "action": "REWORD",
+    "replacement_text": "turns it through a coupled extension shaft and a 15-tooth pinion"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "cyclorotor_v21_1.lsp",
+    "line": 803,
+    "previous": "Ø3 rod zlo to ttz, butted on the gearbox face",
+    "corrected": "model the D-shaft, coupler and any support bearing"
+   },
+   {
+    "file": "docs/research/BOM_v21_1.csv",
+    "line": 31,
+    "previous": "bonded/screwed to servo horn",
+    "corrected": "coupler to the 3 mm D-shaft (no horn exists on the #5200)"
+   }
+  ],
+  "why_wrong": "STEP: gearbox face z -67.6 and pinion z -50 to -46. Pololu's output shaft is 10 mm, so it ends 7.6 mm short. The CAD covers the gap with a bare rod and the BOM still refers to a servo horn.",
+  "derivation": "step_actuator.py; https://www.pololu.com/product/5200/specs note 1 (the shaft adds 10 mm). The mesh radial load, about 7-20 N, is cantilevered about 20 mm from the gearbox bushing, reversing at 165 Hz.",
+  "reproduce": "python -I -B step_actuator.py <STEP>",
+  "refutation_tried": "manufacturing_assembly_plan.md:100 mentions 'coupling to the Pololu D-shaft', so it is intended. It is not designed, modelled, priced or weighed, and the report says the pinion is on the gearmotor shaft.",
+  "downstream": [
+   "Mass",
+   "Backlash and compliance budget",
+   "Gearbox life"
+  ]
+ },
+ {
+  "id": "A06-024",
+  "title": "The 10 % mechanical-loss allowance is nearly used up by the loaded pivot bushings alone",
+  "severity": "MEDIUM",
+  "type": "METHOD",
+  "confidence": "NEEDS_DATA",
+  "changes": [
+   {
+    "page": 17,
+    "location": "outputs table, Power prediction",
+    "previous": "10 % mechanical losses",
+    "corrected": null,
+    "action": "REWORD",
+    "replacement_text": "10 % mechanical losses (a literature value from a tare measured without blades; greased-pivot friction alone is estimated at 29–34 W, so the allowance is to be measured)"
+   },
+   {
+    "page": 32,
+    "location": "section 8 summary table, Required shaft power, basis",
+    "previous": "10 % losses",
+    "corrected": null,
+    "action": "REWORD",
+    "replacement_text": "10 % losses (assumed; measured in BT-7)"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/research/CFD_results_v18.md",
+    "line": 231,
+    "previous": "10 % bearing, seal and windage tare [HYP]",
+    "corrected": "add an explicit pivot, seal and spider-windage budget"
+   }
+  ],
+  "why_wrong": "The 10 % comes from a tare run without blades, where the pivots carry no centrifugal load. Here each pivot pair carries about 200 N and oscillates over 73 degrees at 41 Hz.",
+  "derivation": "4 M_f <|d theta/d az|> Om, M_f = mu F r: 29-34 W at mu 0.09 (13-15 W at 0.04, 59-69 W at 0.18) against 34 W (40 W with the corrected power). The 61804-2RS1 seals, spiders, rods and cranks come on top. Each extra 10 W of shaft power adds 0.71 A and lowers every threshold margin accordingly.",
+  "reproduce": "python -I -B misc_checks.py (pivot_loss)",
+  "refutation_tried": "igus publishes mu 0.09 greased and 0.06-0.18 dry (https://www.igus.eu/info/plain-bearings-iglidur-j-material-data). The mating CFRP spar is not a tested pairing, so a corrected loss needs the BT-7 tare with dummy masses.",
+  "downstream": [
+   "Shaft power, current, throttle, actuator mean torque"
+  ]
+ },
+ {
+  "id": "A06-025",
+  "title": "Encoder counts and steering travel use rounded gear ratios",
+  "severity": "LOW",
+  "type": "MISCALCULATION",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 21,
+    "location": "kinematics table, Phase control range",
+    "previous": "≈ 20 670 counts per turntable turn",
+    "corrected": "≈ 20 630 counts per turntable turn",
+    "action": "REPLACE"
+   },
+   {
+    "page": 25,
+    "location": "actuator sizing paragraph",
+    "previous": "≈ 20 670 counts per turntable turn",
+    "corrected": "≈ 20 630 counts per turntable turn",
+    "action": "REPLACE"
+   },
+   {
+    "page": 21,
+    "location": "kinematics table, Maximum actuator displacement",
+    "previous": "±815° at the gearmotor",
+    "corrected": "±816° at the gearmotor",
+    "action": "REPLACE"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/research/kinematics_template_tables.md",
+    "line": 163,
+    "previous": "12 CPR × 380 × 4.53 = 20 672",
+    "corrected": "12 x 379.17 x 4.5333 = 20 627"
+   }
+  ],
+  "why_wrong": "The #5200 ratio is 379.17:1 and the spur ratio is 68/15 = 4.5333.",
+  "derivation": "12 x 379.17 x 68/15 = 20 626.8; 180 x 68/15 = 816.0 deg. The 0.017 deg resolution stands.",
+  "reproduce": "python -I -B misc_checks.py (gearmotor)",
+  "refutation_tried": "Pololu's specifications page gives the exact ratio.",
+  "downstream": [
+   "Firmware scale factor: 0.2 % is 0.8 deg per turntable turn if copied into the code"
+  ]
+ },
+ {
+  "id": "A06-026",
+  "title": "The #5200 is still called a drop-in for the #5198 'modelled in the CAD'",
+  "severity": "LOW",
+  "type": "STALE",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 12,
+    "location": "architecture, Thrust steering",
+    "previous": "a drop-in for the #5198 modelled in the CAD: same frame, encoder and connector",
+    "corrected": "modelled in the CAD; same body, encoder and connector as the #5198 used in earlier revisions",
+    "action": "REPLACE"
+   },
+   {
+    "page": 31,
+    "location": "section 8 selection table, Pitch actuator",
+    "previous": "Drop-in for the #5198 in the CAD (same frame, encoder, connector)",
+    "corrected": "Modelled in the CAD (same body, encoder and connector as the earlier #5198)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 50,
+    "location": "evidence F14",
+    "previous": "(drop-in for the #5198 298 : 1)",
+    "corrected": "(same body as the #5198 298 : 1 used in earlier revisions)",
+    "action": "REPLACE"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/report/fill_template.py",
+    "line": 337,
+    "previous": "a drop-in for the #5198 modelled in the CAD",
+    "corrected": "same body as the earlier #5198"
+   }
+  ],
+  "why_wrong": "The STEP and the parts list on page 43 show VectorServo_Pololu5200.",
+  "derivation": "cad/cyclorotor_v21_1_mass_breakdown.csv line 12; Figure 25.",
+  "reproduce": "read the CSV",
+  "refutation_tried": "HANDOFF.md records this as a known unfixed wording error.",
+  "downstream": []
+ },
+ {
+  "id": "A06-027",
+  "title": "BLHeli_32 was discontinued in June 2024 and the RP2350 DShot library is not confirmed, yet the governor depends on both",
+  "severity": "LOW",
+  "type": "MISSING",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 31,
+    "location": "section 8 selection table, ESC",
+    "previous": "telemetry for closed-loop rotor speed and the speed governor",
+    "corrected": null,
+    "action": "REWORD",
+    "replacement_text": "telemetry for closed-loop rotor speed and the speed governor. BLHeli_32 is no longer supported (closed June 2024), so bidirectional DShot and the current-limit setting are verified on the delivered ESC with the Pico 2 before BT-4."
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/research/risk_register.md",
+    "line": 156,
+    "previous": "R40 firmware limits",
+    "corrected": "add the end-of-life of BLHeli_32 and an AM32 ESC as second source"
+   }
+  ],
+  "why_wrong": "The speed governor and the current limit are safety functions, and their configuration tool and updates are withdrawn. The bidirectional DShot library lists RP2350 as still to be tested.",
+  "derivation": "https://oscarliang.com/end-of-blheli_32 ; https://github.com/bastian2001/pico-bidir-dshot roadmap (read 2026-11-22).",
+  "reproduce": "open the URLs",
+  "refutation_tried": "Pre-flashed ESCs keep working, hence LOW.",
+  "downstream": [
+   "R40"
+  ]
+ },
+ {
+  "id": "A06-028",
+  "title": "The priced hall sensor (A3144) needs at least 4.5 V and cannot run from the Pico's 3.3 V rail",
+  "severity": "LOW",
+  "type": "MISSING",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 31,
+    "location": "section 8 selection table, Controller / electronics",
+    "previous": "with a magnetic index sensor",
+    "corrected": null,
+    "action": "REWORD",
+    "replacement_text": "with a magnetic index sensor (3.3 V type such as DRV5032, or an A3144 on 5 V with its output pulled up to 3.3 V)"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/research/BOM_v21_1.csv",
+    "line": 36,
+    "previous": "A3144 / DRV5032",
+    "corrected": "fix one part and its supply"
+   }
+  ],
+  "why_wrong": "The BOM prices an A3144 module (4.5-24 V supply) for a 3.3 V controller.",
+  "derivation": "Allegro A3144 data sheet: 4.5-24 V, open collector.",
+  "reproduce": "data sheet",
+  "refutation_tried": "Some clones run from 3.5-3.8 V, still above 3.3 V.",
+  "downstream": []
+ },
+ {
+  "id": "A06-029",
+  "title": "The priced 30 mm motor standoff cannot be 'faced to length' for a 32.8 mm riser",
+  "severity": "LOW",
+  "type": "INCONSISTENT",
+  "confidence": "PROVEN",
+  "changes": [],
+  "project_files_to_fix": [
+   {
+    "file": "docs/research/BOM_v21_1.csv",
+    "line": 47,
+    "previous": "M3 30 + 6 mm male-female ... closest listed to 32.8, faced to length",
+    "corrected": "a ≥ 35 mm standoff faced to 32.8 mm, or a 30 mm one plus a 2.8 mm spacer"
+   }
+  ],
+  "why_wrong": "Facing only shortens a part.",
+  "derivation": "STEP: motor seat z 289.6, motor base z 322.4, so the riser is 32.8 mm. The listed body is 30 mm.",
+  "reproduce": "python -I -B step_drive.py <STEP>",
+  "refutation_tried": "The 6 mm male thread is not body length.",
+  "downstream": [
+   "Belt plane 2.8 mm off if built as priced"
+  ]
+ }
+]

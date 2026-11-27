@@ -1,0 +1,2281 @@
+[
+ {
+  "id": "A02-001",
+  "title": "CFD aerodynamic power omits the work done against the blade pitching moment: aerodynamic and shaft power are 17.4 % higher than reported, and torque, current, belt margin and FM follow",
+  "severity": "CRITICAL",
+  "type": "MISCALCULATION",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 5,
+    "location": "Key table, predicted shaft power",
+    "previous": "343.4 (band 268–426)",
+    "corrected": "403.2 (band 315–500)",
+    "action": "REPLACE",
+    "replacement_text": ""
+   },
+   {
+    "page": 5,
+    "location": "Key table, electrical power",
+    "previous": "≈ 451.8; 343.4 W ÷ 0.95 ÷ 0.80",
+    "corrected": "≈ 530.5; 403.2 W ÷ 0.95 ÷ 0.80",
+    "action": "REPLACE",
+    "replacement_text": ""
+   },
+   {
+    "page": 5,
+    "location": "Margins, motor current high-power edge",
+    "previous": "31.4 A; +5.2 %",
+    "corrected": "36.7 A; −10.8 % (fails the ≤ 33.1 A rule)",
+    "action": "REPLACE",
+    "replacement_text": ""
+   },
+   {
+    "page": 5,
+    "location": "Margins, motor current design point",
+    "previous": "25.5 A (62 % of the 10 s rating); −2.7 %",
+    "corrected": "29.8 A (72 %); −19.9 %",
+    "action": "REPLACE",
+    "replacement_text": ""
+   },
+   {
+    "page": 5,
+    "location": "Margins, motor throttle",
+    "previous": "81.6 %; +4.1 %",
+    "corrected": "82.9 %; +2.4 %",
+    "action": "REPLACE",
+    "replacement_text": ""
+   },
+   {
+    "page": 5,
+    "location": "Margins, ESC current",
+    "previous": "47 % / 57 %; +7.8 % / +22.5 %",
+    "corrected": "54 % / 67 % (exact 54.1 / 66.7); −8.3 % / +4.6 % (design point fails ≤ 50 %)",
+    "action": "REPLACE",
+    "replacement_text": ""
+   },
+   {
+    "page": 5,
+    "location": "Margins, belt safety factor",
+    "previous": "1.97 / 1.59; +31.3 % / +13.5 %",
+    "corrected": "1.68 / 1.35; +12.0 % / −3.6 % (high edge fails ≥ 1.4)",
+    "action": "REPLACE",
+    "replacement_text": ""
+   },
+   {
+    "page": 6,
+    "location": "Risk (3) and open-items table",
+    "previous": "25.5 A, 62 % ... 2.7 % above our 60 % proxy rule; the high-power edge meets the 80 % rule (+5.2 %)",
+    "corrected": "29.8 A, 72 %, 19.9 % above the 60 % proxy rule; the high-power edge (36.7 A) fails the 80 % rule by 10.8 %",
+    "action": "REPLACE",
+    "replacement_text": ""
+   },
+   {
+    "page": 9,
+    "location": "Evolution table, motor row",
+    "previous": "1.32 N·m at 2480 rpm, 1.64 N·m at the high-power edge",
+    "corrected": "1.553 N·m, 1.926 N·m",
+    "action": "REPLACE",
+    "replacement_text": ""
+   },
+   {
+    "page": 9,
+    "location": "Evolution table, predicted power",
+    "previous": "343.4 W shaft / ≈ 451.8 W electrical",
+    "corrected": "403.2 W shaft / ≈ 530.5 W electrical",
+    "action": "REPLACE",
+    "replacement_text": ""
+   },
+   {
+    "page": 8,
+    "location": "Figure 1, shaft power",
+    "previous": "344 (bar 268–426)",
+    "corrected": "404 (bar 315–500)",
+    "action": "RERUN",
+    "replacement_text": ""
+   },
+   {
+    "page": 11,
+    "location": "Assumption 4",
+    "previous": "343.4 W shaft, ≈ 451.8 W electrical",
+    "corrected": "403.2 W shaft, ≈ 530.5 W electrical",
+    "action": "REPLACE",
+    "replacement_text": ""
+   },
+   {
+    "page": 15,
+    "location": "Coupling item 2",
+    "previous": "343.4 W and 1.32 N·m ...; 1.64 N·m ... keeps the motor at 62 % of its short-time current and the belt above its design safety factor",
+    "corrected": "403.2 W and 1.553 N·m ...; 1.926 N·m ... motor at 72 % (89 % at the high edge); belt 1.68, but 1.35 at the high edge, below its 1.4 target",
+    "action": "REPLACE",
+    "replacement_text": ""
+   },
+   {
+    "page": 16,
+    "location": "Matrix B0",
+    "previous": "101.9 W, FM 0.66",
+    "corrected": "112.8 W, FM 0.59",
+    "action": "REPLACE",
+    "replacement_text": ""
+   },
+   {
+    "page": 17,
+    "location": "Matrix E15",
+    "previous": "140 W, FM 0.58",
+    "corrected": "151.6 W, FM 0.54",
+    "action": "REPLACE",
+    "replacement_text": ""
+   },
+   {
+    "page": 17,
+    "location": "Matrix E16",
+    "previous": "159 W, FM 0.51",
+    "corrected": "169.6 W, FM 0.47",
+    "action": "REPLACE",
+    "replacement_text": ""
+   },
+   {
+    "page": 17,
+    "location": "Matrix P1",
+    "previous": "178.8 W, FM 0.72 (2D)",
+    "corrected": "210.0 W, FM 0.615 (2D)",
+    "action": "REPLACE",
+    "replacement_text": ""
+   },
+   {
+    "page": 17,
+    "location": "Outputs, power prediction",
+    "previous": "178.8 W ... give 268 W shaft at 2284 rpm and 343.4 W at 2480 rpm (band 268–426 W). Electrical ≈ 451.8 W",
+    "corrected": "210.0 W ... give 315 W shaft at 2284 rpm and 403.2 W at 2480 rpm (band 315–500 W). Electrical ≈ 530.5 W",
+    "action": "REPLACE",
+    "replacement_text": "2D aerodynamic input power (rotor torque plus blade pitching-moment work) is 210.0 W at 2284 rpm. With k_P 1.35 and 10 % mechanical tare this gives 315 W shaft at 2284 rpm and 403.2 W at 2480 rpm (band 315–500 W); electrical ≈ 530.5 W."
+   },
+   {
+    "page": 17,
+    "location": "Sensitivity, E15 power",
+    "previous": "+37 % power",
+    "corrected": "+34 % power (151.6 / 112.8 W; see A02-012 for the label)",
+    "action": "REPLACE",
+    "replacement_text": ""
+   },
+   {
+    "page": 18,
+    "location": "Figure 5 caption and power curves",
+    "previous": "343.4 W (band 268–426 W)",
+    "corrected": "403.2 W (band 315–500 W)",
+    "action": "RERUN",
+    "replacement_text": ""
+   },
+   {
+    "page": 19,
+    "location": "Opening paragraph and model-role table",
+    "previous": "near-wall treatments agree ... 2 % in power",
+    "corrected": "4 % in power (210.0 against 202.2 W; wall-resolved is higher, not lower)",
+    "action": "REPLACE",
+    "replacement_text": ""
+   },
+   {
+    "page": 19,
+    "location": "Method table, O-grid",
+    "previous": "178.8",
+    "corrected": "210.0",
+    "action": "REPLACE",
+    "replacement_text": ""
+   },
+   {
+    "page": 19,
+    "location": "Method table, B0 scaled",
+    "previous": "182.7",
+    "corrected": "202.2",
+    "action": "REPLACE",
+    "replacement_text": ""
+   },
+   {
+    "page": 16,
+    "location": "Verification checks",
+    "previous": "runs agree within 5 % (thrust) and 2 % (power)",
+    "corrected": "within 5 % (thrust) and 4 % (power)",
+    "action": "REPLACE",
+    "replacement_text": ""
+   },
+   {
+    "page": 26,
+    "location": "Loads applied",
+    "previous": "rotor torque 1.32 N·m (1.64 N·m high-power edge)",
+    "corrected": "rotor torque 1.553 N·m (1.926 N·m)",
+    "action": "RERUN",
+    "replacement_text": ""
+   },
+   {
+    "page": 31,
+    "location": "Motor row",
+    "previous": "25.6 A (62 % ...), 81.6 % throttle ...; 31.4 A (76 %)",
+    "corrected": "29.8 A (72 %), 82.9 %; 36.7 A (89 %)",
+    "action": "REPLACE",
+    "replacement_text": ""
+   },
+   {
+    "page": 31,
+    "location": "ESC row",
+    "previous": "47 % of rating at the design point, 57 %",
+    "corrected": "54 %, 67 %",
+    "action": "REPLACE",
+    "replacement_text": ""
+   },
+   {
+    "page": 31,
+    "location": "Battery row",
+    "previous": "≈ 451.8 W",
+    "corrected": "≈ 530.5 W",
+    "action": "REPLACE",
+    "replacement_text": ""
+   },
+   {
+    "page": 32,
+    "location": "Required shaft power",
+    "previous": "343.4; band 268–426 W",
+    "corrected": "403.2; band 315–500 W",
+    "action": "REPLACE",
+    "replacement_text": ""
+   },
+   {
+    "page": 32,
+    "location": "Electrical power",
+    "previous": "≈ 451.8",
+    "corrected": "≈ 530.5",
+    "action": "REPLACE",
+    "replacement_text": ""
+   },
+   {
+    "page": 32,
+    "location": "Peak current",
+    "previous": "31.4 (25.6 A at the design point)",
+    "corrected": "36.7 (29.8 A at the design point)",
+    "action": "REPLACE",
+    "replacement_text": ""
+   },
+   {
+    "page": 32,
+    "location": "Motor margin",
+    "previous": "−2.7 / +5.2",
+    "corrected": "−19.9 / −10.8",
+    "action": "REPLACE",
+    "replacement_text": ""
+   },
+   {
+    "page": 33,
+    "location": "Figure 16, motor box",
+    "previous": "0.255 / 0.317 N m at 13 695 rpm",
+    "corrected": "0.297 / 0.369 N m at 13 640 rpm",
+    "action": "RERUN",
+    "replacement_text": ""
+   },
+   {
+    "page": 39,
+    "location": "Motor and actuator margins",
+    "previous": "31.4 A ... meets the 0.8 × 41.4 A rule (+5.2 %); 25.5 A ... 2.7 % over; Throttle 81.6 %; ESC 47 %; belt 1.96",
+    "corrected": "36.7 A fails the rule (−10.8 %); 29.8 A is 19.9 % over; throttle 82.9 %; ESC 54 %; belt 1.68",
+    "action": "REPLACE",
+    "replacement_text": ""
+   },
+   {
+    "page": 39,
+    "location": "Open items, motor",
+    "previous": "25.5 A ... 62 % ...; 2.7 % over",
+    "corrected": "29.8 A; 72 %; 19.9 % over",
+    "action": "REPLACE",
+    "replacement_text": ""
+   },
+   {
+    "page": 40,
+    "location": "Risks R2, R4, R17",
+    "previous": "343 W shaft central (426 W); 178.8 W; 268–426 W shaft",
+    "corrected": "403 W (500 W); 210.0 W; 315–500 W shaft",
+    "action": "REPLACE",
+    "replacement_text": ""
+   },
+   {
+    "page": 44,
+    "location": "Ref 12",
+    "previous": "0.255 N·m (0.317 N·m high-power edge) at 13 695 rpm",
+    "corrected": "0.297 N·m (0.369 N·m) at 13 640 rpm",
+    "action": "REPLACE",
+    "replacement_text": ""
+   },
+   {
+    "page": 44,
+    "location": "Ref 15",
+    "previous": "belt SF 1.96 / 1.57",
+    "corrected": "1.68 / 1.35 (0.500 N·m rating as used by the project)",
+    "action": "REPLACE",
+    "replacement_text": ""
+   },
+   {
+    "page": 48,
+    "location": "C.1 F2",
+    "previous": "343.4 W central (268–426 W); rotor torque 1.322 / 1.640 N·m; electrical 451.8 W; 268.9 / 343.3 / 426.0 W",
+    "corrected": "403.2 W (315–500 W); 1.553 / 1.926 N·m; 530.5 W",
+    "action": "REPLACE",
+    "replacement_text": ""
+   },
+   {
+    "page": 49,
+    "location": "C.1 F5",
+    "previous": "25.51 A (61.6 %), 31.41 A (75.9 %); throttle 81.6 %",
+    "corrected": "29.78 A (71.9 %), 36.70 A (88.7 %); 82.9 %",
+    "action": "REPLACE",
+    "replacement_text": ""
+   },
+   {
+    "page": 49,
+    "location": "C.1 F6",
+    "previous": "0.2530 / 0.3139 N·m → SF 1.97 / 1.59",
+    "corrected": "0.2971 / 0.3685 N·m → SF 1.68 / 1.35",
+    "action": "REPLACE",
+    "replacement_text": ""
+   },
+   {
+    "page": 50,
+    "location": "C.2 A1",
+    "previous": "101.9 W, FM 0.66",
+    "corrected": "112.8 W, FM 0.59",
+    "action": "REPLACE",
+    "replacement_text": ""
+   },
+   {
+    "page": 50,
+    "location": "C.2 A2, A3",
+    "previous": "140 W, FM 0.58; 159 W, FM 0.51",
+    "corrected": "151.6 W, FM 0.54; 169.6 W, FM 0.47",
+    "action": "REPLACE",
+    "replacement_text": ""
+   },
+   {
+    "page": 51,
+    "location": "C.2 A8",
+    "previous": "178.8 W, FM 0.72; 182.7 W; 5 % / 2 %",
+    "corrected": "210.0 W, FM 0.615; 202.2 W; 5 % / 4 %",
+    "action": "REPLACE",
+    "replacement_text": ""
+   },
+   {
+    "page": 53,
+    "location": "C.8 near-wall row",
+    "previous": "−2 % power",
+    "corrected": "+4 % power",
+    "action": "REPLACE",
+    "replacement_text": ""
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "tools/cfd/post_forces.py",
+    "line": 78,
+    "previous": "P = abs(Mz * omega)",
+    "corrected": "P = omega * (Mz + sum_j M_pivot,j * dtheta/daz) for the clockwise rotor, time-weighted over the same window; equivalently -sum_j(F_j.V_pivot,j + M_pivot,j * omega_blade,j)"
+   },
+   {
+    "file": "cfd/results/cyclo2d_og_prod/analyse_v18.py",
+    "line": 132,
+    "previous": "P2 from post_forces (178.8 W)",
+    "corrected": "209.95 W"
+   },
+   {
+    "file": "docs/research/design_point.json",
+    "line": 11,
+    "previous": "343.4",
+    "corrected": "403.2"
+   },
+   {
+    "file": "docs/research/design_point.json",
+    "line": 12,
+    "previous": "451.8",
+    "corrected": "530.5"
+   },
+   {
+    "file": "docs/research/CFD_results_v18.md",
+    "line": 18,
+    "previous": "178.8 W",
+    "corrected": "210.0 W"
+   }
+  ],
+  "why_wrong": "The blades rotate with the rotor and also pitch, so the input power is the rotor-axis torque times speed plus each blade's pivot moment times its pitch rate. post_forces.py keeps only the first term. The stationary eccentric pin does no work, so the motor must supply both terms.",
+  "derivation": "Power given to the fluid: P = -sum[F.V_pivot + M_pivot (Omega_vec + theta_dot)]. For the clockwise rotor with az = az0 - Omega t and chord angle = az - pi/2 + theta(az) this is P = Omega [sum M0 + sum M_pivot theta'(az)]. M_pivot is transferred from the fixed CofR of each forces.dat to the moving pivot. Revs 11-12: Omega|Mz| = 178.79 W, pitch work = 31.16 W, P = 209.95 W (x 1.1742). FM2D = 13.01^1.5/sqrt(2 x 1.2 x 0.055)/209.95 = 0.615. Design point: P_shaft = P k_P (1 +/- U_P)(2480/2284)^3/0.9 with U_P = RSS(0.08, statistics) = 0.0802: 315.9 / 403.2 / 500.0 W. I = P/(omega x 5.5 x 0.95)/Kt + 1 A; belt SF = 0.500/T_motor. Same correction: og_1880 98.6 -> 115.1 W; B0 101.9 -> 112.8; E15 140.3 -> 151.6; E16 159.1 -> 169.6 W.",
+  "reproduce": "python -I -B cfd_power.py; python -I -B cfd_power_checks.py; python -I -B turntable_cfd.py; python -I -B final_numbers.py",
+  "refutation_tried": "(1) The motion table equals +delta theta of the CAD schedule to 0.00000 deg rms (the opposite sign misses by 93 deg). (2) Sum of the transferred blade moments about the axis equals forces_total Mz exactly. (3) A second implementation, direct -sum(F.V + M.omega), gives 209.950 W. The 9-sample median gives 212.6 W and phase averaging gives the same 31.15 W, so it is not signal noise. (4) Thin-aerofoil pitch damping predicts the same sign and order (48 W in attached flow against 31 W). (5) The wall-function cases show the same effect. (6) The 10 % tare is bearing and structural friction and cannot stand in for it. No project file accounts for it; CFD_methodology.md section 3 asks for 'the pitch power' but none was computed. (7) One convention is open. The table keeps k_P on the total 2D power. If k_P multiplies only the rotor-torque term and the pitch work is added unfactored, shaft power is 387.6 W central and 310-474 W band, current 28.7 / 34.8 A (both rules still fail), and high-edge belt SF 1.43 (passes 1.4). So the motor failures hold under either convention, while the belt failure depends on it.",
+  "downstream": [
+   "Thrust, T/W and rpm for 10 N are unchanged: all forces are included.",
+   "All aerodynamic power x 1.1742, shaft and electrical power x 1.1742 at fixed factors; current I_new = 1 + (I_old - 1) x 1.1742.",
+   "FM / 1.1742: rotor 0.50 -> 0.42 (band 0.29-0.63), shaft 0.45 -> 0.38 (A02-006).",
+   "FEA torque loads x 1.174; belt pull and motor-bearing load (F15) scale with torque; motor and ESC thermal; Figure 16.",
+   "The high edge now meets 33.12 A only for k_P <= 1.395 (with U) or below 2352 rpm, where low-edge T/W is under 2.5 (needs about 2417 rpm).",
+   "The medium-mesh, time-step and outer-corrector runs need the same post-processing before any GCI on power.",
+   "The mean reaction appears as a steady turntable torque (A02-002)."
+  ]
+ },
+ {
+  "id": "A02-002",
+  "title": "Turntable torque does not average zero: the CFD pivot moment gives 0.154 N m steady and 0.347 N m peak, so the actuator margin is about 1.0x, not 2.1x",
+  "severity": "CRITICAL",
+  "type": "MISCALCULATION",
+  "confidence": "LIKELY",
+  "changes": [
+   {
+    "page": 5,
+    "location": "Margins, steering actuator",
+    "previous": "0.944 vs 0.432 kg·cm; 2.1× (target 2×)",
+    "corrected": "0.944 vs 0.919 kg·cm; 1.0× (2D CFD moments; fails 2×)",
+    "action": "RERUN",
+    "replacement_text": ""
+   },
+   {
+    "page": 9,
+    "location": "Evolution table, actuator",
+    "previous": "actuator margin 2.1×",
+    "corrected": "1.0× on the 2D CFD moment; actuator to be re-sized",
+    "action": "RERUN",
+    "replacement_text": ""
+   },
+   {
+    "page": 11,
+    "location": "Open question 4",
+    "previous": "2.1× margin",
+    "corrected": "1.0×",
+    "action": "RERUN",
+    "replacement_text": ""
+   },
+   {
+    "page": 12,
+    "location": "Requirements, vectoring",
+    "previous": "actuator 2.1×",
+    "corrected": "1.0×",
+    "action": "RERUN",
+    "replacement_text": ""
+   },
+   {
+    "page": 21,
+    "location": "Maximum actuator force/torque",
+    "previous": "Turntable torque peak 0.163 N·m at 2480 rpm (average ≈ 0) = 0.432 kg·cm; → 2.1×; → 5.8×; stall 11.5×",
+    "corrected": "peak 0.347 N·m, average 0.154 N·m = 0.919 kg·cm; 1.0×; 2.7×; stall 5.4×",
+    "action": "RERUN",
+    "replacement_text": ""
+   },
+   {
+    "page": 25,
+    "location": "Actuator sizing paragraph",
+    "previous": "averages zero and ripples ... peak of 0.163 N·m; 0.432 kg·cm; 2.1×; 5.8×",
+    "corrected": "carries a steady 0.154 N·m plus ripple; peak 0.347 N·m; 0.919 kg·cm; 1.0×; 2.7×",
+    "action": "RERUN",
+    "replacement_text": ""
+   },
+   {
+    "page": 31,
+    "location": "Pitch actuator",
+    "previous": "demand 0.432 kg·cm: 2.1×; 5.8×",
+    "corrected": "0.919 kg·cm: 1.0×; 2.7×",
+    "action": "RERUN",
+    "replacement_text": ""
+   },
+   {
+    "page": 32,
+    "location": "Actuator margin",
+    "previous": "2.1× (target 2×); 5.8×; 11.5×",
+    "corrected": "1.0×; 2.7×; 5.4×",
+    "action": "RERUN",
+    "replacement_text": ""
+   },
+   {
+    "page": 39,
+    "location": "Readiness",
+    "previous": "actuator 2.1×",
+    "corrected": "1.0× (target missed)",
+    "action": "RERUN",
+    "replacement_text": ""
+   },
+   {
+    "page": 44,
+    "location": "Ref 14",
+    "previous": "2.1× margin",
+    "corrected": "1.0×",
+    "action": "RERUN",
+    "replacement_text": ""
+   },
+   {
+    "page": 50,
+    "location": "C.1 F14",
+    "previous": "2.1×; 5.7×",
+    "corrected": "1.0×; 2.7×",
+    "action": "RERUN",
+    "replacement_text": ""
+   },
+   {
+    "page": 51,
+    "location": "C.4 K8",
+    "previous": "2.1×",
+    "corrected": "1.0×",
+    "action": "RERUN",
+    "replacement_text": ""
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "tools/cyclo/vectoring.py",
+    "line": 467,
+    "previous": "aerodynamic moment from a LOM-1 force at an assumed 0-0.15c",
+    "corrected": "CFD pivot moment M_p(az) from the per-blade force files"
+   },
+   {
+    "file": "docs/report/fill_template.py",
+    "line": 484,
+    "previous": "averages zero",
+    "corrected": "carries a steady torque equal to the pitch work per radian"
+   }
+  ],
+  "why_wrong": "By virtual work, the mean torque on the eccentric turntable equals the aerodynamic pitch work divided by rotor speed. LOAD-1 assumed a small centre-of-pressure offset and so found almost none. The CFD already run by the team gives 31 W of pitch work.",
+  "derivation": "tau_mean = P_pitch/Omega = 31.16/239.18 = 0.130 N m at 2284 rpm, x (2480/2284)^2 = 0.154. LOAD-1 re-run at 2480 rpm with the phase-averaged CFD M_p replacing M_aero (project inertias): peak 0.347 N m; /(68/15 x 0.85) = 0.0901 N m = 0.919 kg cm against 0.944 gives 1.03x.",
+  "reproduce": "python -I -B turntable_cfd.py",
+  "refutation_tried": "With inertia only the script reproduces the report's 0.163 N m / 0.432 kg cm. Balanced and unbalanced assemblies both give 1.02-1.03x. Treating gear friction as helping when holding (demand x 0.85 instead of /0.85) still gives about 1.4x, under 2x. The aerodynamic moments are 2D at rho 1.2 with no 3D factor. Scaling them by 0.855 (the low thrust factor) gives at least 1.1x, still under 2x. A 3D moment factor needs 3D CFD or the stand, hence LIKELY.",
+  "downstream": [
+   "Owner: kinematics/actuator auditor. Continuous holding current and gearmotor heating, loaded slew rate and bandwidth all change.",
+   "Pin resultant with CFD moments: 43.6 against 40.9 N and turned 14.6 deg. The hub then shifts about 0.47 mm sideways (0.0426 mm/N x 11 N), which turns the effective eccentric by about 1.9 deg with speed and feeds the thrust-direction budget.",
+   "Pitch-rod, crank and crank-pin loads must be re-run with M_p(az)."
+  ]
+ },
+ {
+  "id": "A02-003",
+  "title": "Low-edge T/W > 2.5 rests on a band narrowed from the team's own k_T limits without evidence",
+  "severity": "CRITICAL",
+  "type": "UNSUPPORTED",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 4,
+    "location": "Thrust-to-weight sentence",
+    "previous": "2.642 at the lower edge of the modelled uncertainty band; the official requirement is > 2.5",
+    "corrected": null,
+    "action": "REWORD",
+    "replacement_text": "Thrust-to-weight: 2.937 at the central estimate. The 2.642 'low edge' assumes a 3D thrust factor of 0.90 with a 5 % numerical allowance. T/W stays above 2.5 only while k_T ≥ 0.851 with that allowance (k_T ≥ 0.808 without). Our first uncertainty estimate (k_T 0.80–0.85) falls below this, so the low side is unproven until test BT-7."
+   },
+   {
+    "page": 5,
+    "location": "Key table and margins, low-edge T/W",
+    "previous": "2.642; +5.6 %",
+    "corrected": null,
+    "action": "REWORD",
+    "replacement_text": "2.642 for k_T 0.90 and U 5 %; 2.495 at k_T 0.85; 2.349 at k_T 0.80"
+   },
+   {
+    "page": 6,
+    "location": "Risk (1) and open-items table",
+    "previous": "the report carries the full band (low edge 13.09 N, still +30.8 % over 10 N)",
+    "corrected": null,
+    "action": "REWORD",
+    "replacement_text": "The report carries an assumed band. 10 N holds down to k_T 0.687 (with the 5 % allowance). T/W 2.5 holds only down to k_T 0.851, a 5.4 % thrust shortfall from the quoted low edge."
+   },
+   {
+    "page": 7,
+    "location": "Open items, T/W",
+    "previous": "2.642 ... official 2.5 predicted met (+5.6 %)",
+    "corrected": null,
+    "action": "REWORD",
+    "replacement_text": "official 2.5 met at the central value; at the low side only if k_T ≥ 0.851"
+   },
+   {
+    "page": 12,
+    "location": "Requirements, T/W",
+    "previous": "lower edge ... 2.642 ... +5.6 % over the official 2.5",
+    "corrected": null,
+    "action": "REWORD",
+    "replacement_text": "conditional on k_T ≥ 0.851"
+   },
+   {
+    "page": 15,
+    "location": "Coupling item 4",
+    "previous": "thrust, T/W and the vibration window all hold their margins",
+    "corrected": null,
+    "action": "REWORD",
+    "replacement_text": ""
+   },
+   {
+    "page": 16,
+    "location": "Limitations",
+    "previous": "the 3D step uses a factor band (thrust 0.90–1.00, power 1.15–1.55)",
+    "corrected": null,
+    "action": "REWORD",
+    "replacement_text": "The 3D step uses assumed factors (thrust 0.90–1.00, power 1.15–1.55) based on one unvalidated CFD study. Wider values (thrust 0.80–0.85, power up to 2.0) were considered and are not excluded by evidence."
+   },
+   {
+    "page": 18,
+    "location": "Confidence statement",
+    "previous": "The 3D band comes from published end-effect factors ...; T/W stays above 2.5",
+    "corrected": null,
+    "action": "REWORD",
+    "replacement_text": "The 3D band is assumed, guided by one published CFD study. Within it T/W stays above 2.5; it would not for k_T below 0.851 (with the 5 % allowance)."
+   },
+   {
+    "page": 38,
+    "location": "Readiness, T/W",
+    "previous": "Predicted yes ...; 2.642 at the lower edge (+5.6 %)",
+    "corrected": null,
+    "action": "REWORD",
+    "replacement_text": "Predicted yes at the central value; conditional at the low side"
+   },
+   {
+    "page": 40,
+    "location": "Open items and R17",
+    "previous": "2.642 ... official 2.5 predicted met; k_T 0.90 / 0.95 / 1.00 [FT 0208]",
+    "corrected": null,
+    "action": "REWORD",
+    "replacement_text": "conditional; k_T 0.90 is not a value from [FT 0208]"
+   },
+   {
+    "page": 44,
+    "location": "Ref 5",
+    "previous": "→ design band k_T 0.90–1.00",
+    "corrected": null,
+    "action": "REWORD",
+    "replacement_text": "informed an assumed band; the source's range is k_T 0.95–1.07"
+   },
+   {
+    "page": 49,
+    "location": "C.1 F3",
+    "previous": "+5.6 % over the official 2.5",
+    "corrected": null,
+    "action": "REWORD",
+    "replacement_text": "conditional on k_T ≥ 0.851"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "cfd/results/cyclo2d_og_prod/analyse_v18.py",
+    "line": 120,
+    "previous": "0.85 / 1.65 changed to 0.90 / 1.55 on an FM argument",
+    "corrected": "restore the wider band or cite evidence that excludes it"
+   },
+   {
+    "file": "docs/research/CFD_methodology.md",
+    "line": 235,
+    "previous": "k_T 0.85-1.00 / 0.8-1.0",
+    "corrected": "reconcile with the production band"
+   },
+   {
+    "file": "tools/cyclo/margin_study.py",
+    "line": 120,
+    "previous": "conservative band set equal to the production band",
+    "corrected": "carry the conservative band separately"
+   },
+   {
+    "file": "docs/research/design_point.json",
+    "line": 17,
+    "previous": "[13.09, 16.10], identical to T_lit_band_N",
+    "corrected": "[11.64, ...] for the documented k_T 0.80"
+   },
+   {
+    "file": "docs/research/design_margin_study.md",
+    "line": 298,
+    "previous": "k_T 0.95",
+    "corrected": "k_T 0.90"
+   }
+  ],
+  "why_wrong": "CFD_methodology.md section 4 requires k_T down to 0.85 (closed ends) or 0.80 (no plates), and the first production draft used 0.85. Both fail T/W 2.5. The change to 0.90 was justified by a figure-of-merit argument that does not constrain k_T, and with correct power the revised edge has the same FM that was rejected.",
+  "derivation": "T = 13.01 k_T (1-U)(2480/2284)^2 x 0.99892. T/W 2.5 needs k_T(1-U) >= 0.8082: k_T >= 0.8509 at U 5.02 %, 0.8082 at U 0; or U <= 10.2 % at k_T 0.90. T/W 2.625 needs 0.8486: k_T >= 0.8935 at U 5 %, U <= 5.7 % at 0.90. 10 N needs 0.6527: k_T >= 0.687. Mass limits at 13.09 N: 533.9 g (2.5), 508.5 g (2.625). k_T 0.85: 12.36 N, T/W 2.495, and 10 N (fixed e) at 2229 rpm. k_T 0.80: 11.64 N, 2.349, 2297 rpm. The stated reason was FM 0.29 for the draft. With pitch work included, the adopted 0.90/1.55 edge has FM 0.290.",
+  "reproduce": "python -I -B derive_anchor.py",
+  "refutation_tried": "0.948 x 0.95 = 0.90 is arithmetic, but the 5 % 'model form' term has no source. Dekterev is at Re 1e6, is not validated, and is suspect (A02-010). The open-end factors would raise thrust, so k_T 0.90 is not impossible. It is simply not a supported lower limit. consistency_issues.md C-9 had resolved that the report carries the wide band, and the final build dropped it. The factor pairing (closed-end k_T 0.95 with a mid k_P 1.35) is a judgement and is not itself counted as an error.",
+  "downstream": [
+   "Official T/W claim at the low side; speed choice; mass headroom; motor fallback.",
+   "Sensitivity: dT/T = d(k_T)/k_T = -dU/(1-U); rpm for 10 N scales as 1/sqrt(k_T (1-U)); every 1 % of thrust is 0.026 of T/W."
+  ]
+ },
+ {
+  "id": "A02-004",
+  "title": "The LOM-1 cross-check was run with uncalibrated settings and cannot be an 'independent lower bound'",
+  "severity": "CRITICAL",
+  "type": "MISCALCULATION",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 4,
+    "location": "Evidence paragraph",
+    "previous": "an independent calibrated model (which predicts 9–21 % less thrust and 38–78 % more power, §5)",
+    "corrected": "a low-order model (2 % more to 7 % less thrust; 17–52 % more power)",
+    "action": "REPLACE",
+    "replacement_text": "cross-checked with our low-order model (+2 to −7 % thrust and +17 to +52 % power against the 2D CFD, both at 1.2 kg/m³)"
+   },
+   {
+    "page": 6,
+    "location": "Reason (2)",
+    "previous": "cross-checked by ... an independent calibrated model",
+    "corrected": "cross-checked by a second, low-order model",
+    "action": "REWORD",
+    "replacement_text": ""
+   },
+   {
+    "page": 16,
+    "location": "Method used",
+    "previous": "An independent calibrated rotor model (LOM-1)",
+    "corrected": "A low-order model (LOM-1), tuned on two rotors",
+    "action": "REWORD",
+    "replacement_text": ""
+   },
+   {
+    "page": 18,
+    "location": "Figure 5 right, LOM-1 curves",
+    "previous": "LOM-1 curves with η 0.9 and a fitted sinusoid",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": ""
+   },
+   {
+    "page": 19,
+    "location": "Opening paragraph",
+    "previous": "LOM-1 predicts 9–21 % less thrust and 38–78 % more power than the CFD, because its quasi-steady drag model has no unsteady lift augmentation. ... kept as an independent lower bound on thrust",
+    "corrected": "LOM-1 predicts +2 to −7 % thrust and +17 to +52 % power; it is not a bound",
+    "action": "REPLACE",
+    "replacement_text": "With its calibration settings, the exact four-bar schedule and the same air density, LOM-1 gives 2 % more to 7 % less thrust and 17–52 % more aerodynamic power than the 2D CFD. It is a cross-check, not a bound: it is tuned on two small rotors with symmetric pitch and has no flow-curvature or pitching-moment model."
+   },
+   {
+    "page": 19,
+    "location": "Method table, LOM-1 optimistic",
+    "previous": "11.8 | 246.2 | 105.6°",
+    "corrected": "13.3 | 246.3 | 68.2°",
+    "action": "REPLACE",
+    "replacement_text": ""
+   },
+   {
+    "page": 19,
+    "location": "Method table, LOM-1 conservative",
+    "previous": "10.3 | 318.4 | 104.7°",
+    "corrected": "12.1 | 318.5 | 68.6°",
+    "action": "REPLACE",
+    "replacement_text": ""
+   },
+   {
+    "page": 19,
+    "location": "Model roles, mean thrust",
+    "previous": "LOM-1 under-predicts by 9–21 % (quasi-steady)",
+    "corrected": "+2 to −7 % against the 2D CFD",
+    "action": "REPLACE",
+    "replacement_text": ""
+   },
+   {
+    "page": 19,
+    "location": "Model roles, power",
+    "previous": "over-predicts by 38–78 %; conservative upper bound only",
+    "corrected": "+17 to +52 %; not a bound (it under-predicts both calibration rotors' power)",
+    "action": "REPLACE",
+    "replacement_text": ""
+   },
+   {
+    "page": 50,
+    "location": "C.2 A4",
+    "previous": "LOM-1 8.40–9.18 N ... 156 W / 202 W",
+    "corrected": "8.23–8.99 N at ρ 1.2; aerodynamic 137–178 W against CFD 112.8 W",
+    "action": "REPLACE",
+    "replacement_text": ""
+   },
+   {
+    "page": 53,
+    "location": "C.8 CFD against LOM-1",
+    "previous": "CFD 8.40 N inside the LOM-1 band 8.40–9.18 N; Agree",
+    "corrected": "thrust inside 8.23–8.99 N at equal density; power 18–37 % below LOM-1; partial agreement",
+    "action": "REPLACE",
+    "replacement_text": ""
+   },
+   {
+    "page": 45,
+    "location": "Tools table, OpenFOAM",
+    "previous": "agreement with the calibrated model",
+    "corrected": "thrust agreement only",
+    "action": "REWORD",
+    "replacement_text": ""
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "cfd/results/cyclo2d_og_prod/analyse_v18.py",
+    "line": 157,
+    "previous": "Polar(cd0, k_d) so eta defaults to 0.9; asym(45.7, 27.1); rho 1.225",
+    "corrected": "vectoring.lom1_rotor(GEOM, calib) with rho = 1.2"
+   },
+   {
+    "file": "docs/research/CFD_results_v18.md",
+    "line": 144,
+    "previous": "-9 % / -21 %",
+    "corrected": "+2 % / -7 %"
+   }
+  ],
+  "why_wrong": "The calibrations use lift-slope efficiency 1.0. The cross-check silently used the 0.9 default, a fitted sinusoid (mean 9.3 deg instead of the exact 6.13 deg) and 1.225 kg/m3 against a CFD at 1.2. The same report quotes the correctly calibrated 8.40-9.18 N at 1880 rpm in C.8, which contradicts page 19.",
+  "derivation": "Reported set-up reproduced: 11.82 / 10.31 N, 246.2 / 318.4 W. As calibrated (eta 1, e_span 1, exact schedule): 13.55 / 12.40 N at rho 1.225, and 13.28 / 12.14 N, 246.3 / 318.5 W at rho 1.2. The calibration rotors are measured finite-span rotors with e_span 1, so this output is already the model's 3D prediction: at 2480 rpm 14.32-15.65 N (rho 1.2), T/W 2.89-3.16, 10 N at 1982-2073 rpm. If the reported set-up really were a lower bound on thrust, it would give 11.90-13.65 N at 2480 rpm, T/W 2.40-2.76, below the official 2.5.",
+  "reproduce": "python -I -B lom_audit.py (section B)",
+  "refutation_tried": "Varied one setting at a time: eta alone accounts for most of the gap (13.55 -> 11.82 with asym). The 11.8/10.3 values are not reproducible with the documented calibration. The stated reason (no unsteady lift augmentation) is also unsupported: adding only the omitted 3/4-chord incidence moves thrust to 15.7/14.1 N and the direction to 9.0 deg. That variant is a sensitivity only: it worsens the quad calibration to 1.21/1.12 N.",
+  "downstream": [
+   "'Lower bound' either contradicts T/W > 2.5 (as reported) or is false (as calibrated).",
+   "Figure 5 right and figure f4 must be redrawn from calibrated runs.",
+   "LOM-1 uses Omega x torque too and has no pitching-moment work, so its power is not like for like with corrected CFD or with a measured shaft power."
+  ]
+ },
+ {
+  "id": "A02-005",
+  "title": "Motor fallback fails the official T/W: the 534 g and 2400 rpm figures predate the 505.1 g mass",
+  "severity": "CRITICAL",
+  "type": "STALE",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 6,
+    "location": "Open items, motor: rung 2",
+    "previous": "+32.6 g, 534 g, T/W 2.52 low edge / 2.80 rated: above 2.5",
+    "corrected": "+32.6 g, 537.7 g, T/W 2.482 low edge / 2.759 rated: below 2.5 at the low edge",
+    "action": "REPLACE",
+    "replacement_text": ""
+   },
+   {
+    "page": 6,
+    "location": "Open items, motor: speed cap",
+    "previous": "keeps the low-edge T/W above 2.5 only down to ≈ 24.1 A continuous (≈ 2400 rpm)",
+    "corrected": "≈ 2417 rpm, which needs ≈ 28.4 A continuous (central, corrected power)",
+    "action": "REPLACE",
+    "replacement_text": ""
+   },
+   {
+    "page": 31,
+    "location": "Motor row, fallback",
+    "previous": "534 g, T/W 2.52 / 2.80; above 2.5; ≈ 24.1 A (≈ 2400 rpm)",
+    "corrected": "537.7 g, 2.482 / 2.759; below 2.5; ≈ 28.4 A (≈ 2417 rpm)",
+    "action": "REPLACE",
+    "replacement_text": ""
+   },
+   {
+    "page": 39,
+    "location": "Open items, motor fallback",
+    "previous": "534 g, T/W 2.52 low edge / 2.80 rated ...; ≈ 24.1 A (≈ 2400 rpm)",
+    "corrected": "537.7 g, 2.482 / 2.759; ≈ 28.4 A (≈ 2417 rpm)",
+    "action": "REPLACE",
+    "replacement_text": ""
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/research/design_margin_study.md",
+    "line": 427,
+    "previous": "+32.6 g; T/W 2.52 / 2.80",
+    "corrected": "537.7 g; 2.482 / 2.759"
+   },
+   {
+    "file": "docs/research/FEA_template_tables.md",
+    "line": 167,
+    "previous": "T/W 2.52 at the fallback",
+    "corrected": "2.482"
+   }
+  ],
+  "why_wrong": "505.1 + 32.6 = 537.7 g, which exceeds the report's own 533.9 g limit for T/W 2.5. At 2400 rpm the low-edge T/W is 2.47, so that cap also fails.",
+  "derivation": "13.09/(0.5377 x 9.80665) = 2.482; 14.55/... = 2.759. Coupled low-edge speed for T/W 2.5 = 2416.1 rpm (2410 at fixed e). Central current there = 28.3 A with corrected power (24.3 A on the report's power).",
+  "reproduce": "python -I -B derive_anchor.py; python -I -B final_numbers.py",
+  "refutation_tried": "501.4 + 32.6 = 534.0 reproduces the printed mass, so the value comes from the 501.4 g specification. If package B's ESC is also needed (+8.8 g) T/W falls to 2.442.",
+  "downstream": [
+   "Risk R2 and the fallback ladder: rung 2 and the speed cap do not preserve the official requirement at the low edge."
+  ]
+ },
+ {
+  "id": "A02-006",
+  "title": "The only validation claim (FM 0.50 within measured 0.44-0.64) fails with correct power",
+  "severity": "HIGH",
+  "type": "MISCALCULATION",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 11,
+    "location": "Assumption 3",
+    "previous": "Stage 2 figure of merit 0.50 (rotor, 3D, production CFD)",
+    "corrected": "0.42 (rotor, CFD with assumed 3D factors); 0.38 including the 10 % tare",
+    "action": "REPLACE",
+    "replacement_text": ""
+   },
+   {
+    "page": 16,
+    "location": "Verification checks, validation",
+    "previous": "the 3D figure of merit 0.50 lies among measured cyclorotors (0.44–0.64) [2, 4]",
+    "corrected": "FM 0.42 rotor / 0.38 shaft, band 0.29–0.63; measured 0.32–0.72",
+    "action": "REPLACE",
+    "replacement_text": "Level check only: the estimated figure of merit is 0.42 at the rotor and 0.38 including tare (band 0.29–0.63 rotor). Measured cyclorotors of other geometry span about 0.32–0.43 at MAV scale [2] and 0.54–0.72 at 450 mm with the best end-plate configurations [4]. This does not validate thrust or power."
+   },
+   {
+    "page": 18,
+    "location": "Confidence statement (two places)",
+    "previous": "the figure of merit sits among measured cyclorotors",
+    "corrected": null,
+    "action": "REWORD",
+    "replacement_text": "the figure of merit (0.42 rotor, 0.38 shaft) is inside the wide spread of other rotors (0.32–0.72); this is not a validation"
+   },
+   {
+    "page": 50,
+    "location": "A6b",
+    "previous": "FM rotor 0.50 (0.34–0.74)",
+    "corrected": "0.42 (0.29–0.63)",
+    "action": "REPLACE",
+    "replacement_text": ""
+   },
+   {
+    "page": 53,
+    "location": "C.8, CFD against published data",
+    "previous": "FM 0.66 (2D, no tip losses)",
+    "corrected": "0.59 (B0), 0.615 (production)",
+    "action": "REPLACE",
+    "replacement_text": ""
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/research/CFD_results_v18.md",
+    "line": 25,
+    "previous": "0.50 (0.34-0.74)",
+    "corrected": "0.42 (0.29-0.63)"
+   },
+   {
+    "file": "docs/research/CFD_results_v18.md",
+    "line": 230,
+    "previous": "0.34, still below all measured values",
+    "corrected": "0.29; the twin-rotor value 0.32 in the same document is measured"
+   }
+  ],
+  "why_wrong": "FM was computed with power lacking the pitch work, compared a tare-free rotor value with measured shaft values, and quoted a range without the 0.32 twin-rotor and 0.72 values in the project's own table.",
+  "derivation": "FM = T^1.5/sqrt(2 rho 2Rb)/P_aero. Central 0.422, shaft 0.380, band 0.290-0.626. Benedict quad: 1.91 N at 0.076 N/W gives 0.431. Twin: 1.47 N at 0.062 N/W gives 0.315. Both include structural power. Li et al. best: 0.54 (NACA 0020, no plates), 0.64 (rotating plates), 0.72 (stationary thick). Disk area is 2Rb in both (not stated in Li).",
+  "reproduce": "python -I -B final_numbers.py; lom_audit.py section A",
+  "refutation_tried": "Li's values were confirmed in the arXiv full text (https://arxiv.org/html/2512.24258v1). The paper does not state whether tare or pitch work is removed, so only a level comparison is possible. Momentum plausibility is fine: FM < 1, and induced velocity is 0.37 of blade speed.",
+  "downstream": [
+   "Removes the stated evidence for the 3D band; the cross-check text in CFD_results_v18.md sections 3.6 and 5 must be rewritten."
+  ]
+ },
+ {
+  "id": "A02-007",
+  "title": "'Calibrated within ±5 % of two measured rotors' is false and is not a validation",
+  "severity": "HIGH",
+  "type": "UNSUPPORTED",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 7,
+    "location": "Thrust bullet",
+    "previous": "Our calibrated rotor model (within ±5 % of two measured rotors)",
+    "corrected": "tuned on two measured rotors (+3 % and −8 %, optimistic set; −3 % and −18 %, conservative set)",
+    "action": "REPLACE",
+    "replacement_text": ""
+   },
+   {
+    "page": 11,
+    "location": "Assumption 2",
+    "previous": "the calibrated model (±5 %)",
+    "corrected": "the tuned model (+3 to −18 % on the two calibration rotors)",
+    "action": "REPLACE",
+    "replacement_text": ""
+   },
+   {
+    "page": 48,
+    "location": "Glossary, LOM-1",
+    "previous": "within ±5 % of two measured rotors",
+    "corrected": "+3 to −18 % in thrust on the two rotors used to tune it",
+    "action": "REPLACE",
+    "replacement_text": ""
+   },
+   {
+    "page": 53,
+    "location": "C.8 LOM-1 against measured rotors",
+    "previous": "Quad 1.96 N vs 1.91 N (+2.7 %); calibrated pair +4 % / −5 %; Passed (thrust). Power calibration is a bracket",
+    "corrected": "quad +2.7 / −3.2 %; twin −8.0 / −17.8 %; calibration, not validation; power −19 / −1 % (quad) and −40 / −29 % (twin), not a bracket",
+    "action": "REPLACE",
+    "replacement_text": ""
+   },
+   {
+    "page": 53,
+    "location": "C.7 T1",
+    "previous": "LOM-1 calibration",
+    "corrected": "LOM-1 calibration (quad optimistic case only, 10 % tolerance)",
+    "action": "REWORD",
+    "replacement_text": ""
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/research/aerodynamic_findings.md",
+    "line": 20,
+    "previous": "1.39 N, -5 %",
+    "corrected": "1.35 N, -8.0 % (optimistic); 1.21 N, -17.8 % (conservative)"
+   },
+   {
+    "file": "docs/research/aerodynamic_findings.md",
+    "line": 19,
+    "previous": "1.99 N, +4 %",
+    "corrected": "1.96 N, +2.7 %; 1.85 N, -3.2 %"
+   },
+   {
+    "file": "tools/tests/test_aero.py",
+    "line": 28,
+    "previous": "quad optimistic only",
+    "corrected": "test both rotors and both calibrations, thrust and power"
+   }
+  ],
+  "why_wrong": "With the documented settings the twin rotor is 8.0 % low (optimistic) and 17.8 % low (conservative). Both calibrations under-predict both measured powers, so the power is not bracketed. The model was tuned on these points, so they validate nothing.",
+  "derivation": "eta 1, alpha_s 20, e_span 1, kappa 1.15, tare 0.10, rho 1.225, sinusoid 40 deg: quad 1.962 / 1.848 N against 1.91; twin 1.352 / 1.208 N against 1.47 (1.5 in the thesis text makes it worse). Shaft power -18.9 / -1.3 % (quad), -39.9 / -28.7 % (twin).",
+  "reproduce": "python -I -B lom_audit.py (section A)",
+  "refutation_tried": "The sweep covered eta, e_span, kappa 1.0/1.1 and rho 1.2. None gives both 1.99 and 1.39 N. The biased-pitch case has no calibration at all: LOM-1 returns identical thrust for 30T/50B and 50T/30B, while the thesis reports thrust falling as the top angle rises (section D).",
+  "downstream": [
+   "Stage 1 re-evaluation (3 blades, like the twin) is likely low by the same 8-18 % bias; the 5.6-5.8 N range is not a ±5 % result.",
+   "'Validation' and 'Passed' labels in Appendix C."
+  ]
+ },
+ {
+  "id": "A02-008",
+  "title": "Thrust-direction 'disagreement' is a frame error: LOM-1 and CFD point to the same side",
+  "severity": "HIGH",
+  "type": "MISCALCULATION",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 19,
+    "location": "Opening paragraph",
+    "previous": "CFD 9° from the design axis, LOM-1 15° the other way",
+    "corrected": "CFD 9°, LOM-1 21–22°, both to the same side",
+    "action": "REPLACE",
+    "replacement_text": ""
+   },
+   {
+    "page": 19,
+    "location": "Method table, direction column",
+    "previous": "105.6° / 104.7°",
+    "corrected": "68.2° / 68.6° (calibrated; 74.4° / 75.3° for the set-up as run)",
+    "action": "REPLACE",
+    "replacement_text": ""
+   },
+   {
+    "page": 19,
+    "location": "Model roles, direction",
+    "previous": "LOM-1 sits 25° to the other side (105° vs 81°); not used",
+    "corrected": "LOM-1 sits 12–13° further to the same side (68° vs 81°)",
+    "action": "REPLACE",
+    "replacement_text": ""
+   },
+   {
+    "page": 7,
+    "location": "Open items, φ₀",
+    "previous": "uncalibrated φ₀ model band −5° … +22°",
+    "corrected": "+0.5° … +22° across the models run (calibrate on the stand)",
+    "action": "REWORD",
+    "replacement_text": ""
+   },
+   {
+    "page": 40,
+    "location": "Open items, φ₀",
+    "previous": "−5° … +22°",
+    "corrected": "+0.5° … +22°",
+    "action": "REWORD",
+    "replacement_text": ""
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "cfd/results/cyclo2d_og_prod/analyse_v18.py",
+    "line": 158,
+    "previous": "LOM-1 direction in its counter-clockwise frame",
+    "corrected": "mirror to the module frame: atan2(Fx, -Fy)"
+   },
+   {
+    "file": "docs/research/CFD_results_v18.md",
+    "line": 145,
+    "previous": "15 deg the other way",
+    "corrected": "21-22 deg the same way"
+   }
+  ],
+  "why_wrong": "LOM-1 is solved for a counter-clockwise rotor and the CFD rotor is clockwise. analyse_v18.py printed the LOM-1 angle without mirroring y, as vectoring.lom1 correctly does.",
+  "derivation": "Mirror: phi_module = -(90 - dir_raw). 105.6 -> +15.6 deg and 104.7 -> +14.7; calibrated exact +21.8 / +21.4. CFD +9.1 = atan(2.06/12.85); CFD at 1880 rpm +4.9; B0 +0.5.",
+  "reproduce": "python -I -B lom_audit.py (section B)",
+  "refutation_tried": "Eccentric and top pitch are at +x in both models. The kinematics report already lists LOM-1 at +21.4/+21.8 deg in the module frame, in agreement with this and against page 19.",
+  "downstream": [
+   "±10 deg uncertainty rationale and φ₀ initial value; page 22's LOM-1 φ₀ of 22-24 deg is consistent."
+  ]
+ },
+ {
+  "id": "A02-009",
+  "title": "k_P 1.55 is the lowest open-end ratio, presented as the pessimistic bound",
+  "severity": "HIGH",
+  "type": "METHOD",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 16,
+    "location": "Limitations",
+    "previous": "power 1.15–1.55",
+    "corrected": "source range 1.03–1.67; team's no-plate range 1.5–2.0",
+    "action": "REWORD",
+    "replacement_text": "power factor 1.15–1.55 assumed; the source's open-end values are 1.55–1.67"
+   },
+   {
+    "page": 17,
+    "location": "Power prediction",
+    "previous": "band 1.15–1.55",
+    "corrected": null,
+    "action": "REWORD",
+    "replacement_text": ""
+   },
+   {
+    "page": 5,
+    "location": "Margins, high-power edge",
+    "previous": "+5.2 %",
+    "corrected": "with k_P 1.67: 39.5 A, −19.4 % (corrected power); 33.8 A, −2.2 % even on the report's power",
+    "action": "REPLACE",
+    "replacement_text": ""
+   },
+   {
+    "page": 44,
+    "location": "Ref 5",
+    "previous": "k_P 1.03–1.67 → design band ... k_P 1.15–1.55",
+    "corrected": null,
+    "action": "REWORD",
+    "replacement_text": ""
+   },
+   {
+    "page": 40,
+    "location": "R17",
+    "previous": "k_P 1.55 / 1.35 / 1.15 [FT 0208]",
+    "corrected": null,
+    "action": "REWORD",
+    "replacement_text": ""
+   },
+   {
+    "page": 53,
+    "location": "C.8",
+    "previous": "covered by k_P 1.0–1.4",
+    "corrected": "k_P 1.15–1.55 assumed",
+    "action": "REPLACE",
+    "replacement_text": ""
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "cfd/results/cyclo2d_og_prod/analyse_v18.py",
+    "line": 120,
+    "previous": "lowest open-end ratio as a bound",
+    "corrected": "open-end maximum 1.67, or the methodology's 2.0"
+   }
+  ],
+  "why_wrong": "The code says a fully open end bounds the power and then takes the minimum of the three open-end values. The high-power pass depended on that choice.",
+  "derivation": "Dekterev open-end k_P 1.59 / 1.55 / 1.67. With 1.673: on reported power 459.9 W, 33.8 A (> 33.12); on corrected power 539.8 W, 39.5 A, belt SF 1.25. Threshold on reported power k_P 1.637; on corrected power 1.395 (with U), 1.507 (U 0).",
+  "reproduce": "python -I -B derive_anchor.py; final_numbers.py",
+  "refutation_tried": "CFD_results_v18.md itself lists spoke drag as able to push k_P above 1.55.",
+  "downstream": [
+   "dP/P = dk_P/k_P; I = 1 + 0.0714 P[W] at 2480 rpm."
+  ]
+ },
+ {
+  "id": "A02-010",
+  "title": "The sole k_T/k_P source is physically suspect: its 2D power is below ideal momentum power",
+  "severity": "HIGH",
+  "type": "UNSUPPORTED",
+  "confidence": "LIKELY",
+  "changes": [
+   {
+    "page": 16,
+    "location": "Method used",
+    "previous": "a factor band from published 2D/3D cyclorotor results [5]",
+    "corrected": null,
+    "action": "REWORD",
+    "replacement_text": "an assumed factor band guided by one unvalidated 2D/3D CFD study of a 1.2 m rotor at Re ≈ 10⁶ [5]"
+   },
+   {
+    "page": 44,
+    "location": "Ref 5",
+    "previous": "Closed/open-end 2D→3D ratios (k_T 0.95–1.07, k_P 1.03–1.67)",
+    "corrected": null,
+    "action": "REWORD",
+    "replacement_text": "one CFD study, no experimental validation of the 3D cases; used as indicative only"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/research/CFD_results_v18.md",
+    "line": 202,
+    "previous": "blade aspect ratio not reported",
+    "corrected": "AR = 1.2/0.3 = 4; flag FM2D > 1"
+   }
+  ],
+  "why_wrong": "In the paper's table, with A = 2RL, the 2D figure of merit is 1.02-1.06 and the closed-end 3D value is 0.85-0.93. The first exceeds the actuator-disc ideal and the second is far above any measured cyclorotor, so the ratios cannot support a narrow band.",
+  "derivation": "800 rpm: T = 158 kgf = 1550 N, D = L = 1.2 m, rho 1.225: P_ideal = 32.5 kW against 32 kW computed. 1000 rpm: 63.6 against 61; 1200 rpm: 106.9 against 101. Table ratios: closed k_T 0.954/0.948/0.988, k_P 1.11/1.03/1.20; open k_T 1.045/1.008/1.070, k_P 1.59/1.55/1.67. Blade AR 4 and L/D 1 (ours 3.57 and 1.14).",
+  "reproduce": "Hand arithmetic from docs/research/papers/PAPER_0208.md section G",
+  "refutation_tried": "The 800 rpm row and the abstract were confirmed through a search extract of the paper (DOI 10.1088/1742-6596/1105/1/012029). The publisher and repository refused the full text, so span and the other rows rest on the team's note, hence LIKELY. The abstract's 'open ends +10-15 % thrust' also disagrees with the table's 6-10 %.",
+  "downstream": [
+   "Both k factors and every band value."
+  ]
+ },
+ {
+  "id": "A02-011",
+  "title": "Measured 2D-to-real evidence outside the band was not considered",
+  "severity": "HIGH",
+  "type": "MISSING",
+  "confidence": "NEEDS_DATA",
+  "changes": [
+   {
+    "page": 16,
+    "location": "Limitations",
+    "previous": "factor band from published results",
+    "corrected": null,
+    "action": "ADD",
+    "replacement_text": "Published 2D-CFD-versus-measurement comparisons report larger 2D errors (about 22 % high in thrust and 30 % low in power on a 1.2 m rotor), so the low side of the band is not a limit."
+   },
+   {
+    "page": 18,
+    "location": "Confidence statement, effects below the low edge",
+    "previous": "Possible effects below the low edge",
+    "corrected": null,
+    "action": "ADD",
+    "replacement_text": "2D model error larger than the band, as reported on other rotors"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/research/CFD_results_v18.md",
+    "line": 198,
+    "previous": "one 3D CFD study",
+    "corrected": "add 2D-versus-experiment evidence"
+   }
+  ],
+  "why_wrong": "The band uses a CFD-to-CFD ratio only. Comparisons of 2D CFD with measurement show a thrust shortfall beyond k_T 0.90.",
+  "derivation": "Alsabri et al., Aerospace 13(9) 765 (2026), https://doi.org/10.3390/aerospace13090765, as extracted by web search: 2D over-predicts IAT21-L3 measured thrust by 21.7 % and under-predicts power by 30.4 %, so k_T = 0.822 and k_P = 1.437. Applied here: T/W 2.542 with no numerical allowance, 2.414 with 5 %. Xisto et al. report the same signs. Conversely Hu et al. 2018 report 2D and 3D mean forces sometimes close (abstract).",
+  "reproduce": "python -I -B final_numbers.py",
+  "refutation_tried": "The publisher refused the full text. The two numbers come from a search extract, and a second search matched them with the same power-loading bias (1.75 = 1.217 x 1.437). That rotor has six blades, Re near 1e6 and rotating end discs. Read Table 3 of the paper before quoting.",
+  "downstream": [
+   "Not used to correct the central value. It shows a low side under 2.5 is plausible. BT-7 or 3D CFD of this rotor is the only resolution."
+  ]
+ },
+ {
+  "id": "A02-012",
+  "title": "'Offset 14 to 15 mm: +14 % thrust' also changed rod length, and CFD does not confirm the LOM-1 ranking",
+  "severity": "HIGH",
+  "type": "INCONSISTENT",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 16,
+    "location": "Geometry used",
+    "previous": "(and the 15 and 16 mm variants in screening)",
+    "corrected": null,
+    "action": "REWORD",
+    "replacement_text": "(screening variants: 15 mm with 114.65 mm rods, 16 mm with 114.30 mm rods)"
+   },
+   {
+    "page": 17,
+    "location": "Matrix E15, E16, setting",
+    "previous": "offset 15 mm (+47.9/−30.6°); offset 16 mm (+50.6/−33.8°)",
+    "corrected": "offset 15 mm + rod 114.65 mm; offset 16 mm + rod 114.30 mm",
+    "action": "REPLACE",
+    "replacement_text": ""
+   },
+   {
+    "page": 17,
+    "location": "Sensitivity",
+    "previous": "Offset 14 → 15 mm: +14 % thrust, +37 % power; 16 mm: stall onset",
+    "corrected": null,
+    "action": "REPLACE",
+    "replacement_text": "Changing the schedule to E15 (15 mm offset and 0.43 mm shorter rods) gave +14 % thrust and +34 % power in 2D screening CFD. The offset-only effect was not run; LOM-1 puts it at about +1 % thrust. E16 gave 1 % less thrust than E15."
+   },
+   {
+    "page": 19,
+    "location": "Model roles, fast sweeps",
+    "previous": "CFD confirms the e 14/15/16 ranking",
+    "corrected": "CFD ranks E15 > E16 > B0; LOM-1 ranks E16 > E15 > B0",
+    "action": "REPLACE",
+    "replacement_text": "LOM-1 for coarse trends only; it did not reproduce the CFD E15/E16 ranking"
+   },
+   {
+    "page": 20,
+    "location": "Figure 7 bottom panel legend",
+    "previous": "CFD sensitivity (−14 %/mm)",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": ""
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "tools/cyclo/coupled_thrust.py",
+    "line": 110,
+    "previous": "0.14 per mm from E15",
+    "corrected": "NEEDS a CFD run at e 13.5 mm with 115.08 mm rods"
+   },
+   {
+    "file": "docs/research/CFD_results_v18.md",
+    "line": 213,
+    "previous": "14 %/mm of e",
+    "corrected": "14 % for a combined e and rod change"
+   }
+  ],
+  "why_wrong": "E15 and E16 used different rods (case_meta rod_mm 114.65 and 114.30), so the difference is not an offset sensitivity. LOM-1 ranks the cases differently from the CFD.",
+  "derivation": "LOM-1: E15 as run +9.2 / +9.0 % thrust, e 15 with the rods fixed +0.6 / +1.0 %. E16 as run +15.8 / +16.3 % (highest), while CFD gives E16 9.49 N below E15 9.59 N. Schedules: E15 +47.95/-30.54; e 15 with fixed rods +49.72/-29.51.",
+  "reproduce": "python -I -B lom_audit.py (section C)",
+  "refutation_tried": "design_margin_study.md section 0 already acknowledges that E15 used other rods, but the report and the coupling script use it as d(T)/de.",
+  "downstream": [
+   "Build trim window, the -25 % compliance T/W and the eccentric tolerance (A02-013, A02-019)."
+  ]
+ },
+ {
+  "id": "A02-013",
+  "title": "The stated compliance uncertainty takes untrimmed low-edge T/W to 2.465; shown only in a figure",
+  "severity": "HIGH",
+  "type": "MISSING",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 6,
+    "location": "Risk (2)",
+    "previous": "an eccentric pre-set of 12.4 mm hold the working eccentricity at 14 mm",
+    "corrected": null,
+    "action": "REWORD",
+    "replacement_text": "With the 12.4 mm pre-set the predicted offset is 13.97 mm. If compliance is 25 % lower it is 13.51 mm and the low-edge T/W falls to 2.58 (LOM-1) or 2.465 (screening-CFD sensitivity). The slot must therefore be trimmed on the spin rig before the T/W claim applies."
+   },
+   {
+    "page": 7,
+    "location": "Open items, pre-set",
+    "previous": "12.4 mm static pre-set predicted for 14 mm at 2480 rpm",
+    "corrected": null,
+    "action": "ADD",
+    "replacement_text": "Without trim, −25 % compliance gives low-edge T/W 2.465–2.578"
+   },
+   {
+    "page": 20,
+    "location": "Figure 7 caption and §6 text",
+    "previous": "so the rated thrust is unchanged; keeps the working offset at 14 mm",
+    "corrected": null,
+    "action": "REWORD",
+    "replacement_text": "so the rated thrust is within 0.1 % at nominal compliance; see the bottom panel for the −25 % case, which can fall below T/W 2.5 without trim"
+   },
+   {
+    "page": 40,
+    "location": "Open items, pre-set",
+    "previous": "12.4 mm static pre-set predicted for 14 mm",
+    "corrected": null,
+    "action": "ADD",
+    "replacement_text": "pass condition: e_eff ≥ 13.94 mm for T/W 2.625 and ≥ 13.60 mm for 2.5 (screening-CFD sensitivity)"
+   }
+  ],
+  "project_files_to_fix": [],
+  "why_wrong": "The report's own figure prints T/W 2.465 inside the shaded compliance band. The text, margins table and readiness table present the low edge as a pass with no condition.",
+  "derivation": "c x 0.75 gives e 13.510 mm: k_LOM 0.974 -> 2.578; k_CFD 0.9314 -> 2.465. With the CFD sensitivity 2.5 needs e >= 13.603 mm and 2.625 needs 13.94 mm.",
+  "reproduce": "python -I -B final_numbers.py",
+  "refutation_tried": "design_margin_study.md section 9.7 says 'Without it, the design does not meet the official floor'. The adjustable stop mitigates this but has not been exercised.",
+  "downstream": [
+   "T/W pass condition; Gate S in the test plan."
+  ]
+ },
+ {
+  "id": "A02-014",
+  "title": "Density: design values are at 1.2, the report says 1.225 is retained and calls 1.2 conservative",
+  "severity": "HIGH",
+  "type": "INCONSISTENT",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 10,
+    "location": "Assumption 1",
+    "previous": "ρ = 1.225 kg/m³ ... Retained",
+    "corrected": "Revised: 1.200 kg/m³ for all Stage 2 design values",
+    "action": "REPLACE",
+    "replacement_text": "Revised | All Stage 2 thrust and power values use 1.20 kg/m³ (about 20 °C at sea level). Thrust and power scale with density: at 30 °C (1.164 kg/m³) the low-edge T/W is 2.563; at 1.225 kg/m³ shaft power is 2.1 % higher."
+   },
+   {
+    "page": 16,
+    "location": "Boundary / operating conditions",
+    "previous": "Air ρ 1.2 kg/m³ (2 % below the 1.225 kg/m³ design density, so conservative)",
+    "corrected": "ρ 1.2 kg/m³; conservative for neither power nor warm-day thrust",
+    "action": "REPLACE",
+    "replacement_text": "Air ρ 1.20 kg/m³ for every design value (T, P ∝ ρ). At 30 °C: thrust −3.0 % (14.12 N central, 12.70 N low edge), low-edge T/W 2.563."
+   },
+   {
+    "page": 5,
+    "location": "Margins table",
+    "previous": "T/W 2.937 / 2.642 with no density condition",
+    "corrected": "ρ 1.164 (30 °C): 2.850 / 2.563; ρ 1.146 (35 °C): 2.804 / 2.523",
+    "action": "ADD",
+    "replacement_text": ""
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "tools/cyclo/aero.py",
+    "line": 69,
+    "previous": "LOM-1 1.225 compared with CFD 1.2",
+    "corrected": "pass rho explicitly in every comparison"
+   }
+  ],
+  "why_wrong": "CFD, FM and design point use 1.2, while LOM-1 and the Stage 1 comparison use 1.225. Using 1.2 lowers power as well as thrust, so it is not conservative for the drive. It is also higher than warm-day sea-level air.",
+  "derivation": "T, P and I-1 scale with rho; rpm for 10 N with rho^-0.5. rho 1.225: T 14.86 / 13.37 N, P 350.5 W (reported basis) or 411.6 W (corrected). rho 1.1644 (30 C): low 12.70 N, 2.563. 35 C: 12.50 N, 2.523. Low-edge T/W 2.625 is lost below rho 1.191 (23 C dry) and 2.5 below 1.135 (38 C).",
+  "reproduce": "python -I -B derive_anchor.py; final_numbers.py",
+  "refutation_tried": "The forces dictionaries set rhoInf 1.2, post_forces uses 1.2 and no conversion exists anywhere. The test plan's correction to measured density does not change the prediction.",
+  "downstream": [
+   "Mixed-density comparisons: Stage 1 vs Stage 2, LOM-1 vs CFD, 1960-2050 rpm (1.225) vs 1976-2191 rpm (1.2)."
+  ]
+ },
+ {
+  "id": "A02-015",
+  "title": "Figures 5 and 16 are stale: they show the abandoned 2490 rpm point",
+  "severity": "HIGH",
+  "type": "STALE",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 18,
+    "location": "Figure 5 left, thrust annotation",
+    "previous": "design point 2490 rpm; 14.7 N (13.2–16.2)",
+    "corrected": "2480 rpm; 14.6 N (13.1–16.1)",
+    "action": "RERUN",
+    "replacement_text": ""
+   },
+   {
+    "page": 18,
+    "location": "Figure 5 left, power annotation",
+    "previous": "design point 2490 rpm; 348 W (272–431)",
+    "corrected": "2480 rpm; 403 W (315–500) after A02-001",
+    "action": "RERUN",
+    "replacement_text": ""
+   },
+   {
+    "page": 18,
+    "location": "Figure 5 right",
+    "previous": "design point 2490 rpm",
+    "corrected": "2480 rpm",
+    "action": "RERUN",
+    "replacement_text": ""
+   },
+   {
+    "page": 33,
+    "location": "Figure 16, header and pulley box",
+    "previous": "governor cap 2490 +- 25 rpm; rotor 2490 rpm; 13 695 rpm",
+    "corrected": "2480 ± 25 rpm; 2480 rpm; 13 640 rpm",
+    "action": "RERUN",
+    "replacement_text": ""
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "cfd/results/cyclo2d_og_prod/analyse_v18.py",
+    "line": 245,
+    "previous": "figure built before 2480 rpm was adopted",
+    "corrected": "regenerate after the power fix"
+   }
+  ],
+  "why_wrong": "The embedded images contradict their caption and every design table.",
+  "derivation": "2480 rpm: 14.556 (13.097-16.106) N. The printed 14.7 (13.2-16.2) and 348 (272-431) are the 2490 rpm values.",
+  "reproduce": "S/report_src/png/p18.png, crop in work/p18_fig5a.png and p18_fig5b.png",
+  "refutation_tried": "Read at 3.5x magnification.",
+  "downstream": [
+   "Figure 5, both halves."
+  ]
+ },
+ {
+  "id": "A02-016",
+  "title": "Speed-scaling evidence mixes two models, and the finished 1880 rpm run is reported as pending",
+  "severity": "HIGH",
+  "type": "STALE",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 6,
+    "location": "Risk (1) and open-items table",
+    "previous": "1880 rpm ... in progress with results on 14 Nov",
+    "corrected": "1880 rpm done (8.66 N, 115.1 W); grid study not finished",
+    "action": "REPLACE",
+    "replacement_text": ""
+   },
+   {
+    "page": 16,
+    "location": "Verification checks",
+    "previous": "Verification runs in progress, results 14 Nov: ... production-mesh run at 1880 rpm",
+    "corrected": "1880 rpm: 8.66 N / 115.1 W; exponents T 2.04–2.09, P 2.90–3.09; grid study pending",
+    "action": "REPLACE",
+    "replacement_text": ""
+   },
+   {
+    "page": 17,
+    "location": "P2 row",
+    "previous": "verification run in progress, results 14 Nov",
+    "corrected": "grid-convergence run not complete at submission",
+    "action": "REWORD",
+    "replacement_text": ""
+   },
+   {
+    "page": 17,
+    "location": "Sensitivity, speed",
+    "previous": "(CFD points at 1880 and 2284 rpm follow both within 5 %)",
+    "corrected": "same-mesh runs follow within 1.8 % (thrust) and 2 % (power)",
+    "action": "REPLACE",
+    "replacement_text": "Two runs on the production mesh (1880 and 2284 rpm) follow T ∝ n² within 1.8 % and P ∝ n³ within 2 % (exponents 2.04–2.09 and 2.90–3.09)."
+   },
+   {
+    "page": 39,
+    "location": "Open items",
+    "previous": "Verification runs in progress ... 1880 rpm; Results 14 Nov",
+    "corrected": "1880 rpm done; GCI pending",
+    "action": "REPLACE",
+    "replacement_text": ""
+   },
+   {
+    "page": 40,
+    "location": "R4",
+    "previous": "Running, results 14 Nov",
+    "corrected": "1880 rpm done; GCI pending",
+    "action": "REPLACE",
+    "replacement_text": ""
+   },
+   {
+    "page": 49,
+    "location": "C.1 F12",
+    "previous": "Running, results 14 Nov",
+    "corrected": "1880 rpm: done, 8.66 N / 115.1 W; GCI pending",
+    "action": "REPLACE",
+    "replacement_text": ""
+   },
+   {
+    "page": 53,
+    "location": "C.8",
+    "previous": "grid study running, results 14 Nov; the 1880 rpm O-grid point checks the rpm scaling",
+    "corrected": "grid study pending; 1880 rpm check done",
+    "action": "REPLACE",
+    "replacement_text": ""
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/research/CFD_results_v18.md",
+    "line": 157,
+    "previous": "exponents power 2.86-3.06",
+    "corrected": "2.90-3.09 with pitch work"
+   }
+  ],
+  "why_wrong": "The quoted 1880 rpm point was the wall-function run, so it did not test speed scaling. The wall-resolved 1880 rpm run finished on 21 Nov, and 14 Nov has passed.",
+  "derivation": "og_1880 revs 7-8: 8.6625 N, 98.62 + 16.47 = 115.09 W. Production revs 11-12 scaled gives 8.82 N / 117.1 W. Same window (revs 7-8): 12.884 N / 202.55 W. Exponents 2.039-2.091 (T), 2.90-3.09 (P).",
+  "reproduce": "python -I -B cfd_power.py",
+  "refutation_tried": "A two-speed check between 1880 and 2284 rpm does not test the extrapolation to 2480 rpm. The short extrapolation (Re 1.23e5 to 1.33e5) is plausible in a fully turbulent model.",
+  "downstream": [
+   "Scaling is supported for the 2D model only."
+  ]
+ },
+ {
+  "id": "A02-017",
+  "title": "Numerical allowance is a placeholder combined as if measured; power convergence and noise are misstated",
+  "severity": "MEDIUM",
+  "type": "METHOD",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 16,
+    "location": "Verification checks",
+    "previous": "Cycle convergence: turns 6–12 within 2 %, last change 0.04 %; statistical uncertainty 0.47 % (thrust), 0.98 % (power) ... ±5 % / ±8.1 % numerical allowance",
+    "corrected": null,
+    "action": "REPLACE",
+    "replacement_text": "Thrust is converged over turns 6–12 to about 2 %. Power still rose 3.7 % between turns 7–8 and 11–12 (1.6 % over the last four). The ±5 % / ±8 % numerical allowance is an assumed placeholder. Grid, time-step, domain and turbulence-model errors have not been measured."
+   },
+   {
+    "page": 6,
+    "location": "Reason (2)",
+    "previous": "cycle-converged within 0.04 %",
+    "corrected": null,
+    "action": "REWORD",
+    "replacement_text": "thrust change 0.04 % over the last turn (power still drifting)"
+   },
+   {
+    "page": 18,
+    "location": "Confidence statement",
+    "previous": "high-frequency signal noise is zero-mean (≤ 1.5 % on any mean) ... This shows the 2D equations are solved reliably",
+    "corrected": null,
+    "action": "REPLACE",
+    "replacement_text": "Filtering the high-frequency numerical noise moves the means by +1.1 % (thrust) and +1.6 % (power). Solution accuracy is not established until the grid and time-step studies finish."
+   },
+   {
+    "page": 51,
+    "location": "C.2 A8",
+    "previous": "± 5.0 % / ± 8.1 % numerical allowance; last-cycle change +0.6 %",
+    "corrected": null,
+    "action": "REWORD",
+    "replacement_text": "±5 % / ±8 % assumed; last-turn change 0.04 % (thrust)"
+   },
+   {
+    "page": 53,
+    "location": "C.8",
+    "previous": "0.47 % (T) / 0.98 % (P)",
+    "corrected": "0.47 % (T) / 0.54 % (P, corrected); not valid for a drifting series",
+    "action": "REWORD",
+    "replacement_text": ""
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "cfd/results/cyclo2d_og_prod/analyse_v18.py",
+    "line": 130,
+    "previous": "RSS of a 5 % guess and statistics",
+    "corrected": "label assumed; add filter, drift, time-step and domain terms when known"
+   }
+  ],
+  "why_wrong": "RSS of an assumed 5 % with 0.47 % is the assumption itself. The standard deviation of a monotonically rising series is not a statistical uncertainty. Filtering that shifts power by 1.6 % is neither zero-mean nor within 1.5 %.",
+  "derivation": "sqrt(5^2 + 0.47^2) = 5.022; sqrt(8^2 + 0.98^2) = 8.060, printed as 8.1. Adding the measured filter shift gives 5.14 / 8.22 %. Corrected per-rev power, revs 7-12: 202.9, 205.9, 209.4, 209.4, 210.9, 212.8 W. Median filter 212.6 against 209.95 W.",
+  "reproduce": "python -I -B cfd_power.py; turntable_cfd.py",
+  "refutation_tried": "The combination is multiplicative with the low k_T, which is a legitimate worst-case stacking. The objection is to the components and the wording. U <= 10.2 % keeps 2.5 and U <= 5.7 % keeps 2.625 at k_T 0.90.",
+  "downstream": [
+   "U_T enters the low edge 1:1. A grid result above 10 % would fail T/W 2.5 at k_T 0.90."
+  ]
+ },
+ {
+  "id": "A02-018",
+  "title": "Margins ignore the lower side of the ±25 rpm governor band",
+  "severity": "MEDIUM",
+  "type": "MISSING",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 5,
+    "location": "Margins, T/W and mass floor",
+    "previous": "2.937 / 2.642; mass ≤ 508.5 g",
+    "corrected": "at 2455 rpm: 2.876 / 2.588; mass for 2.625: 498.0 g",
+    "action": "ADD",
+    "replacement_text": "At the bottom of the governor band (2455 rpm) T/W is 2.876 central and 2.588 low edge, below the 2.625 team floor."
+   },
+   {
+    "page": 22,
+    "location": "Rotor speed row",
+    "previous": "|T| = 14.55 N at 2480 rpm (band 13.09–16.10 N)",
+    "corrected": "at 2455 rpm 14.25 N (12.82 low edge)",
+    "action": "ADD",
+    "replacement_text": ""
+   }
+  ],
+  "project_files_to_fix": [],
+  "why_wrong": "The vibration check uses the whole 2455-2505 rpm band but thrust and T/W use only the set-point.",
+  "derivation": "2455 rpm: k_e 0.9981; low T = 11.121 x 1.1554 x 0.9981 = 12.824 N; T/W 2.588; mass for 2.625 = 498.0 g.",
+  "reproduce": "python -I -B final_numbers.py",
+  "refutation_tried": "Still above 2.5 at k_T 0.90, and fails the team's 2.625 floor.",
+  "downstream": [
+   "Headroom 3.4 g becomes -7 g at the bottom of the band."
+  ]
+ },
+ {
+  "id": "A02-019",
+  "title": "The 10 N speed range depends on an unvalidated eccentricity model",
+  "severity": "MEDIUM",
+  "type": "UNSUPPORTED",
+  "confidence": "NEEDS_DATA",
+  "changes": [
+   {
+    "page": 4,
+    "location": "Operating RPM",
+    "previous": "10 N from 1976–2191",
+    "corrected": null,
+    "action": "REWORD",
+    "replacement_text": "10 N from about 1976–2191 rpm (LOM-1 offset correction; 2043–2228 rpm with the screening-CFD sensitivity)"
+   },
+   {
+    "page": 6,
+    "location": "Reason (2)",
+    "previous": "10 N is reached at 1976–2191 rpm",
+    "corrected": null,
+    "action": "REWORD",
+    "replacement_text": "about 1976–2228 rpm, depending on the offset model"
+   },
+   {
+    "page": 12,
+    "location": "Requirements",
+    "previous": "10 N from 1976–2191 rpm",
+    "corrected": null,
+    "action": "REWORD",
+    "replacement_text": ""
+   },
+   {
+    "page": 17,
+    "location": "Thrust prediction",
+    "previous": "10 N needs 1976–2191 rpm",
+    "corrected": null,
+    "action": "REWORD",
+    "replacement_text": ""
+   },
+   {
+    "page": 20,
+    "location": "Figure 7 caption",
+    "previous": "10 N needs 1976–2191 rpm",
+    "corrected": null,
+    "action": "REWORD",
+    "replacement_text": ""
+   },
+   {
+    "page": 22,
+    "location": "Rotor speed row",
+    "previous": "10 N at 2089 rpm central, 2191 rpm low edge",
+    "corrected": null,
+    "action": "REWORD",
+    "replacement_text": ""
+   },
+   {
+    "page": 38,
+    "location": "Readiness",
+    "previous": "10 N from 1976–2191 rpm",
+    "corrected": null,
+    "action": "REWORD",
+    "replacement_text": ""
+   },
+   {
+    "page": 48,
+    "location": "C.1 F1",
+    "previous": "10 N at 1976–2191 rpm",
+    "corrected": null,
+    "action": "REWORD",
+    "replacement_text": ""
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "tools/cyclo/coupled_thrust.py",
+    "line": 80,
+    "previous": "LOM-1 only",
+    "corrected": "CFD at e = 13.0-13.5 mm, rods 115.08 mm"
+   }
+  ],
+  "why_wrong": "The 10 N range uses LOM-1's offset sensitivity (2 % at 2191 rpm), while the same report's compliance panel uses 14 %/mm (6 %). Neither is validated.",
+  "derivation": "e_eff 13.56 mm at 2191 rpm: k 0.978 (LOM-1), 0.939 (screening CFD). Solving T = 10 N gives 1976/2089/2191 (reproduced) or 2043/2132/2228 rpm. Fixed e: 1954/2054/2166.",
+  "reproduce": "python -I -B final_numbers.py",
+  "refutation_tried": "The official 10 N claim is not at risk: all values are well below 2480 rpm.",
+  "downstream": [
+   "One CFD case at e = 13.5 mm with the CAD rods settles it."
+  ]
+ },
+ {
+  "id": "A02-020",
+  "title": "Like-for-like comparison is labelled as the Stage 1 rotor, which it is not",
+  "severity": "MEDIUM",
+  "type": "INCONSISTENT",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 7,
+    "location": "Thrust bullet",
+    "previous": "the larger pitch (+45.7° / −27.1°) and larger rotor need 1960–2050 rpm for 10 N against 3240–3380 rpm for the Stage 1 rotor, at 12 % less power (177–262 W vs 201–298 W)",
+    "corrected": "against 5240–5365 rpm for the Stage 1 rotor (253–442 W), i.e. 30–41 % less power",
+    "action": "REPLACE",
+    "replacement_text": "In the rotor model the Stage 2 rotor needs 1960–2050 rpm for 10 N (177–262 W, excluding pitching power), against 5240–5365 rpm (253–442 W) for the Stage 1 rotor as submitted. With the Stage 2 pitch law and four blades already fitted to the Stage 1 size, the size change alone takes 3240–3385 rpm down to 1960–2050 rpm and cuts power 12 %."
+   },
+   {
+    "page": 8,
+    "location": "Rotor diameter row",
+    "previous": "1960–2050 rpm instead of 3240–3380 rpm; power −12 %",
+    "corrected": null,
+    "action": "REWORD",
+    "replacement_text": "with the same pitch law and four blades: 1960–2050 rpm instead of 3240–3385 rpm; model power −12 %"
+   },
+   {
+    "page": 9,
+    "location": "Number of blades",
+    "previous": "11 % lower speed for 10 N",
+    "corrected": "10–11 % lower speed for 10 N (Stage 1 size, Stage 2 pitch law)",
+    "action": "REPLACE",
+    "replacement_text": ""
+   },
+   {
+    "page": 9,
+    "location": "Pitch law row",
+    "previous": "doubles thrust on the Stage 1 rotor (5.8 → 12.2 N)",
+    "corrected": "5.6–5.8 → 11.2–12.2 N in LOM-1 at 4000 rpm",
+    "action": "REWORD",
+    "replacement_text": ""
+   }
+  ],
+  "project_files_to_fix": [],
+  "why_wrong": "3240-3380 rpm and 201-298 W are for the Stage 1 diameter with Stage 2's pitch schedule and four blades. The sentence credits the larger pitch while the baseline already has it.",
+  "derivation": "evolution_numbers.json and a re-run: Stage 1 as submitted 5240/5365 rpm, 253/442 W. v18 schedule with 3 blades 3626/3778, with 4 blades 3239/3384 rpm, 201/298 W. Stage 2 1962/2051 rpm, 177/262 W. All at rho 1.225 and without pitch work.",
+  "reproduce": "python -I -B lom_audit.py (section E)",
+  "refutation_tried": "stage1_vs_stage2.md section 4.5 labels it correctly; the wording was lost in the report.",
+  "downstream": [
+   "Figure 2 first row and section 2 narrative."
+  ]
+ },
+ {
+  "id": "A02-021",
+  "title": "Figure 1 compares different models and different physics",
+  "severity": "MEDIUM",
+  "type": "METHOD",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 8,
+    "location": "Figure 1 and caption",
+    "previous": "Stage 1 geometry re-run with the Stage 2 tools, and the Stage 2 design (14.55 N, 344 W)",
+    "corrected": null,
+    "action": "ADD",
+    "replacement_text": "Stage 1 re-evaluated uses LOM-1 only (ρ 1.225, no 3D factor, no pitching power). Stage 2 uses CFD with assumed 3D factors (ρ 1.2). The same LOM-1 gives 14.6–16.0 N for the Stage 2 design at 2480 rpm."
+   },
+   {
+    "page": 9,
+    "location": "Predicted thrust row",
+    "previous": "Calibrated rotor model and 2D CFD replace the fixed lift coefficient",
+    "corrected": null,
+    "action": "REWORD",
+    "replacement_text": "2D CFD with assumed 3D factors (Stage 2) and a tuned rotor model (Stage 1 re-evaluation)"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "tools/cyclo/stage1_eval.py",
+    "line": 229,
+    "previous": "mixed-model bars",
+    "corrected": "add the LOM-1 Stage 2 bar or label the models"
+   }
+  ],
+  "why_wrong": "The middle and right bars come from different models, densities and power definitions. The caption says the Stage 1 design was re-run with 'the Stage 2 tools', but no CFD was run on it.",
+  "derivation": "Stage 1 LOM-1: 5.56-5.83 N, 112-183 W, T/W 2.372-2.486 (mid 2.429), reproduced. Stage 2 LOM-1 at 2480 rpm: 14.62-15.98 N (rho 1.225).",
+  "reproduce": "python -I -B lom_audit.py (sections B, E)",
+  "refutation_tried": "The footnote names LOM-1 and the CFD band but not the difference. The ranking of the designs does not change.",
+  "downstream": [
+   "Pitch work for Stage 1 cannot be computed from LOM-1: CFD of that section would give it."
+  ]
+ },
+ {
+  "id": "A02-022",
+  "title": "Stage 1 is misdescribed as leaving out the induced air",
+  "severity": "MEDIUM",
+  "type": "WORDING",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 4,
+    "location": "What changed from Stage 1",
+    "previous": "They include the air drawn through the rotor, which the first-cut estimate left out",
+    "corrected": null,
+    "action": "REPLACE",
+    "replacement_text": "They include the effect of the induced air on blade incidence. Stage 1 computed the induced velocity (10.5 m/s) for power but left it out of the thrust calculation."
+   },
+   {
+    "page": 7,
+    "location": "Thrust bullet",
+    "previous": "adds the air drawn through the rotor",
+    "corrected": null,
+    "action": "REWORD",
+    "replacement_text": "applies the induced flow to the blade incidence"
+   }
+  ],
+  "project_files_to_fix": [],
+  "why_wrong": "Stage 1 section 5.2 computes v_i = 10.54 m/s and P_ideal = 120.4 W from momentum theory. It omitted the inflow only from blade incidence.",
+  "derivation": "S/repo_docx/stage1.txt sections 5.2-5.3.",
+  "reproduce": "Read the Stage 1 text",
+  "refutation_tried": "stage1_vs_stage2.md section 2.2 states it correctly.",
+  "downstream": [
+   "Integrity of the Stage 1 traceability section."
+  ]
+ },
+ {
+  "id": "A02-023",
+  "title": "CFD values from Irwin are called measured, and an unperformed benchmark is called validation",
+  "severity": "MEDIUM",
+  "type": "UNSUPPORTED",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 53,
+    "location": "C.8 CFD against published data",
+    "previous": "measured 0.39–0.65 [Irwin, water] and 0.54–0.72 [Li]",
+    "corrected": "0.39–0.65 are 2D URANS values [Irwin]; measured 0.54–0.72 [Li]",
+    "action": "REPLACE",
+    "replacement_text": ""
+   },
+   {
+    "page": 53,
+    "location": "C.8, e = 16",
+    "previous": "e = 16 past stall, matching Benedict's 50°/20° < 45°/25°",
+    "corrected": null,
+    "action": "REWORD",
+    "replacement_text": "E16 gave 1 % less thrust and 12 % more power than E15 (inside the numerical allowance for thrust)"
+   },
+   {
+    "page": 44,
+    "location": "Ref 6",
+    "previous": "basis of LOM-1; validation benchmark",
+    "corrected": "basis of the LOM-1 inflow approach; benchmark not run",
+    "action": "REPLACE",
+    "replacement_text": ""
+   },
+   {
+    "page": 53,
+    "location": "C.8 section title and statuses",
+    "previous": "Verification and validation summary",
+    "corrected": null,
+    "action": "ADD",
+    "replacement_text": "Planned benchmark cases V0–V3 of CFD_validation_plan.md were not run"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/research/aerodynamic_findings.md",
+    "line": 29,
+    "previous": "measured FM 0.39 to 0.65",
+    "corrected": "2D URANS FM 0.39 to 0.65; measured relative gain +14 %"
+   },
+   {
+    "file": "docs/research/CFD_validation_plan.md",
+    "line": 111,
+    "previous": "decision rule not executed",
+    "corrected": "state that V0-V3 were not run"
+   }
+  ],
+  "why_wrong": "Irwin's 0.39/0.65 are CFD table values (the local note and the validation plan both tag them CFD). The plan's benchmark cases have no results, and its rule was to drop 2D CFD for thrust if they did not pass by 16 Nov.",
+  "derivation": "PAPER_0309 section F Table 3. https://arxiv.org/html/2603.08277v1 gives only a measured +14 % relative FM gain. Benedict's 50/20 comparison is of power loading at equal thrust, and his thrust falls monotonically with top angle.",
+  "reproduce": "Read the notes and the arXiv page",
+  "refutation_tried": "No V0-V3 case or result exists under cfd/results.",
+  "downstream": [
+   "Validation status throughout section 5 and Appendix C."
+  ]
+ },
+ {
+  "id": "A02-024",
+  "title": "Geometry choices overstate what the cited measurements show",
+  "severity": "MEDIUM",
+  "type": "UNSUPPORTED",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 9,
+    "location": "Pitch law row",
+    "previous": "The 45°/25° class is the measured optimum and doubles thrust",
+    "corrected": null,
+    "action": "REWORD",
+    "replacement_text": "45°/25° gave the best power loading, not the highest thrust, in Benedict's four-blade rotor (c/R 0.43, Re < 27 000) [2]; our +45.7°/−27.1° schedule doubles thrust on the Stage 1 rotor in LOM-1"
+   },
+   {
+    "page": 9,
+    "location": "Chord/profile row",
+    "previous": "best power loading of the tested profiles [FT][2]",
+    "corrected": null,
+    "action": "REWORD",
+    "replacement_text": "best power loading of NACA 0006/0010/0015 at Re < 27 000 [2]; NACA 0020 was better without end plates at Re ≈ 10⁵ [4]"
+   },
+   {
+    "page": 4,
+    "location": "Key table, blade chord",
+    "previous": "chord/radius 0.64 [FT]",
+    "corrected": null,
+    "action": "REWORD",
+    "replacement_text": "chord/radius 0.64, inside the measured optimum 0.5–0.8 [3, abstract] and near 0.65 [4]"
+   },
+   {
+    "page": 43,
+    "location": "Ref 4",
+    "previous": "c/R 0.65, NACA 0015; end-plate FM 0.54 → 0.72",
+    "corrected": "c/R 0.65; NACA 0020 best without plates (0.54), NACA 0015 with plates (0.64 rotating, 0.72 stationary thick)",
+    "action": "REPLACE",
+    "replacement_text": "Li et al., now published as Aerospace 13(7), 606 (2026), doi:10.3390/aerospace13070606"
+   },
+   {
+    "page": 43,
+    "location": "Ref 3",
+    "previous": "c/R optimum 0.5–0.8",
+    "corrected": null,
+    "action": "ADD",
+    "replacement_text": "abstract only"
+   },
+   {
+    "page": 9,
+    "location": "Number of blades",
+    "previous": "the blade count of the best test data [FT][2]",
+    "corrected": null,
+    "action": "REWORD",
+    "replacement_text": "four blades in Benedict's best constant-chord case; at constant solidity two blades were best"
+   }
+  ],
+  "project_files_to_fix": [],
+  "why_wrong": "The optimum was for power loading at lower Re and c/R. The aerofoil optimum in [4] reverses without end plates, which is this rotor's case. Reference 3 was read as an abstract only.",
+  "derivation": "PAPER_0101 section G; PAPER_0102 (abstract only); https://arxiv.org/html/2512.24258v1 (C15N NACA 0020 0.54, C16D NACA 0015 0.64); https://drum.lib.umd.edu/handle/1903/11257.",
+  "reproduce": "Read the notes and the two web pages",
+  "refutation_tried": "Four blades, quarter-chord pivot and c/R 0.5-0.8 are supported.",
+  "downstream": [
+   "Reference table; [FT] tags."
+  ]
+ },
+ {
+  "id": "A02-025",
+  "title": "The 10 % tare is transferred from a 6-inch test rotor and is not the Stage 1 convention",
+  "severity": "MEDIUM",
+  "type": "METHOD",
+  "confidence": "NEEDS_DATA",
+  "changes": [
+   {
+    "page": 11,
+    "location": "Assumption 4",
+    "previous": "Retained ... 10 % losses",
+    "corrected": null,
+    "action": "REWORD",
+    "replacement_text": "Revised definition: shaft = aero ÷ 0.90 (+11.1 %); Stage 1 used aero × 1.10"
+   },
+   {
+    "page": 17,
+    "location": "Power prediction",
+    "previous": "10 % mechanical losses",
+    "corrected": null,
+    "action": "REWORD",
+    "replacement_text": "10 % of shaft power assumed for tare (spokes, cranks, rods and bearing seals not calculated)"
+   },
+   {
+    "page": 9,
+    "location": "Predicted power",
+    "previous": "10 % mechanical losses",
+    "corrected": null,
+    "action": "REWORD",
+    "replacement_text": ""
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "cfd/results/cyclo2d_og_prod/analyse_v18.py",
+    "line": 36,
+    "previous": "0.10 [FT 0101]",
+    "corrected": "spin test without blades, or a component drag build-up"
+   }
+  ],
+  "why_wrong": "Benedict's 10 % is a measured share for a different 150 mm rotor. This module's spiders, spokes, cranks, rods and two sealed 61804 bearings are not computed. Stage 1 multiplied by 1.10 and Stage 2 divides by 0.90.",
+  "derivation": "P_shaft = P_aero/(1-t). Each 5 points of tare adds about 6 % to power: 15 % gives 426.9 W central, 20 % gives 453.6 W (corrected aero basis).",
+  "reproduce": "Arithmetic",
+  "refutation_tried": "BT-7 tares would measure it. No component estimate is in the repository.",
+  "downstream": [
+   "Shaft power, current and shaft FM."
+  ]
+ },
+ {
+  "id": "A02-026",
+  "title": "Figure 2 and mass history are stale or irreproducible",
+  "severity": "MEDIUM",
+  "type": "STALE",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 10,
+    "location": "Figure 2, v21.1 row",
+    "previous": "Pololu #5198; Campbell ≥ 10 % at 2490 rpm",
+    "corrected": "Pololu #5200; ≥ 10 % at 2480 ± 25 rpm",
+    "action": "RERUN",
+    "replacement_text": ""
+   },
+   {
+    "page": 10,
+    "location": "Figure 2, v21.1 why",
+    "previous": "production CFD power +20 %",
+    "corrected": "production CFD power +20 % (+42 % with pitching power: 317 vs 223 W at 2290 rpm)",
+    "action": "RERUN",
+    "replacement_text": ""
+   },
+   {
+    "page": 10,
+    "location": "Figure 2, v19 row",
+    "previous": "476.7; T/W 2.56",
+    "corrected": "465.5; 2.62 (CAD v19), or label 476.7 as a projection",
+    "action": "REPLACE",
+    "replacement_text": ""
+   },
+   {
+    "page": 51,
+    "location": "C.3 M2",
+    "previous": "CAD v20: 474.7 g; T/W 2.58; margin 14.8 g",
+    "corrected": "468.4 g; T/W 2.61; margin 21.1 g (current CSV)",
+    "action": "REPLACE",
+    "replacement_text": ""
+   },
+   {
+    "page": 54,
+    "location": "Mass bookkeeping",
+    "previous": "474.66 vs 474.7 g (v20)",
+    "corrected": "468.4 g (current v20 CSV)",
+    "action": "REPLACE",
+    "replacement_text": ""
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "tools/cyclo/stage1_eval.py",
+    "line": 304,
+    "previous": "#5198; 2490 rpm",
+    "corrected": "#5200; 2480 rpm"
+   }
+  ],
+  "why_wrong": "The timeline names the superseded actuator and speed and uses a v19 projection as if built. Appendix C cites a v20 mass that its named CSV no longer holds.",
+  "derivation": "MODULE_TOTAL_g: v19 465.5, v20 468.4, v21 477.4, v21.1 505.1. 12/(0.4684 x 9.80665) = 2.612; 12/(0.4655 g) = 2.628; 12/(2.5 g) = 489.5 g.",
+  "reproduce": "cad/cyclorotor_v*_mass_breakdown.csv",
+  "refutation_tried": "Figure 2's 468.4 for v20 is correct. The final row's T/W uses rated thrust while the others use 12 N, as footnoted.",
+  "downstream": [
+   "Figure 2; Appendix C history."
+  ]
+ },
+ {
+  "id": "A02-027",
+  "title": "4P separation of 12.3 % is a stale 2490 rpm value",
+  "severity": "MEDIUM",
+  "type": "STALE",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 15,
+    "location": "Coupling item 1",
+    "previous": "at 2480 rpm the worst 4P separation is 12.3 %",
+    "corrected": "11.4 % (frame 4P, as built, 2455–2505 rpm; value from C.1 F8)",
+    "action": "REPLACE",
+    "replacement_text": ""
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/report/fill_template.py",
+    "line": 22,
+    "previous": "12.3 %",
+    "corrected": "11.4 %"
+   }
+  ],
+  "why_wrong": "Page 49 and design_margin_study.md section 9.8 give 11.4 % as built. 12.3 % belongs to the 2490 ± 25 rpm table.",
+  "derivation": "|188.3 - 167.67|/167.67 = 12.3 % at 2515 rpm in the old table (section 9.3). Section 9.8 and design_point.json give 11.4 % for the as-built frame.",
+  "reproduce": "Hand arithmetic; cross-page comparison",
+  "refutation_tried": "The modal value itself belongs to the structures auditor.",
+  "downstream": [
+   "Vibration text."
+  ]
+ },
+ {
+  "id": "A02-028",
+  "title": "Rounding and arithmetic slips in margins",
+  "severity": "LOW",
+  "type": "INCONSISTENT",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 5,
+    "location": "T/W basis cell",
+    "previous": "14.6 N and 13.09 N ÷ (0.5051 kg × 9.80665)",
+    "corrected": "14.55 N and 13.09 N ÷ (0.5051 kg × 9.80665)",
+    "action": "REPLACE",
+    "replacement_text": ""
+   },
+   {
+    "page": 5,
+    "location": "Margins, low-edge thrust",
+    "previous": "+30.8 %",
+    "corrected": "+30.9 %",
+    "action": "REPLACE",
+    "replacement_text": ""
+   },
+   {
+    "page": 5,
+    "location": "Margins, mass floor",
+    "previous": "≤ 508.5 g; 3.4 g",
+    "corrected": "≤ 508.4 g; 3.3 g (the project's rounding rule, as on pages 40, 41 and 49)",
+    "action": "REPLACE",
+    "replacement_text": ""
+   },
+   {
+    "page": 12,
+    "location": "Requirements, T/W margin",
+    "previous": "+6.7 % vs 2.75",
+    "corrected": "+6.8 %",
+    "action": "REPLACE",
+    "replacement_text": ""
+   },
+   {
+    "page": 12,
+    "location": "Requirements, T/W status",
+    "previous": "3.9 % under the 2.75 team target",
+    "corrected": "4.0 % under",
+    "action": "REPLACE",
+    "replacement_text": ""
+   },
+   {
+    "page": 7,
+    "location": "Open items, T/W",
+    "previous": "3.9 % short",
+    "corrected": "4.0 % short",
+    "action": "REPLACE",
+    "replacement_text": ""
+   },
+   {
+    "page": 40,
+    "location": "Open items, T/W",
+    "previous": "3.9 % short",
+    "corrected": "4.0 % short",
+    "action": "REPLACE",
+    "replacement_text": ""
+   },
+   {
+    "page": 38,
+    "location": "Readiness, thrust",
+    "previous": "14.6 N ... (+46 %)",
+    "corrected": "14.55 N (+45.5 %)",
+    "action": "REPLACE",
+    "replacement_text": ""
+   },
+   {
+    "page": 6,
+    "location": "Open items and margins",
+    "previous": "25.5 A",
+    "corrected": "use one value (25.5 here, 25.6 A on page 31); superseded by A02-001",
+    "action": "REPLACE",
+    "replacement_text": ""
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "tools/cyclo/margin_study.py",
+    "line": 317,
+    "previous": "math.floor(x * 10**nd) without tolerance",
+    "corrected": "floor(x * 10**nd + 1e-9): avoids 30.8 for 30.9 and 6.7 for 6.8"
+   }
+  ],
+  "why_wrong": "Floor rounding on floating-point products loses one unit, the T/W footnote divides a rounded-up thrust, and headroom is rounded both ways.",
+  "derivation": "13.09/10 - 1 = 30.90 %; 2.937/2.75 - 1 = 6.80 %; 1 - 2.642/2.75 = 3.93 %, rounded against the design 4.0. 14.6/(0.5051 x 9.80665) = 2.948, not 2.937. 13.09/(2.625 g) = 508.497 g.",
+  "reproduce": "Hand arithmetic; derive_anchor.py",
+  "refutation_tried": "Rounding down is the stated project rule.",
+  "downstream": [
+   "None material."
+  ]
+ },
+ {
+  "id": "A02-029",
+  "title": "Blade-balance statistic uses the x component only",
+  "severity": "LOW",
+  "type": "MISCALCULATION",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 16,
+    "location": "Verification checks",
+    "previous": "four blades carry equal force within 1.2 %",
+    "corrected": "within 1.4 %",
+    "action": "REPLACE",
+    "replacement_text": ""
+   },
+   {
+    "page": 51,
+    "location": "C.2 A8",
+    "previous": "blades 3.25–3.29 N each",
+    "corrected": "3.30–3.35 N each (3.25–3.29 N is Fx only)",
+    "action": "REPLACE",
+    "replacement_text": ""
+   },
+   {
+    "page": 53,
+    "location": "C.8",
+    "previous": "Four blades 3.25–3.29 N mean",
+    "corrected": "3.30–3.35 N (magnitude)",
+    "action": "REPLACE",
+    "replacement_text": ""
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/research/CFD_results_v18.md",
+    "line": 68,
+    "previous": "1.2 %",
+    "corrected": "1.4 %"
+   }
+  ],
+  "why_wrong": "3.25-3.29 N are the x components. The magnitudes differ by 1.4 %.",
+  "derivation": "(3.28,0.59),(3.27,0.57),(3.29,0.59),(3.25,0.55): |F| 3.337/3.318/3.347/3.300, max/min - 1 = 1.43 %.",
+  "reproduce": "cfd/results/cyclo2d_og_1880/audit_1880.txt reproduces it",
+  "refutation_tried": "CFD_results_v18.md section 3.2a itself quotes 1.4 % for production.",
+  "downstream": [
+   "None."
+  ]
+ }
+]

@@ -1,0 +1,4138 @@
+[
+ {
+  "id": "A08-001",
+  "title": "The motor fallback claimed to keep T/W above 2.5 fails the official requirement at the final mass",
+  "severity": "CRITICAL",
+  "type": "STALE",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 6,
+    "location": "Open-items table, motor row, How it closes",
+    "previous": "rung 2, the T-Motor V3115 900KV (+32.6 g, 534 g, T/W 2.52 low edge / 2.80 rated: above 2.5 but under the 2.625 floor)",
+    "corrected": "rung 2, the T-Motor V3115 900KV (+32.6 to +35.2 g, 537.7–540.3 g, T/W 2.47–2.48 low edge / 2.74–2.75 rated: below the official 2.5 at the low edge, so it is not a fallback unless 4–7 g is saved elsewhere)",
+    "action": "REPLACE",
+    "replacement_text": "rung 2, the T-Motor V3115 900KV (+32.6 to +35.2 g, 537.7–540.3 g, T/W 2.47–2.48 low edge / 2.74–2.75 rated: below the official 2.5 at the low edge, so it is not a fallback unless 4–7 g is saved elsewhere)"
+   },
+   {
+    "page": 31,
+    "location": "Section 8 component table, Motor row",
+    "previous": "rung 2, the T-Motor V3115 900KV (+32.6 g, 534 g, T/W 2.52 low edge / 2.80 rated: above 2.5 but under the 2.625 floor)",
+    "corrected": "rung 2, the T-Motor V3115 900KV (+32.6 to +35.2 g, 537.7–540.3 g, T/W 2.47–2.48 low edge / 2.74–2.75 rated: below the official 2.5 at the low edge, so it is not a fallback unless 4–7 g is saved elsewhere)",
+    "action": "REPLACE",
+    "replacement_text": "rung 2, the T-Motor V3115 900KV (+32.6 to +35.2 g, 537.7–540.3 g, T/W 2.47–2.48 low edge / 2.74–2.75 rated: below the official 2.5 at the low edge, so it is not a fallback unless 4–7 g is saved elsewhere)"
+   },
+   {
+    "page": 39,
+    "location": "Open-items table, motor row, How it closes",
+    "previous": "rung 2, the T-Motor V3115 900KV (+32.6 g, 534 g, T/W 2.52 low edge / 2.80 rated: above 2.5 but under the 2.625 floor)",
+    "corrected": "rung 2, the T-Motor V3115 900KV (+32.6 to +35.2 g, 537.7–540.3 g, T/W 2.47–2.48 low edge / 2.74–2.75 rated: below the official 2.5 at the low edge, so it is not a fallback unless 4–7 g is saved elsewhere)",
+    "action": "REPLACE",
+    "replacement_text": "rung 2, the T-Motor V3115 900KV (+32.6 to +35.2 g, 537.7–540.3 g, T/W 2.47–2.48 low edge / 2.74–2.75 rated: below the official 2.5 at the low edge, so it is not a fallback unless 4–7 g is saved elsewhere)"
+   },
+   {
+    "page": 6,
+    "location": "Open-items table, motor row, speed cap",
+    "previous": "keeps the low-edge T/W above 2.5 only down to ≈ 24.1 A continuous (≈ 2400 rpm)",
+    "corrected": "keeps the low-edge T/W above 2.5 only down to ≈ 2417 rpm (≈ 28.5 A at central power with the blade pitching work included)",
+    "action": "REPLACE",
+    "replacement_text": "keeps the low-edge T/W above 2.5 only down to ≈ 2417 rpm (≈ 28.5 A at central power with the blade pitching work included)"
+   },
+   {
+    "page": 31,
+    "location": "Section 8 component table, Motor row, speed cap",
+    "previous": "keeps the low-edge T/W above 2.5 only down to ≈ 24.1 A continuous (≈ 2400 rpm)",
+    "corrected": "keeps the low-edge T/W above 2.5 only down to ≈ 2417 rpm (≈ 28.5 A at central power with the blade pitching work included)",
+    "action": "REPLACE",
+    "replacement_text": "keeps the low-edge T/W above 2.5 only down to ≈ 2417 rpm (≈ 28.5 A at central power with the blade pitching work included)"
+   },
+   {
+    "page": 39,
+    "location": "Open-items table, motor row, speed cap",
+    "previous": "keeps the low-edge T/W above 2.5 only down to ≈ 24.1 A continuous (≈ 2400 rpm)",
+    "corrected": "keeps the low-edge T/W above 2.5 only down to ≈ 2417 rpm (≈ 28.5 A at central power with the blade pitching work included)",
+    "action": "REPLACE",
+    "replacement_text": "keeps the low-edge T/W above 2.5 only down to ≈ 2417 rpm (≈ 28.5 A at central power with the blade pitching work included)"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/research/FEA_template_tables.md",
+    "line": 314,
+    "previous": "+32.6 g -> 534 g, T/W 2.52 low / 2.80 rated; keeps T/W >= 2.5",
+    "corrected": "+32.6 g -> 537.7 g, T/W 2.482 low / 2.759 central; fails 2.5 at the low edge"
+   },
+   {
+    "file": "docs/research/FEA_template_tables.md",
+    "line": 311,
+    "previous": "Below ≈ 24.1 A (≈ 2400 rpm)",
+    "corrected": "Below ≈ 2417 rpm (28.5 A with the corrected power, A06-005; 24.3 A on the printed power)"
+   },
+   {
+    "file": "docs/report/fill_template.py",
+    "line": 164,
+    "previous": "rung 2, the T-Motor V3115 900KV (+32.6 g, 534 g, T/W 2.52 low edge / 2.80 rated: above 2.5 but under the 2.625 floor)",
+    "corrected": "rung 2, the T-Motor V3115 900KV (+32.6 g like for like, 537.7 g, T/W 2.48 low edge / 2.75 rated: below the official 2.5 at the low edge, so not a fallback unless at least 4 g is saved elsewhere)"
+   },
+   {
+    "file": "docs/report/fill_template.py",
+    "line": 539,
+    "previous": "rung 2, the T-Motor V3115 900KV (+32.6 g, 534 g, T/W 2.52 low edge / 2.80 rated: above 2.5 but under the 2.625 floor)",
+    "corrected": "rung 2, the T-Motor V3115 900KV (+32.6 g like for like, 537.7 g, T/W 2.48 low edge / 2.75 rated: below the official 2.5 at the low edge, so not a fallback unless at least 4 g is saved elsewhere)"
+   },
+   {
+    "file": "docs/research/build_test_plan.md",
+    "line": 105,
+    "previous": "the back-up XING2 3110 KV900",
+    "corrected": "name one back-up motor and give its mass and T/W (the report's ladder names the V3115)"
+   }
+  ],
+  "why_wrong": "The fallback numbers were computed on the superseded 501.6 g / 2490 rpm / 13.21 N design point and were hard-coded into the report next to the final 505.1 g / 13.09 N values. At the final point rung 2 is below 2.5. The test plan also names a different back-up motor for the same failure, with no mass or T/W.",
+  "derivation": "tools/fea/runs/final_v21_1/motor_ladder.json: mass_g 534.2 = 501.6 + 32.6, TW_low 2.523 = 13.21/(0.5342 x 9.80665). Final (design_point.json): m = 505.1 + 32.6 = 537.7 g; T/W = 13.09/(0.5377 x 9.80665) = 2.482 and 14.55/(0.5377 x 9.80665) = 2.759. If the 111.2 g motor replaces the 76.0 g booked (leads not trimmed): 540.3 g, 2.470 / 2.746. Speed cap: the team's own coupled_thrust.json gives rpm_for_TW25_low_coupled = 2416.1 rpm; I = 1 + 24.51 (n/2480)^2 = 24.26 A. At 2400 rpm the low-edge T/W is 2.464 and the current 23.95 A. The speed is fixed by thrust and mass. The current depends on power: 24.3 A on the printed power, 28.5 A once the pitching work is included (A06-001, A06-005).",
+  "reproduce": "python -I -B audit_mechanics.py (output in work/audit_mechanics.out), section J",
+  "refutation_tried": "Checked whether +32.6 g was relative to the booked 76 g (it is not: 111.2 - 78.6, which is the favourable reading) and whether another file re-ran the ladder after revision 6 (none; HANDOFF section 1 and the revision 6 loop retain 'motor ladder: a plan'). The arithmetic of the stale basis reproduces the printed 2.52 / 2.80 exactly. The failure below 2.5 was re-verified by the coordinator; same result as A01-013, A02-005 and A06-004, which own the powertrain side.",
+  "downstream": [
+   "BT-11 failure now has no verified path above 2.5 except rung 1 (cooling shroud, +2-3 g, untested)",
+   "each 1 g changes the low-edge T/W by 0.005",
+   "build_test_plan.md names a different back-up motor (XING2 3110 KV900); pick one and recompute it"
+  ]
+ },
+ {
+  "id": "A08-002",
+  "title": "The team's own compliance band takes the untrimmed low-edge T/W to 2.465–2.578; only Figure 7 shows it, the claims do not",
+  "severity": "HIGH",
+  "type": "MISSING",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 5,
+    "location": "Margins table, Thrust-to-weight (official > 2.5): design / lower edge",
+    "previous": "2.937 / 2.642",
+    "corrected": "2.937 / 2.642 with the offset trimmed; 2.465–2.578 at -25 % compliance without trim",
+    "action": "REWORD",
+    "replacement_text": "2.937 / 2.642 with the working offset trimmed to 14 mm; 2.465–2.578 at -25 % compliance if untrimmed (Figure 7), which reaches below 2.5"
+   },
+   {
+    "page": 6,
+    "location": "Top three uncertainties, item (2)",
+    "previous": "the spin rig trims the pre-set",
+    "corrected": "the spin rig must trim the pre-set; untrimmed, -25 % compliance gives T/W 2.465–2.578",
+    "action": "REWORD",
+    "replacement_text": "The speed governor caps the rotor at 2480 ± 25 rpm. The pre-set must be trimmed on the spin rig: untrimmed, 25 % less compliance than modelled gives a low-edge T/W of 2.465–2.578 (Figure 7), which reaches below the official 2.5."
+   },
+   {
+    "page": 7,
+    "location": "Open-items table, Working offset pre-set, Status now",
+    "previous": "12.4 mm static pre-set predicted for 14 mm at 2480 rpm",
+    "corrected": "12.4 mm static pre-set predicted for 14 mm at 2480 rpm at nominal compliance. At -25 % compliance, untrimmed, the working offset is 13.51 mm and the low-edge T/W is 2.465 with the CFD sensitivity (2.578 with LOM-1): below the official 2.5. The 2.642 therefore depends on the build trim, not yet demonstrated.",
+    "action": "REPLACE",
+    "replacement_text": "12.4 mm static pre-set predicted for 14 mm at 2480 rpm at nominal compliance. At -25 % compliance, untrimmed, the working offset is 13.51 mm and the low-edge T/W is 2.465 with the CFD sensitivity (2.578 with LOM-1): below the official 2.5. The 2.642 therefore depends on the build trim, not yet demonstrated."
+   },
+   {
+    "page": 40,
+    "location": "Open-items table, Working offset pre-set, Status now",
+    "previous": "12.4 mm static pre-set predicted for 14 mm at 2480 rpm",
+    "corrected": "12.4 mm static pre-set predicted for 14 mm at 2480 rpm at nominal compliance. At -25 % compliance, untrimmed, the working offset is 13.51 mm and the low-edge T/W is 2.465 with the CFD sensitivity (2.578 with LOM-1): below the official 2.5. The 2.642 therefore depends on the build trim, not yet demonstrated.",
+    "action": "REPLACE",
+    "replacement_text": "12.4 mm static pre-set predicted for 14 mm at 2480 rpm at nominal compliance. At -25 % compliance, untrimmed, the working offset is 13.51 mm and the low-edge T/W is 2.465 with the CFD sensitivity (2.578 with LOM-1): below the official 2.5. The 2.642 therefore depends on the build trim, not yet demonstrated."
+   },
+   {
+    "page": 4,
+    "location": "Opening paragraph",
+    "previous": "2.642 at the lower edge of the modelled uncertainty band",
+    "corrected": "2.642 at the lower edge of the thrust band, conditional on the offset trim",
+    "action": "REWORD"
+   },
+   {
+    "page": 38,
+    "location": "Readiness table, Predicted T/W > 2.5?",
+    "previous": "2.642 at the lower edge of the uncertainty band (+5.6 %)",
+    "corrected": "2.642 at the lower edge of the thrust band with the offset trimmed; 2.465–2.578 at -25 % compliance untrimmed",
+    "action": "REWORD"
+   },
+   {
+    "page": 39,
+    "location": "Final build-readiness statement",
+    "previous": "both above the official 2.5",
+    "corrected": "both above the official 2.5 provided the working offset is trimmed to 14 mm at build",
+    "action": "REWORD"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/research/risk_register.md",
+    "line": 159,
+    "previous": "low-edge T/W drops below the 2.625 floor",
+    "corrected": "low-edge T/W drops to 2.465 (CFD sensitivity) / 2.578 (LOM-1): below the official 2.5 on the CFD basis"
+   },
+   {
+    "file": "docs/research/risk_register.md",
+    "line": 83,
+    "previous": "without the trim, -25 % compliance puts the low-edge T/W below 2.625",
+    "corrected": "without the trim, -25 % compliance puts the low-edge T/W below the official 2.5 (2.465)"
+   }
+  ],
+  "why_wrong": "The report calls 2.642 the lower edge of the modelled uncertainty band, but without the trim the modelled ±25 % compliance band gives 2.465 (CFD sensitivity) or 2.578 (LOM-1). Only the lower panel of Figure 7 shows this. The text, margins and readiness tables carry no condition, and evidence row F16 is removed by the generator (A08-029).",
+  "derivation": "docs/research/figures/summary/coupled_thrust.json, compliance_pm25 '0.75': e_eff 13.510 mm, TW_low_cfd 2.465, TW_low_lom 2.578 (505.1 g, 2480 rpm). design_margin_study.md section 9.7: 'Without it, the design does not meet the official floor at -25 % compliance.' The CFD sensitivity is 14 % thrust per mm of offset below 14 mm. The 14 %/mm comes from CFD cases that also changed the rod length (A01-009), so the crossing of 2.5 rests on a disputed sensitivity. The LOM-1 value stays above 2.5 and below 2.625.",
+  "reproduce": "python -I -B audit_mechanics.py (output in work/audit_mechanics.out), section J (reads the JSON)",
+  "refutation_tried": "The trim is a planned build action. HANDOFF rule 3 says a planned test does not close a risk. The trim as written also fails: the static step cannot measure the compliance (A08-014) and the pin clamp cannot be built (A08-011). Figure 7 was read from the page image and does print both values. That is why this is HIGH and not CRITICAL (same root as A02-013).",
+  "downstream": [
+   "every quotation of 2.642 (pages 4, 5, 7, 12, 15, 37, 38, 39, 40, 49)",
+   "R43 severity is 5 on the register's own anchors (failing a hard requirement)",
+   "1 mm of offset below 14 mm = -14 % thrust = -0.37 in low-edge T/W"
+  ]
+ },
+ {
+  "id": "A08-003",
+  "title": "The specified blade CG balance needs unbooked ballast: 15–21 g for the pitching assembly, at least 41 g if each blade is balanced alone as printed",
+  "severity": "CRITICAL",
+  "type": "MISSING",
+  "confidence": "LIKELY",
+  "changes": [
+   {
+    "page": 5,
+    "location": "Margins table, Module mass for the 2.625 floor",
+    "previous": "505.1 g",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "505.1 g excludes blade CG ballast (15–21 g estimated for the pitching assembly); mass and margins to be re-issued after the ballast is designed"
+   },
+   {
+    "page": 5,
+    "location": "Margins table, Module mass for T/W 2.5 at the low-edge thrust",
+    "previous": "28.8 g",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "28.8 g before blade ballast; 7.6–13.4 g after 15.4–21.2 g of pitching-assembly ballast"
+   },
+   {
+    "page": 33,
+    "location": "DFMA table, Blade, Critical tolerance",
+    "previous": "balance point on the pivot ±0.3 mm",
+    "corrected": "state the balanced body (pitching assembly, not blade alone), the ballast mass and the linked loads",
+    "action": "RERUN"
+   },
+   {
+    "page": 34,
+    "location": "Steps that need care",
+    "previous": "with the balance point on the pivot",
+    "corrected": "with the pitching-assembly balance point on the pivot (ballast mass to be booked)",
+    "action": "REWORD"
+   },
+   {
+    "page": 41,
+    "location": "Test table, BT-5a, pass criterion",
+    "previous": "balance mass recorded in the ledger",
+    "corrected": "balance mass budgeted in the ledger before the build, then recorded",
+    "action": "REWORD"
+   },
+   {
+    "page": 7,
+    "location": "Open-items table",
+    "previous": "(absent)",
+    "corrected": "Blade CG balance (R36): ballast mass not in the 505.1 g; closes by design update and BT-5a",
+    "action": "ADD",
+    "replacement_text": "Blade CG balance (R36) | CG of the bare blade is 13.1 mm behind the pivot; ballast not yet in the 505.1 g or in the loads | design update (mass, pitch inertia, loads, Campbell), then BT-5a"
+   },
+   {
+    "page": 40,
+    "location": "Open-items table",
+    "previous": "(absent)",
+    "corrected": "same added row as page 7",
+    "action": "ADD"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "cad/cyclorotor_v21_1_mass_breakdown.csv",
+    "line": 3,
+    "previous": "Blade,58.01,4,BLADE",
+    "corrected": "add a ballast row after the design update"
+   },
+   {
+    "file": "docs/research/mass_ledger_v21_1.md",
+    "line": 130,
+    "previous": "Blade build (resin content, CG ballast) 0 to +6",
+    "corrected": "book the ballast as its own line: 15.4–21.2 g for the pitching assembly, ≥ 41 g if each blade is balanced alone"
+   },
+   {
+    "file": "docs/research/risk_register.md",
+    "line": 152,
+    "previous": "residual 2×2 = 4; count the added mass in the R1 ledger",
+    "corrected": "mass never counted: keep open and re-score"
+   }
+  ],
+  "why_wrong": "The report puts the balance point on the pivot, but the bare blade's centroid is 13.1 mm behind it and the pitching assembly is still aft (R36). R36 requires the ballast mass to be booked and is still open. The CAD, BOM and ledger book none.",
+  "derivation": "CAD polygon (cyclorotor_v21_1.lsp c211:naca, spar hole removed): x = 13.08 mm, M = 14.50 x 13.08 = 189.7 g mm. Point mass at the leading edge (17.5 mm, the longest possible arm), allowing ±0.3 mm on blade + spar: (189.7 - 6.9)/17.8 = 10.27 g/blade, 41.1 g/module: 546.2 g, T/W 2.716 central / 2.443 low. Realistic 15.5 mm pocket: 46.3 g, 551.4 g, 2.690 / 2.420. Other readings: rigid pitching assembly (blade, spar, crank, pin) at ±1 mm 15.4 g (2.564), at ±0.3 mm 21.2 g (2.536); including rod end and bearing at ±0.3 mm 7.4 g (2.604, floor fails); only that last body at ±1 mm gives ≈ 1.9 g (2.632). Headroom: 3.4 g to 2.625, 28.8 g to 2.5. Most probable reading (R36 and kinematics_vectoring_report.md:141 balance the pitching assembly): +15.4 g at ±1 mm gives 520.5 g and 2.564; +21.2 g at ±0.3 mm gives 526.3 g and 2.536. Both lose 2.625 and keep 2.5. The literal reading of page 33 and inspection I-3 (blade alone) gives at least 41 g and 2.443. Together with A08-005, 007, 010 and 035 (11.0 g; the longer pins cut the ballast by about 2.9 g): 528.6–534.4 g and 2.525–2.497, or 531.2–537.0 g and 2.512–2.485 with 2.6 g of motor leads.",
+  "reproduce": "python -I -B audit_mechanics.py (output in work/audit_mechanics.out), section D; python -I -B audit_ballast_coupling.py",
+  "refutation_tried": "Checked whether 14.50 g could already hold the ballast: the specified 2 x 93 g/m2 fibre is 6.69 g and the Rohacell core 3.48 g, leaving 4.32 g, less than the resin alone (4.46 g at 40 % resin). The ledger's 0 to +6 g allowance for resin and ballast together is below even the 15.4 g pitching-assembly reading. R36 and action 6 of the register say the mass still has to be specified. R36's 4.96 mm is for the older 30.3 g pitching assembly (16.3 g blade plus spar, crank and pin), so it does not contradict the 13.1 mm of the bare blade. Ballast is 1.9–46 g depending on the body and tolerance chosen, hence LIKELY.",
+  "downstream": [
+   "pitch inertia ×1.11-1.32, pin resultant ×1.11-1.32, pre-set 12.42 -> 12.25-11.92 mm (11.92 outside the stop range)",
+   "as printed, rod force becomes +4.5 .. +84 N (FEA used -34.3 .. +20.1) and the +25 % fold falls to 2609 rpm with the pre-set kept, below the 2728 rpm rule",
+   "blade centrifugal load, spar 2.28, spider bosses, Campbell and the 10.2 % margin need a re-run",
+   "every quotation of 505.1 g, 2.937 or 2.642: pages 4, 5, 7, 9, 11, 12, 15, 30, 37, 38, 39, 40, 41, 45, 49, 54"
+  ]
+ },
+ {
+  "id": "A08-004",
+  "title": "Rod buckling uses a unidirectional modulus for a quasi-isotropic plate strip: on the report's own load 2.96 becomes 1.36",
+  "severity": "CRITICAL",
+  "type": "MISCALCULATION",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 6,
+    "location": "Margins table, Rods / frame struts (buckling), Design value",
+    "previous": "2.96 / 2.25",
+    "corrected": "1.36 / 2.25",
+    "action": "REPLACE"
+   },
+   {
+    "page": 6,
+    "location": "Margins table, Rods / frame struts (buckling), Margin",
+    "previous": "+48 % / +12.5 %",
+    "corrected": "−32 % / +12.5 %",
+    "action": "REPLACE"
+   },
+   {
+    "page": 27,
+    "location": "Section 7.2 results table, rods, Max / FOS",
+    "previous": "2.96 (buckling)",
+    "corrected": "1.36 (buckling, QI plate E 50 GPa; 1.85 on the lower final-FEA rod force)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 27,
+    "location": "Section 7.2 results table, rods, component name",
+    "previous": "rods 1.5 mm wall",
+    "corrected": "rods, 6 × 1.5 mm QI plate strip",
+    "action": "REPLACE"
+   },
+   {
+    "page": 27,
+    "location": "Section 7.2 results table, rods, Design action",
+    "previous": "CFRP with ball-bearing eyes",
+    "corrected": "change to UD strip with E of at least 74 GPa or a thicker section, then re-check",
+    "action": "RERUN"
+   },
+   {
+    "page": 30,
+    "location": "Structural conclusion",
+    "previous": "rods 2.96",
+    "corrected": "rods 1.36 (below the 2.0 target as drawn)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 34,
+    "location": "DFMA table, Linkages, Manufacturing Method",
+    "previous": "rods are CFRP tubes with 1.5 mm wall",
+    "corrected": "rods are CNC-routed 1.5 mm quasi-isotropic CFRP plate strips, 6 mm wide",
+    "action": "REPLACE"
+   },
+   {
+    "page": 37,
+    "location": "Mass paragraph",
+    "previous": "thinner rod walls",
+    "corrected": "thinner rod strips (which then fail the buckling target)",
+    "action": "REWORD"
+   },
+   {
+    "page": 49,
+    "location": "Evidence F13",
+    "previous": "rods 1.5 mm wall Euler 2.96",
+    "corrected": "rods 6 × 1.5 QI strip Euler 1.36",
+    "action": "REPLACE"
+   },
+   {
+    "page": 52,
+    "location": "Evidence S7",
+    "previous": "Final rods 1.5 mm wall: Euler 2.96 (F13)",
+    "corrected": "Final rods 6 × 1.5 QI strip: Euler 1.36 (F13)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 6,
+    "location": "Build-ready reason (3)",
+    "previous": "every part meets its target at 2480 rpm",
+    "corrected": "every part meets its target except the pitch rods as drawn",
+    "action": "REWORD"
+   },
+   {
+    "page": 38,
+    "location": "Readiness table, Maximum predicted stress",
+    "previous": "every factor of safety meets its target at 2480 rpm",
+    "corrected": "factors of safety meet their targets except rod buckling (1.36 against 2.0)",
+    "action": "REWORD"
+   },
+   {
+    "page": 39,
+    "location": "Final build-readiness statement",
+    "previous": "every load-carrying part is predicted to meet its safety target",
+    "corrected": "load-carrying parts are predicted to meet their targets except the pitch rods, to be re-specified",
+    "action": "REWORD"
+   },
+   {
+    "page": 26,
+    "location": "Section 7.1, material properties",
+    "previous": "CFRP tube 110 GPa",
+    "corrected": "CFRP tube 110 GPa (tubes only); routed QI plate rods 50 GPa",
+    "action": "REWORD"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/research/design_margin_study.md",
+    "line": 333,
+    "previous": "Rods 1.5 mm wall, Euler | 2.96",
+    "corrected": "Rods 6 x 1.5 QI strip, Euler | 1.36"
+   },
+   {
+    "file": "docs/research/FEA_template_tables.md",
+    "line": 187,
+    "previous": "CFRP strip 6 × 3, E 110 GPa [HYP]",
+    "corrected": "CFRP QI plate strip, E 50 GPa"
+   }
+  ],
+  "why_wrong": "The 2.96 is scaled from 8.3, which was computed with E = 110 GPa (unidirectional tube). Drawing 05, the BOM and the DFMA file specify a CNC-routed 1.5 mm QI plate, for which the project itself uses 50 GPa.",
+  "derivation": "I = 6 x 1.5^3/12 = 1.6875 mm4, L = 115.08 mm, load of the printed value 39.5 x (2480/2290)^2 = 46.3 N. E 110: SF 2.99 (the printed 2.96 at 2490 rpm). E 50 (FEA_template_tables.md, spiders 'CFRP QI skins, E 50 GPa'): Pcr = 62.9 N, SF 1.36. Laminate theory on the team's woven ply (composite_checks.py:20) gives 43.8 GPa and 1.19. On the smaller final-FEA rod force (34.1 N at 2480) SF is 1.85 at 50 GPa, still below 2. SF 2 needs E ≥ 74 GPa. The modulus of the printed value is certain: FEA_template_tables.md:114 gives Pcr = 330 N and SF 8.3 for the earlier 6 x 2 rod, which is exactly E = 110 GPa (328 N). Scaling that by (1.5/2)^3 and (2480/2290)^2 gives 2.99.",
+  "reproduce": "python -I -B audit_mechanics.py (output in work/audit_mechanics.out), section E",
+  "refutation_tried": "Checked drawing 05 ('ROD (CFRP 1.5 mm QI plate)'), the CAD (c211:link, a flat strip, not a tube) and the lower final load. Both documented load bases fail the 2.0 target. With the CG balanced the team's rod model gives 13–20 N of compression and would pass, but the report uses neither that load case nor that mass (A08-003). A material change would also fix it, and has not been made.",
+  "downstream": [
+   "pages 4, 6, 11, 30, 38, 39: 'every part meets its target'",
+   "with the CG balanced the rod is mostly in tension; re-evaluate after A08-003",
+   "eye bearing and net tension checks use the same section",
+   "at 1.36 the fix is a material or section change; balancing alone also cures it but costs the ballast of A08-003"
+  ]
+ },
+ {
+  "id": "A08-005",
+  "title": "A specified bearing spacer is absent from the CAD, BOM and mass; it alone uses up the 3.4 g headroom",
+  "severity": "CRITICAL",
+  "type": "MISSING",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 5,
+    "location": "Margins table, Module mass for the 2.625 floor, Design value",
+    "previous": "505.1 g",
+    "corrected": "≥ 510.6 g with the specified inner-race spacer",
+    "action": "REPLACE",
+    "replacement_text": "≥ 510.6 g (505.1 g + the Al spacer between the main-bearing inner rings)"
+   },
+   {
+    "page": 5,
+    "location": "Margins table, Module mass for the 2.625 floor, Margin",
+    "previous": "3.4 g",
+    "corrected": "−2.1 g or worse",
+    "action": "REPLACE"
+   },
+   {
+    "page": 5,
+    "location": "Margins table, Thrust-to-weight",
+    "previous": "2.937 / 2.642",
+    "corrected": "2.905 / 2.614 (spacer only; other omissions separate)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 6,
+    "location": "Build-ready reason (1)",
+    "previous": "every part is defined in a parametric CAD model",
+    "corrected": "the main parts are defined in a parametric CAD model; spacers, fasteners and clamps are not modelled",
+    "action": "REWORD"
+   },
+   {
+    "page": 15,
+    "location": "Workflow table, DFMA, How verified",
+    "previous": "Every CAD solid has a BOM line",
+    "corrected": "Every CAD solid has a BOM line; the reverse check fails (specified spacer absent)",
+    "action": "REWORD"
+   },
+   {
+    "page": 49,
+    "location": "Evidence F3",
+    "previous": "≈ 3.3 g of headroom",
+    "corrected": "no headroom to 2.625 once the specified spacer is booked",
+    "action": "REPLACE"
+   },
+   {
+    "page": 40,
+    "location": "Top-8 table, R1 status",
+    "previous": "margin 3.3 g to the 2.625 floor",
+    "corrected": "floor not held: −2.1 g with the spacer",
+    "action": "REPLACE"
+   },
+   {
+    "page": 41,
+    "location": "Test table, BT-5b gate",
+    "previous": "mass ≤ 505.1 g goal, ≤ 508.4 g hard",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "mass ≤ 508.4 g hard, with spacer, ballast and balance mass installed (goal to be re-issued after these are booked)"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/research/manufacturing_assembly_plan.md",
+    "line": 122,
+    "previous": "Al spacer tube between the inner rings",
+    "corrected": "add as a CAD solid, BOM line and ledger mass, or redesign the axial location"
+   },
+   {
+    "file": "docs/research/BOM_v21_1.csv",
+    "line": 45,
+    "previous": "(no spacer line)",
+    "corrected": "add MainBearingSpacer, qty 1"
+   },
+   {
+    "file": "docs/research/mass_ledger_v21_1.md",
+    "line": 108,
+    "previous": "505.05",
+    "corrected": "≥ 510.5"
+   }
+  ],
+  "why_wrong": "The fits table and assembly step SA4 require an aluminium spacer tube between the two 61804 inner rings. It is not among the 83 solids, the 66 BOM rows or the itemised fastener allowance.",
+  "derivation": "Bearing inner faces are 63 mm apart (STEP z 274 to 337). Al tube ID 20.05: 10.95 g at OD 22 and 5.49 g at the thinnest practical 0.5 mm wall. Any wall above 0.31 mm exceeds 3.4 g. 505.1 + 5.49 = 510.6 g: T/W 2.905 central, 2.614 low. The official 2.5 is still met; the 2.625 floor is not.",
+  "reproduce": "python -I -B audit_mechanics.py (output in work/audit_mechanics.out), section I; step_inventory.py for the z positions",
+  "refutation_tried": "Searched the LISP, the STEP inventory, the parts list (drawing 09) and the itemised 15 g fastener lump (mass_ledger_v18.md section 3: screws, inserts, shims, washers; no spacer). The cartridge is a straight Ø32 bore with no shoulders (drawing 08), so nothing else locates the bearings axially. The 0.64 g of crank aluminium counted twice at the pins offsets only part of it. A printed PA-CF sleeve (about 2.4 g at 0.5 mm) would be a design change and would still take 70 % of the headroom.",
+  "downstream": [
+   "1 g = 0.005 of low-edge T/W",
+   "adds to A08-007, A08-010 and A08-035: 11.0 g in total (516.1 g, 2.586) before ballast (A08-003) and the +2.6 g motor lead mass",
+   "outer-ring and shaft axial retention are also undefined (retaining compound only)",
+   "every quotation of 505.1 g, 2.937 or 2.642: pages 4, 5, 7, 9, 11, 12, 15, 30, 37, 38, 39, 40, 41, 45, 49, 54"
+  ]
+ },
+ {
+  "id": "A08-006",
+  "title": "The ledger's own as-built mass range crosses the 2.625 floor and is not reported",
+  "severity": "HIGH",
+  "type": "MISSING",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 5,
+    "location": "Margins table, Module mass for the 2.625 floor, Margin",
+    "previous": "3.4 g",
+    "corrected": "3.4 g on CAD mass; the ledger's as-built range is 505.1–513.6 g, down to T/W 2.598",
+    "action": "ADD"
+   },
+   {
+    "page": 11,
+    "location": "Stage 1 assumption 5",
+    "previous": "239 g → 505.1 g",
+    "corrected": "239 g → 505.1 g in CAD (as-built range 505.1–513.6 g)",
+    "action": "REWORD"
+   },
+   {
+    "page": 7,
+    "location": "Open-items table, Motor and gearmotor mass",
+    "previous": "mass and T/W updated",
+    "corrected": "mass and T/W updated; the ledger already allows +0 to +8.5 g, which breaks the 2.625 floor",
+    "action": "REWORD"
+   },
+   {
+    "page": 37,
+    "location": "Mass paragraph",
+    "previous": "The final design is 505.1 g",
+    "corrected": "The final CAD mass is 505.1 g; the ledger's as-built range is 505.1–513.6 g (T/W down to 2.598 at the low edge)",
+    "action": "REWORD"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/research/mass_ledger_v21_1.md",
+    "line": 133,
+    "previous": "≈ 505–514 g → T/W 2.60–2.64",
+    "corrected": "carry into the report"
+   }
+  ],
+  "why_wrong": "The project predicts up to +8.5 g at build (resin, adhesive, bearings), 2.5 times the margin the report prints, and the report presents only the CAD point.",
+  "derivation": "mass_ledger_v21_1.md section 4: +6 + 2 + 0.5 = +8.5 g, 513.6 g; 13.09/(0.5136 x 9.80665) = 2.598 < 2.625. With the motor at its listed 78.6 g as well: 516.2 g, 2.585.",
+  "reproduce": "python -I -B audit_mechanics.py (output in work/audit_mechanics.out), section J (mass list)",
+  "refutation_tried": "The report discloses the 78.6 g motor case (507.7 g) but not the ledger's range. The range is the team's own estimate and excludes every omission found in this audit. Figures 2 and 21 were read from the page images: both show CAD mass only.",
+  "downstream": [
+   "R1 and R44 likelihood 2 is not credible when the expected build band crosses the limit",
+   "±1 g = ∓0.005 T/W"
+  ]
+ },
+ {
+  "id": "A08-007",
+  "title": "Four different crank-pin lengths build in 30 times the G6.3 unbalance and a 2P excitation",
+  "severity": "HIGH",
+  "type": "MISSING",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 11,
+    "location": "Open question 5, Result",
+    "previous": "balance G6.3; blades matched ±0.02 g",
+    "corrected": "balance G6.3 after correction of the built-in crank-pin unbalance (160 g·mm); blades matched ±0.02 g",
+    "action": "REWORD"
+   },
+   {
+    "page": 34,
+    "location": "Acceptance",
+    "previous": "balance grade G6.3 (0.024 g at 110 mm per spider)",
+    "corrected": "balance grade G6.3 after about 2.0 g of correction mass for the unequal crank pins",
+    "action": "REWORD"
+   },
+   {
+    "page": 37,
+    "location": "Fewer unique parts",
+    "previous": "The four blades, spars, cranks and rods are identical",
+    "corrected": "The four blades, spars, cranks and rods are identical; the four crank pins differ by up to 1.48 g, which must be balanced",
+    "action": "REWORD"
+   },
+   {
+    "page": 5,
+    "location": "Margins table, module mass",
+    "previous": "505.1 g",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "505.1 g excludes about 2.0 g of balance mass for the unequal crank pins"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/research/manufacturing_assembly_plan.md",
+    "line": 238,
+    "previous": "match each set within ±0.02 g (crank pins)",
+    "corrected": "impossible: the pins are 1.09 / 1.58 / 2.07 / 2.56 g by design; equalise them or book correction mass"
+   },
+   {
+    "file": "docs/research/mass_ledger_v21_1.md",
+    "line": 108,
+    "previous": "(no balance mass)",
+    "corrected": "add ≈ 2.0 g, or equalise the pins"
+   }
+  ],
+  "why_wrong": "Each pin reaches a different rod layer, so the pitching assemblies weigh 27.76 to 29.24 g. That is a built-in static and couple unbalance. The plan instead requires the pins to match within ±0.02 g.",
+  "derivation": "Pin masses from CAD R6-3 and STEP: 1.085, 1.578, 2.072, 2.565 g at a mean radius of about 115 mm. |Σ m q i^j| = 159.9 g mm = 30.5 x U_per (5.25 g mm), i.e. 10.78 N of 1P force at 2480 rpm. Two-plane correction at r 110: 1.74 + 0.28 = 2.02 g. Because the pins move with pitch, the inequality also gives 1.95 N of forward 2P force, which rotor-fixed balance mass cannot remove. Forward 2P is the excitation of the limiting 10.2 % mode.",
+  "reproduce": "python -I -B audit_mechanics.py (output in work/audit_mechanics.out), section C",
+  "refutation_tried": "Equal pins would make all orders except multiples of 4 cancel by symmetry, so the result is wholly due to the CAD lengths. cad_v21_1_report.md R6-3 confirms the four masses.",
+  "downstream": [
+   "FEA_template_tables.md says 2P forcing needs blade dissimilarity and is weak; it is built in",
+   "2P response amplification at 10.2 % separation ≈ 5.7 x static",
+   "mass +2.0 g (low-edge T/W −0.010) unless the pins are equalised"
+  ]
+ },
+ {
+  "id": "A08-008",
+  "title": "The lower pivot bushings exceed their own greased p·v limit at the rated speed",
+  "severity": "HIGH",
+  "type": "MISCALCULATION",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 11,
+    "location": "Open question 6, Result",
+    "previous": "greased pivot bushings",
+    "corrected": "greased pivot bushings: lower bushing predicted p·v 0.93–1.21 against a 0.68 MPa·m/s greased limit, open",
+    "action": "REWORD"
+   },
+   {
+    "page": 11,
+    "location": "Open question 6, Remaining uncertainty",
+    "previous": "Wear rig BT-3",
+    "corrected": "Pivot bushing not within its rating: redesign, then wear rig BT-3 at ≥ 181 N mean",
+    "action": "REWORD"
+   },
+   {
+    "page": 31,
+    "location": "Section 8, Bearings",
+    "previous": "greased iglidur J pivots",
+    "corrected": "greased iglidur J pivots (lower ones over the p·v limit at 2480 rpm, open)",
+    "action": "REWORD"
+   },
+   {
+    "page": 37,
+    "location": "Lower risk by design",
+    "previous": "greased 8 mm pivot bushings",
+    "corrected": "pivot bushings to be re-sized (lower bushing p·v above the greased limit at 2480 rpm)",
+    "action": "REWORD"
+   },
+   {
+    "page": 40,
+    "location": "Test table, BT-3, boss coupons",
+    "previous": "boss coupons carry ≥ 2 × load",
+    "corrected": "boss coupons carry ≥ 2 × the corrected lower-boss load (≥ 386 N)",
+    "action": "REWORD"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/research/risk_register.md",
+    "line": 132,
+    "previous": "pv 0.63; residual 2×2 = 4, Mitigated",
+    "corrected": "pv 0.93–1.21; open, re-score"
+   },
+   {
+    "file": "docs/research/build_test_plan.md",
+    "line": 86,
+    "previous": "≈ 98 N per bushing; boss ≥ 266 N lower",
+    "corrected": "≈ 181 N mean / 193 N peak lower; boss coupon ≥ 386 N"
+   },
+   {
+    "file": "docs/research/DFMA_template_tables.md",
+    "line": 52,
+    "previous": "greased SF 1.4 at 2290 rpm",
+    "corrected": "greased SF 0.56–0.73 at 2480 rpm"
+   }
+  ],
+  "why_wrong": "The p·v check halves the blade centrifugal force between the two bushings. It leaves out the crank, pin, rod end and rod force, which overhang the lower bushing.",
+  "derivation": "Mean sliding speed = 2 x 72.83° x 41.3 Hz x 4 mm = 0.420 m/s; projected area 8 x 8 mm. Centrifugal load alone with every CAD mass and zero rod force: lower bushing 141–154 N, pv 0.93–1.01, greased SF 0.73–0.67. Per-azimuth statics with every CAD mass: lower bushing 166–181 N mean, pv 1.11–1.21, SF 0.61–0.56; upper 0.50–0.53. Limits: 0.34 dry (igus data), x2 = 0.68 for permanent grease (igus p·v page). With the priced 7 mm part: 1.27–1.38. Friction heat at μ 0.09 is 6–7 W per lower bushing, inside a foam-cored boss.",
+  "reproduce": "python -I -B audit_mechanics.py (output in work/audit_mechanics.out), section F; python -I -B audit_bushing_bound.py",
+  "refutation_tried": "Removed the rod-load model entirely: the centrifugal load alone gives 0.93–1.01 > 0.68. The 0.63 in R16 equals 96–98 N, about blade and spar only, shared equally. The team's 118.9 N boss load (76.8 N plus a 42.1 N rod reaction) is a peak, so it was not used as a mean. Balancing the CG does not rescue it: the rod relief is cancelled by the ballast's centrifugal load.",
+  "downstream": [
+   "lower-boss FOS 3.32 rests on the same low load (scales to about 2.3 at the 193 N peak)",
+   "spar journal wear, pitch slop and bushing heat",
+   "BT-3 wear rig at 98 N would pass a failing part"
+  ]
+ },
+ {
+  "id": "A08-009",
+  "title": "The priced pivot bushing does not fit the spider, and neither does the modelled bushing",
+  "severity": "HIGH",
+  "type": "INCONSISTENT",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 33,
+    "location": "DFMA table, Hub, Supplier",
+    "previous": "pivot bushings from igus India",
+    "corrected": "pivot bushing to be re-selected: the listed igus part is 8 × 10 × 7, the CAD needs 8 × 11 × 8",
+    "action": "REWORD"
+   },
+   {
+    "page": 37,
+    "location": "Lower risk by design",
+    "previous": "greased 8 mm pivot bushings",
+    "corrected": "pivot bushings (size to be re-selected)",
+    "action": "REWORD"
+   },
+   {
+    "page": 39,
+    "location": "Readiness table, Materials and components available?",
+    "previous": "Yes",
+    "corrected": "Not yet for all parts: the pivot bushing in the CAD has no matching catalogue part",
+    "action": "REWORD"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/research/BOM_v21_1.csv",
+    "line": 4,
+    "previous": "JFM-0810-07 priced for an ID 8, OD 11, L 8 bushing",
+    "corrected": "JFM-0810-07 is ID 8, OD 10, L 7, flange 15; choose a real part and change the bore"
+   },
+   {
+    "file": "docs/research/manufacturing_assembly_plan.md",
+    "line": 74,
+    "previous": "bushing bores to Ø11 H7",
+    "corrected": "agree with drawing 03 (Ø11.1 H7) and the selected catalogue bushing"
+   },
+   {
+    "file": "cad/drawings/CycloDrone-M2_RevV21.1/CycloDrone-M2_RevV21.1_03_spider.pdf",
+    "line": 0,
+    "previous": "Bushing bores 11.1 H7",
+    "corrected": "bore to the catalogue press-fit size"
+   }
+  ],
+  "why_wrong": "The BOM prices igus JFM-0810-07 (OD 10 mm). The CAD bushing is OD 11 mm and drawing 03 reams Ø11.1 H7, so the listed part is 1.1 mm loose and even the modelled part is 0.10–0.12 mm loose in what is called a press fit.",
+  "derivation": "JFM-0810-07: d1 8, d2 10, d3 15, b1 7, b2 1 (RS 2724825; MISUMI igus table). Drawing 03: 11.1 H7 = 11.100–11.118 against a Ø11.00 part: +100 to +118 µm. BOM row 3: 'size to be confirmed against the CAD flange'. manufacturing_assembly_plan.md section 8 item 3 leaves it open.",
+  "reproduce": "python -I -B audit_mechanics.py (output in work/audit_mechanics.out), section H; web sources in notes.md",
+  "refutation_tried": "Searched for an iglidur J 8 x 11 flanged part: only M250 (MFM-0811) and J 8 x 10 / 8 x 12 parts were found.",
+  "downstream": [
+   "pitch slop and tolerance stack",
+   "pv rises by 8/7 with the 7 mm part",
+   "spider re-drawing and boss FEA"
+  ]
+ },
+ {
+  "id": "A08-010",
+  "title": "The threaded, clipped crank pins in the report do not exist in the CAD or drawing, and are too short",
+  "severity": "HIGH",
+  "type": "INCONSISTENT",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 37,
+    "location": "Lower risk by design",
+    "previous": "threaded crank pins that cannot walk out [FT][8]",
+    "corrected": "crank pins retained by a transition fit and retaining compound; positive retention still to be designed",
+    "action": "REPLACE",
+    "replacement_text": "crank pins retained by Loctite 648 in an H7/m6 bore (positive retention still to be designed and tested)"
+   },
+   {
+    "page": 27,
+    "location": "Section 7.2, crank pin, Design action",
+    "previous": "Hardened dowel; 684ZZ rod-eye bearing",
+    "corrected": "Hardened dowel; lengthen it to carry the full 684ZZ width",
+    "action": "REWORD"
+   },
+   {
+    "page": 5,
+    "location": "Margins table, module mass",
+    "previous": "505.1 g",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "505.1 g excludes about 2.2 g for pins long enough to be threaded and clipped"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/research/BOM_v21_1.csv",
+    "line": 12,
+    "previous": "M2.5 thread + e-clip; M2 thread at crank end",
+    "corrected": "hardened plain dowel as drawn, or a new shouldered pin, hardened after threading"
+   },
+   {
+    "file": "cyclorotor_v21_1.lsp",
+    "line": 461,
+    "previous": "pin from rodz - 1 to the crank top face",
+    "corrected": "extend below the bearing face and above the crank if a thread and clip are required"
+   },
+   {
+    "file": "docs/report/fill_template.py",
+    "line": 605,
+    "previous": "threaded crank pins that cannot walk out",
+    "corrected": "see replacement"
+   }
+  ],
+  "why_wrong": "All four pins end flush with the crank, leaving no thread or nut length. At the rod they end 1.5 mm inside the bearing, so they engage 2.5 of its 4 mm and leave no place for a clip. Threading a ≥ 50 HRC dowel on a college lathe, as planned, is not practical.",
+  "derivation": "STEP: CrankPin_1 z -26.0 .. -15.0; crank top -15.0; 684ZZ z -27.5 .. -23.5. The same 1.5 mm shortfall holds at every layer (-31/-32.5, -36/-37.5, -41/-42.5). Drawing 05 shows a plain flush pin. ISO 8734: 550–650 HV. 3.0 mm for thread and nut plus 2.5 mm for groove adds 2.17 g in total.",
+  "reproduce": "python -I -B audit_mechanics.py (output in work/audit_mechanics.out), section I; step_inventory.py",
+  "refutation_tried": "Checked the LISP (plain cylinder), drawing 05 and the STEP; all agree. The nut and clip exist only in text and in the fastener allowance.",
+  "downstream": [
+   "Parsons pin walk-out is the cited lesson [8]",
+   "bearing capacity and tilt",
+   "crank FEA load position",
+   "+2.2 g = −0.011 low-edge T/W"
+  ]
+ },
+ {
+  "id": "A08-011",
+  "title": "The adjustable eccentric pin has no buildable clamp",
+  "severity": "HIGH",
+  "type": "INCONSISTENT",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 12,
+    "location": "Thrust steering bullet",
+    "previous": "the pin sits in a slotted aluminium insert (offset 10–16 mm)",
+    "corrected": "the pin sits in a slotted aluminium insert (offset 10–16 mm); its clamp is still to be designed",
+    "action": "REWORD"
+   },
+   {
+    "page": 20,
+    "location": "Section 6, offset setting",
+    "previous": "The pin offset is set on the ground in a 10–16 mm slot",
+    "corrected": "The pin offset is to be set on the ground in a 10–16 mm slot once a clamped pin carrier is designed",
+    "action": "REWORD"
+   },
+   {
+    "page": 27,
+    "location": "Section 7.2, eccentric pin and insert",
+    "previous": "3.46 / 1.86",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "valid for a pin bonded in a bore; re-run for the clamped slot joint"
+   },
+   {
+    "page": 34,
+    "location": "Steps that need care",
+    "previous": "setting the offset pre-set. Each has a jig or gauge",
+    "corrected": "setting and clamping the offset pre-set (clamp to be designed)",
+    "action": "REWORD"
+   },
+   {
+    "page": 42,
+    "location": "Figure 23 (drawing 06), note",
+    "previous": "clamped by M4 thin nut",
+    "corrected": "redraw with a carrier or clamp that fits",
+    "action": "REPLACE",
+    "replacement_text": "Drawing 06 to show the pin carrier or clamp, with its part number and mass"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "cyclorotor_v21_1.lsp",
+    "line": 650,
+    "previous": "clamped by a thin nut under the web; nut not modelled",
+    "corrected": "design a carrier or clamp that clears the Ø22 insert skirt"
+   },
+   {
+    "file": "docs/research/manufacturing_assembly_plan.md",
+    "line": 189,
+    "previous": "press the Ø4 pin, then set it with the screw",
+    "corrected": "a pressed and bonded pin cannot be trimmed"
+   }
+  ],
+  "why_wrong": "The drawing clamps the pin in the slot with an M4 nut under the web. That nut is in no BOM or mass line, the pin has no length for it, and it would intersect the insert skirt at every usable setting. The plan instead presses and bonds the pin, which cannot then be trimmed. The 'pin carrier' named in R43 is not a part.",
+  "derivation": "Drawing 06 note: 'clamped by M4 thin nut'. STEP: pin z -50.0 .. -21.5 starts flush with the underside; skirt r 11 over z -54.5 .. -50. M4 nut AF 7 at e 12.42: inner edge r 8.92, so 2.08 mm of interference (2.50 at 12.0, 0.50 at 14.0). Only 0.5 mm remains below the skirt. Slot 4 F7 with an m6 pin is -2..+18 µm, i.e. no moment restraint along the slot; the set screw is a single one-sided contact.",
+  "reproduce": "python -I -B audit_mechanics.py (output in work/audit_mechanics.out), section H, I; drawing 06",
+  "refutation_tried": "Tried a nut below the skirt (0.5 mm to the plate) and the flats-on orientation (used above, the best case). Neither fits. A nut on top of the boss does not fit either: the lowest rod eye is 1.5 mm above it and an M4 thin nut is 2.2 mm high.",
+  "downstream": [
+   "compliance trim (A08-002)",
+   "insert and pin FOS",
+   "compliance c_total",
+   "BOM and mass"
+  ]
+ },
+ {
+  "id": "A08-012",
+  "title": "The published assembly order cannot be built (blade insertion, Figures 18 and 19)",
+  "severity": "HIGH",
+  "type": "METHOD",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 34,
+    "location": "Steps that need care",
+    "previous": "sliding each spar through both spider bushings",
+    "corrected": "closing the second spider over the four blade-spars in the jig before it is bonded to its hub",
+    "action": "REPLACE",
+    "replacement_text": "fitting the four blade-spars in the first spider, then closing and bonding the second spider over them in the jig"
+   },
+   {
+    "page": 35,
+    "location": "Figure 18, SA2",
+    "previous": "SA2 Rotor cage bushings in spiders, hubs bonded in jig",
+    "corrected": "SA2: assemble spiders around the finished blade-spars, then bond the second hub joint",
+    "action": "REWORD"
+   },
+   {
+    "page": 39,
+    "location": "Readiness table, Design can be fabricated within next phase?",
+    "previous": "Yes",
+    "corrected": "Yes, after the assembly sequence is corrected",
+    "action": "REWORD"
+   },
+   {
+    "page": 36,
+    "location": "Figure 19, steps 2 to 4",
+    "previous": "Assembly steps 1–7 in CAD",
+    "corrected": "re-render: fit the upper-plate group before the 88T pulley",
+    "action": "REWORD"
+   },
+   {
+    "page": 35,
+    "location": "Figure 18, SA4 to Final",
+    "previous": "SA4 Upper plate → Final, top-down",
+    "corrected": "SA4 → SA5 → SA6 → Final",
+    "action": "REWORD"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/research/manufacturing_assembly_plan.md",
+    "line": 171,
+    "previous": "Slide each blade and spar (SA1) through the upper bushings ...",
+    "corrected": "load the blade-spars before the second spider is bonded"
+   },
+   {
+    "file": "docs/research/DFMA_template_tables.md",
+    "line": 23,
+    "previous": "insert blade+spar through both spiders",
+    "corrected": "same correction"
+   },
+   {
+    "file": "docs/research/DFMA_template_tables.md",
+    "line": 23,
+    "previous": "SA2 ... bond the 88T pulley",
+    "corrected": "bond it after the upper plate is on"
+   },
+   {
+    "file": "docs/report/figures/r9_assembly_steps.png",
+    "line": 0,
+    "previous": "pulley on at step 2",
+    "corrected": "pulley after step 4"
+   }
+  ],
+  "why_wrong": "The plan bonds both spiders first and then inserts blades that are already cured on their spars. The spar protrudes further at both ends than the blade can travel between the spiders. [also covers former A08-054] Figure 19 fits the Ø56 pulley on the shaft in step 2 and then slides the bearing cartridge, bore 20 mm, over the same end in step 4. Figure 18's flow arrow skips SA5 and SA6.",
+  "derivation": "STEP: spider inner faces z 0 and 258; blade 4..254 (4 mm travel each way); spar -19.5..268. Clearing the lower bore needs 19.5 mm of upward travel, clearing the upper one 10 mm downward. With the bushings fitted the spar can tilt less than 1°, against about 20° needed for a tilted entry. The 70 mm chord cannot pass a bore. [also covers former A08-054] Images r9 and r7. manufacturing_assembly_plan.md final steps 1–2 give the feasible order (cartridge first).",
+  "reproduce": "python -I -B audit_mechanics.py (output in work/audit_mechanics.out), section I; step_inventory.py; visual check of pages 35 and 36",
+  "refutation_tried": "Checked insertion from either end, tilting (both bores are coaxial and 258 mm apart) and the SA1 recipe (the spar is moulded and bonded into the blade). Figure 19 draws the blades first, which is feasible, but it contradicts the text, Figure 18 and both process documents. With the bushings out a tilted entry is only marginally possible (about 20° in a Ø11.1 bore). The upper bushing's flange is on the blade side, so it could not then be fitted over the spar. [also covers former A08-054] The other end is blocked by the hubs and spiders, so the cartridge cannot enter from below.",
+  "downstream": [
+   "the jig accuracy claim (dummy spars cannot be used with the blades in place)",
+   "blade replacement and service",
+   "DFMA marks"
+  ]
+ },
+ {
+  "id": "A08-013",
+  "title": "The zero-offset spin, proof and tare tests cannot be run on this hardware",
+  "severity": "HIGH",
+  "type": "METHOD",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 41,
+    "location": "Test table, BT-6",
+    "previous": "blades at e = 0 (no pitch)",
+    "corrected": "blades with the cranks locked by a pitch-lock fixture (to be designed); e = 0 is outside the 10–16 mm slot",
+    "action": "REWORD"
+   },
+   {
+    "page": 41,
+    "location": "Test table, BT-7",
+    "previous": "then zero-pitch blades",
+    "corrected": "then fixed-pitch blades in a tare fixture (e = 0 would give a constant 5.4°, not zero)",
+    "action": "REWORD"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/research/build_test_plan.md",
+    "line": 91,
+    "previous": "proof at e = 0 (pitch locked)",
+    "corrected": "needs a separate pitch-lock fixture"
+   },
+   {
+    "file": "docs/research/build_test_plan.md",
+    "line": 92,
+    "previous": "zero-pitch blades",
+    "corrected": "define fixture and fixed angle"
+   },
+   {
+    "file": "docs/research/risk_register.md",
+    "line": 128,
+    "previous": "overspeed proof at e = 0",
+    "corrected": "not possible with the turntable as designed"
+   }
+  ],
+  "why_wrong": "The slot stops at e = 10 mm and the turntable spigot occupies the axis. Even a special centred pin would hold the blades at 5.4°, not at zero pitch.",
+  "derivation": "Slot 10–16 mm (LISP, drawing 06); spigot and Ø10.6 clearance on the axis. Four-bar with e = 0, R 110, a 25, L 115.08: θ = 5.41° at every azimuth. No zero-offset insert or lock fixture is in the BOM, tool list or budget.",
+  "reproduce": "python -I -B audit_mechanics.py (output in work/audit_mechanics.out), section A",
+  "refutation_tried": "Searched the plan, BOM, fixture table and LISP for a centred insert or pitch lock: none.",
+  "downstream": [
+   "overspeed safety case (R12)",
+   "Gate S",
+   "tare-corrected thrust and power (Gate A)"
+  ]
+ },
+ {
+  "id": "A08-014",
+  "title": "The static compliance test cannot measure the compliance it is used to set",
+  "severity": "HIGH",
+  "type": "METHOD",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 7,
+    "location": "Open-items table, Working offset pre-set, How it closes",
+    "previous": "BT-6 spin rig: pitch measured, slot trimmed",
+    "corrected": "BT-5b static test with the pitch axes locked or with a self-reacting pin-to-hub load, then BT-6",
+    "action": "REWORD"
+   },
+   {
+    "page": 40,
+    "location": "Open-items table, Working offset pre-set, How it closes",
+    "previous": "BT-6 spin rig: pitch measured, slot trimmed",
+    "corrected": "same as page 7",
+    "action": "REWORD"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/research/build_test_plan.md",
+    "line": 90,
+    "previous": "pull the eccentric pin carrier with 37.1 N, read the hub shift",
+    "corrected": "lock all four pitch axes, or apply equal and opposite 37.1 N between pin and lower hub; read their relative shift"
+   },
+   {
+    "file": "docs/research/design_margin_study.md",
+    "line": 513,
+    "previous": "pull the pin carrier ... read the hub shift",
+    "corrected": "same"
+   },
+   {
+    "file": "docs/research/risk_register.md",
+    "line": 159,
+    "previous": "static compliance test",
+    "corrected": "correct the procedure; re-score after it works"
+   }
+  ],
+  "why_wrong": "With the blades free in pitch, moving the pin only rotates the cranks. The rods cannot transmit the 37.1 N to the rotor, so the hub and shaft, which supply most of c_total, are never loaded.",
+  "derivation": "Each crank-rod pair has one free pitch degree of freedom for any pin position, so the static rod force is zero apart from friction. c_total 0.0426 mm/N is mostly shaft and bearings (frame ≈ 0.008). The test would return a small c and the formula e_set = 14 - 37.1 c would set the pre-set near 14, which loads to ≈ 15.6 mm at speed, past the 50.6° stall-onset pitch of CFD case E16.",
+  "reproduce": "free-body argument; four-bar in audit_mechanics.py section A",
+  "refutation_tried": "Friction in bushings and bearings is far below 37 N. A pitch lock or self-reacting fixture would make the test valid, but none is specified.",
+  "downstream": [
+   "A08-002",
+   "R43 residual 3",
+   "fold margin"
+  ]
+ },
+ {
+  "id": "A08-015",
+  "title": "The proof run and several run-up and test points dwell on or near predicted resonances",
+  "severity": "HIGH",
+  "type": "METHOD",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 41,
+    "location": "Next phase paragraph",
+    "previous": "a 2750 rpm proof run (passing the 2P crossing briefly, governor held off)",
+    "corrected": "a ≥ 2728 rpm proof run only after the modes are measured and cleared, with pitch locked and speed limited",
+    "action": "REPLACE",
+    "replacement_text": "an overspeed proof at 2728 rpm or above, to be planned after the measured modes clear it: as modelled, 2728–2750 rpm is only 0.6–3.5 % from the 2P and 4P crossings. Pitch is locked and the overspeed trip stays active"
+   },
+   {
+    "page": 41,
+    "location": "Next phase paragraph",
+    "previous": "spin-rig run-up in 100 rpm steps",
+    "corrected": "spin-rig run-up in 250 rpm steps to 2000 rpm, then 100 rpm steps, skipping resonant bands",
+    "action": "REPLACE"
+   },
+   {
+    "page": 41,
+    "location": "Next phase paragraph",
+    "previous": "thrust-stand tests of thrust against speed",
+    "corrected": "thrust-stand tests of thrust against speed, at points clear of the measured crossings",
+    "action": "REWORD"
+   },
+   {
+    "page": 41,
+    "location": "Test table, BT-8",
+    "previous": "at 2100 and 2480 rpm",
+    "corrected": "at 2480 rpm and one lower speed shown to be clear of resonance",
+    "action": "REWORD"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/research/build_test_plan.md",
+    "line": 91,
+    "previous": "Overspeed proof at 1.1 × rated (2740 rpm) for 60 s",
+    "corrected": "1.1 x 2480 = 2728 rpm; re-plan against the as-built crossings"
+   },
+   {
+    "file": "docs/research/manufacturing_assembly_plan.md",
+    "line": 258,
+    "previous": "Proof spin at 2604 rpm; fold limit 2720 rpm (design_point.json)",
+    "corrected": "one proof speed; the JSON fold is 2980 rpm"
+   },
+   {
+    "file": "docs/report/fill_template.py",
+    "line": 647,
+    "previous": "2750 rpm proof run",
+    "corrected": "see replacement"
+   },
+   {
+    "file": "docs/research/build_test_plan.md",
+    "line": 91,
+    "previous": "250 rpm steps with 30 s holds",
+    "corrected": "skip 120–660 rpm and the crossings below 2300"
+   },
+   {
+    "file": "docs/research/build_test_plan.md",
+    "line": 92,
+    "previous": "1800 → 2400 in 100 rpm steps, 15 s each",
+    "corrected": "re-select after the Campbell test"
+   }
+  ],
+  "why_wrong": "2750 rpm does not pass the 2P crossing: it is 16 rpm below it at the soft-support end, for a 60 s dwell. The report also drops the test plan's e = 0 condition and holds the governor off. [also covers former A08-039] Section 5 of the plan bans dwell in the crossings below 2300 rpm, but BT-6 holds 30 s there and BT-7 and BT-8 measure there. The 250 and 500 rpm holds also sit on the rig's own resonance.",
+  "derivation": "campbell_v211_asbuilt.json: forward whirl 92.04–92.08 Hz at 7.5 N/µm, 2P crossing 2766 rpm. Separation 1.35 % at 2728, 0.92 % at 2740 and 0.56 % at 2750 rpm; 5.8–8.8 % at 15–30 N/µm. Frame 186–188.3 Hz: 4P crossing 2790–2824 rpm, 1.5–3.5 % separation. With pitch at 2750 rpm: loads ×1.23, spar 1.87 (<2), struts 1.83 (<2), crank edge 1.34 (<1.5), high-edge current 38.4 A. [also covers former A08-039] 500 rpm: 1P 8.33 Hz; 250 rpm: 2P 8.33 Hz, both inside 8–11 Hz. Final Campbell: 4P/backward-whirl crossing 1894–2031 rpm across 7.5–30 N/µm (linear extension of the mode track), i.e. in BT-7's points and in the 1976–2191 rpm range quoted for 10 N.",
+  "reproduce": "python -I -B audit_mechanics.py (output in work/audit_mechanics.out), section K; python -I -B audit_mechanics.py (output in work/audit_mechanics.out), section K, L",
+  "refutation_tried": "Used the final as-built Campbell, whose forward mode is almost flat, so the 160 rpm extrapolation moves it by 0.1 Hz. No support case puts the crossing below 2750 rpm. [also covers former A08-039] The Campbell track was extended below 2400 rpm linearly, so the exact crossing is approximate. The plan's own dwell ban covers the whole band below 2300.",
+  "downstream": [
+   "burst risk R12",
+   "Gate S",
+   "fold proof",
+   "BT-6, BT-7, BT-8 safety"
+  ]
+ },
+ {
+  "id": "A08-016",
+  "title": "The vibration tests would pass a rotor sitting on resonance",
+  "severity": "HIGH",
+  "type": "METHOD",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 7,
+    "location": "Open-items table, Vibration margin, How it closes",
+    "previous": "BT tap test measures the support stiffness; BT-6 run-up with order tracking",
+    "corrected": "BT-5b modal test identifies the support stiffness; Campbell re-run; BT-6 must show the 2P mode ≥ 91.85 Hz at 2505 rpm",
+    "action": "REPLACE",
+    "replacement_text": "BT-5b modal test identifies the support stiffness and the Campbell diagram is re-run with it; BT-6 order tracking must show the forward whirl ≥ 91.85 Hz at 2505 rpm and every order ≥ 10 % clear"
+   },
+   {
+    "page": 39,
+    "location": "Open-items table, Vibration margin, How it closes",
+    "previous": "BT tap test measures the support stiffness; BT-6 run-up with order tracking",
+    "corrected": "same as page 7",
+    "action": "REPLACE"
+   },
+   {
+    "page": 4,
+    "location": "Evidence paragraph",
+    "previous": "the BT tap test measures the bearing-support stiffness it depends on",
+    "corrected": "the BT-5b modal test identifies the bearing-support stiffness it depends on",
+    "action": "REWORD"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/research/build_test_plan.md",
+    "line": 43,
+    "previous": "Tap-test modes within ±10 % of FEA; no resonance peak in 2300–2505 rpm",
+    "corrected": "measured separation ≥ 10 % (forward whirl ≥ 91.85 Hz at 2505 rpm)"
+   },
+   {
+    "file": "docs/research/build_test_plan.md",
+    "line": 90,
+    "previous": "modes within ±10 % of FEA",
+    "corrected": "modes satisfy the 10 % separation rule"
+   }
+  ],
+  "why_wrong": "Gate B accepts modes 10 % below the FEA, but the whole margin is 10.2 %. A standstill tap test does not measure the forward whirl, and 'no peak below 2505' does not show 10 % separation. The report's test has no ID.",
+  "derivation": "Required f ≥ 1.1 x 2 x 2505/60 = 91.85 Hz against 92.0 predicted: the allowable downward error is 0.16 %, not 10 %. A mode 10 % low, which Gate B passes, has a separation of −0.8 % at 2505 rpm.",
+  "reproduce": "python -I -B audit_mechanics.py (output in work/audit_mechanics.out), section K",
+  "refutation_tried": "Checked A6 and Gates B and S: none tests the 10 % separation itself.",
+  "downstream": [
+   "10.2 % quoted on pages 4–7, 11, 30, 39",
+   "R7, R40"
+  ]
+ },
+ {
+  "id": "A08-017",
+  "title": "Gate S accepts an offset that breaks the motor current limits",
+  "severity": "HIGH",
+  "type": "INCONSISTENT",
+  "confidence": "LIKELY",
+  "changes": [
+   {
+    "page": 41,
+    "location": "Test table, BT-6, Gate S",
+    "previous": "e_eff 14.0–14.5 mm",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "e_eff 14.0 mm or more at 2480 rpm, with an upper limit set by the measured shaft power and current (to be re-derived with the corrected power)"
+   },
+   {
+    "page": 41,
+    "location": "Test table, BT-6, Gate S",
+    "previous": "top pitch +45.7…+47.7°",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "top pitch from +45.7° up to the value at the re-derived upper limit, measured to about ±0.2°"
+   },
+   {
+    "page": 42,
+    "location": "Figure 23 (drawing 06), note",
+    "previous": "accept e_eff 14.0-14.5 at 2480 rpm",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "accept 14.0 mm or more, with the upper limit from measured power and current"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/research/build_test_plan.md",
+    "line": 91,
+    "previous": "e_eff 14.0–14.5 mm",
+    "corrected": "lower limit 14.0 mm; upper limit from measured power and current"
+   },
+   {
+    "file": "docs/research/risk_register.md",
+    "line": 159,
+    "previous": "accept e_eff 14.0–14.5 mm",
+    "corrected": "the same limits"
+   },
+   {
+    "file": "cad/drawings/CycloDrone-M2_RevV21.1/CycloDrone-M2_RevV21.1_06_turntable_insert.pdf",
+    "line": 0,
+    "previous": "accept e_eff 14.0-14.5 at 2480 rpm",
+    "corrected": "the corrected Gate S limits"
+   }
+  ],
+  "why_wrong": "On the project's own fixed-rod sensitivity the upper half millimetre costs up to 14.5 % more power. Gate S tests neither power nor current.",
+  "derivation": "Power +29 %/mm (design study, fixed rod): at +0.5 mm +14.5 %, so 29.1 A central and 35.8 A at the high edge on the printed power, against 33.1 A (80 % rule) and 31.41 A (ESC limit). LOM-1's +9–11 %/mm gives 32.8–33.1 A, still over the ESC limit. CFD E15's +37 %/mm also changed the rod length (A01-009) and is not used. With the pitching work (A06-001: 29.94 / 36.87 A at 14 mm) the high edge is over both limits even at 14.0 mm, so no upper limit can be given before the drive is re-sized. The floor is at 13.94 mm.",
+  "reproduce": "python -I -B audit_mechanics.py (output in work/audit_mechanics.out), section L",
+  "refutation_tried": "The plan prints 14.0–14.1 mm as a target but accepts up to 14.5. The window was checked for fold and stall, never for current. Even the lowest sensitivity breaks the ESC limit. The sensitivities differ, hence LIKELY.",
+  "downstream": [
+   "A4 power band 268–426 W",
+   "motor thermal",
+   "fold margin and linkage loads"
+  ]
+ },
+ {
+  "id": "A08-018",
+  "title": "The motor gate omits the team's own estimate that straddles its pass limit",
+  "severity": "HIGH",
+  "type": "MISSING",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 6,
+    "location": "Open-items table, motor, Status now",
+    "previous": "Selected; thermal capability pending test BT-11",
+    "corrected": "Selected; our still-air estimate (85–135 °C winding, before the pitching-power correction) straddles the 100 °C limit; pending BT-11",
+    "action": "REWORD",
+    "replacement_text": "Selected; our still-air estimate (85–135 °C winding, before the pitching-power correction) straddles the 100 °C limit; pending BT-11"
+   },
+   {
+    "page": 39,
+    "location": "Open-items table, motor, Status now",
+    "previous": "Selected; thermal capability pending test BT-11",
+    "corrected": "Selected; our still-air estimate (85–135 °C winding, before the pitching-power correction) straddles the 100 °C limit; pending BT-11",
+    "action": "REWORD",
+    "replacement_text": "Selected; our still-air estimate (85–135 °C winding, before the pitching-power correction) straddles the 100 °C limit; pending BT-11"
+   },
+   {
+    "page": 39,
+    "location": "Readiness table, Motor and actuator margins acceptable?",
+    "previous": "Predicted yes, with one proxy noted",
+    "corrected": "Not yet shown: the thermal estimate straddles the limit (BT-11)",
+    "action": "REWORD"
+   },
+   {
+    "page": 6,
+    "location": "Open-items table, motor, How it closes",
+    "previous": "gate before the first spin",
+    "corrected": "gate before flight-length runs; completed in weeks 2–4, before BT-6",
+    "action": "REWORD"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/research/build_test_plan.md",
+    "line": 45,
+    "previous": "still-air estimate is 85–135 °C",
+    "corrected": "re-estimate at 5.5 : 1 and carry into the report"
+   }
+  ],
+  "why_wrong": "component_selection.md and test criterion A8 both predict a temperature that may exceed the 100 °C winding and 80 °C case limits. The report answers 'predicted yes' and does not disclose it.",
+  "derivation": "component_selection.md section 3b: 85–135 °C at 35 °C ambient, 'straddles the 100 °C abort limit'; repeated in build_test_plan.md A8. Same lumped model at the 5.5 : 1 point: 39 W copper + about 21 W iron x 0.8–1.5 K/W gives 83–124 °C. The case limit of 80 °C is below the whole range unless the case runs well under the winding. Both ranges predate the power correction verified by the coordinator (A06-001). A06-006 puts the motor heat two to three times higher, so they are optimistic.",
+  "reproduce": "python -I -B audit_extras.py",
+  "refutation_tried": "Searched the report for 85, 135 and 'straddle': absent. Moving from 4.5 to 5.5 : 1 lowers copper and raises iron loss, and the range still spans the limit.",
+  "downstream": [
+   "motor fallback (A08-001)",
+   "heat into the bonded motor pad and foam core",
+   "rated speed"
+  ]
+ },
+ {
+  "id": "A08-019",
+  "title": "The crank coupon cannot validate the 1.63 fatigue margin",
+  "severity": "HIGH",
+  "type": "METHOD",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 7,
+    "location": "Open-items table, Crank pin-exit edge, How it closes",
+    "previous": "Crank-pin coupon test (10⁶ cycles at ±35 N) in BT-3",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "Crank-pin coupon test in BT-3: load spectrum from the final balanced-CG loads including centrifugal load, factored for life and scatter (to be derived)"
+   },
+   {
+    "page": 39,
+    "location": "Open-items table, Crank pin-exit edge, How it closes",
+    "previous": "Crank-pin coupon test (10⁶ cycles at ±35 N) in BT-3",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "Crank-pin coupon test in BT-3: load spectrum from the final balanced-CG loads including centrifugal load, factored for life and scatter (to be derived)"
+   },
+   {
+    "page": 30,
+    "location": "Structural conclusion",
+    "previous": "coupon test (10⁶ cycles at ±35 N) is the gate",
+    "corrected": "coupon test (factored load and life to be derived) is the gate",
+    "action": "REWORD"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/research/build_test_plan.md",
+    "line": 86,
+    "previous": "10⁶ cycles at ±35 N",
+    "corrected": "factored combined load (rod + centrifugal) and a cycle count consistent with Se at 5 × 10⁸"
+   }
+  ],
+  "why_wrong": "The coupon runs at about the service load for 6.7 hours' worth of cycles, while the 1.63 uses the 7075 endurance at 5 × 10⁸ cycles. A pass cannot show a factor of 1.5.",
+  "derivation": "10^6/(2480 x 60) = 6.72 h. Se = 159 MPa is the 5e8 value (FEA_template_tables.md); 7075 has no knee and its strength at 1e6 is far higher. Service: -34.3..+20.1 N plus centrifugal tip load, which the coupon omits. Re-running the team's LOAD-1 with the CG balanced as specified gives up to +42..+46 N (+84 N as printed), above the ±35 N coupon. The eccentric-pin coupon, by contrast, uses 1.5 × the load.",
+  "reproduce": "python -I -B audit_mechanics.py (output in work/audit_mechanics.out), section E; audit_ballast_coupling.py",
+  "refutation_tried": "±35 N is about 1.3 times the as-drawn alternating part (27.2 N), but that covers neither the factor 1.5, the life ratio of 500, the centrifugal load nor the balanced case.",
+  "downstream": [
+   "pages 5, 7, 30, 39, 49: 'the coupon is the gate'"
+  ]
+ },
+ {
+  "id": "A08-020",
+  "title": "Superseded limits and values remain in the test plan, register and build documents, including a 513 g mass gate (508.4 g)",
+  "severity": "HIGH",
+  "type": "STALE",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 40,
+    "location": "Test table, BT-2, pass criterion",
+    "previous": "(hard 513 g, otherwise apply the R1 reserve)",
+    "corrected": "(hard 508.4 g, otherwise apply the R1 reserve)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 38,
+    "location": "Package table, Manufacturing and assembly notes",
+    "previous": "manufacturing_assembly_plan.md, DFMA_template_tables.md",
+    "corrected": "cite these only after their stale dimensions are corrected",
+    "action": "REWORD"
+   },
+   {
+    "page": 40,
+    "location": "Top-8 table, R1 mitigation",
+    "previous": "707 → 437 g",
+    "corrected": "707 → 437 g (457 g after the v16 FEA fixes, Figure 21)",
+    "action": "REWORD"
+   },
+   {
+    "page": 41,
+    "location": "Test table, BT-8, pass criterion",
+    "previous": "(replaces ccx:ecc-for-thrust −0.7°)",
+    "corrected": "(replaces the initial 9° CFD value)",
+    "action": "REPLACE"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/research/build_test_plan.md",
+    "line": 84,
+    "previous": "hard 513 g",
+    "corrected": "hard 508.4 g"
+   },
+   {
+    "file": "docs/research/BOM_v21_1.csv",
+    "line": 9,
+    "previous": "grind bearing journals to 15 -0.01/-0.03",
+    "corrected": "20 -0.005/-0.025"
+   },
+   {
+    "file": "docs/research/BOM_v21_1.csv",
+    "line": 13,
+    "previous": "ream eyes 8 H7; route from 3 mm plate",
+    "corrected": "9 H7 crank end, 8 H7 pin end; 1.5 mm plate"
+   },
+   {
+    "file": "docs/research/BOM_v21_1.csv",
+    "line": 26,
+    "previous": "eccentric-pin bore 5 H7",
+    "corrected": "slot 4 F7 as drawn"
+   },
+   {
+    "file": "docs/research/BOM_v21_1.csv",
+    "line": 12,
+    "previous": "M2 thread; dia 3 ground rod",
+    "corrected": "Ø4 pin as revised"
+   },
+   {
+    "file": "docs/research/BOM_v21_1.csv",
+    "line": 1,
+    "previous": "cad_solids holds v18 solid names (Motor_MN4006_class, ShaftPulley_GT2_60T) and is blank on 7 part rows",
+    "corrected": "regenerate both columns"
+   },
+   {
+    "file": "docs/research/DFMA_template_tables.md",
+    "line": 12,
+    "previous": "Hub bore 15.1 ±0.02",
+    "corrected": "20.1 ±0.02"
+   },
+   {
+    "file": "docs/research/DFMA_template_tables.md",
+    "line": 14,
+    "previous": "pin hole Ø3 H7",
+    "corrected": "Ø4 H7"
+   },
+   {
+    "file": "docs/research/DFMA_template_tables.md",
+    "line": 34,
+    "previous": "run-up to the 2 400 rpm rating (limit 2 420)",
+    "corrected": "2480 ± 25 rpm"
+   },
+   {
+    "file": "docs/research/DFMA_template_tables.md",
+    "line": 54,
+    "previous": "rated 2 490 rpm",
+    "corrected": "2480 rpm"
+   },
+   {
+    "file": "docs/research/manufacturing_assembly_plan.md",
+    "line": 127,
+    "previous": "crank Goodman factor 1.52",
+    "corrected": "1.63"
+   },
+   {
+    "file": "docs/research/manufacturing_assembly_plan.md",
+    "line": 203,
+    "previous": "31.65 A high edge",
+    "corrected": "31.41 A"
+   },
+   {
+    "file": "docs/research/mass_ledger_v21_1.md",
+    "line": 135,
+    "previous": "At the 13.09 N central thrust",
+    "corrected": "At the 13.09 N low-edge thrust"
+   },
+   {
+    "file": "docs/research/risk_register.md",
+    "line": 114,
+    "previous": "693ZZ; crank pin FOS 4.91",
+    "corrected": "684ZZ; 2.95"
+   },
+   {
+    "file": "docs/research/risk_register.md",
+    "line": 145,
+    "previous": "693ZZ",
+    "corrected": "684ZZ"
+   },
+   {
+    "file": "docs/research/risk_register.md",
+    "line": 148,
+    "previous": "proof load 2 × 15 N",
+    "corrected": "2 × 17 N as in BT-4"
+   },
+   {
+    "file": "docs/research/risk_register.md",
+    "line": 122,
+    "previous": "12.9 N at 505.1 g",
+    "corrected": "13.01 N"
+   },
+   {
+    "file": "docs/research/risk_register.md",
+    "line": 72,
+    "previous": "Top residual risks: R44 (6) above R39 (8); R43 (3) above R42 (6)",
+    "corrected": "sort by score"
+   },
+   {
+    "file": "docs/research/build_test_plan.md",
+    "line": 38,
+    "previous": "10 N at 1953–2166 rpm",
+    "corrected": "1976–2191 rpm (coupled)"
+   },
+   {
+    "file": "docs/research/build_test_plan.md",
+    "line": 40,
+    "previous": "actuator margin 7.7×",
+    "corrected": "≈ 1.0–1.1× with the aerodynamic pitching moment (A01-002, A06-002): re-size"
+   },
+   {
+    "file": "docs/research/build_test_plan.md",
+    "line": 44,
+    "previous": "2740 rpm = 1.1 × rated",
+    "corrected": "2728 rpm"
+   },
+   {
+    "file": "docs/research/build_test_plan.md",
+    "line": 87,
+    "previous": "13 695 rpm; 0.255 / 0.316 N·m; 31.7 A",
+    "corrected": "13 640 rpm; 0.253 / 0.314 N·m; 31.41 A"
+   },
+   {
+    "file": "docs/research/build_test_plan.md",
+    "line": 104,
+    "previous": "window ends at 2500 rpm",
+    "corrected": "2505 rpm"
+   },
+   {
+    "file": "docs/research/figures/testplan/build_test_gantt.png",
+    "line": 0,
+    "previous": "rpm sweep to 2490",
+    "corrected": "2480"
+   },
+   {
+    "file": "docs/research/risk_register.md",
+    "line": 114,
+    "previous": "R3 residual 1×3 = 3, Closed-A, actuator 2.1×",
+    "corrected": "reopen and re-score: coordinator-verified margin ≈ 1x (A01-002, A06-002)"
+   },
+   {
+    "file": "docs/research/build_test_plan.md",
+    "line": 93,
+    "previous": "replaces `ccx:ecc-for-thrust` −0.7°",
+    "corrected": "replaces the initial CFD value"
+   },
+   {
+    "file": "docs/research/risk_register.md",
+    "line": 155,
+    "previous": "now −0.7°",
+    "corrected": "production CFD 9°"
+   }
+  ],
+  "why_wrong": "At 513 g the low-edge T/W is 2.601, below the 2.625 floor this gate protects. BT-5b and R44 on the same pages use 508.4 g. [also covers former A08-059] A workshop following the BOM would grind the 20 mm shaft to 15 mm and ream the rod and pin bores to the wrong sizes. [also covers former A08-060] The controlling test documents mix the 2290 and 2490 rpm designs with the final one. The report quotes both. [also covers former A08-067] A LISP function name from the showcase drone, with its screening value, appears in the report. Section 6 says the controller starts at 9°.",
+  "derivation": "513.2 g = 13.21/(2.625 x 9.80665), the superseded 2490 rpm thrust. At 13.09 N the limit is 508.49 g; 13.09/(0.513 x 9.80665) = 2.601. [also covers former A08-059] Each 'previous' is in the cited line; the final values are from the STEP, drawings 04–06 and design_point.json. The spigot is also both 'bored Ø5' and 'M3 tapped'. [also covers former A08-060] Compared each value with design_point.json, the final FEA JSON and the CAD. R11's number is an arithmetic error: 2.625 x 0.5051 x 9.80665 = 13.0025 N. [also covers former A08-067] cyclocopter_showcase.lsp:43 CCX_THRUST_OFFSET -0.7 from screening B0; report page 26 uses 9°.",
+  "reproduce": "python -I -B audit_mechanics.py (output in work/audit_mechanics.out), section J; file inspection; step_inventory.py; file inspection; audit_mechanics.py section J; grep",
+  "refutation_tried": "Checked whether 513 allowed for a reserve: the reserve is 3.1 g and would still leave 509.9 g, over the limit. [also covers former A08-059] Retired zero-cost rows were left out of this list; only live rows are cited. [also covers former A08-060] Values explicitly labelled history or 'conservative at 2490' were left out. [also covers former A08-067] It has no meaning to a judge.",
+  "downstream": [
+   "R1, R44",
+   "weigh-in gate",
+   "manufacture from the supplementary package",
+   "test set-points and pass criteria"
+  ]
+ },
+ {
+  "id": "A08-021",
+  "title": "Blade matching in the test plan is ten times looser than the report's tolerance",
+  "severity": "HIGH",
+  "type": "INCONSISTENT",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 41,
+    "location": "Test table, BT-5a, pass criterion",
+    "previous": "Blade set balanced and matched",
+    "corrected": "Blade set matched to ±0.02 g and balanced to the specified CG tolerance",
+    "action": "REPLACE"
+   },
+   {
+    "page": 11,
+    "location": "Open question 5",
+    "previous": "blades matched ±0.02 g",
+    "corrected": "blades matched ±0.02 g (align BT-5a and R20)",
+    "action": "REWORD"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/research/build_test_plan.md",
+    "line": 89,
+    "previous": "match the set ±0.2 g; CG ±0.5 mm",
+    "corrected": "match the set ±0.02 g; CG as specified"
+   },
+   {
+    "file": "docs/research/risk_register.md",
+    "line": 136,
+    "previous": "Match blades ±0.2 g",
+    "corrected": "Match blades ±0.02 g"
+   }
+  ],
+  "why_wrong": "The report and DFMA file require ±0.02 g and ±0.3 mm. The gate that is to enforce them passes ±0.2 g and ±0.5 mm, and the report's shortened gate text hides the numbers.",
+  "derivation": "At ±0.2 g the worst four-blade unbalance is 2√2 x 0.2 x 110 = 62.2 g mm = 11.9 x the G6.3 allowance (5.25 g mm); at ±0.02 g it is 6.2 g mm = 1.19 x, so even the report's tolerance needs balancing afterwards.",
+  "reproduce": "python -I -B audit_mechanics.py (output in work/audit_mechanics.out), section B",
+  "refutation_tried": "The ±0.2 g is not a typo in one place: R20 and FEA_template_tables.md repeat it.",
+  "downstream": [
+   "balance",
+   "2P forcing",
+   "R20"
+  ]
+ },
+ {
+  "id": "A08-022",
+  "title": "The generator prints two wrong risk counts (34 and 42 for 44) and a wrong top-8 that omits the second-ranked risk",
+  "severity": "HIGH",
+  "type": "CODE_BUG",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 40,
+    "location": "Top 8 heading",
+    "previous": "risk_register.md: 34 risks",
+    "corrected": "risk_register.md: 44 risks",
+    "action": "REPLACE"
+   },
+   {
+    "page": 40,
+    "location": "Top 8 table, whole table",
+    "previous": "R2, R1, R4, R27, R15, R17, R21, R24",
+    "corrected": "R2, R39, R1, R4, R27, R15, R17, R21",
+    "action": "REPLACE",
+    "replacement_text": "Top 8 risks by residual score (risk_register.md: 44 risks): R2 4×4=16 → 3×3=9; R39 5×5=25 → 2×4=8; R1 4×5=20 → 2×4=8; R4 4×4=16 → 2×3=6; R27 4×4=16 → 2×3=6; R15 3×4=12 → 2×3=6; R17 3×4=12 → 2×3=6; R21 3×4=12 → 2×3=6. Tied at 6 (before 12): R24, R25, R28, R42, R44."
+   },
+   {
+    "page": 40,
+    "location": "Top 8 table, new second row",
+    "previous": "(absent)",
+    "corrected": "R39 eccentricity runaway 5×5 = 25 → 2×4 = 8, Open",
+    "action": "ADD",
+    "replacement_text": "R39 | Eccentricity runaway: rotor compliance lets the pin load increase the working offset | 5×5 = 25 → 2×4 = 8 | pre-set 12.42 mm, stiffer shaft, governor, spin-rig trim | Open. FEA-only until BT-6"
+   },
+   {
+    "page": 40,
+    "location": "Top 8 table, row R24",
+    "previous": "R24",
+    "corrected": "(move to the footnote of ties at 6)",
+    "action": "DELETE"
+   },
+   {
+    "page": 38,
+    "location": "Package table, Risk register",
+    "previous": "risk_register.md (42 risks; 10 critical before mitigation, 0 after)",
+    "corrected": "risk_register.md (44 risks; 10 critical before mitigation, 0 after)",
+    "action": "REPLACE"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/report/fill_template.py",
+    "line": 664,
+    "previous": "re.match(r\"R\\d+\", r[0])",
+    "corrected": "re.match(r\"R\\d+\", r[0].strip(\"*\")) and strip the bold markers from the printed ID"
+   },
+   {
+    "file": "docs/report/fill_template.py",
+    "line": 630,
+    "previous": "42 risks",
+    "corrected": "count the parsed rows (44)"
+   }
+  ],
+  "why_wrong": "fill_template.py keeps only rows whose ID starts with 'R'. IDs R35–R44 are bold in the Markdown ('**R39**'), so all ten are discarded: R39 (25 → 8), R35, R42 and R44 among them. [also covers former A08-030] 42 was the count before R43 and R44 were added. It is typed into the generator and contradicts both the register (44) and page 40 (34).",
+  "derivation": "Re-parsed risk_register.md: 44 unique IDs, no gaps, no L x S error. The generator's regex keeps 34 and reproduces the printed table exactly. All rows ranked with the same key give R2, R39, R1, R4, R27, R15, R17, R21, then five ties at 6. [also covers former A08-030] 44 IDs R1–R44. Before: 10 critical, 20 high, 13 medium, 1 low. Residual: 0 critical, 0 high, 14 medium, 30 low. The 10 and the 0 are correct.",
+  "reproduce": "python -I -B -X utf8 audit_docs.py (output in work/audit_docs.out)",
+  "refutation_tried": "Ran the generator's own key and regex on the raw file: the cause and the printed output both reproduce. [also covers former A08-030] Checked for withdrawn or duplicate IDs: none.",
+  "downstream": [
+   "top-risk disclosure",
+   "critical-before count among the printed 34 would be 8, not 10"
+  ]
+ },
+ {
+  "id": "A08-023",
+  "title": "Credited mitigations are not in the design: adjustable rod ends, spar retention screws and both R44 mass fallbacks",
+  "severity": "HIGH",
+  "type": "UNSUPPORTED",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 11,
+    "location": "Open question 2, Remaining uncertainty",
+    "previous": "Rod length set to ±0.05 mm with adjustable ends",
+    "corrected": "Rod length fixed at bonding to ±0.05 mm in a jig; not adjustable",
+    "action": "REPLACE"
+   },
+   {
+    "page": 21,
+    "location": "Section 6 table, Mean pitch range",
+    "previous": "adjustable rod ends (±1 mm) give 3.4–8.8°",
+    "corrected": "fixed bonded rods; ±1 mm would give 3.4–8.8° if adjustable ends are added",
+    "action": "REWORD"
+   },
+   {
+    "page": 22,
+    "location": "Workflow table, rod length input",
+    "previous": "(threaded rod ends, ±1 mm, ground)",
+    "corrected": "(fixed, bonded in a ±0.05 mm jig)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 22,
+    "location": "Workflow table, rod length response",
+    "previous": "Fine trim of |T| and power loading; equalises the 4 blades",
+    "corrected": "No trim available with the rods as designed",
+    "action": "REWORD"
+   },
+   {
+    "page": 40,
+    "location": "Test table, BT-2, pass criterion",
+    "previous": "otherwise apply the R1 reserve",
+    "corrected": "otherwise apply a mass reserve still to be identified (R1's −3.1 g option is unverified)",
+    "action": "REWORD"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/research/risk_register.md",
+    "line": 153,
+    "previous": "Adjustable rod ends ... residual 1×2",
+    "corrected": "fixed rods; re-score"
+   },
+   {
+    "file": "docs/research/risk_register.md",
+    "line": 128,
+    "previous": "Mechanical retention (shoulder screws + retaining compound)",
+    "corrected": "no shoulder screws exist; re-score R12 or add the parts"
+   },
+   {
+    "file": "docs/research/build_test_plan.md",
+    "line": 90,
+    "previous": "set each rod length by its rod end",
+    "corrected": "not possible"
+   },
+   {
+    "file": "docs/research/manufacturing_assembly_plan.md",
+    "line": 210,
+    "previous": "Correct by re-setting the crank angle",
+    "corrected": "not possible once bonded and cross-pinned: set before cure"
+   },
+   {
+    "file": "docs/report/fill_template.py",
+    "line": 315,
+    "previous": "with adjustable ends",
+    "corrected": "see change"
+   },
+   {
+    "file": "docs/research/risk_register.md",
+    "line": 160,
+    "previous": "Fallback order: (1) the M2 lever; (2) rpm within the window",
+    "corrected": "M2 is already in the CAD and rpm cannot be raised: identify a real reserve and re-score"
+   },
+   {
+    "file": "docs/research/build_test_plan.md",
+    "line": 84,
+    "previous": "fallback order: the M2 lever, then rpm",
+    "corrected": "same"
+   }
+  ],
+  "why_wrong": "Drawing 05, the CAD and the BOM define one-piece plate rods with bonded bearings. Their length cannot be set, the bonded and cross-pinned crank cannot be re-indexed, and the shoulder-screw retention in R12 has no part. [also covers former A08-031] Lever M2 (0.3/14/0.3 upper plate) is already applied in the 505.1 g. The second fallback is a higher speed, which the same register and the contingency table say is impossible.",
+  "derivation": "STEP and LISP: Rod_j is one flat link with two bores; drawing 05 gives 115.08 ±0.05 with no adjuster. No shoulder screw is in the BOM, parts list or itemised fastener lump. Both R37 (residual 2) and R12 (likelihood lowered from 2 to 1) take credit for these. [also covers former A08-031] R1: 'Mass levers applied ... M2 upper plate 0.3/14/0.3 (−2.8 g)'. Register section 1: 'The rpm cannot be raised for thrust'. The band top of 2505 rpm leaves 0.2 percentage points of vibration margin.",
+  "reproduce": "step_inventory.py; drawing 05; BOM row 12; text of risk_register.md lines 62, 112, 160",
+  "refutation_tried": "Searched the LISP, BOM and all nine drawings for rod ends and spar retainers: none. [also covers former A08-031] Looked for a second stage of M2: none is defined anywhere.",
+  "downstream": [
+   "pitch acceptance (A08-036)",
+   "R12 burst risk",
+   "open question 2 remains open",
+   "R44 residual 6 is unsupported"
+  ]
+ },
+ {
+  "id": "A08-024",
+  "title": "'Three imports in 2–3 weeks' and 'orderable from India' contradict the BOM",
+  "severity": "HIGH",
+  "type": "UNSUPPORTED",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 6,
+    "location": "Build-ready reason (1)",
+    "previous": "parts orderable from India, three of them imported in 2–3 weeks",
+    "corrected": "parts with Indian or overseas sources: at least five imports (ESC, gearmotor, spar-plug tube, DP490, 12 mm belt), lead times unquoted",
+    "action": "REPLACE",
+    "replacement_text": "parts with identified Indian or overseas sources; at least five are imports (ESC, gearmotor, spar-plug tube, structural adhesive, 12 mm belt), several sizes need quotes and no lead time is confirmed"
+   },
+   {
+    "page": 39,
+    "location": "Readiness table, Materials and components available?",
+    "previous": "ESC, gearmotor and 12 mm belt imported in 2–3 weeks; standard bearings local",
+    "corrected": "ESC, gearmotor, spar-plug tube and DP490 imported, 12 mm belt imported or made to order (belt: no listing, 2–4 weeks assumed); main bearings on request",
+    "action": "REPLACE"
+   },
+   {
+    "page": 12,
+    "location": "Requirements table, Manufacturability",
+    "previous": "Parts available in India",
+    "corrected": "Parts sourced in India and overseas; several quotes open",
+    "action": "REPLACE"
+   },
+   {
+    "page": 34,
+    "location": "DFMA table, Pitch mechanism, Supplier",
+    "previous": "Pololu gearmotor and driver imported",
+    "corrected": "Pololu gearmotor imported; DRV8838 driver stocked in India",
+    "action": "REPLACE"
+   },
+   {
+    "page": 34,
+    "location": "DFMA table, Linkages, Supplier",
+    "previous": "bearings local",
+    "corrected": "684ZZ local; MR84ZZ priced as an import",
+    "action": "REPLACE"
+   },
+   {
+    "page": 41,
+    "location": "Next phase paragraph",
+    "previous": "long-lead parts (gearmotor, ESC, motor, belt)",
+    "corrected": "long-lead parts (gearmotor, ESC, motor, belt, 61804 bearings, spar-plug tube, DP490, Rohacell core, special tube sizes)",
+    "action": "REPLACE"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/report/fill_template.py",
+    "line": 254,
+    "previous": "three of them imported in 2–3 weeks",
+    "corrected": "see replacement"
+   },
+   {
+    "file": "docs/report/fill_template.py",
+    "line": 639,
+    "previous": "imported in 2–3 weeks",
+    "corrected": "see replacement"
+   }
+  ],
+  "why_wrong": "The BOM charges import duty on seven lines, and the belt is an eighth import or special order. The manufacturing plan marks the plug tube and DP490 '1: import' with no local substitute. No source gives a 2–3 week quote.",
+  "derivation": "IMPORT_landing base (reproduced: Rs 14,387): iglidur, pinion, BLITZ E55, Pololu #5200, plug tube, MR84ZZ, DP490. BOM row 51: 'No listing exists for a 2GT/2MGT 130T belt 12 mm wide'; plan 9.1: 2–4 weeks [HYP]. Web check 22 Nov: no Indian seller of the single E55; no Indian distributor on Pololu's #5200 page; no 260-2MGT-12 listing; SKF 61804 at Moglix 'available on request'; V2812 4 in stock at Electropi (confirmed). The coordinator re-verified that no listing exists for the 12 mm belt (A06-009, which owns the belt).",
+  "reproduce": "python -I -B audit_bom.py and audit_extras.py (outputs in work/); URLs in notes.md",
+  "refutation_tried": "If iglidur, pinion and MR84ZZ are bought locally, five remain (ESC, gearmotor, plug tube, DP490, belt). DP490 is catalogued by 3M India without a price and the belt might be cut locally, but the project's own plan treats both as imports or long-lead items. The motor's Indian stock claim is correct.",
+  "downstream": [
+   "R27",
+   "schedule",
+   "import cost"
+  ]
+ },
+ {
+  "id": "A08-025",
+  "title": "Four structural tube sizes have no stock source, and the stock substitutes cut the mass or stiffness margin",
+  "severity": "HIGH",
+  "type": "UNSUPPORTED",
+  "confidence": "LIKELY",
+  "changes": [
+   {
+    "page": 33,
+    "location": "DFMA table, Shaft, Supplier",
+    "previous": "TNT Ecomp (quote)",
+    "corrected": "20 × 17.5 tube: no quote received; 20 × 18 is the stock size",
+    "action": "REWORD"
+   },
+   {
+    "page": 39,
+    "location": "Readiness table, Materials and components available?",
+    "previous": "Yes",
+    "corrected": "Not yet confirmed: custom 8 × 6.4 spar, 20 × 17.5 shaft, 6 × 5 standoff and 4.5 × 2.5 strut tubes",
+    "action": "REWORD"
+   },
+   {
+    "page": 6,
+    "location": "Build-ready reason (1)",
+    "previous": "orderable from India",
+    "corrected": "with several structural tube sizes still to be quoted",
+    "action": "REWORD"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/research/BOM_v21_1.csv",
+    "line": 18,
+    "previous": "6 x 4 tube URL used for a 6 x 5 part",
+    "corrected": "obtain a 6 x 5 source"
+   },
+   {
+    "file": "docs/research/BOM_v21_1.csv",
+    "line": 9,
+    "previous": "~Rs 2400 per metre (class estimate)",
+    "corrected": "obtain a 20 x 17.5 quote"
+   },
+   {
+    "file": "docs/research/DFMA_template_tables.md",
+    "line": 10,
+    "previous": "6 × 4 tube in stock",
+    "corrected": "not the designed size"
+   }
+  ],
+  "why_wrong": "The BOM's evidence for three of these parts is a listing for a different size, and the fourth is described as custom. No quote is on file.",
+  "derivation": "BOM row 2: custom 8 x 6.4 [HYP]; row 8: class price; row 17: URL is a 6 x 4 tube; row 40: priced from a 5 x 3 tube. Searches on 22 Nov found 20 x 18, 8 x 6, 6 x 4 and 5 x 3, and no listing of the four designed sizes. Substitutes: spar 8 x 6 +6.94 g (T/W 2.607); standoffs 6 x 4 +11.74 g (2.582); shaft 20 x 18 −16.9 % EI, so the 10.2 % window and fold speed need a re-run; struts 5 x 3 +1.2 g.",
+  "reproduce": "python -I -B audit_extras.py; URLs in notes.md",
+  "refutation_tried": "A supplier may make these to order, hence LIKELY. The finding is the absence of evidence for 'orderable' and 'available: Yes', not proof that they cannot be made.",
+  "downstream": [
+   "mass floor",
+   "Campbell window",
+   "lead time"
+  ]
+ },
+ {
+  "id": "A08-026",
+  "title": "The drawings omit most critical tolerances, every fixing hole in the plates and several machined parts",
+  "severity": "HIGH",
+  "type": "MISSING",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 6,
+    "location": "Build-ready reason (1)",
+    "previous": "nine dimensioned drawings",
+    "corrected": "nine preliminary drawings (tolerances, hole patterns and six machined parts still to be detailed)",
+    "action": "REWORD"
+   },
+   {
+    "page": 37,
+    "location": "Package table, Dimensioned drawings for key parts",
+    "previous": "Yes (9 sheets)",
+    "corrected": "Yes (9 preliminary sheets; not yet releasable for manufacture)",
+    "action": "REWORD"
+   },
+   {
+    "page": 37,
+    "location": "Tolerances where they matter",
+    "previous": "Tight tolerances are kept only where they control pitch, balance or bearing life",
+    "corrected": "Tight tolerances are planned where they control pitch, balance or bearing life; most are not yet on the drawings",
+    "action": "REWORD"
+   },
+   {
+    "page": 40,
+    "location": "Test table, BT-1",
+    "previous": "Rev v21.1 drawings released",
+    "corrected": "drawings completed (tolerances, holes, missing parts), then released",
+    "action": "REWORD"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "cad/drawings/CycloDrone-M2_RevV21.1",
+    "line": 0,
+    "previous": "nine sheets",
+    "corrected": "add tolerances and holes; add spigot, collar, feet, 16T pulley, standoffs, pins and output shaft; sheet 04 upper hub OD 23 -> 27; sheet 05 'Spar root FOS 2.02' -> 2.28"
+   }
+  ],
+  "why_wrong": "Only three of the fourteen critical tolerances in the report's own DFMA table appear on the sheets. The side plate has no bolt, standoff, insert or motor hole at all.",
+  "derivation": "Read sheets 02–09. Present: cartridge coaxiality 0.01, insert 19 M7, rod ±0.05. Absent: profile, spar position, blade match, CG, standoff match, parallelism, journal 20 −0.005/−0.025, R110 ±0.05, spider coaxiality, gear centre, crank ±0.02. Sheet 07 has only the Ø35.1 bore. Outsourced parts with no drawing: spigot, collar, feet, 16T pulley and output shaft. The four different crank pins appear on sheet 05 as one pin with no length, and sheet 07 gives no thickness for the lower plate. Sheet 04 gives the upper hub OD 23 against 27 in CAD and STEP.",
+  "reproduce": "visual check of docs/report/figures/drawings/*RevV21.1*.png; step_inventory.py",
+  "refutation_tried": "The STEP cannot substitute: its plates also have no holes and it carries no tolerances.",
+  "downstream": [
+   "CNC quote and 5–7 day claim",
+   "BT-1 gate",
+   "section 10 marks"
+  ]
+ },
+ {
+  "id": "A08-027",
+  "title": "The report presents overdue CFD runs as due on a date that has passed",
+  "severity": "HIGH",
+  "type": "STALE",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 6,
+    "location": "Top three uncertainties, item (1)",
+    "previous": "in progress with results on 14 Nov",
+    "corrected": "partly complete: 1880 rpm point done 21 Nov, GCI still running",
+    "action": "REPLACE",
+    "replacement_text": "partly complete: the 1880 rpm point completed 21 Nov (8.66 N, 98.6 W 2D; CFD_results_v18.md §3.2a); medium-mesh GCI not complete, so the allowance stays"
+   },
+   {
+    "page": 6,
+    "location": "Open-items table, Numerical uncertainty, How it closes",
+    "previous": "Results 14 Nov; the GCI replaces the allowance",
+    "corrected": "1880 rpm point done 21 Nov; medium-mesh GCI not complete",
+    "action": "REPLACE",
+    "replacement_text": "1880 rpm point completed 21 Nov (8.66 N, 98.6 W 2D; CFD_results_v18.md §3.2a); medium-mesh GCI not complete, so the allowance stays"
+   },
+   {
+    "page": 39,
+    "location": "Open-items table, Numerical uncertainty, How it closes",
+    "previous": "Results 14 Nov; the GCI replaces the allowance",
+    "corrected": "1880 rpm point done 21 Nov; medium-mesh GCI not complete",
+    "action": "REPLACE",
+    "replacement_text": "1880 rpm point completed 21 Nov (8.66 N, 98.6 W 2D; CFD_results_v18.md §3.2a); medium-mesh GCI not complete, so the allowance stays"
+   },
+   {
+    "page": 40,
+    "location": "Top-8 table, R4 status",
+    "previous": "Running, results 14 Nov",
+    "corrected": "1880 rpm point done 21 Nov; medium-mesh GCI not complete",
+    "action": "REPLACE",
+    "replacement_text": "1880 rpm point completed 21 Nov (8.66 N, 98.6 W 2D; CFD_results_v18.md §3.2a); medium-mesh GCI not complete, so the allowance stays"
+   },
+   {
+    "page": 49,
+    "location": "Evidence F12",
+    "previous": "Running, results 14 Nov",
+    "corrected": "1880 rpm point done 21 Nov; medium-mesh GCI not complete",
+    "action": "REPLACE",
+    "replacement_text": "1880 rpm point completed 21 Nov (8.66 N, 98.6 W 2D; CFD_results_v18.md §3.2a); medium-mesh GCI not complete, so the allowance stays"
+   },
+   {
+    "page": 16,
+    "location": "Section 5.1, verification",
+    "previous": "results 14 Nov",
+    "corrected": "1880 rpm point done 21 Nov; medium-mesh GCI not complete",
+    "action": "REPLACE",
+    "replacement_text": "1880 rpm point completed 21 Nov (8.66 N, 98.6 W 2D; CFD_results_v18.md §3.2a); medium-mesh GCI not complete, so the allowance stays"
+   },
+   {
+    "page": 17,
+    "location": "Section 5.2, case P2",
+    "previous": "results 14 Nov",
+    "corrected": "1880 rpm point done 21 Nov; medium-mesh GCI not complete",
+    "action": "REPLACE",
+    "replacement_text": "1880 rpm point completed 21 Nov (8.66 N, 98.6 W 2D; CFD_results_v18.md §3.2a); medium-mesh GCI not complete, so the allowance stays"
+   },
+   {
+    "page": 53,
+    "location": "Verification table",
+    "previous": "results 14 Nov",
+    "corrected": "1880 rpm point done 21 Nov; medium-mesh GCI not complete",
+    "action": "REPLACE",
+    "replacement_text": "1880 rpm point completed 21 Nov (8.66 N, 98.6 W 2D; CFD_results_v18.md §3.2a); medium-mesh GCI not complete, so the allowance stays"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/report/fill_template.py",
+    "line": 166,
+    "previous": "Results 14 Nov",
+    "corrected": "current status at the time of the final build"
+   }
+  ],
+  "why_wrong": "Today is 22 Nov. HANDOFF (13 Nov) records that the runs were stopped. The 1880 rpm point was then finished on 21 Nov and the GCI run is still open, so 'in progress, results 14 Nov' is false for both.",
+  "derivation": "HANDOFF.md section 1: 'CFD mesh-accuracy (GCI) and 1880 rpm runs: Stopped at hand-over; must be re-run'; CFD_results_v18.md status line (edited 22 Nov): '1880 rpm O-grid point done (2026-11-21, §3.2a); GCI and time-step runs in progress'; section 3.2a: 8.66 N, 98.6 W, power not shown cycle-converged.",
+  "reproduce": "report text against HANDOFF.md",
+  "refutation_tried": "The 1880 rpm values are quoted from the project file for the status change only; the aerodynamics auditor owns their verification. The GCI value does not exist yet. Same status finding as A01-011, which owns the CFD values.",
+  "downstream": [
+   "GCI allowance in the band",
+   "R4"
+  ]
+ },
+ {
+  "id": "A08-028",
+  "title": "The open-items list omits open register risks while claiming to be the same list",
+  "severity": "HIGH",
+  "type": "UNSUPPORTED",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 6,
+    "location": "Open-items heading",
+    "previous": "the same list is in §10 and in the risk register",
+    "corrected": "the same list is in §10; the risk register holds further open risks (R1, R25, R36, R39, R42, R44)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 39,
+    "location": "Open-items heading",
+    "previous": "same list as §1 and the risk register",
+    "corrected": "same list as §1; see the risk register for further open risks (R1, R25, R36, R39, R42, R44)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 7,
+    "location": "Open-items table",
+    "previous": "(absent)",
+    "corrected": "add rows for R39, R42, R44, R25 and R36",
+    "action": "ADD",
+    "replacement_text": "Eccentricity runaway (R39) | FEA only | BT-6, after the trim fixture is fixed. Belt side load on the motor bearings (R42) | ≈ 77 N, unrated | BT-11b. Build mass growth (R44) | headroom below the as-built allowance | BT-2, BT-5b. Workshop access (R25) | unknown | confirm at T0"
+   },
+   {
+    "page": 40,
+    "location": "Open-items table",
+    "previous": "(absent)",
+    "corrected": "same added rows as page 7",
+    "action": "ADD"
+   },
+   {
+    "page": 39,
+    "location": "Final build-readiness statement",
+    "previous": "Each open item in the table below has a defined test or analysis",
+    "corrected": "Each listed item has a planned test; several criteria still need correction before they can close it",
+    "action": "REWORD"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/report/fill_template.py",
+    "line": 164,
+    "previous": "OPEN list (11 items)",
+    "corrected": "build it from the register's open rows or add them"
+   }
+  ],
+  "why_wrong": "The two report tables are identical, but the register marks R36 (blade balance), R39 (runaway, residual 8), R42 (motor bearing side load), R44, R1 and R25 open. None of them is an item in the list.",
+  "derivation": "audit_docs.py: both docx tables have 11 identical rows. Register statuses containing 'Open': R1, R2, R15, R17, R25, R36, R39, R40, R42, R44; only R2, R15, R17 and R40 map to listed items. Evidence F15 itself says R42 is 'open'. Several listed closing tests cannot close their item (A08-013, 014, 016, 019, 037, 043).",
+  "reproduce": "python -I -B -X utf8 audit_docs.py (output in work/audit_docs.out)",
+  "refutation_tried": "Mapped by subject, not by ID. The pre-set row covers the trim but not the runaway, and the mass row covers only the two catalogue parts.",
+  "downstream": [
+   "readiness claim",
+   "viva exposure"
+  ]
+ },
+ {
+  "id": "A08-029",
+  "title": "The report generator silently deletes the evidence rows that say 'Not yet'",
+  "severity": "HIGH",
+  "type": "CODE_BUG",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 49,
+    "location": "Evidence table, between F10 and F12",
+    "previous": "(absent: F11)",
+    "corrected": "F11 Firmware limits: governor 2480 ± 25 rpm, ESC limit 31.41 A. Not yet in place (BT-4, R40)",
+    "action": "ADD",
+    "replacement_text": "F11 | Firmware limits: governor 2480 ± 25 rpm (top 2505); ESC current limit 31.41 A | build_test_plan.md BT-4; R40 | Not yet in place"
+   },
+   {
+    "page": 49,
+    "location": "Evidence table, after F15 (continues on page 50)",
+    "previous": "(absent: F16)",
+    "corrected": "F16 Compliance trim: untrimmed, -25 % compliance gives T/W 2.465, below 2.5. Not yet measured",
+    "action": "ADD",
+    "replacement_text": "F16 | Compliance trim (R43): untrimmed, -25 % compliance gives e_eff 13.51 mm and low-edge T/W 2.465, below the official 2.5 | coupled_thrust.json | Arithmetic reproduced; trim not yet measured"
+   },
+   {
+    "page": 49,
+    "location": "Evidence table, after F16",
+    "previous": "(absent: F17)",
+    "corrected": "F17 Weight growth during build: headroom 3.3 g on CAD mass, not yet measured",
+    "action": "ADD",
+    "replacement_text": "F17 | Weight growth during build (R44): 3.3 g of CAD headroom, less than the ledger's own +8.5 g allowance | mass_ledger_v21_1.md | Not yet measured (BT-2, BT-5b)"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/report/report_lib.py",
+    "line": 699,
+    "previous": "if \"Not yet\" in j or \"not a result\" in j: continue",
+    "corrected": "print unverified rows with their status"
+   },
+   {
+    "file": "docs/report/evidence_matrix.md",
+    "line": 62,
+    "previous": "low-edge T/W below the 2.625 floor",
+    "corrected": "2.465, below the official 2.5"
+   }
+  ],
+  "why_wrong": "evidence_rows() drops any row containing 'Not yet'. That removes exactly the three adverse rows F11, F16 and F17, while the appendix says it lists each key number and its check.",
+  "derivation": "audit_evidence_filter.py on docs/report/evidence_matrix.md drops lines 57 (F11), 62 (F16) and 63 (F17); page 49 jumps from F10 to F12.",
+  "reproduce": "python -I -B -X utf8 audit_evidence_filter.py",
+  "refutation_tried": "The rows exist in the source and the filter reproduces the gap exactly; review_round2.md had already flagged F11 as missing.",
+  "downstream": [
+   "A08-002",
+   "integrity declaration"
+  ]
+ },
+ {
+  "id": "A08-032",
+  "title": "Figure 16 shows the superseded speed and governor cap",
+  "severity": "MEDIUM",
+  "type": "STALE",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 33,
+    "location": "Figure 16, header",
+    "previous": "governor cap 2490 +- 25 rpm",
+    "corrected": "governor cap 2480 ± 25 rpm",
+    "action": "REPLACE"
+   },
+   {
+    "page": 33,
+    "location": "Figure 16, belt box",
+    "previous": "rotor 2490 rpm (governor cap)",
+    "corrected": "rotor 2480 rpm (governor cap)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 33,
+    "location": "Figure 16, motor box",
+    "previous": "13 695 rpm",
+    "corrected": "13 640 rpm",
+    "action": "REPLACE"
+   },
+   {
+    "page": 33,
+    "location": "Figure 16, motor box",
+    "previous": "0.255 / 0.317 N m",
+    "corrected": "0.253 / 0.314 N m",
+    "action": "REPLACE"
+   },
+   {
+    "page": 40,
+    "location": "Top-8 table, R2 mitigation",
+    "previous": "motor 13 695 rpm",
+    "corrected": "motor 13 640 rpm",
+    "action": "REPLACE"
+   },
+   {
+    "page": 44,
+    "location": "Reference list, motor note",
+    "previous": "0.255 N·m",
+    "corrected": "0.253 N·m",
+    "action": "REPLACE"
+   },
+   {
+    "page": 44,
+    "location": "Reference list, motor note",
+    "previous": "0.317 N·m high-power edge",
+    "corrected": "0.314 N·m high-power edge",
+    "action": "REPLACE"
+   },
+   {
+    "page": 44,
+    "location": "Reference 15, belt rating speed",
+    "previous": "13 695 rpm",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "rating re-read at 13 640 rpm, the motor speed at 2480 rpm"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/report/figures/make_template_figs.py",
+    "line": 68,
+    "previous": "2490, 13 695, 0.255 / 0.317",
+    "corrected": "read design_point.json"
+   },
+   {
+    "file": "docs/research/risk_register.md",
+    "line": 113,
+    "previous": "motor 13 695 rpm",
+    "corrected": "motor 13 640 rpm"
+   }
+  ],
+  "why_wrong": "Built to this figure, the governor band would reach 2515 rpm, where the project's own margin is 9.8 %, under the 10 % rule.",
+  "derivation": "2480 x 5.5 = 13,640 rpm. Torque = P/(ω x 0.95): 0.2530 and 0.3139 N m (evidence F6).",
+  "reproduce": "hand calculation; page image p33",
+  "refutation_tried": "No statement that the figure is historical appears in the caption. The torques here are on the printed power; A06-001 supersedes them once the pitching work is included.",
+  "downstream": [
+   "R40 firmware limit"
+  ]
+ },
+ {
+  "id": "A08-033",
+  "title": "The G6.3 per-spider allowance ignores that the rotor is overhung",
+  "severity": "MEDIUM",
+  "type": "METHOD",
+  "confidence": "LIKELY",
+  "changes": [
+   {
+    "page": 34,
+    "location": "Acceptance",
+    "previous": "0.024 g at 110 mm per spider",
+    "corrected": "≤ 0.010 g at 110 mm per spider, or residuals evaluated in the bearing planes",
+    "action": "REPLACE",
+    "replacement_text": "balance grade G6.3 allocated to the bearing planes for the overhung rotor (about 0.010 g at 110 mm per spider)"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/research/manufacturing_assembly_plan.md",
+    "line": 230,
+    "previous": "G6.3 per plane 0.024 g",
+    "corrected": "0.010 g, or check in the bearing planes"
+   },
+   {
+    "file": "docs/research/DFMA_template_tables.md",
+    "line": 9,
+    "previous": "≈ 0.025 g per plane",
+    "corrected": "≈ 0.010 g per plane"
+   }
+  ],
+  "why_wrong": "Half of U_per in each spider is valid for planes near the bearings with the CG between them. Here the CG is 147 mm outside a 70 mm bearing span, so the far plane is amplified several times at the bearings.",
+  "derivation": "U_per = 216.4 g x 24.26 µm = 5.249 g mm; half = 0.024 g at 110 mm (arithmetic correct). CG z 123.6 from the CAD mass list; bearings 270.5 and 340.5. ISO 21940-11 clause 7.2.3 limits each bearing-plane share of an outboard rotor to 0.3–1.3 U_per: 6.82 g mm. Equal residuals at z -3.5 and 261.5 in phase must then be ≤ 1.129 g mm each = 0.0103 g, 2.3 times tighter.",
+  "reproduce": "python -I -B audit_mechanics.py (output in work/audit_mechanics.out), section B",
+  "refutation_tried": "The outboard clause was read from a secondary summary, not the paid standard, hence LIKELY. The lever geometry is exact.",
+  "downstream": [
+   "balance procedure",
+   "main-bearing 1P load"
+  ]
+ },
+ {
+  "id": "A08-034",
+  "title": "The balance acceptance test cannot detect 20–36 times too much unbalance, and its order is circular",
+  "severity": "MEDIUM",
+  "type": "METHOD",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 41,
+    "location": "Test table, BT-5b, Gate B",
+    "previous": "balance ≤ G6.3",
+    "corrected": "static balance before BT-6; two-plane G6.3 verified at speed inside the guard during BT-6",
+    "action": "REWORD"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/research/manufacturing_assembly_plan.md",
+    "line": 245,
+    "previous": "1P force on the load cell below 0.5 N",
+    "corrected": "residual unbalance from trial-weight response, or a limit that includes the stage transmissibility"
+   },
+   {
+    "file": "docs/research/build_test_plan.md",
+    "line": 90,
+    "previous": "two-plane balance before Gate B",
+    "corrected": "move the dynamic balance into BT-6"
+   }
+  ],
+  "why_wrong": "The load cell sees 4–8 % of the 1P force through the soft stage, and 0.5 N already exceeds the 0.354 N that G6.3 allows at the rotor. Gate B also needs a balance that requires running at rated speed before the spin test.",
+  "derivation": "Transmissibility at 41.3 Hz: 0.039 (8 Hz stage) to 0.076 (11 Hz). 0.5 N at the cell = 6.6–12.8 N at the rotor = 19–36 x G6.3. manufacturing_assembly_plan.md section 6 runs up to 2480 rpm to balance, while BT-5b (Gate B) precedes the guarded spin BT-6 that Gate B unlocks.",
+  "reproduce": "python -I -B audit_mechanics.py (output in work/audit_mechanics.out), section L",
+  "refutation_tried": "A stiff mount would remove the attenuation, but the plan specifies the soft stage.",
+  "downstream": [
+   "Gate B",
+   "safety order"
+  ]
+ },
+ {
+  "id": "A08-035",
+  "title": "The motor standoff in the BOM cannot make the part, and its CAD mass is too low",
+  "severity": "MEDIUM",
+  "type": "INCONSISTENT",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 5,
+    "location": "Margins table, module mass",
+    "previous": "505.1 g",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "505.1 g books the motor standoffs as plain tubes; real male-female posts add 1.3–3.4 g"
+   },
+   {
+    "page": 12,
+    "location": "Drive and bearings bullet",
+    "previous": "four aluminium standoffs that set the belt plane",
+    "corrected": "four aluminium standoffs (custom 32.8 mm length) that set the belt plane",
+    "action": "REWORD"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/research/BOM_v21_1.csv",
+    "line": 47,
+    "previous": "buy 30 mm + 6 mm stud, 'faced to 32.8'",
+    "corrected": "source ≥ 33 mm round posts and cut the stud to 3.5 mm; re-book the mass"
+   },
+   {
+    "file": "cyclorotor_v21_1.lsp",
+    "line": 190,
+    "previous": "ring Ø5.5 / Ø3.2 through bore",
+    "corrected": "male-female solid geometry"
+   }
+  ],
+  "why_wrong": "A 30 mm body cannot be faced to 32.8 mm. The CAD also models a male-female threaded post as a tube with a through Ø3.2 hole, which can hold no M3 thread.",
+  "derivation": "Listing: 'M3*30+6 ... Hexagonal', 30 mm, Pre-Order. CAD ring 1.39 g each. A real post (round Ø5.5 or hex 5.5 AF, 8–28 mm tapped, 3.5 mm stud) is 6.90–9.00 g for four against 5.57 g: +1.33 to +3.43 g, 39–100 % of the 3.4 g headroom.",
+  "reproduce": "python -I -B audit_mechanics.py (output in work/audit_mechanics.out), section I; URL in notes.md",
+  "refutation_tried": "A plain spacer with a long screw would match the tube but add at least as much screw mass, and the plan excludes it. The length conflict is also A06-029; the mass error is added here.",
+  "downstream": [
+   "mass",
+   "availability"
+  ]
+ },
+ {
+  "id": "A08-036",
+  "title": "Pitch acceptance is inconsistent and cannot be met as written",
+  "severity": "MEDIUM",
+  "type": "INCONSISTENT",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 34,
+    "location": "Acceptance",
+    "previous": "pitch +45.7° / −27.1° ±0.5° at four turntable angles",
+    "corrected": "pitch +39.87° / −23.37° ±0.5° at the 12.4 mm static pre-set (+45.70° / −27.13° with the slot at 14 mm)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 35,
+    "location": "Figure 18, Checks",
+    "previous": "pitch +45.70 / -27.13 +-0.5 deg",
+    "corrected": "pitch +39.87 / −23.37 ±0.5° at the pre-set",
+    "action": "REPLACE"
+   },
+   {
+    "page": 41,
+    "location": "Test table, BT-5b, Gate B",
+    "previous": "pitch within ±1°",
+    "corrected": "pitch within ±0.5° (or state one tolerance everywhere)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 34,
+    "location": "DFMA table, Linkages",
+    "previous": "0.1 mm = 0.27° of pitch",
+    "corrected": "0.1 mm = 0.27° of mean pitch, up to 0.39° locally",
+    "action": "REPLACE"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/research/build_test_plan.md",
+    "line": 90,
+    "previous": "±1°",
+    "corrected": "one tolerance with section 9"
+   },
+   {
+    "file": "docs/research/manufacturing_assembly_plan.md",
+    "line": 256,
+    "previous": "±0.5° at the pre-set",
+    "corrected": "keep, and add a crank-angle tolerance"
+   }
+  ],
+  "why_wrong": "The assembled module stands at the 12.4 mm pre-set, where a correct build reads +39.87°, so it fails the printed +45.7° check by 5.8°. The same acceptance is ±0.5° in section 9 and ±1° at Gate B.",
+  "derivation": "Four-bar: 39.88 / −23.37 at 12.4 mm. Rod sensitivity 2.29–3.89 °/mm (mean 2.71). Listed tolerances (rod, crank, pivot, gauge, bushing and bearing play): worst 0.94°, RSS 0.41°, before any crank-angle error, which has no tolerance. ±0.5° leaves ≤ 0.28° RSS for the crank gauge (0.12 mm at 25 mm) and no adjustment exists (A08-023).",
+  "reproduce": "python -I -B audit_mechanics.py (output in work/audit_mechanics.out), section A, G",
+  "refutation_tried": "manufacturing_assembly_plan.md I-7 uses the correct 39.87°, which shows that the report's version is the error.",
+  "downstream": [
+   "R22, R37",
+   "Gate B"
+  ]
+ },
+ {
+  "id": "A08-037",
+  "title": "Pass criteria are too loose, or absent, for the thrust, steering and T/W-target claims they are to close",
+  "severity": "MEDIUM",
+  "type": "INCONSISTENT",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 40,
+    "location": "Test table, BT-4, Gate TR",
+    "previous": "calibration residual ≤ 0.5 % FS",
+    "corrected": "calibration residual ≤ 0.05 % FS, with U(T, k = 2) ≤ 2 % demonstrated at 10 N",
+    "action": "REPLACE"
+   },
+   {
+    "page": 7,
+    "location": "Open-items table, Thrust direction offset, How it closes",
+    "previous": "BT-8 vectoring sweep 0–360°",
+    "corrected": "BT-8 vectoring sweep 0–360° with direction residual ≤ 1.14° RMS and ≤ 2.11° peak",
+    "action": "REWORD"
+   },
+   {
+    "page": 40,
+    "location": "Open-items table, Thrust direction offset, How it closes",
+    "previous": "BT-8 vectoring sweep 0–360°",
+    "corrected": "same as page 7",
+    "action": "REWORD"
+   },
+   {
+    "page": 7,
+    "location": "Open-items table, T/W team target, How it closes",
+    "previous": "BT-7 narrows the band; no design change planned",
+    "corrected": "Closes only if BT-7 measures ≥ 13.63 N at 505.1 g (T/W 2.75); otherwise the team target is not met",
+    "action": "REPLACE"
+   },
+   {
+    "page": 40,
+    "location": "Open-items table, T/W team target, How it closes",
+    "previous": "BT-7 narrows the band; no design change planned",
+    "corrected": "same as page 7",
+    "action": "REPLACE"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/research/build_test_plan.md",
+    "line": 85,
+    "previous": "≤ 0.5 % FS",
+    "corrected": "≤ 0.05 % FS, as in the uncertainty budget"
+   },
+   {
+    "file": "docs/research/build_test_plan.md",
+    "line": 40,
+    "previous": "slope 1.00 ± 0.05; residual ≤ 5°; margin 7.7×; φ₀ +0.5°",
+    "corrected": "criteria from the ±1.14° budget; margin ≈ 1.0–1.1× (A01-002, A06-002)"
+   },
+   {
+    "file": "docs/research/build_test_plan.md",
+    "line": 93,
+    "previous": "A3 met",
+    "corrected": "A3 with corrected limits"
+   },
+   {
+    "file": "docs/research/build_test_plan.md",
+    "line": 39,
+    "previous": "hard ≥ 12.38 N; target 12.5 N",
+    "corrected": "add the team target 13.63 N and the 2.625 floor 13.01 N"
+   }
+  ],
+  "why_wrong": "0.5 % of a 10 kg cell is 0.49 N, 4.9 % of the 10 N requirement, while A1 demands 2 % and the budget promises 1.2 %. [also covers former A08-041] A residual of 5°, a slope error of 5 % (18° over a turn) and a ±2° hold all pass, so the test can pass at four times the claimed error. [also covers former A08-042] Narrowing a band is not a pass criterion, and no gate tests 2.75. The plan's 12.5 N target is below even the 2.625 floor, and Gate A's ±15 % model check also passes at 12.37 N, below the hard requirement.",
+  "derivation": "0.005 x 98.07 = 0.490 N; 5 kg cell 0.245 N (2.5 %). experimental_testing_plan.md section 7 assumes 0.05 % FS. [also covers former A08-041] A3: 'Fit slope 1.00 ± 0.05 over 360°; fit residual ≤ 5°; phase hold ±2°'. Claim: ±1.14° RSS, ±2.11° worst (kinematics_template_tables.md 6.9). Homing is allowed 0.5° against ±0.34° in the budget, and the rig's own angle gate is 1°, so a tighter calibration is also needed. [also covers former A08-042] 2.75 x 0.5051 x 9.80665 = 13.622 N; 2.625: 13.0025 N (R11's 12.9 N is wrong); 2.5: 12.383 N (use 12.39 for a strict inequality). 0.85 x 14.55 = 12.37 N.",
+  "reproduce": "python -I -B audit_mechanics.py (output in work/audit_mechanics.out), section L; text comparison; python -I -B audit_mechanics.py (output in work/audit_mechanics.out), section J",
+  "refutation_tried": "Full scale is the cell rating (FS 98 N / 49 N in the plan), not the calibration range. [also covers former A08-041] The φ0 requirement U ≤ 1° covers only the offset, not the sweep. [also covers former A08-042] Read A1, A2, A4 and the Gate A text: no 2.75 criterion exists.",
+  "downstream": [
+   "A1, A2, Gate A",
+   "page 4 claim 'measured on the thrust stand (BT-8)'",
+   "Gate A"
+  ]
+ },
+ {
+  "id": "A08-038",
+  "title": "The rig's 8–11 Hz frequency has no defined spring in the measured load path",
+  "severity": "MEDIUM",
+  "type": "METHOD",
+  "confidence": "NEEDS_DATA",
+  "changes": [
+   {
+    "page": 40,
+    "location": "Test table, BT-4, Gate TR",
+    "previous": "f_n 8–11 Hz",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "f_n 8–11 Hz (series spring and its stiffness to be defined on the rig drawing)"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/research/build_test_plan.md",
+    "line": 55,
+    "previous": "cells act through links with rod ends; stage leaves Y and Z free",
+    "corrected": "draw the series compliance in each load link"
+   },
+   {
+    "file": "docs/research/figures/testplan/test_rig_schematic.png",
+    "line": 0,
+    "previous": "v18/v19, 4.5:1, XL330",
+    "corrected": "update to v21.1"
+   }
+  ],
+  "why_wrong": "With rigid links from a guided stage straight to beam cells, the cells set the frequency, not the parallel-leaf flexures. That puts the rig at the 1P frequency.",
+  "derivation": "experimental_testing_plan.md 2.3: cell stiffness ≈ 1e5 N/m. With m_s 1.5–2.5 kg, f = 32–41 Hz; 1P at 2480 rpm is 41.3 Hz. The 8–11 Hz needs 5.9–9.9 kN/m in series with each cell.",
+  "reproduce": "hand calculation sqrt(k/m)/2π",
+  "refutation_tried": "The text says 'series compliance' but the described and drawn path has none. The intended layout may differ, so a rig drawing and the cell datasheet are needed.",
+  "downstream": [
+   "every thrust-stand result",
+   "A08-034"
+  ]
+ },
+ {
+  "id": "A08-040",
+  "title": "BT-11 cannot run with the specified ESC limit, which may not limit phase current at all",
+  "severity": "MEDIUM",
+  "type": "INCONSISTENT",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 7,
+    "location": "Open-items table, Firmware limits, Status now",
+    "previous": "ESC current limit specified, not yet set",
+    "corrected": "ESC current limit to be re-specified (basis: input or phase current) with headroom",
+    "action": "REWORD"
+   },
+   {
+    "page": 40,
+    "location": "Open-items table, Firmware limits, Status now",
+    "previous": "ESC current limit specified, not yet set",
+    "corrected": "same as page 7",
+    "action": "REWORD"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/research/build_test_plan.md",
+    "line": 87,
+    "previous": "31.7 A for 60 s with a 31.41 A trip",
+    "corrected": "test current and trip re-derived from the corrected power, with the trip above the test current"
+   },
+   {
+    "file": "docs/research/risk_register.md",
+    "line": 156,
+    "previous": "ESC current limit 31.41 A protects R2",
+    "corrected": "define it in terms of the measured quantity"
+   }
+  ],
+  "why_wrong": "The bench must hold 31.7 A for 60 s while the same test sets a 31.41 A trip. Also, a phase-current value is entered as the limit of an ESC whose current sensor is on the supply side.",
+  "derivation": "31.7 A is the stale 2490 rpm high edge. At 21 V the high edge draws 560.5 W/21 = 26.7 A at the input, so a 31.41 A input limit allows 660 W, 18 % above the high edge, and does not enforce the 80 % phase rule. The test conflict is certain; the sensor basis follows from the single-shunt ESC layout and should be confirmed.",
+  "reproduce": "python -I -B audit_extras.py",
+  "refutation_tried": "Even on the plan's own reading (phase current) the trip is below the test current.",
+  "downstream": [
+   "R2, R34, R40",
+   "BT-4",
+   "CFD power omits pitching work (coordinator-verified, A06-001): the high edge becomes 36.87 A, so every BT-11 set-point and the 31.41 A trip must be re-derived"
+  ]
+ },
+ {
+  "id": "A08-043",
+  "title": "The coupons that are to close the material item do not test the thinnest-margin parts",
+  "severity": "MEDIUM",
+  "type": "METHOD",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 7,
+    "location": "Open-items table, Composite and bond properties, How it closes",
+    "previous": "BT-3 coupons: lap shear, insert pull-out, sandwich bend, spider-boss coupon",
+    "corrected": "BT-3 coupons: those listed, plus spar, shaft, strut and rod bending or buckling, spar-plug fatigue and blade torsion",
+    "action": "REPLACE"
+   },
+   {
+    "page": 40,
+    "location": "Open-items table, Composite and bond properties, How it closes",
+    "previous": "BT-3 coupons: lap shear, insert pull-out, sandwich bend, spider-boss coupon",
+    "corrected": "same as page 7",
+    "action": "REPLACE"
+   },
+   {
+    "page": 27,
+    "location": "Section 7.2, Blade, Design action",
+    "previous": "twist test on the first blade",
+    "corrected": "twist test on the first blade (to be added to the test plan)",
+    "action": "REWORD"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/research/build_test_plan.md",
+    "line": 86,
+    "previous": "coupon list",
+    "corrected": "add tube, rod and blade-GJ tests"
+   },
+   {
+    "file": "docs/research/risk_register.md",
+    "line": 137,
+    "previous": "Verify: BT-3 coupon results",
+    "corrected": "name the tube and rod tests"
+   }
+  ],
+  "why_wrong": "The governing composite margins are spar 2.28, struts 2.25, rods and shaft 3.06. None of these tubes or strips has a strength, stiffness or fatigue coupon, and the blade twist test promised on page 27 is not in the plan.",
+  "derivation": "BT-3 lists lap shear, insert, sandwich bend, boss, spar pull, plug bond, two pins, bushing and actuator. A search of build_test_plan.md for twist, GJ and torsion finds nothing. R35 relies on 'shaft UD fatigue data (R21)', which no test provides.",
+  "reproduce": "grep of build_test_plan.md",
+  "refutation_tried": "The spar-plug coupon tests the bond, not the 600/300/150 MPa allowables at mid-span where the spar governs.",
+  "downstream": [
+   "R21, R35",
+   "every composite FOS"
+  ]
+ },
+ {
+  "id": "A08-044",
+  "title": "The collision claim covers moving pairs only; static parts overlap in the released STEP",
+  "severity": "MEDIUM",
+  "type": "UNSUPPORTED",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 6,
+    "location": "Build-ready reason (1)",
+    "previous": "no collisions in any rotor or turntable position",
+    "corrected": "no moving-part collisions in the swept positions; static joints and holes are not yet modelled",
+    "action": "REWORD"
+   },
+   {
+    "page": 49,
+    "location": "Evidence F10",
+    "previous": "0 collisions",
+    "corrected": "0 moving-part collisions (static pairs not checked: standoffs, spigot and pins overlap their mating parts)",
+    "action": "REWORD"
+   },
+   {
+    "page": 54,
+    "location": "Verification table, CAD collision sweeps",
+    "previous": "Interference check of all solids over full rotor revolutions",
+    "corrected": "Interference check of moving against fixed solids and between blades",
+    "action": "REWORD"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "cyclorotor_v21_1.lsp",
+    "line": 866,
+    "previous": "all moving x fixed pairs + moving x moving of different blades",
+    "corrected": "add fixed x fixed and same-blade pairs, then model the holes"
+   }
+  ],
+  "why_wrong": "c211:check never tests fixed against fixed or parts of the same blade. The STEP shows standoffs running through hole-less plates, the spigot and output shaft through the lower plate, and pins through hole-less cranks.",
+  "derivation": "STEP: standoffs z -67.6..289.6 through plates at -67.6..-55 and 275..289.6, which have no Ø6 cylinder; spigot and output shaft from -67.6 through the lower plate; CrankPin inside a crank with no Ø4 bore (0.64 g of Al is counted twice). LISP line 866 documents the pair selection.",
+  "reproduce": "python -I -B step_inventory.py",
+  "refutation_tried": "These are missing features rather than moving clashes, so the kinematic clearance result itself may stand. A separate c211:stop-check tests the eccentric-stop parts against all solids. No other static pair is tested.",
+  "downstream": [
+   "drawings (A08-026)",
+   "mass bookkeeping"
+  ]
+ },
+ {
+  "id": "A08-045",
+  "title": "Nothing holds the blades or the rotor axially",
+  "severity": "MEDIUM",
+  "type": "MISSING",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 34,
+    "location": "Steps that need care",
+    "previous": "bearing preload (0.1–0.2 mm axial play)",
+    "corrected": "axial location of the rotor and of each blade (retention to be designed; 0.1–0.2 mm play)",
+    "action": "REWORD"
+   },
+   {
+    "page": 37,
+    "location": "Lower risk by design",
+    "previous": "threaded crank pins that cannot walk out",
+    "corrected": "(do not claim retention until pins and spars have positive stops)",
+    "action": "REWORD"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "cyclorotor_v21_1.lsp",
+    "line": 444,
+    "previous": "spar with no collar or clip",
+    "corrected": "add axial stops"
+   },
+   {
+    "file": "docs/research/manufacturing_assembly_plan.md",
+    "line": 137,
+    "previous": "Blade-to-spider axial gap 4.0, ≥ 3.5",
+    "corrected": "2.0 mm to the upper flange as modelled"
+   }
+  ],
+  "why_wrong": "Each blade-spar can slide about 5.5 mm between the flanges, which tilts its rod by up to about 1.7°, far beyond a miniature deep-groove bearing's misalignment capacity. The rotor is held only by retaining compound on CFRP.",
+  "derivation": "STEP: upper bushing flange z 256..257, 2 mm from the blade top at 254 and not seated on the spider at 258; lower bushing or doubler at 0..0.5, 3.5 mm below the blade at 4. Upward and downward travel 2.0 + 3.5 mm; atan(3.5/115) = 1.7°. No collar, clip or screw on the spar. The cartridge has no shoulders.",
+  "reproduce": "python -I -B step_inventory.py",
+  "refutation_tried": "The crank does not limit the travel: it is 6 mm from the lower flange. The thin rods give almost no axial stiffness (about 0.2 N/mm).",
+  "downstream": [
+   "rod-eye bearing life",
+   "burst risk R12",
+   "mass"
+  ]
+ },
+ {
+  "id": "A08-046",
+  "title": "The actuator shaft does not reach into the pinion and has no coupler",
+  "severity": "MEDIUM",
+  "type": "MISSING",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 34,
+    "location": "DFMA table, Pitch mechanism, Manufacturing Method",
+    "previous": "7075 pinion on the gearmotor shaft",
+    "corrected": "7075 pinion on an extension shaft coupled to the gearmotor (coupler to be designed)",
+    "action": "REWORD"
+   },
+   {
+    "page": 31,
+    "location": "Section 8, Pitch actuator",
+    "previous": "Drop-in for the #5198 in the CAD (same frame, encoder, connector)",
+    "corrected": "Same body as the #5198 used in earlier revisions",
+    "action": "REPLACE"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "cyclorotor_v21_1.lsp",
+    "line": 803,
+    "previous": "ServoOutputShaft zlo..ttz",
+    "corrected": "run it through the pinion and add a coupler"
+   },
+   {
+    "file": "docs/research/BOM_v21_1.csv",
+    "line": 30,
+    "previous": "re-bore 3.175 to 3 mm",
+    "corrected": "a 3.175 mm bore cannot be bored down to 3: sleeve or other part"
+   },
+   {
+    "file": "docs/research/BOM_v21_1.csv",
+    "line": 31,
+    "previous": "bonded/screwed to servo horn",
+    "corrected": "coupling to a 3 mm D-shaft"
+   }
+  ],
+  "why_wrong": "The separate Ø3 extension ends at the pinion's lower face, so its engagement is zero. The gearmotor face is 17.6 mm from the pinion, so its own 9–10 mm shaft ends 7.6–8.6 mm short and no coupling part exists. The priced pinion's bore is larger than the shaft.",
+  "derivation": "STEP: output shaft z -67.6..-50.0; pinion -50..-46 with no bore; gearmotor face -67.6; Pololu shaft 9–10 mm. BOM row 29: bore 3.175 'Re-bore to 3 mm'.",
+  "reproduce": "python -I -B step_inventory.py; Pololu #5200 specs",
+  "refutation_tried": "Two Ø3 shafts in line cannot overlap, and no sleeve is listed in the BOM, parts list or fastener lump. Same engagement result as A06-023.",
+  "downstream": [
+   "vectoring drive",
+   "mass"
+  ]
+ },
+ {
+  "id": "A08-047",
+  "title": "The lower spider is not on the shaft",
+  "severity": "MEDIUM",
+  "type": "INCONSISTENT",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 12,
+    "location": "Rotor bullet",
+    "previous": "bonded to aluminium hubs on a 20 × 17.5 mm CFRP shaft",
+    "corrected": "bonded to aluminium hub faces on a 20 × 17.5 mm CFRP shaft (the lower spider is beyond the shaft end)",
+    "action": "REWORD"
+   },
+   {
+    "page": 33,
+    "location": "DFMA table, Hub",
+    "previous": "spiders coaxial within 0.05",
+    "corrected": "spiders coaxial within 0.05 (lower spider centred by the jig only, joint to be checked)",
+    "action": "REWORD"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "cyclorotor_v21_1.lsp",
+    "line": 480,
+    "previous": "MainShaft from z = 0",
+    "corrected": "extend through the lower spider to z = -7 or add a spigot"
+   },
+   {
+    "file": "cad/drawings/CycloDrone-M2_RevV21.1/CycloDrone-M2_RevV21.1_03_spider.pdf",
+    "line": 0,
+    "previous": "Hub bore 20.1 bonded to the shaft via Al hub",
+    "corrected": "show the real joint"
+   }
+  ],
+  "why_wrong": "The shaft ends at z = 0, the top face of the lower spider, whose Ø20.1 bore is empty. Its torque, linkage and centring loads all pass through a 255 mm² face bond on one thin skin.",
+  "derivation": "STEP: MainShaft z 0..364; LowerSpider -7..0; LowerHub 0..6. Bond annulus π(13.5²−10.05²) = 255 mm². The manual plan's bore fit does nothing here. Extending the shaft 7 mm adds 0.80 g.",
+  "reproduce": "python -I -B step_inventory.py",
+  "refutation_tried": "The upper spider (258–265) does sit on the shaft, so this is not an export datum issue.",
+  "downstream": [
+   "hub bond check",
+   "coaxiality",
+   "+0.8 g"
+  ]
+ },
+ {
+  "id": "A08-048",
+  "title": "Several specified fits do not do what the plan says",
+  "severity": "MEDIUM",
+  "type": "METHOD",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 34,
+    "location": "Steps that need care",
+    "previous": "stacking the four rod-eye bearings on the pin in order",
+    "corrected": "stacking the four rod-eye bearings on the pin (slip fit to be specified; the m6 pin gives 4–20 µm interference)",
+    "action": "REWORD"
+   },
+   {
+    "page": 33,
+    "location": "DFMA table, Shaft",
+    "previous": "seats coaxial within 0.01 over 70 mm",
+    "corrected": "seats coaxial within 0.01 over 70 mm (the H7 slip fit alone allows 0.036 between the bearing axes)",
+    "action": "REWORD"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/research/manufacturing_assembly_plan.md",
+    "line": 133,
+    "previous": "MR84 inner rings on m6, slide-press the stack",
+    "corrected": "h6 or g6 pin section with retainer"
+   },
+   {
+    "file": "docs/research/manufacturing_assembly_plan.md",
+    "line": 128,
+    "previous": "H7/m6 press fit",
+    "corrected": "transition fit −12..+8 µm; p6 for a press fit"
+   },
+   {
+    "file": "docs/research/manufacturing_assembly_plan.md",
+    "line": 123,
+    "previous": "both 6800 rings tight",
+    "corrected": "one ring tight or C3 clearance"
+   }
+  ],
+  "why_wrong": "Four MR84 bearings are to be dropped over a pin that interferes with every one, by more than their internal clearance. The crank 'press fit' is a transition fit that can be loose, and both turntable-bearing rings are tight.",
+  "derivation": "ISO 286: MR84 bore 0/−8 on m6 +4/+12: 4–20 µm interference against 5–10 µm MC3 radial clearance. H7/m6 at Ø4: −12..+8 µm (p6: −20..0). The same dowel is m6 in the crank and h6 for the 684ZZ, which needs a ground step. 6800: 1–18 µm on k6 plus −21..+9 in M7 against ≈ 2–13 µm C0 clearance. 61804 slip 0–36 µm against 10 µm coaxiality. Spar h9 in the E10 bushing: 25–119 µm, where the plan prints 25–100.",
+  "reproduce": "python -I -B audit_mechanics.py (output in work/audit_mechanics.out), section H",
+  "refutation_tried": "Retaining compound covers the loose cases but not the over-tight ones.",
+  "downstream": [
+   "bearing life",
+   "assembly step F2",
+   "crank edge model (bonded pin)"
+  ]
+ },
+ {
+  "id": "A08-049",
+  "title": "Anaerobic retainers are specified on plastic and composite joints where they are not recommended",
+  "severity": "MEDIUM",
+  "type": "METHOD",
+  "confidence": "LIKELY",
+  "changes": [
+   {
+    "page": 34,
+    "location": "DFMA table, Linkages",
+    "previous": "ball bearings bonded in a length jig",
+    "corrected": "ball bearings bonded in a length jig with a composite-compatible adhesive",
+    "action": "REWORD"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/research/BOM_v21_1.csv",
+    "line": 4,
+    "previous": "bushing pressed with Loctite 638",
+    "corrected": "press fit or a compatible adhesive"
+   },
+   {
+    "file": "docs/research/manufacturing_assembly_plan.md",
+    "line": 125,
+    "previous": "Loctite 638 on iglidur/CFRP, CFRP eyes and PA-CF",
+    "corrected": "epoxy or a compatible adhesive, qualified in BT-3"
+   }
+  ],
+  "why_wrong": "Loctite 638 cures in contact with metal and Henkel does not normally recommend it for plastics. The plan uses it between iglidur and CFRP and in PA-CF, where neither face supplies active metal.",
+  "derivation": "Henkel 638 data sheet: 'not normally recommended for use on plastics'. Uses: manufacturing_assembly_plan.md sections 2.3, 2.5 and 3.",
+  "reproduce": "manufacturer data sheet, URL in notes.md",
+  "refutation_tried": "Joints with a steel race (bearing in CFRP eye) may cure from one face or with activator, so only coupons can settle those. The all-polymer bushing joint is the clear case.",
+  "downstream": [
+   "bushing retention",
+   "R15"
+  ]
+ },
+ {
+  "id": "A08-050",
+  "title": "The print process for both PA-CF precision parts is not supported by the filament",
+  "severity": "MEDIUM",
+  "type": "METHOD",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 34,
+    "location": "DFMA table, Pitch mechanism",
+    "previous": "Printed 68-tooth turntable",
+    "corrected": "Printed 68-tooth turntable (tooth accuracy to be proved with a 0.4 mm hardened nozzle)",
+    "action": "REWORD"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/research/manufacturing_assembly_plan.md",
+    "line": 104,
+    "previous": "0.2 mm for gear and belt teeth",
+    "corrected": "0.4 mm hardened nozzle"
+   },
+   {
+    "file": "docs/research/BOM_v21_1.csv",
+    "line": 10,
+    "previous": "FDM 0.2 mm nozzle",
+    "corrected": "0.4 mm hardened"
+   },
+   {
+    "file": "docs/research/DFMA_template_tables.md",
+    "line": 13,
+    "previous": "FDM 0.2 mm nozzle",
+    "corrected": "0.4 mm hardened"
+   }
+  ],
+  "why_wrong": "The 2MGT pulley and m 0.8 gear are specified with a 0.2 mm nozzle, which Bambu lists as incompatible with PAHT-CF.",
+  "derivation": "Bambu PAHT-CF compatibility table: 0.2 mm not supported, 0.4/0.6/0.8 supported, hardened steel required.",
+  "reproduce": "manufacturer table, URL in notes.md",
+  "refutation_tried": "component_selection.md itself says the gear prints with a 0.4 mm nozzle, so the files also disagree.",
+  "downstream": [
+   "2 mm pitch pulley tooth form and belt rating",
+   "quote"
+  ]
+ },
+ {
+  "id": "A08-051",
+  "title": "The eccentric-pin spacers are specified ten times too thin",
+  "severity": "MEDIUM",
+  "type": "INCONSISTENT",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 34,
+    "location": "Steps that need care",
+    "previous": "stacking the four rod-eye bearings on the pin in order",
+    "corrected": "stacking the four rod-eye bearings on the pin in order with 2.0 mm spacers",
+    "action": "REWORD"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/research/manufacturing_assembly_plan.md",
+    "line": 133,
+    "previous": "0.2 mm spacer washers",
+    "corrected": "2.0 mm spacers"
+   },
+   {
+    "file": "docs/research/DFMA_template_tables.md",
+    "line": 29,
+    "previous": "0.2 mm spacers",
+    "corrected": "2.0 mm spacers"
+   }
+  ],
+  "why_wrong": "The rods are on a 5.0 mm layer pitch and the MR84ZZ is 3.0 mm wide. With 0.2 mm washers the lowest rod would sit 5.4 mm away from its crank-pin layer.",
+  "derivation": "STEP: MR84 z -26.5..-23.5, -31.5..-28.5, -36.5..-33.5, -41.5..-38.5: 2.0 mm gaps. Error 3 x 1.8 = 5.4 mm.",
+  "reproduce": "python -I -B audit_mechanics.py (output in work/audit_mechanics.out), section I; step_inventory.py",
+  "refutation_tried": "0.2 mm would be right for touching layers, but the CAD, crank pins and collision check all use the 5 mm pitch.",
+  "downstream": [
+   "assembly step F2",
+   "BOM"
+  ]
+ },
+ {
+  "id": "A08-052",
+  "title": "DFMA text contradicts the final construction: two plate panels, bonded struts and upper frame, restored upper hub, play called preload",
+  "severity": "MEDIUM",
+  "type": "INCONSISTENT",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 37,
+    "location": "Fewer unique parts",
+    "previous": "both side plates from one panel",
+    "corrected": "the side plates from two panels (14 mm and 12 mm cores) on one outline",
+    "action": "REPLACE"
+   },
+   {
+    "page": 26,
+    "location": "Section 7.1, boundary conditions",
+    "previous": "bolted at both plates",
+    "corrected": "fixed at both plates (bonded at the upper plate as built)",
+    "action": "REWORD"
+   },
+   {
+    "page": 33,
+    "location": "DFMA table, Frame",
+    "previous": "CFRP standoffs and struts bolted",
+    "corrected": "CFRP standoffs bolted at the lower plate; struts and upper standoff ends bonded",
+    "action": "REPLACE"
+   },
+   {
+    "page": 37,
+    "location": "Lower risk by design",
+    "previous": "standoffs bolted, so the frame comes apart for service",
+    "corrected": "lower plate removable; the upper frame is bonded",
+    "action": "REPLACE"
+   },
+   {
+    "page": 37,
+    "location": "Mass paragraph",
+    "previous": "smaller hubs",
+    "corrected": "lighter lower hub (larger bore)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 34,
+    "location": "Steps that need care",
+    "previous": "bearing preload (0.1–0.2 mm axial play)",
+    "corrected": "bearing axial setting (0.1–0.2 mm play before the wave washer)",
+    "action": "REPLACE"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/report/fill_template.py",
+    "line": 603,
+    "previous": "both side plates from one panel",
+    "corrected": "two panels"
+   },
+   {
+    "file": "docs/research/DFMA_template_tables.md",
+    "line": 10,
+    "previous": "One flat vacuum-bagged panel gives both plates",
+    "corrected": "two panels"
+   },
+   {
+    "file": "docs/research/BOM_v21_1.csv",
+    "line": 16,
+    "previous": "one 600x450 panel prices both plates",
+    "corrected": "price two panels"
+   },
+   {
+    "file": "docs/report/fill_template.py",
+    "line": 577,
+    "previous": "standoffs and struts bolted",
+    "corrected": "see change"
+   },
+   {
+    "file": "cad/drawings/CycloDrone-M2_RevV21.1/CycloDrone-M2_RevV21.1_07_side_plate.pdf",
+    "line": 0,
+    "previous": "BOLTED AT BOTH PLATES",
+    "corrected": "show how, given the bonded foot spigot at the upper ends"
+   }
+  ],
+  "why_wrong": "The upper plate has a 14 mm core and the lower a 12 mm core, so they cannot come from one panel. [also covers former A08-053] Every strut is bonded into the collar and into its foot, and each foot's spigot is bonded 8 mm inside the top of a standoff. The upper end has nowhere for the M3 end plug the drawing calls for. [also covers former A08-069] The smaller upper hub (cut L4, OD 23) was reversed to OD 27 in v21.1, and a play is the opposite of a preload.",
+  "derivation": "manufacturing_assembly_plan.md 2.2: 'The upper and lower plates have different core thicknesses (14 and 12 mm), so each has its own panel.' STEP: 14.6 and 12.6 mm. [also covers former A08-053] Drawing 07: 'Feet: 8 mm spigot bonded into the 6x5 standoff'. STEP: foot spigot R2.45 z 281.6..289.6 inside the standoff bore R2.5, with a solid Ø10 cap above. Assembly final step 4 bonds the feet. [also covers former A08-069] LISP: 'upper hub RO back to 13.5'; upper hub 3.83 -> 4.13 g. The lower hub is lighter only because its bore grew to 20.1.",
+  "reproduce": "text and STEP; drawing 07; step_inventory.py; step_inventory.py; mass ledger",
+  "refutation_tried": "The statement was true for an earlier design and is contradicted by the current plan. [also covers former A08-053] The lower ends can be bolted, so only the upper-end and strut claims fail. [also covers former A08-069] Both hubs are OD 27 in the final STEP.",
+  "downstream": [
+   "panel cost and labour",
+   "module mounting at the upper plate (drawing 01: M3 at six plugs)",
+   "R8"
+  ]
+ },
+ {
+  "id": "A08-055",
+  "title": "Listed prices are mis-copied: a quantity break used for one piece, GST dropped, batch breaks missed",
+  "severity": "MEDIUM",
+  "type": "MISCALCULATION",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 6,
+    "location": "Build-ready reason (1)",
+    "previous": "prototype Rs 85,239",
+    "corrected": "prototype Rs 85,408",
+    "action": "REPLACE"
+   },
+   {
+    "page": 37,
+    "location": "Cost paragraph",
+    "previous": "Prototype Rs 85,239; Rs 47,538 per module in a batch of five",
+    "corrected": "Prototype Rs 85,408; Rs 46,969 per module in a batch of five",
+    "action": "REPLACE",
+    "replacement_text": "Prototype Rs 85,408; Rs 46,969 per module in a batch of five"
+   },
+   {
+    "page": 37,
+    "location": "Figure 21 cost, legend",
+    "previous": "Prototype, first module (₹85,239)",
+    "corrected": "Prototype, first module (₹85,408)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 37,
+    "location": "Figure 21 cost, legend",
+    "previous": "Batch of 5, per module (₹47,538)",
+    "corrected": "Batch of 5, per module (₹46,969)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 37,
+    "location": "Figure 21 cost, Rotor and blades",
+    "previous": "₹15,640 / ₹7,856",
+    "corrected": "₹15,760 / ₹7,880",
+    "action": "REPLACE"
+   },
+   {
+    "page": 37,
+    "location": "Figure 21 cost, Import duty and freight",
+    "previous": "₹5,754 / ₹4,057",
+    "corrected": "₹5,803 / ₹3,762",
+    "action": "REPLACE"
+   },
+   {
+    "page": 37,
+    "location": "Figure 21 cost, Bearings",
+    "previous": "₹5,279 / ₹4,479",
+    "corrected": "₹5,279 / ₹4,425",
+    "action": "REPLACE"
+   },
+   {
+    "page": 37,
+    "location": "Figure 21 cost, Actuator",
+    "previous": "₹4,848 / ₹4,758",
+    "corrected": "₹4,848 / ₹4,514",
+    "action": "REPLACE"
+   },
+   {
+    "page": 38,
+    "location": "Package table, Bill of materials",
+    "previous": "prototype Rs 85,239",
+    "corrected": "prototype Rs 85,408",
+    "action": "REPLACE"
+   },
+   {
+    "page": 39,
+    "location": "Readiness table, Design can be fabricated",
+    "previous": "prototype Rs 85,239",
+    "corrected": "prototype Rs 85,408",
+    "action": "REPLACE"
+   },
+   {
+    "page": 49,
+    "location": "Evidence F4",
+    "previous": "Prototype cost Rs 85,239, small batch Rs 47,538",
+    "corrected": "Prototype cost Rs 85,408, small batch Rs 46,969",
+    "action": "REPLACE"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/research/BOM_v21_1.csv",
+    "line": 48,
+    "previous": "US$4.58; 108 / 22",
+    "corrected": "US$5.87 (4.58 is the 100+ break); 138 / 28"
+   },
+   {
+    "file": "docs/research/BOM_v21_1.csv",
+    "line": 45,
+    "previous": "batch 1312 (ex-GST)",
+    "corrected": "1545 incl. GST"
+   },
+   {
+    "file": "docs/research/BOM_v21_1.csv",
+    "line": 46,
+    "previous": "batch 3955 (no five-off price)",
+    "corrected": "3711 (US$29.85 at five + DRV8838)"
+   },
+   {
+    "file": "docs/research/BOM_v21_1.csv",
+    "line": 49,
+    "previous": "batch 371 each",
+    "corrected": "241 each (GBP 1.94 at 20+)"
+   },
+   {
+    "file": "docs/research/BOM_v21_1.csv",
+    "line": 53,
+    "previous": "5754 / 4057",
+    "corrected": "5803 / 3762"
+   },
+   {
+    "file": "docs/research/mass_ledger_v21_1.md",
+    "line": 143,
+    "previous": "₹85,239; ₹47,538; ₹2,37,690",
+    "corrected": "₹85,408; ₹46,969; ₹2,34,845"
+   }
+  ],
+  "why_wrong": "The DragonPlate stick is priced at its 100-piece break and the batch SKF bearings drop their 18 % GST. The batch gearmotor and MR84ZZ also miss the breaks on the cited pages.",
+  "derivation": "Column sums and Figure 21 reproduce exactly (85,239 / 47,538), so the errors are in four unit prices. DragonPlate: $5.87 single, $4.58 at 100+, so +120 and +49 landing. Moglix 61804: Rs 1,546 incl. tax = 1,312 + 234 GST, so batch +466. Pololu #5200: $29.85 at 5, so −244 and −98 landing. Plug batch +24. MR84ZZ GBP 1.94 at 20+ (five modules need 20), −520. Landing recomputed at 40 % on the new list: −295. Net +169 prototype (85,408) and −569 batch (46,969).",
+  "reproduce": "python -I -B audit_bom.py and audit_extras.py (outputs in work/)",
+  "refutation_tried": "Rates are kept at the BOM's Rs 94.03/US$ (13 Nov close 94.20). The E55's later discount to $28.89 and the unsupported batch motor price are not applied.",
+  "downstream": [
+   "five modules Rs 2,34,845",
+   "programme budget"
+  ]
+ },
+ {
+  "id": "A08-056",
+  "title": "The quoted prototype cost omits minimum packs, required equipment and other exclusions",
+  "severity": "MEDIUM",
+  "type": "MISSING",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 37,
+    "location": "Cost paragraph",
+    "previous": "Team labour for the first module: ≈ 45 h.",
+    "corrected": "state the exclusions: about Rs 3,041 of minimum packs, Rs 22,125 of build equipment, rig, spares, controller",
+    "action": "ADD",
+    "replacement_text": "The module figure excludes labour (≈ 45 h), minimum-order surplus (≈ Rs 3,041), build equipment (Rs 22,125), the off-module controller, spares and the test rig; most made-part prices are estimates without quotes."
+   },
+   {
+    "page": 39,
+    "location": "Readiness table, Design can be fabricated",
+    "previous": "prototype Rs 85,239",
+    "corrected": "prototype parts Rs 85,408; about Rs 1,10,574 cash including minimum packs and build equipment",
+    "action": "REWORD"
+   },
+   {
+    "page": 37,
+    "location": "Figure 21 caption",
+    "previous": "prototype cost by category (right)",
+    "corrected": "prototype and batch-of-five cost by category (right)",
+    "action": "REPLACE"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/research/manufacturing_assembly_plan.md",
+    "line": 316,
+    "previous": "Total cash 85,239",
+    "corrected": "add the minimum-pack and equipment lines"
+   }
+  ],
+  "why_wrong": "Three needed tools are priced at zero, and four lines book single pieces of items sold only in packs, including the turntable bearing.",
+  "derivation": "Equipment in the BOM but set to zero: 1,755 + 9,191 + 11,179 = 22,125 (the applicator is needed for the DP490 and the dial gauge for the pre-set). Packs: 61800 five at 2,906 (+2,325), set screw two packs (+652), standoffs five (+64): +3,041. Cash 88,449, or 110,574 with equipment. The cited UK jam-nut page sells 1,000 minimum (+3,394), excluded because a local shop is the alternative. IMPORT_landing at 40 % is [HYP] for at least five separate consignments, with no freight quote.",
+  "reproduce": "python -I -B audit_bom.py and audit_extras.py (outputs in work/)",
+  "refutation_tried": "Labour exclusion is in the figure's small subtitle; the other exclusions appear only in supplementary files.",
+  "downstream": [
+   "funding request",
+   "R30"
+  ]
+ },
+ {
+  "id": "A08-057",
+  "title": "The programme budget was not updated with the BOM",
+  "severity": "MEDIUM",
+  "type": "STALE",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 41,
+    "location": "Next phase paragraph",
+    "previous": "(absent)",
+    "corrected": "programme budget ≈ Rs 2.52 lakh",
+    "action": "ADD",
+    "replacement_text": "Prototype-phase budget: ≈ Rs 2.52 lakh including rig, spares and 20 % contingency (labour excluded)."
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/research/build_test_plan.md",
+    "line": 192,
+    "previous": "32,154",
+    "corrected": "33,548"
+   },
+   {
+    "file": "docs/research/build_test_plan.md",
+    "line": 193,
+    "previous": "≈ 2,42,900 (≈ Rs 2.43 lakh)",
+    "corrected": "≈ 2,51,287 (≈ Rs 2.52 lakh)"
+   }
+  ],
+  "why_wrong": "The module line was changed to Rs 85,239 but the contingency and total still use the earlier Rs 78,270.",
+  "derivation": "Non-rig lines 167,739 x 0.2 = 33,548; total 50,000 + 167,739 + 33,548 = 251,287. 32,154 is exactly 20 % with 78,270. The Rs 5,500 instrumentation line is also meant to cover a dial gauge and strobe that the BOM prices at Rs 10,946.",
+  "reproduce": "python -I -B audit_bom.py and audit_extras.py (outputs in work/)",
+  "refutation_tried": "Each line was re-added; the printed total reproduces only with the stale module cost.",
+  "downstream": [
+   "funding request",
+   "adopting the corrected module price of A08-055 adds Rs 203 with contingency (Rs 2,51,490)"
+  ]
+ },
+ {
+  "id": "A08-058",
+  "title": "The build schedule is contradictory and already missed; the readiness answer omits it",
+  "severity": "MEDIUM",
+  "type": "INCONSISTENT",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 39,
+    "location": "Readiness table, Design can be fabricated within next phase?",
+    "previous": "≈ 45 h of team work plus 5–7 days of outsourced CNC",
+    "corrected": "≈ 8 weeks from funding to assembled module and 17 weeks to validated (≈ 45 h team labour; 1–2 weeks CNC)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 12,
+    "location": "Requirements table, Manufacturability",
+    "previous": "≈ 45 h of team work for the first module",
+    "corrected": "≈ 45 h of team work within an 8-week build from T0",
+    "action": "REWORD"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/research/manufacturing_assembly_plan.md",
+    "line": 278,
+    "previous": "orders 13–14 Nov, build by 2 Dec, spin 3–12 Dec",
+    "corrected": "withdraw, or align with build_test_plan.md (T0 4 Jan 2027)"
+   }
+  ],
+  "why_wrong": "The manufacturing plan builds and spins the module before the 16–18 Dec finale from orders due on 13–14 Nov. The test plan starts building after the finale, and HANDOFF says nothing is built or bought.",
+  "derivation": "build_test_plan.md: Gate B week 8 (1 Mar 2027), Gate F week 17 (3 May 2027) from 4 Jan 2027. manufacturing_assembly_plan.md section 9: motor needed 19 Nov, now past; 'No module hardware has been bought'. CNC is 1–2 weeks on page 33 and 5–7 days on page 39. BT-2 (weeks 0–4) cannot weigh made parts, which appear in weeks 3–8, and assembly (from week 5) starts before the crank coupon gate closes (week 6). The 45 h sums correctly (16+6+5+2+10+6) but excludes coupons, rig, rework and procurement.",
+  "reproduce": "date and text comparison; Gantt figure",
+  "refutation_tried": "The 17-week dates are arithmetically right; only the test plan is feasible now.",
+  "downstream": [
+   "R24",
+   "both plans ship in the package"
+  ]
+ },
+ {
+  "id": "A08-061",
+  "title": "Residual scores lower severity without any measure that reduces severity",
+  "severity": "MEDIUM",
+  "type": "METHOD",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 38,
+    "location": "Package table, Risk register",
+    "previous": "10 critical before mitigation, 0 after",
+    "corrected": "10 critical before mitigation, 0 critical after; R1 and R39 stay high (10) if severity is held at 5",
+    "action": "REWORD"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/research/risk_register.md",
+    "line": 112,
+    "previous": "R1 residual 2×4 = 8",
+    "corrected": "2×5 = 10, or justify the severity reduction"
+   },
+   {
+    "file": "docs/research/risk_register.md",
+    "line": 154,
+    "previous": "R39 residual 2×4 = 8",
+    "corrected": "2×5 = 10, or justify the severity reduction"
+   }
+  ],
+  "why_wrong": "The anchors give severity 5 to injury, loss of the prototype or failing a hard requirement. Eight risks drop from 5 to 4 although their mitigations change only likelihood. The register says so itself for R12: 'severity stays 5 whatever is done'.",
+  "derivation": "S 5 → 4 for R1, R6, R9, R11, R31, R34, R35, R39. Held at 5: R1 and R39 = 2 x 5 = 10, the high band, so '0 high' fails while '0 critical' still holds. R1's L = 2 also conflicts with an as-built band that crosses the limit (A08-006).",
+  "reproduce": "python -I -B -X utf8 audit_docs.py (output in work/audit_docs.out)",
+  "refutation_tried": "R31 and R34 containment could justify lower severity; R1 and R39 have no such measure.",
+  "downstream": [
+   "top-8 order"
+  ]
+ },
+ {
+  "id": "A08-062",
+  "title": "Important risks are absent from the register",
+  "severity": "MEDIUM",
+  "type": "MISSING",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 40,
+    "location": "Top 8 table footnote",
+    "previous": "(absent)",
+    "corrected": "add risks for part omissions, built-in unbalance, actuator wear, motor heat into bonds, axial retention",
+    "action": "ADD",
+    "replacement_text": "Not yet in the register: mass of unmodelled parts and ballast; built-in crank-pin 1P/2P excitation; gearmotor wear under 165 Hz torque reversal; motor and bushing heat into bonded foam-cored joints; axial retention; regenerative energy into the bench supply."
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/research/risk_register.md",
+    "line": 161,
+    "previous": "(no entries)",
+    "corrected": "add R45 onwards"
+   }
+  ],
+  "why_wrong": "Several failure modes that follow directly from the design have no register row.",
+  "derivation": "Searched all 44 rows. Absent: (1) mass of unmodelled parts and ballast, as distinct from build scatter; (2) unequal-pin 1P/2P excitation; (3) gear and brush life of a micro gearmotor holding a reversing 165 Hz torque, 6e5 reversals per hour (R14 covers spur fretting and backlash only); (4) an 80–124 °C motor and 3–7 W bushings on room-temperature-cured epoxy and foam; (5) axial retention of blades and rotor; (6) PA-CF creep or moisture in the belt pulley and gear; (7) braking energy returned to a bench supply that cannot sink it.",
+  "reproduce": "python -I -B -X utf8 audit_docs.py (output in work/audit_docs.out)",
+  "refutation_tried": "R15, R16, R23 and R42 were read in case they covered these; none names these causes.",
+  "downstream": [
+   "register completeness"
+  ]
+ },
+ {
+  "id": "A08-063",
+  "title": "Pololu publishes the #5200 mass and max-efficiency torque; the report says it does not",
+  "severity": "MEDIUM",
+  "type": "STALE",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 7,
+    "location": "Open-items table, Motor and gearmotor mass",
+    "previous": "#5200 mass not published (≈ 11 g assumed)",
+    "corrected": "#5200 listed at 11 g by Pololu (weigh on receipt)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 40,
+    "location": "Open-items table, Motor and gearmotor mass",
+    "previous": "#5200 mass not published (≈ 11 g assumed)",
+    "corrected": "#5200 listed at 11 g by Pololu (weigh on receipt)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 40,
+    "location": "Top-8 table, R27",
+    "previous": "(import; no published mass, weigh on receipt)",
+    "corrected": "(import; 11 g published, weigh on receipt)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 31,
+    "location": "Section 8, Pitch actuator, mass",
+    "previous": "≈ 11 g (to weigh)",
+    "corrected": "11 g listed (to weigh)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 31,
+    "location": "Section 8, Pitch actuator, rating",
+    "previous": "0.94 kg·cm max-efficiency",
+    "corrected": "1.0 kg·cm max-efficiency (published)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 44,
+    "location": "Reference 14",
+    "previous": "max-efficiency torque 0.94 kg·cm (scaled from the 298:1)",
+    "corrected": "max-efficiency torque 1.0 kg·cm (Pololu #5200 specifications)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 44,
+    "location": "Reference 14, link",
+    "previous": "https://www.pololu.com/product/5198/specs",
+    "corrected": "https://www.pololu.com/product/5200/specs",
+    "action": "REPLACE"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/research/BOM_v21_1.csv",
+    "line": 46,
+    "previous": "Pololu publishes no mass for #5200",
+    "corrected": "11 g on the #5200 specifications page"
+   },
+   {
+    "file": "docs/research/risk_register.md",
+    "line": 143,
+    "previous": "no published mass",
+    "corrected": "11 g published"
+   },
+   {
+    "file": "docs/report/fill_template.py",
+    "line": 542,
+    "previous": "0.94; ≈ 11 g",
+    "corrected": "1.0; 11 g"
+   }
+  ],
+  "why_wrong": "The #5200 specifications page, as opposed to the product page, lists both values. The report cites the #5198 page for a #5200 part.",
+  "derivation": "https://www.pololu.com/product/5200/specs read twice on 22 Nov 2026: 'Weight: 11 g', 'Torque at max efficiency: 1.0 kg·cm', 379.17:1, output shaft 9 mm. The margin is not re-stated here: with the pitching moment it is about 1x (A01-002, A06-002, verified by the coordinator).",
+  "reproduce": "URL above",
+  "refutation_tried": "The second read quoted the table rows verbatim with no footnote. The product page alone has no weight, which may explain the error. Same datasheet result as A06-007.",
+  "downstream": [
+   "actuator margin on pages 5, 9, 11, 12, 21, 25, 31, 32, 39, 44, 50 (owned by the powertrain auditor)",
+   "encoder counts 20,630 rather than 20,670 per turn"
+  ]
+ },
+ {
+  "id": "A08-064",
+  "title": "The evidence table labels text matches and self-checks as re-runs, and its run date predates the cited files",
+  "severity": "MEDIUM",
+  "type": "UNSUPPORTED",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 49,
+    "location": "Evidence F4, Re-run result",
+    "previous": "Yes: 85,239 / 47,538 (asserted equal to the TOTAL row",
+    "corrected": "Column sums equal the file's TOTAL row (arithmetic only; prices not verified)",
+    "action": "REWORD"
+   },
+   {
+    "page": 49,
+    "location": "Evidence F8, Re-run result",
+    "previous": "Asserted against the FEA FINAL text",
+    "corrected": "Not re-run: text match against the FEA write-up",
+    "action": "REWORD"
+   },
+   {
+    "page": 49,
+    "location": "Evidence F13, Re-run result",
+    "previous": "Asserted against the FEA FINAL text",
+    "corrected": "Not re-run: text match against the FEA write-up",
+    "action": "REWORD"
+   },
+   {
+    "page": 49,
+    "location": "Evidence F3, Re-run result",
+    "previous": "evidence_repro.py also fails if any report file quotes another T/W",
+    "corrected": "evidence_repro.py checks the T/W in the listed documents only (the BOM total row quotes 2.938 / 2.643)",
+    "action": "REWORD"
+   },
+   {
+    "page": 48,
+    "location": "Appendix C introduction",
+    "previous": "last on 12 Nov 2026",
+    "corrected": "13 Nov 2026 for the F rows (evidence_matrix.md: 'Reproduced 13 Nov', refresh 12:30)",
+    "action": "REWORD",
+    "replacement_text": "last refreshed 13 Nov 2026 (confirm by re-running before submission)"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/research/BOM_v21_1.csv",
+    "line": 68,
+    "previous": "T/W ... 2.938, low edge 2.643",
+    "corrected": "2.937 / 2.642"
+   },
+   {
+    "file": "docs/report/evidence_repro.py",
+    "line": 229,
+    "previous": "cost_bom = sum equals TOTAL",
+    "corrected": "label as an arithmetic check"
+   }
+  ],
+  "why_wrong": "F4 proves only that a column equals its own total, and F8 and F13 match a sentence. The printed run date, 12 Nov, is that of an earlier run and predates the files the F rows cite.",
+  "derivation": "evidence_repro.py:229 compares the row sum with the TOTAL row. F3 and F4 cite CSVs of 13 Nov 12:14 and 12:21, while page 48 dates the run 12 Nov. The BOM TOTAL row's 2.938/2.643 (from the 505.05 g row sum) survives the claimed T/W scan. evidence_matrix.md:21 dates the full re-run 12 Nov 23:39–23:43. Its lines 3 and 45 date the F rows and the final refresh 13 Nov (12:30), and page 49 cites file times of 12:00–12:21.",
+  "reproduce": "code and text inspection",
+  "refutation_tried": "The arithmetic is right (reproduced). The objection is to what the column claims.",
+  "downstream": [
+   "evidence credibility"
+  ]
+ },
+ {
+  "id": "A08-065",
+  "title": "Small number, basis and label mismatches on pages 5, 11, 30, 31, 39 and 49",
+  "severity": "LOW",
+  "type": "INCONSISTENT",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 5,
+    "location": "Margins table, mass floor, Limit",
+    "previous": "≤ 508.5 g",
+    "corrected": "≤ 508.4 g",
+    "action": "REPLACE"
+   },
+   {
+    "page": 5,
+    "location": "Margins table, mass floor, Margin",
+    "previous": "3.4 g",
+    "corrected": "3.3 g",
+    "action": "REPLACE"
+   },
+   {
+    "page": 39,
+    "location": "Readiness table, belt",
+    "previous": "belt 1.96",
+    "corrected": "belt 1.97",
+    "action": "REPLACE"
+   },
+   {
+    "page": 31,
+    "location": "Battery / supply",
+    "previous": "bench supply ≥ 35 A",
+    "corrected": "bench supply ≥ 40 A",
+    "action": "REPLACE"
+   },
+   {
+    "page": 31,
+    "location": "Section 8, Motor, current",
+    "previous": "25.6 A",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "one current on pages 6, 31, 32, 39 and 49, re-computed with the corrected power"
+   },
+   {
+    "page": 44,
+    "location": "Reference 15, belt safety factor",
+    "previous": "1.96",
+    "corrected": "1.97",
+    "action": "REPLACE"
+   },
+   {
+    "page": 44,
+    "location": "Reference 15, belt safety factor, high edge",
+    "previous": "1.57",
+    "corrected": "1.59",
+    "action": "REPLACE"
+   },
+   {
+    "page": 26,
+    "location": "Section 7.1, loads, run speed",
+    "previous": "geometry at 2480 rpm with 25 load steps",
+    "corrected": "geometry at 2490 rpm with 25 load steps",
+    "action": "REPLACE"
+   },
+   {
+    "page": 49,
+    "location": "Evidence F9",
+    "previous": "3.72 at the 60 N design load",
+    "corrected": "3.72 vs 240 MPa (2.33 vs the 150 MPa screen) at the 60 N design load",
+    "action": "REPLACE"
+   },
+   {
+    "page": 30,
+    "location": "Structural conclusion",
+    "previous": "shaft 3.06 (3.72 at the 60 N design load)",
+    "corrected": "shaft 3.06 at peak (2.33 at the 60 N design load, both vs 150 MPa)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 11,
+    "location": "Open question 3, How addressed",
+    "previous": "final-geometry runs at 2480 rpm",
+    "corrected": "final-geometry runs at 2490 rpm (conservative for 2480)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 11,
+    "location": "Open question 6, Remaining uncertainty",
+    "previous": "Wear rig BT-3",
+    "corrected": "Main bearings: BT-6 and BT-9 temperature, play and run-out; pivots: wear rig BT-3",
+    "action": "REPLACE"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/research/mass_ledger_v21_1.md",
+    "line": 19,
+    "previous": "+5.7 %",
+    "corrected": "+5.6 % (rounded down)"
+   },
+   {
+    "file": "docs/report/fill_template.py",
+    "line": 316,
+    "previous": "final-geometry runs at 2480 rpm",
+    "corrected": "2490 rpm"
+   }
+  ],
+  "why_wrong": "The same quantities print differently on different pages, against the stated rule of rounding against the design. [also covers former A08-066] It reads as if the factor improves when the load rises, because the two numbers use different allowables. [also covers former A08-068] The FEA was run at 2490 rpm, and the BT-3 wear rig tests the bushings, not the main-bearing life that the question asks about.",
+  "derivation": "508.49 -> 508.4 and 3.39 -> 3.3 (as pages 40, 49 and the test plan print). 0.500/0.2530 = 1.976 -> 1.97 (pages 5, 49; superseded by the corrected power, A06-001). 25.51 A is printed as 25.5 and as 25.6 A, also superseded (29.9 A, A06-001). Supply: build_test_plan.md section 6 needs at least 40 A. [also covers former A08-066] design_margin_study.md:329: 3.72 is against 240 MPa. Stress 240/3.72 = 64.5 MPa, so 2.33 against the 150 MPa screen that the report uses unless stated (page 29). [also covers former A08-068] final_checks_v21_1.py:34 RPM = 2490.0. build_test_plan.md BT-3 (bushing rig), BT-6 and BT-9 (bearings).",
+  "reproduce": "python -I -B audit_mechanics.py (output in work/audit_mechanics.out), section J; python -I -B audit_extras.py; file inspection",
+  "refutation_tried": "All are rounding or staleness; none changes a verdict by itself. [also covers former A08-066] Page 27 states the basis; pages 30 and 49 drop it. [also covers former A08-068] Pages 4, 6, 30 and 49 state 2490 correctly.",
+  "downstream": [
+   "consistency",
+   "none: still above 2.0"
+  ]
+ },
+ {
+  "id": "A08-070",
+  "title": "The laminating resin and proof-of-cure are under-specified for the foam cores",
+  "severity": "LOW",
+  "type": "METHOD",
+  "confidence": "LIKELY",
+  "changes": [
+   {
+    "page": 33,
+    "location": "DFMA table, Blade",
+    "previous": "60 °C post-cure",
+    "corrected": "60 °C post-cure with a room-temperature-curing epoxy system (foam creep checked on the first blade)",
+    "action": "REWORD"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/research/BOM_v21_1.csv",
+    "line": 54,
+    "previous": "Araldite LY 556/Aradur",
+    "corrected": "name an RT-cure hardener; Aradur 917 needs 80 + 140 °C and would destroy an XPS core"
+   },
+   {
+    "file": "docs/research/manufacturing_assembly_plan.md",
+    "line": 67,
+    "previous": "−0.6 bar (more crushes PMI foam at room temperature)",
+    "corrected": "Rohacell 51 carries a full vacuum at room temperature"
+   }
+  ],
+  "why_wrong": "The resin named in the BOM has common hardeners that need 140 °C, against about 75 °C maximum for the XPS prototype core. The PMI crush remark is also wrong.",
+  "derivation": "Huntsman LY 556 / Aradur 917: 4 h 80 °C + 8 h 140 °C. XPS maximum use 74 °C, with creep of about 6 % at 60 °C and 60 kPa in long-term tests (0.8 bar = 80 kPa). Rohacell 51 compressive strength is about 0.9 MPa, against 0.1 MPa for full vacuum.",
+  "reproduce": "data sheets, URLs in notes.md",
+  "refutation_tried": "A room-temperature hardener with a rigid closed mould would work, hence LOW.",
+  "downstream": [
+   "blade mass and profile"
+  ]
+ },
+ {
+  "id": "A08-071",
+  "title": "The report cuts 34 risk and test cells mid-sentence, including the pass criteria it relies on",
+  "severity": "MEDIUM",
+  "type": "CODE_BUG",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 40,
+    "location": "Test table, BT-3, pass criterion",
+    "previous": "with stiffness within ±15 % of the sub-model …",
+    "corrected": "print the full criterion, including the crank-pin and spar-plug coupon limits",
+    "action": "REPLACE",
+    "replacement_text": "Bonds, inserts and pull meet the FEA allowables with SF ≥ 1.5; boss coupons ≥ 2 × load; no plug disbond and no crank crack or pin movement after the fatigue test; bushing wear ≤ 0.05 mm"
+   },
+   {
+    "page": 41,
+    "location": "Test table, BT-5b, Gate B",
+    "previous": "balance ≤ G6.3 …",
+    "corrected": "print the full gate (modes, firmware limits, measured compliance and set offset)",
+    "action": "REWORD"
+   },
+   {
+    "page": 41,
+    "location": "Test table, BT-6, Gate S",
+    "previous": "target 14.0–14.1 mm) …",
+    "corrected": "print the full gate (fold, resonance, governor band, bearing temperature)",
+    "action": "REWORD"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/report/fill_template.py",
+    "line": 657,
+    "previous": "_short(t, n) with n = 20..170",
+    "corrected": "write short complete sentences in the source, or print the cells in full"
+   }
+  ],
+  "why_wrong": "The generator truncates at a fixed character count. Page 40 therefore omits the crank-coupon pass criterion that pages 7, 30 and 49 call the gate, and the heading claims that each test has a pass criterion.",
+  "derivation": "docx tables: 16 of 40 cells in the top-8 table and 18 of 52 in the test table end in an ellipsis. Among them are the criteria of BT-3, BT-5b, BT-6, BT-11 and BT-11b.",
+  "reproduce": "docx parse (see notes.md); fill_template.py _short()",
+  "refutation_tried": "The full text exists in build_test_plan.md, but the report is judged on what it prints.",
+  "downstream": [
+   "readability and viva"
+  ]
+ },
+ {
+  "id": "A08-072",
+  "title": "The pinned crank-to-spar joint is drawn without its pin and is not analysed",
+  "severity": "MEDIUM",
+  "type": "MISSING",
+  "confidence": "NEEDS_DATA",
+  "changes": [
+   {
+    "page": 12,
+    "location": "Pitch control bullet",
+    "previous": "(bonded and pinned)",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "(bonded and pinned; joint strength to be analysed and proved by a coupon)"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "cad/drawings/CycloDrone-M2_RevV21.1/CycloDrone-M2_RevV21.1_05_crank_rod.pdf",
+    "line": 0,
+    "previous": "BONDED AND PINNED",
+    "corrected": "draw the Ø1.5 pin and hole"
+   },
+   {
+    "file": "docs/research/build_test_plan.md",
+    "line": 86,
+    "previous": "(no crank-to-spar coupon)",
+    "corrected": "add one at the factored pitch torque"
+   }
+  ],
+  "why_wrong": "A Ø1.5 cross-hole is to be drilled through a 0.8 mm CFRP wall and the 0.95 mm rim of the crank eye, at the point of highest pitch torque. No hole, pin, analysis or coupon exists for it.",
+  "derivation": "Crank eye Ø10 around a Ø8.1 bore leaves 0.95 mm. crank FEA fixes the whole bore (final_checks_v21_1.py *BOUNDARY NBORE,1,3), so the joint never sees load. The only check is 16 MPa of torsion in an undrilled tube (drivetrain-select). A joint FEA or a torsion coupon would settle it.",
+  "reproduce": "drawing 05; final_checks_v21_1.py",
+  "refutation_tried": "The bond alone may carry the torque (about 2–3 MPa average), so this is a gap in evidence rather than a demonstrated failure.",
+  "downstream": [
+   "pitch linkage reliability",
+   "R15"
+  ]
+ },
+ {
+  "id": "A08-073",
+  "title": "Several margins and factors break the report's stated rule of rounding against the design",
+  "severity": "LOW",
+  "type": "INCONSISTENT",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 5,
+    "location": "thrust margin at the low edge",
+    "previous": "+30.8 %",
+    "corrected": "+30.9 %",
+    "action": "REPLACE"
+   },
+   {
+    "page": 6,
+    "location": "thrust margin at the low edge",
+    "previous": "+30.8 %",
+    "corrected": "+30.9 %",
+    "action": "REPLACE"
+   },
+   {
+    "page": 12,
+    "location": "thrust margin at the low edge",
+    "previous": "+30.8 %",
+    "corrected": "+30.9 %",
+    "action": "REPLACE"
+   },
+   {
+    "page": 5,
+    "location": "high-edge current headroom",
+    "previous": "+5.2",
+    "corrected": "+5.1",
+    "action": "REPLACE"
+   },
+   {
+    "page": 6,
+    "location": "high-edge current headroom",
+    "previous": "+5.2",
+    "corrected": "+5.1",
+    "action": "REPLACE"
+   },
+   {
+    "page": 32,
+    "location": "high-edge current headroom",
+    "previous": "+5.2",
+    "corrected": "+5.1",
+    "action": "REPLACE"
+   },
+   {
+    "page": 39,
+    "location": "high-edge current headroom",
+    "previous": "+5.2",
+    "corrected": "+5.1",
+    "action": "REPLACE"
+   },
+   {
+    "page": 6,
+    "location": "spar static margin",
+    "previous": "+14 % / +236 %",
+    "corrected": "+13 % / +236 %",
+    "action": "REPLACE"
+   },
+   {
+    "page": 6,
+    "location": "blade skin margin",
+    "previous": "+88 %",
+    "corrected": "+87 %",
+    "action": "REPLACE"
+   },
+   {
+    "page": 6,
+    "location": "crank edge margin",
+    "previous": "+8.6 %",
+    "corrected": "+8.5 %",
+    "action": "REPLACE"
+   },
+   {
+    "page": 12,
+    "location": "T/W margin against the team target",
+    "previous": "+6.7 %",
+    "corrected": "+6.8 %",
+    "action": "REPLACE"
+   },
+   {
+    "page": 38,
+    "location": "readiness, thrust margin",
+    "previous": "(+46",
+    "corrected": "(+45.5",
+    "action": "REPLACE"
+   },
+   {
+    "page": 38,
+    "location": "readiness, low-edge thrust margin",
+    "previous": "(+31 %)",
+    "corrected": "(+30.9 %)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 7,
+    "location": "shortfall against the team target",
+    "previous": "3.9 %",
+    "corrected": "4.0 %",
+    "action": "REPLACE"
+   },
+   {
+    "page": 12,
+    "location": "shortfall against the team target",
+    "previous": "3.9 %",
+    "corrected": "4.0 %",
+    "action": "REPLACE"
+   },
+   {
+    "page": 40,
+    "location": "shortfall against the team target",
+    "previous": "3.9 %",
+    "corrected": "4.0 %",
+    "action": "REPLACE"
+   },
+   {
+    "page": 6,
+    "location": "spar static FOS",
+    "previous": "2.28",
+    "corrected": "2.27",
+    "action": "REPLACE"
+   },
+   {
+    "page": 11,
+    "location": "spar static FOS",
+    "previous": "2.28",
+    "corrected": "2.27",
+    "action": "REPLACE"
+   },
+   {
+    "page": 27,
+    "location": "spar static FOS",
+    "previous": "2.28",
+    "corrected": "2.27",
+    "action": "REPLACE"
+   },
+   {
+    "page": 30,
+    "location": "spar static FOS",
+    "previous": "2.28",
+    "corrected": "2.27",
+    "action": "REPLACE"
+   },
+   {
+    "page": 38,
+    "location": "spar static FOS",
+    "previous": "2.28",
+    "corrected": "2.27",
+    "action": "REPLACE"
+   },
+   {
+    "page": 49,
+    "location": "spar static FOS",
+    "previous": "2.28",
+    "corrected": "2.27",
+    "action": "REPLACE"
+   },
+   {
+    "page": 6,
+    "location": "crank pin-exit edge FOS",
+    "previous": "1.63",
+    "corrected": "1.62",
+    "action": "REPLACE"
+   },
+   {
+    "page": 7,
+    "location": "crank pin-exit edge FOS",
+    "previous": "1.63",
+    "corrected": "1.62",
+    "action": "REPLACE"
+   },
+   {
+    "page": 27,
+    "location": "crank pin-exit edge FOS",
+    "previous": "1.63",
+    "corrected": "1.62",
+    "action": "REPLACE"
+   },
+   {
+    "page": 30,
+    "location": "crank pin-exit edge FOS",
+    "previous": "1.63",
+    "corrected": "1.62",
+    "action": "REPLACE"
+   },
+   {
+    "page": 39,
+    "location": "crank pin-exit edge FOS",
+    "previous": "1.63",
+    "corrected": "1.62",
+    "action": "REPLACE"
+   },
+   {
+    "page": 49,
+    "location": "crank pin-exit edge FOS",
+    "previous": "1.63",
+    "corrected": "1.62",
+    "action": "REPLACE"
+   },
+   {
+    "page": 6,
+    "location": "crank pin FOS",
+    "previous": "2.95",
+    "corrected": "2.94",
+    "action": "REPLACE"
+   },
+   {
+    "page": 27,
+    "location": "crank pin FOS",
+    "previous": "2.95",
+    "corrected": "2.94",
+    "action": "REPLACE"
+   },
+   {
+    "page": 30,
+    "location": "crank pin FOS",
+    "previous": "2.95",
+    "corrected": "2.94",
+    "action": "REPLACE"
+   },
+   {
+    "page": 38,
+    "location": "crank pin FOS",
+    "previous": "2.95",
+    "corrected": "2.94",
+    "action": "REPLACE"
+   },
+   {
+    "page": 49,
+    "location": "crank pin FOS",
+    "previous": "2.95",
+    "corrected": "2.94",
+    "action": "REPLACE"
+   },
+   {
+    "page": 6,
+    "location": "spar fatigue FOS",
+    "previous": "5.05",
+    "corrected": "5.04",
+    "action": "REPLACE"
+   },
+   {
+    "page": 11,
+    "location": "spar fatigue FOS",
+    "previous": "5.05",
+    "corrected": "5.04",
+    "action": "REPLACE"
+   },
+   {
+    "page": 27,
+    "location": "spar fatigue FOS",
+    "previous": "5.05",
+    "corrected": "5.04",
+    "action": "REPLACE"
+   },
+   {
+    "page": 30,
+    "location": "spar fatigue FOS",
+    "previous": "5.05",
+    "corrected": "5.04",
+    "action": "REPLACE"
+   },
+   {
+    "page": 38,
+    "location": "spar fatigue FOS",
+    "previous": "5.05",
+    "corrected": "5.04",
+    "action": "REPLACE"
+   },
+   {
+    "page": 49,
+    "location": "spar fatigue FOS",
+    "previous": "5.05",
+    "corrected": "5.04",
+    "action": "REPLACE"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/report/fill_template.py",
+    "line": 94,
+    "previous": "math.trunc((a / b - 1) * 1000) / 10",
+    "corrected": "floor with a 1e-9 tolerance: 13.09/10 must give 30.9"
+   },
+   {
+    "file": "docs/report/fill_template.py",
+    "line": 160,
+    "previous": "I_MH rounded to the nearest 0.1",
+    "corrected": "round the margin down"
+   }
+  ],
+  "why_wrong": "The report says values are rounded against the design. Several are rounded to the nearest value, in the design's favour, and the truncation helper loses a digit through floating-point error.",
+  "derivation": "FEA JSON (tools/fea/runs/final_v21_1): 2.27582, 1.62878, 2.94649, 5.04797. Margins: 2.27582/2 = +13.8 %; 3.75/2 = +87.5 %; 1.62878/1.5 = +8.58 %; 1 - 31.41/33.12 = 5.16 %. Float errors: 13.09/10 = +30.9 % exactly, 2.937/2.75 = +6.8 %. Shortfall 1 - 2.642/2.75 = 3.93 %, which rounds against the design to 4.0.",
+  "reproduce": "hand calculation; fill_template.py:94-98 and :160",
+  "refutation_tried": "The alternative repair is to delete the rounding claim and keep nearest values. No verdict changes. Overlaps A01-030 and A02-028.",
+  "downstream": [
+   "none on pass or fail"
+  ]
+ }
+]

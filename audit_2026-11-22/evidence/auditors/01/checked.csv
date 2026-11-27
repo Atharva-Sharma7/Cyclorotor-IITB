@@ -1,0 +1,309 @@
+page,location,quantity,report_value,recomputed_value,status,source_or_method
+4,Summary,thrust at 2480 rpm,14.6 N,14.556 N,OK,corrected_numbers.py; coupled_thrust.json
+4,Summary,LOM-1 thrust vs CFD,9–21 % less,+2.0 / −6.7 %,WRONG,lom_and_linkage.py (b); A01-007
+4,Summary,LOM-1 power vs CFD,38–78 % more,+17 / +52 %,WRONG,"lom_and_linkage.py (b); A01-001, A01-007"
+4,Summary,agreement with measured cyclorotors,compared,FM 0.422 below 0.44–0.64,UNSUPPORTED,corrected_numbers.py; A01-010
+4,Table,10 N speed range,1976–2191 rpm,1976.1–2190.5 rpm,OK,coupled_thrust.json
+4,Table,"rotor geometry used in CFD (D, span, N, chord, profile, pivot)","220, 250, 4, 70, NACA 0015, 25 %","same in the mesh: perimeter 144.2 mm, chord extent −52.5..+17.5 mm",OK,field_check.py
+5,Table,pitch range at e 14,+45.7/−27.1,+45.705/−27.127,OK,motion_check.py
+5,Table,pitch first harmonic,35.5°,35.527°,OK,motion_check.py
+5,Table,thrust and band,14.6 (13.1–16.1) N,14.556 (13.098–16.106) N,OK,corrected_numbers.py
+5,Table,thrust over 10 N,+45.5 % / +30.8 % (low edge),+45.5 % / +30.9 %,INCONSISTENT,arithmetic; A01-030
+5,Table,shaft power,343.4 (268–426) W,403.2 (315–501) W,WRONG,corrected_numbers.py; A01-001
+5,Table,electrical power,451.8 W,530.5 W,WRONG,corrected_numbers.py
+5,Table,T/W central,2.937,2.937,OK,arithmetic
+5,Table,T/W low edge,2.642,2.642 at k_T 0.90; 2.495 at 0.85,UNSUPPORTED,"arithmetic correct, support weak; A01-003"
+5,Margins,mass limit at 2.625,508.5 g,508.5 g,OK,arithmetic
+5,Margins,mass limit at 2.5,533.9 g,533.9 g,OK,arithmetic
+5,Margins,"motor current, high edge","31.4 A, +5.2 %","36.70 A, −10.8 %",WRONG,corrected_numbers.py
+5,Margins,"motor current, central","25.5 A (62 %), −2.7 %","29.78 A (72 %), −19.9 %",WRONG,corrected_numbers.py
+5,Margins,throttle,"81.6 %, +4.1 %","82.87 %, +2.5 %",WRONG,corrected_numbers.py
+5,Margins,ESC current,47 / 57 %,54.1 / 66.7 %,WRONG,corrected_numbers.py
+5,Margins,belt safety factor,1.97 / 1.59,1.683 / 1.357,WRONG,corrected_numbers.py
+5,Margins,actuator margin,"0.432 kg·cm, 2.1×","0.84–0.93 kg·cm, 1.02–1.13×",WRONG,robustness.py; A01-002
+6,Reason (2),y+,≈ 1,blade means 0.90–1.24,OK,field_check.py
+6,Reason (2),cycle convergence,within 0.04 %,"T 0.05 %, W 0.46 %, Fy 8 % last change",UNSUPPORTED,signal_check.py; A01-004
+6,Reason (2),second near-wall treatment,within 5 %,not a second treatment,UNSUPPORTED,"log.checkMesh, make_cyclo2d.py:507; A01-006"
+6,Risks,verification runs,results 14 Nov,1880 done 21 Nov; GCI no result,INCONSISTENT,cfd/results; A01-011
+6,Risks,motor current statements,"25.5 A, 62 %, +5.2 %","29.8 A, 72 %, −10.8 %",WRONG,corrected_numbers.py
+6,Open items,speed-cap current,≈ 24.1 A at ≈ 2400 rpm,28.3 A at 2416 rpm,WRONG,corrected_numbers.py
+6,Open items,fallback V3115 T/W,"534 g, 2.52 / 2.80","537.7 g, 2.482 / 2.759",WRONG,arithmetic; A01-013
+6,Open items,numerical allowance,±5 / ±8.1 %,assumed constants (RSS with drift 5.02 / 8.04 %),UNSUPPORTED,analyse_v18.py:130
+7,Open items,φ0 model band,−5° … +22°,"CFD −4.5 .. +9.1, LOM-1 +21.8",OK,"recompute.py, lom_and_linkage.py"
+7,Open items,T/W short of 2.75,3.9 %,3.93 %,OK,arithmetic
+7,Bullets,production CFD 10 N,1976–2191 rpm,1976–2191 rpm,OK,coupled_thrust.json
+8,Figure 1,shaft power bar and band,344; 268–426 W,404; 315–501 W,WRONG,page image; corrected_numbers.py
+8,Figure 1,thrust bar and band,14.55; 13.09–16.10,14.556; 13.098–16.106,OK,page image
+9,Evolution,rotor torque,1.32 / 1.64 N·m,1.552 / 1.925 N·m,WRONG,corrected_numbers.py
+9,Evolution,shaft and electrical power,343.4 / 451.8 W,403.2 / 530.5 W,WRONG,corrected_numbers.py
+9,Evolution,actuator margin,2.1×,1.02–1.13×,WRONG,robustness.py
+10,Figure 2,CFD power change,+20 %,+27 % against the corrected screening value,WRONG,corrected_numbers.py
+10,Assumption 1,design density,1.225 retained,CFD and design point use 1.2,INCONSISTENT,forcesFunctions; field_check.py confirms 1.2
+11,Assumption 3,FM rotor 3D,0.50,0.422,WRONG,corrected_numbers.py
+11,Assumption 4,power chain,343.4 / 451.8 W,403.2 / 530.5 W,WRONG,corrected_numbers.py
+11,Open question 1,CFD thrust,"13.0 N 2D, 14.6 N 3D","13.011, 14.556 N",OK,recompute.py
+12,Requirements,actuator margin,2.1×,1.02–1.13×,WRONG,robustness.py
+14,Figure 4,aero box,12.36 N at 2284 → 14.55 N at 2480,12.360 → 14.556 N,OK,corrected_numbers.py
+14,Figure 4,turntable torque,≤ 0.17 N·m,0.32–0.35 N·m peak,WRONG,robustness.py
+14,Figure 4,E16 past stall,past stall → keep e 14,rod changed as well,UNSUPPORTED,case_meta; A01-009
+15,Aerodynamics row,y+,≈ 1,0.9–1.24,OK,field_check.py
+15,Aerodynamics row,last-turn change,0.04 %,"thrust 0.05 %, power 0.46 %, Fy 8 %",UNSUPPORTED,signal_check.py
+15,Aerodynamics row,two near-wall treatments,within 5 %,same BC on a coarse mesh,UNSUPPORTED,A01-006
+15,Aerodynamics row,exact pitch tables,exact,max error 9e-7 deg,OK,motion_check.py
+15,Aerodynamics row,level check,passes,FM 0.42 below 0.54,UNSUPPORTED,A01-010
+15,Powertrain row,test point vs rated torque,within 5 %,0.23 vs 0.297 N·m: 29 %,WRONG,component_selection.md:65; corrected_numbers.py
+15,Item 1,screening thrust,8.40 N at 1880,8.396 N,OK,recompute.py
+15,Item 2,power and torque,"343.4 W, 1.32 / 1.64 N·m, 62 %","403.2 W, 1.55 / 1.93 N·m, 72 %",WRONG,corrected_numbers.py
+15,Item 3,steady pin force,≈ 37 N at 2480,≈ 40 N at −16° with aero moments,WRONG,lom_and_linkage.py
+16,Method,span scaling,250 mm,"0.250/0.001 = 250, pressure integral reproduces forces",OK,field_check.py
+16,Method,"mid-span 2D, exact four-bar history",yes,"tables, forces line of action and solved wall velocity agree",OK,"motion_check.py, power_proof.py, surface_work.py"
+16,Method,pivot,110 mm radius,CofG exact to 1e-17 m,OK,motion_check.py
+16,Method,rotation sense,clockwise,clockwise (100 % vs 27 % of force lines),OK,power_proof.py (e)
+16,Method,multiMotion composition order,"pitch about initial pivot, then spin",confirmed (100 % vs 43–50 % for reversed),OK,order_and_periodicity.py
+16,Method,spin-up ramp and phase lag,2 periods,one full turn lag; phases exact,OK,motion_check.py
+16,Method,moment reference points,not stated,"fixed t=0 pivots per blade, origin for total; transfer verified to 4 digits",OK,forcesFunctions; field_check.py
+16,Method,patch list of total force,blades + shaft,sum of blades + shaft closes to 1e-5 N·m,OK,recompute.py
+16,Method,time weighting,time-weighted,correct (trapezoid vs rectangle 0.06 %),OK,recompute.py
+16,Method,restart overlaps,handled,"B0/E16 1 duplicate; 1880 128 superseded, no effect on periods 7–8",OK,restart_and_noise.py
+16,Method,factor band from published results,[5],source 2D FM 1.02–1.06 > 1,UNSUPPORTED,corrected_numbers.py; A01-024
+16,Software,"OpenFOAM v14, foamRun","v14, incompressibleFluid",build 14-a4867fc914c1,OK,log.mpirun.head
+16,Geometry,blade geometry,"NACA 0015 blunt, 70 mm, R 110, pivot 25 %",matched on the solved mesh to 6 µm,OK,field_check.py
+16,Geometry,pitch table,+45.7/−27.1 exact CAD,+45.705/−27.127; same closure as LISP,OK,motion_check.py
+16,Geometry,15 and 16 mm variants,offset variants,rods 114.65 / 114.30 as well,WRONG,case_meta; A01-009
+16,Geometry,shaft,not stated (final CAD),"Ø15 in CFD, Ø20 in CAD v21.1",INCONSISTENT,make_cyclo2d.py:42; lsp:111
+16,BC,density,1.2,1.2,OK,field_check.py reproduces forces with 1.2
+16,BC,density conservative,conservative,power 2.1 % non-conservative,WRONG,A01-021
+16,BC,kinematic viscosity,1.5e-5,1.5e-5,OK,physicalProperties
+16,BC,far field,20 radii,2.2 m = 20 R,OK,"case_meta, checkMesh bounds"
+16,BC,speed,2284 rpm,period 0.0262697 s; wall speed 26.31 m/s,OK,surface_work.py
+16,BC,tip speed,26.3 m/s,26.31,OK,omega R
+16,BC,chord Reynolds number,1.2e5,1.23e5,OK,arithmetic
+16,BC,screening speed,1880 rpm,1880,OK,case_meta
+16,BC,turbulence model,k-ω SST,kOmegaSST,OK,momentumTransport
+16,BC,inflow turbulence,≈ 1 % of U_tip (docs),"k 0.1038, omega 840, nut/nu 8.2",OK,"0/k, 0/omega"
+16,BC,wall treatment,wall-resolved low-Re,"nutLowRe + omega blended, y+ ≈ 1",OK,0/nut; field_check.py
+16,BC,interface patches typed wall and wall distance,not stated,"v13 source: meshWave seeds only faces > 10 % uncovered, so acceptable",OK,cpp.openfoam.org meshWave source
+16,BC,cells,248 k,248 194,OK,log.checkMesh
+16,BC,first cell,2e-5 m,16.6–19.9 µm normal,OK,mesh_layers.py
+16,BC,y+,1.0–1.3,0.90–1.24 (max 2.8) at one instant; log absent,OK,field_check.py; A01-028
+16,BC,time step upper limit,≤ 0.5°,max 0.50° (0.28° in the last two periods),OK,signal_check.py
+16,BC,median time step,0.16°,0.156°,OK,signal_check.py
+16,BC,run length,12 turns,12 periods = 11 turns,WRONG,motion_check.py; A01-026
+16,Verification,turns 6–12 within 2 % (thrust),2 %,2.05 %,OK,signal_check.py (rounding)
+16,Verification,turns 6–12 power,implied converged,7.4 % (Mz.Omega 7.7 %),UNSUPPORTED,signal_check.py
+16,Verification,last change,0.04 %,0.04–0.05 % thrust; 0.46 % power,INCONSISTENT,signal_check.py
+16,Verification,statistical uncertainty thrust,0.47 %,"formula gives 0.48 %, but it is drift",UNSUPPORTED,signal_check.py
+16,Verification,statistical uncertainty power,0.98 %,"0.99 % (Mz.Omega), 0.80 % full; drift",UNSUPPORTED,signal_check.py
+16,Verification,near-wall agreement thrust,5 %,+4.99 %,OK,arithmetic correct; meaning in A01-006
+16,Verification,near-wall agreement power,2 %,+3.8 %,WRONG,corrected_numbers.py
+16,Verification,blade equality,1.2 %,1.36–1.43 %,WRONG,signal_check.py; A01-017
+16,Verification,grid run,"446 k, 14 Nov",446 224 planned; no result,INCONSISTENT,remesh.py; cfd/results
+16,Verification,1880 run,in progress,"done: 8.66 N, 115.1 W",INCONSISTENT,recompute.py
+16,Verification,GCI validity,GCI,"two grids, assumed order, non-systematic r, maxCo 17",UNSUPPORTED,A01-022
+16,Verification,mesh non-orthogonality / skewness,(p45) 59.2° / 2.02,59.16 / 2.020,OK,log.checkMesh
+16,Verification,domain independence,absent,wake 4.3 m/s at the boundary; not studied,UNSUPPORTED,field_check.py; A01-005
+16,Verification,schemes,not stated,"backward, linearUpwind, upwind k-omega, limited gradient",UNSUPPORTED,fvSchemes; A01-005
+16,Verification,outer correctors,not stated,"3 x 2, p residual 0.013 at the last iteration",UNSUPPORTED,log tail; A01-005
+16,Validation,FM 3D,0.50,0.422,WRONG,corrected_numbers.py
+16,Validation,measured range,0.44–0.64,measured 0.32–0.72; closest rotor 0.54,UNSUPPORTED,papers notes; A01-010
+16,Limitations,"k_T, k_P band",0.90–1.00 / 1.15–1.55,as coded,OK,analyse_v18.py:122
+16,B0,thrust,8.40 N,8.396 N,OK,recompute.py
+16,B0,Fx / Fy,8.40 / 0.07,8.396 / 0.073,OK,recompute.py
+16,B0,power,101.9 W,112.76 W (Mz.Omega 101.88),WRONG,recompute.py
+16,B0,shaft torque,(0.5175 N·m in post output),0.5727 N·m,WRONG,recompute.py
+16,B0,FM,0.66,0.594,WRONG,recompute.py
+16,B0,direction,+0.5°,"+0.50°, rising 0.3° per period",OK,recompute.py
+16,B0,cells,109 k,"109 485, all triangular prisms",OK,log.checkMesh
+17,E15,thrust,9.59 N,9.585 N,OK,recompute.py
+17,E15,side force,(0.16 N),0.158 N,OK,recompute.py
+17,E15,power,140 W,151.46 W,WRONG,recompute.py
+17,E15,FM,0.58,0.539,WRONG,recompute.py
+17,E15,direction,(89.0° in docs),+0.95° from the offset,OK,recompute.py
+17,E15,pitch range,+47.9/−30.6,+47.951/−30.541 with rod 114.65,INCONSISTENT,motion_check.py; A01-009
+17,E16,thrust,9.49 N,9.486 N,OK,recompute.py
+17,E16,side force,(−0.74 N),−0.741 N,OK,recompute.py
+17,E16,power,159 W,169.60 W,WRONG,recompute.py
+17,E16,FM,0.51,0.474,WRONG,recompute.py
+17,E16,direction,(94.5° in docs),−4.48° from the offset,OK,recompute.py
+17,E16,pitch range,+50.6/−33.8 at 16 mm,only with rod 114.30; CAD rod +54.1/−31.9,INCONSISTENT,motion_check.py
+17,E16,stall onset,stall onset,confounded with rod,UNSUPPORTED,A01-009
+17,P1,thrust,13.01 N,13.011 N,OK,recompute.py
+17,P1,Fx / Fy,12.85 / 2.06,12.847 / 2.062,OK,recompute.py
+17,P1,power,178.8 W,209.93 W (178.76 + 31.16),WRONG,"recompute.py, power_proof.py, surface_work.py"
+17,P1,torque,(0.7475 N·m in docs),Mz 0.7474; shaft 0.8777 N·m,WRONG,recompute.py
+17,P1,FM 2D,0.72,0.615,WRONG,recompute.py
+17,P1,power loading,(0.0728 N/W in docs),0.0620 N/W,WRONG,corrected_numbers.py
+17,P1,CT,(0.285 in docs),0.2848,OK,recompute.py
+17,P1,3D thrust and band,12.4 (11.1–13.7) N,12.360 (11.121–13.663) N,OK,corrected_numbers.py
+17,P2,grid run,"446 k, in progress",no result in the repository,INCONSISTENT,cfd/results
+17,P3 (missing row),1880 thrust,absent,"8.6625 N (Fx 8.631, Fy 0.739)",INCONSISTENT,recompute.py
+17,P3 (missing row),1880 power,absent (docs 98.6 W),115.09 W,WRONG,recompute.py
+17,P3 (missing row),1880 torque,absent (docs 0.5010 N·m),shaft 0.5846 N·m,WRONG,recompute.py
+17,P3 (missing row),1880 FM,absent (docs 0.712),0.610,WRONG,recompute.py
+17,P3 (missing row),1880 direction,absent (docs 85.1°),+4.90° from the offset,OK,recompute.py (same as 85.1 in the other convention)
+17,P3 (missing row),1880 last change,(docs −1.1 %),−1.08 %,OK,signal_check.py
+17,P3 (missing row),1880 blade spread,(docs 4.9 %),4.9 %,OK,recompute.py
+17,P3 (missing row),"1880 mesh, set-up, ranks, end","(docs identical mesh, 6 ranks, End)","248 194 cells, same statistics, 6 ranks, End, 0 warnings",OK,"logs, dictionaries"
+17,L1,LOM-1 sweep range,"1500–3000 rpm, 8–16 mm",speed range in rpm_points.json; offsets not re-run,NOT_CHECKABLE,auditor of kinematics / LOM
+17,Thrust prediction,thrust at 2480 rpm and band,14.6 (13.1–16.1) N,14.556 (13.098–16.106) N,OK,corrected_numbers.py
+17,Thrust prediction,10 N speed,1976–2191 rpm,1976.1–2190.5,OK,coupled_thrust.json
+17,Power prediction,2D power,178.8 W,209.9 W,WRONG,recompute.py
+17,Power prediction,shaft at 2284,268 W,314.9 W,WRONG,corrected_numbers.py
+17,Power prediction,shaft at 2480,343.4 (268–426) W,403.2 (315–501) W,WRONG,corrected_numbers.py
+17,Power prediction,electrical,451.8 W,530.5 W,WRONG,corrected_numbers.py
+17,Loading,azimuth of most lift,100–260°,86 % of the positive thrust impulse of a blade is there,OK,signal_check.py
+17,Loading,peak,≈ 16 N,resultant 21.7–22.1 N; along thrust 13.1–13.4 N,WRONG,robustness.py; A01-018
+17,Loading,traces identical,identical,rms 1 % of peak averaged; up to 24 % in one period,UNSUPPORTED,"signal_check.py, robustness.py"
+17,Loading,spin load per blade,≈ 194 N,needs blade mass,NOT_CHECKABLE,mass / structures auditor
+17,Plots,four azimuths,four,one instant,WRONG,render/npz_og_prod; A01-027
+17,Sensitivity,speed laws,within 5 %,1.7 % / 1.9 % on the same mesh,UNSUPPORTED,corrected_numbers.py; A01-014
+17,Sensitivity,"offset, thrust",+14 %,+14.2 % with rod change,UNSUPPORTED,A01-009
+17,Sensitivity,"offset, power",+37 %,+34.3 %,WRONG,corrected_numbers.py
+17,Sensitivity,"near-wall, thrust",+5 %,+4.99 %,OK,corrected_numbers.py
+18,Confidence,cycle-converged,yes,thrust only,UNSUPPORTED,A01-004
+18,Confidence,wall-resolved,yes,y+ ≈ 1,OK,field_check.py
+18,Confidence,periodic,yes,2–8 % rms between periods,UNSUPPORTED,robustness.py
+18,Confidence,noise on means,≤ 1.5 % on any mean,"1.65 % (Mz.Omega), 4.8 % (Fy)",WRONG,power_proof.py (c); A01-015
+18,Confidence,noise source,"numerical, zero-mean",linear motion table (R2 0.9),INCONSISTENT,signal_check.py
+18,Confidence,independent near-wall,within 5 %,not independent,UNSUPPORTED,A01-006
+18,Confidence,equations solved reliably,yes,no independence study,UNSUPPORTED,A01-005
+18,Confidence,FM among measured,yes,0.42 below 0.54,UNSUPPORTED,A01-010
+18,Confidence,low edge over 10 N,30.8 %,30.9 %,INCONSISTENT,arithmetic; A01-030
+18,Confidence,grid study running,running,no result,INCONSISTENT,cfd/results
+18,Figure 5 left,design point thrust,"2490 rpm, 14.7 (13.2–16.2)","2480 rpm, 14.55 (13.09–16.10)",INCONSISTENT,embedded image; A01-012
+18,Figure 5 left,design point power,"2490 rpm, 348 (272–431) W","2480 rpm, 403.2 (315–501) W",WRONG,embedded image
+18,Figure 5 left,12 N markers,173 / 257 / 373 W,203 / 301 / 438 W,WRONG,corrected_numbers.py
+18,Figure 5 right,design line,2490 rpm,2480 rpm,INCONSISTENT,embedded image
+18,Figure 5 right,1880 O-grid point,absent,"8.66 N, 115.1 W",INCONSISTENT,embedded image
+18,Figure 5 right,thrust points,"8.40, 9.59, 9.49, 13.01","8.396, 9.585, 9.486, 13.011",OK,rpm_points.json
+18,Figure 5 right,LOM-1 curves,11.8 / 10.3 N at 2284,13.3 / 12.1 N,WRONG,lom_and_linkage.py
+18,Figure 5 caption,thrust,14.6 (13.1–16.1),14.556 (13.098–16.106),OK,corrected_numbers.py
+18,Figure 5 caption,power,343.4 (268–426),403.2 (315–501),WRONG,corrected_numbers.py
+18,Figure 6,snapshot time and rotor angle,"0.3152 s, 0°",11.000 turns,OK,field_check.py
+18,Figure 6,Cp and velocity normalisation,U_tip,kinematic p/(0.5 U_tip²); correct,OK,render_fields.py
+18,Figure 6,jet direction,toward −x,consistent with +x thrust,OK,field_check.py
+18,Figure 6,force panel,side force cancels,zero by axis definition; net Fy 2.06 N,INCONSISTENT,analyse_v18.py:293-294
+19,Text,near-wall agreement,5 % / 2 %,5 % / 3.8 %,WRONG,corrected_numbers.py
+19,Text,LOM-1 thrust,9–21 % less,−6.7 to +2.0 %,WRONG,lom_and_linkage.py
+19,Text,LOM-1 power,38–78 % more,17–52 % more,WRONG,lom_and_linkage.py
+19,Text,LOM-1 lower bound,lower bound,above CFD in one calibration,WRONG,lom_and_linkage.py
+19,Text,LOM-1 direction,15° the other way,+21.8° to the same side,WRONG,lom_and_linkage.py; A01-008
+19,Table,O-grid,13.0 / 178.8 / 80.9°,13.01 / 209.9 / φ0 +9.1°,WRONG,recompute.py
+19,Table,B0 scaled,12.4 / 182.7 / 89.5°,12.39 / 202.2 / φ0 +0.5°,WRONG,corrected_numbers.py
+19,Table,LOM-1 optimistic,11.8 / 246.2 / 105.6°,13.28 / 246.3 / φ0 +21.8°,WRONG,lom_and_linkage.py
+19,Table,LOM-1 conservative,10.3 / 318.4 / 104.7°,12.14 / 318.5 / φ0 +21.4°,WRONG,lom_and_linkage.py
+19,Trusted,LOM-1 power upper bound,upper bound,below the 3D CFD high edge,UNSUPPORTED,corrected_numbers.py
+19,Trusted,direction ±10°,±10°,models differ 12.7°,INCONSISTENT,lom_and_linkage.py
+19,Trusted,ranking confirmed,confirmed,power loading only,UNSUPPORTED,lom_and_linkage.py; A01-025
+20,Figure 7,10 N low edge,2191 (fixed-e 2166) rpm,2190.5 (2165.8),OK,coupled_thrust.json
+20,Figure 7,T/W 2.5 line,12.38 N,12.383 N,OK,arithmetic
+20,Figure 7,CFD sensitivity,−14 %/mm; T/W 2.465,no fixed-rod CFD derivative,UNSUPPORTED,A01-009
+21,Table,mean turntable torque,≈ 0,0.154 N·m (2D) at 2480,WRONG,power_proof.py (a); A01-002
+21,Table,peak turntable torque,0.163 N·m,0.32–0.35 N·m,WRONG,robustness.py
+21,Table,actuator margins,2.1× / 5.8× / 11.5×,1.02–1.13 / 2.7–3.0 / 5.4–6.0,WRONG,robustness.py
+22,Table,LOM-1 thrust vs e,5.4 → 9.2 N,5.376 → 9.182 N,OK,coverage_extra.py
+22,Table,LOM-1 φ0 vs e,24° → 22°,24.19 → 21.79,OK,coverage_extra.py
+22,Table,central 10 N,2089 rpm,2088.1 (rounded up),OK,coupled_thrust.json
+22,Table,stall,above ≈ 50° top pitch,from the confounded E16,UNSUPPORTED,A01-009
+24,Figure 10,LOM-1 / CFD offsets,21.8° / 0.5°,21.79 / 0.50,OK,"coverage_extra.py, recompute.py"
+24,Figure 10 caption,production φ0,9°,"9.12°, drifting 0.8° per period",UNSUPPORTED,signal_check.py; A01-016
+25,Paragraph,mean turntable torque,averages zero,0.154 N·m,WRONG,power_proof.py
+25,Paragraph,peak and margin,"0.163 N·m, 2.1×","0.32–0.35 N·m, 1.02–1.13×",WRONG,robustness.py
+26,Paragraph,production φ0,9°,"9.12°, not converged",UNSUPPORTED,signal_check.py
+26,Loads,rotor torque,1.32 / 1.64,1.55 / 1.93,WRONG,corrected_numbers.py
+26,Loads,steady linkage force,≈ 37 N,"≈ 40 N, turned ≈ 15°",WRONG,lom_and_linkage.py
+31,Motor,"currents, throttle",25.6 A / 81.6 % / 31.4 A,29.8 / 82.9 / 36.7,WRONG,corrected_numbers.py
+31,Motor,fallback,"534 g, 2.52 / 2.80; 24.1 A","537.7 g, 2.482 / 2.759; 28.3 A",WRONG,arithmetic; corrected_numbers.py
+31,ESC,load,47 / 57 %,55 / 67 %,WRONG,corrected_numbers.py
+31,Battery,electrical input,451.8 W,530.5 W,WRONG,corrected_numbers.py
+31,Battery,bench supply,≥ 35 A,high-edge battery current 31.3 A,OK,corrected_numbers.py
+31,Actuator,demand and margin,"0.432 kg·cm, 2.1×","0.84–0.93, 1.02–1.13×",WRONG,robustness.py
+32,Table,shaft / electrical,343.4 / 451.8,403.2 / 530.5,WRONG,corrected_numbers.py
+32,Table,peak current and margins,31.4; −2.7 / +5.2,36.7; −19.9 / −10.8,WRONG,corrected_numbers.py
+32,Table,actuator margin,2.1×,1.02–1.13×,WRONG,robustness.py
+38,Readiness,predicted thrust,14.6 N; 13.09 N; 1976–2191,14.556; 13.098; 1976–2191,OK,corrected_numbers.py
+38,Readiness,predicted T/W,2.937 / 2.642,2.937 / 2.642 (conditional),OK,arithmetic; A01-003
+39,Readiness,motor and actuator margins,predicted yes,four rules fail,WRONG,corrected_numbers.py; robustness.py
+39,Readiness,belt,1.96,1.68 (the report's own p5 says 1.97),WRONG,corrected_numbers.py
+39,Open items,verification status,results 14 Nov,"1880 done, others open",INCONSISTENT,A01-011
+40,R2,shaft demand,343 / 426 W,404 / 501 W,WRONG,corrected_numbers.py
+40,R4,production values,13.01 N / 178.8 W,13.01 / 209.9,WRONG,recompute.py
+40,R4,converged,+0.04 %,thrust only,UNSUPPORTED,A01-004
+40,R17,power band,268–426 W,315–501 W,WRONG,corrected_numbers.py
+41,BT-7,k_P reference,CFD 2D values,must be 209.9 W,WRONG,A01-001
+44,Ref 12,motor torque,0.255 / 0.317 at 13 695 rpm,0.298 / 0.369 at 13 640,WRONG,corrected_numbers.py
+44,Ref 15,belt SF,1.96 / 1.57,1.68 / 1.35,WRONG,corrected_numbers.py
+45,OpenFOAM,screening turns,10 turns each,10.000,OK,recompute.py
+45,OpenFOAM,per-turn convergence,< 1 %,"E15 +1.5 % T, +2.0 % W; Fy more",WRONG,signal_check.py
+45,OpenFOAM,production convergence,0.04 %,thrust only,UNSUPPORTED,A01-004
+45,OpenFOAM,exact pitch tables,exact,9e-7 deg,OK,motion_check.py
+45,OpenFOAM,re-processing reproduces 8.40 N,8.40,8.396,OK,recompute.py
+45,OpenFOAM,agreement with calibrated model,agrees,B0 thrust inside; power not,OK,coverage_extra.py
+45,Gmsh,screening mesh,"34°, 0.52","33.6, 0.524",OK,log.checkMesh
+45,Gmsh,production mesh,59.2 / 2.02 / OK,59.16 / 2.020 / Mesh OK,OK,log.checkMesh
+45,Gmsh,y+,1.0–1.3,0.90–1.24,OK,field_check.py
+45,Gmsh,version,4.15,not in the archived logs,NOT_CHECKABLE,no gmsh log
+48,Glossary,FM definition,ideal ÷ actual power,requires the full shaft power,OK,"definition (violated by the values, A01-001)"
+48,Glossary,k_T,3D/2D thrust,as coded,OK,analyse_v18.py
+48,F1,thrust arithmetic,14.556 / 13.097 / 16.106,14.556 / 13.098 / 16.106,OK,corrected_numbers.py
+48,F1,fixed-e 10 N,1953–2166 rpm,1954.0–2165.8 (rounded outward),OK,corrected_numbers.py
+48,F2,shaft power,268.9 / 343.3 / 426.0,315.8 / 403.1 / 500.0,WRONG,corrected_numbers.py (printed values reproduced with the bug)
+48,F2,rotor torque,1.322 / 1.640,1.552 / 1.925,WRONG,corrected_numbers.py
+48,F2,electrical,451.8,530.4 (530.5 rounded up),WRONG,corrected_numbers.py
+49,F3,T/W arithmetic,2.937 / 2.642,2.937 / 2.642,OK,arithmetic
+49,F5,currents,25.51 / 31.41 A,29.78 / 36.70 A,WRONG,corrected_numbers.py
+49,F5,throttle,81.6 %,82.9 %,WRONG,corrected_numbers.py
+49,F6,belt,0.2530 / 0.3139; 1.976 / 1.593,0.2971 / 0.3685; 1.683 / 1.357,WRONG,corrected_numbers.py
+49,F12,verification runs,"running, 14 Nov","1880 done, GCI none",INCONSISTENT,A01-011
+50,F14,actuator,"0.165 N·m, 2.1×","0.32–0.35 N·m, 1.02–1.13×",WRONG,robustness.py
+50,F15,belt pull,≈ 77 N,90.5 N,WRONG,corrected_numbers.py
+50,A1,"B0 thrust, direction","8.40, 89.5° (+0.5°)","8.396, +0.50°",OK,recompute.py
+50,A1,"B0 power, FM","101.9, 0.657","112.76, 0.594",WRONG,recompute.py
+50,A1,B0 last change,+0.2 %,+0.23 %,OK,signal_check.py
+50,A2,E15 thrust,9.59,9.585,OK,recompute.py
+50,A2,"E15 power, FM","140.3, 0.583","151.46, 0.539",WRONG,recompute.py
+50,A2,E15 last change,+0.6 %/rev,+1.50 %,WRONG,signal_check.py; A01-019
+50,A3,E16 thrust,9.49,9.486,OK,recompute.py
+50,A3,"E16 power, FM","159.1, 0.506","169.60, 0.474",WRONG,recompute.py
+50,A3,E16 last change,+0.8 %,+0.81 %,OK,signal_check.py
+50,A4,LOM-1 thrust,8.40–9.18 N,8.399–9.182 at rho 1.225; 8.23–9.00 at 1.2,INCONSISTENT,lom_and_linkage.py
+50,A4,LOM-1 power,156 / 202 W,shaft values; aero 140.2 / 181.3 at 1.225,INCONSISTENT,coverage_extra.py
+50,A4,LOM-1 offsets,21.8 / 21.4°,21.79 / 21.43,OK,coverage_extra.py
+50,A5,history arithmetic,"12.46, 12.09, 11.84–12.34","12.46, 12.09, 11.84–12.34",OK,arithmetic
+50,A5,"production band, 12 N and 10 N speeds",2251 (2140–2373); 2054 (1954–2166),2250.5 (2140.5–2372.5); 2054.5 (1954.0–2165.8),OK,corrected_numbers.py
+50,A5,12 N at 2290,+3 %,+3.5 %,OK,arithmetic
+50,A6,history shaft power,"223 W, ≈ 300 W electrical","247 W, ≈ 325 W",WRONG,corrected_numbers.py
+50,A6,history band,202–364 W,derivation not archived,NOT_CHECKABLE,stage1_vs_stage2.md:18
+50,A6b,12 N power,257 (173–373) W,301 (203–438) W,WRONG,corrected_numbers.py
+50,A6b,12 N torque,1.09 (0.77–1.50),1.28 (0.91–1.76),WRONG,corrected_numbers.py
+50,A6b,FM,0.50 (0.34–0.74),0.422 (0.290–0.626),WRONG,corrected_numbers.py
+50,A6b,k_P 1.10 power,219 W,256.6 W,WRONG,corrected_numbers.py
+50,A7,Stage 1 thrust,5.83 / 5.56 N,5.827 / 5.560,OK,coverage_extra.py
+50,A7,Stage 1 power,112 / 183 W,112.4 / 183.3,OK,coverage_extra.py
+51,A8,thrust,"13.01 (12.85, 2.06)","13.011 (12.847, 2.062)",OK,recompute.py
+51,A8,"power, FM","178.8, 0.723","209.93, 0.615",WRONG,recompute.py
+51,A8,direction,80.9° (9°),80.88° from +y toward +x = +9.12° from +x; not converged,INCONSISTENT,recompute.py
+51,A8,last change,+0.6 %,+0.05 %,WRONG,signal_check.py; A01-019
+51,A8,blade forces,3.25–3.29 N each,3.300–3.345 N,WRONG,recompute.py
+51,A8,log status,"End, exit 0, Mesh OK","End, EXIT_CODE 0, Mesh OK",OK,logs
+51,A8,B0 scaled,"12.40 N, 182.7 W","12.393 N, 202.2 W",WRONG,corrected_numbers.py
+51,K1,pitch,+45.705 / −27.127,+45.705 / −27.127,OK,motion_check.py
+51,K3,harmonics,6.133 / 35.527,6.133 / 35.527,OK,motion_check.py
+51,K6,vectoring identity,"9.1821 N, 0.000°","9.18209 N, 1e-13°",OK,coverage_extra.py
+51,K7,pin resultant,31.6 N mean,omits CFD pitch moment (+9.3 N lateral at 2284),UNSUPPORTED,power_proof.py
+51,K8,turntable torque,"0.165 N·m, 2.1×","0.32–0.35, 1.02–1.13×",WRONG,robustness.py
+53,C.8,LOM-1 calibration quad,"1.96 N, +2.7 %","1.962 N, +2.7 %",OK,coverage_extra.py
+53,C.8,CFD against LOM-1,8.40 inside 8.40–9.18,inside 8.23–9.00 at equal density,INCONSISTENT,lom_and_linkage.py
+53,C.8,FM against measured,0.66 vs 0.39–0.65 [Irwin],0.59; Irwin values are URANS,WRONG,PAPER_0309.md; recompute.py
+53,C.8,k_P,1.0–1.4,1.15–1.55,INCONSISTENT,analyse_v18.py:122; A01-029
+53,C.8,screening last change,+0.2 / +0.6 / +0.8 %,+0.23 / +1.50 / +0.81 %,WRONG,signal_check.py
+53,C.8,screening mesh,"109 k, 33.6°, 0.52","109 485, 33.60°, 0.524",OK,log.checkMesh
+53,C.8,interface coverage,1.000,1/1/1,OK,logs
+53,C.8,execution times,792 / 1864 / 719 s,792 / 1864 / 719,OK,log_tail.txt
+53,C.8,screening blade equality,within ±5 %,−11.0 / +8.4 %,WRONG,recompute.py; A01-020
+53,C.8,production convergence,"within 2 %, +0.6 %, +0.04 %","thrust 2.05 %, 0.05 %; power 7.4 %, 0.46 %",WRONG,signal_check.py
+53,C.8,statistics,0.47 / 0.98 %,"drift, not statistics",UNSUPPORTED,signal_check.py
+53,C.8,production mesh,"248 k, 59.2°, 2.02","248 194, 59.16, 2.020",OK,log.checkMesh
+53,C.8,blade forces,3.25–3.29 N,3.30–3.35 N,WRONG,recompute.py
+53,C.8,wall-resolved vs wall function,+5 % / −2 %,"+5 % / +3.8 %, not wall functions",WRONG,corrected_numbers.py
+53,C.8,GCI claim,"Celik 2008, r = 1.34 replaces the allowance",two grids only,UNSUPPORTED,A01-022

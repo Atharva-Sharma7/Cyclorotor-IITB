@@ -1,0 +1,254 @@
+page,location,quantity,report_value,recomputed_value,status,source_or_method
+4,design paragraph,rated thrust central N,14.6,14.556,OK,derive_anchor.py
+4,design paragraph,T/W central,2.937,2.9374 from 14.55 N,OK,derive_anchor.py
+4,design paragraph,"T/W low edge, arithmetic",2.642,2.6427,OK,derive_anchor.py
+4,design paragraph,support for T/W > 2.5 at the low edge,lower edge of band,fails at k_T 0.85 (2.495) and 0.80 (2.349),UNSUPPORTED,A02-003
+4,what changed,Stage 1 left out the induced air,left out,"v_i 10.54 m/s used for power, not for incidence",WRONG,S/repo_docx/stage1.txt
+4,evidence,LOM-1 thrust deficit against CFD,9-21 %,+2 % to -7 % with calibrated settings and equal rho,WRONG,lom_audit.py
+4,evidence,LOM-1 power excess against CFD,38-78 %,17-52 % against corrected power,WRONG,lom_audit.py
+4,key table,rotor diameter,220 mm,2R = 220,OK,geometry
+4,key table,chord/radius,0.64,0.636,OK,70/110
+4,key table,optimum chord/radius citation,[FT],abstract only [3]; HTML extract [4],UNSUPPORTED,project paper note
+4,key table,"10 N speed, arithmetic with project k_e",1976-2191,1976.1-2190.5,OK,coupled_thrust.json and re-solve
+4,key table,"10 N speed, support for offset model",1976-2191,2043-2228 with the report's other sensitivity,UNSUPPORTED,final_numbers.py
+5,key table,pitch top and bottom,+45.7/-27.1,+45.705/-27.127,OK,cfd_power.py
+5,key table,first harmonic,35.5 deg,35.53,OK,work/kin_check.py
+5,key table,thrust band,13.1-16.1,13.097-16.106,OK,derive_anchor.py
+5,key table,shaft power central,343.4 W,403.2,WRONG,final_numbers.py
+5,key table,shaft power band,268-426 W,315-500,WRONG,final_numbers.py
+5,key table,electrical power,451.8 W,530.5,WRONG,final_numbers.py
+5,key table,belt and motor+ESC chain arithmetic,/0.95/0.80,451.8 from 343.4,OK,derive_anchor.py
+5,key table,T/W footnote,14.6 N / weight = 2.937,14.6 gives 2.948; 14.55 gives 2.937,INCONSISTENT,hand
+5,margins,thrust margin central,+45.5 %,45.5,OK,hand
+5,margins,thrust margin low edge,+30.8 %,30.9,WRONG,hand
+5,margins,T/W margin central,+17.4 %,"17.49, rounded down",OK,hand
+5,margins,"T/W margin low edge, arithmetic",+5.6 %,"5.68, rounded down",OK,hand
+5,margins,mass limit 2.625,508.5 g,508.497 (508.4 rounded down),INCONSISTENT,derive_anchor.py
+5,margins,mass headroom,3.4 g,3.39 (3.3 rounded down),INCONSISTENT,derive_anchor.py
+5,margins,mass limit 2.5,533.9 g,533.92,OK,derive_anchor.py
+5,margins,headroom to 2.5,28.8 g,28.82,OK,derive_anchor.py
+5,margins,motor current high edge,31.4 A,36.7,WRONG,final_numbers.py
+5,margins,motor current design,25.5 A,29.8,WRONG,final_numbers.py
+5,margins,motor throttle,81.6 %,82.9,WRONG,final_numbers.py
+5,margins,ESC loading,47/57 %,54/67,WRONG,final_numbers.py
+5,margins,belt safety factor,1.97/1.59,1.68/1.35,WRONG,final_numbers.py
+5,margins,actuator margin,2.1x,about 1.0x (2D CFD moment),WRONG,turntable_cfd.py
+6,reason 2,thrust change over last turn,0.04 %,0.03-0.04 %,OK,audit_1880.txt and cfd_power.py
+6,reason 2,wall treatments thrust agreement,5 %,5.0 %,OK,13.01/12.39
+6,reason 2,cross-check by independent calibrated model,yes,uncalibrated settings used,WRONG,lom_audit.py
+6,risk 1,verification results date,14 Nov,1880 rpm done 21 Nov; GCI not done,INCONSISTENT,cfd/results/cyclo2d_og_1880
+6,risk 1,10 N at low edge,+30.8 %,holds to k_T 0.687,OK,derive_anchor.py
+6,risk 2,pre-set gives 14 mm,12.4 to 14 mm,13.973 mm nominal,OK,final_numbers.py
+6,risk 2,compliance robustness,holds 14 mm,13.51 mm and T/W 2.465-2.578 at -25 %,UNSUPPORTED,final_numbers.py
+6,open items,V3115 mass,534 g,537.7,WRONG,505.1+32.6
+6,open items,V3115 T/W,2.52/2.80,2.482/2.759,WRONG,derive_anchor.py
+6,open items,speed cap for 2.5,about 2400 rpm,2416-2417,WRONG,derive_anchor.py
+6,open items,current at cap,24.1 A,28.4 corrected (24.3 on reported power),WRONG,final_numbers.py
+6,open items,numerical allowance,5/8.1 %,5.02/8.06 from assumed 5/8,UNSUPPORTED,derive_anchor.py
+7,open items,phi0 band,-5 to +22 deg,models give +0.5 to +21.8,UNSUPPORTED,lom_audit.py
+7,open items,2.75 shortfall,3.9 %,3.93 (4.0 rounded against),INCONSISTENT,hand
+7,motor mass case,listed motor T/W,n/a,2.922/2.629 at 507.7 g,OK,derive_anchor.py
+7,thrust bullet,LOM-1 calibration,within 5 %,+2.7/-8.0 and -3.2/-17.8 %,WRONG,lom_audit.py
+7,thrust bullet,inflow angle at 4000 rpm,about 15 deg,15.40/15.06,OK,lom_audit.py
+7,thrust bullet,effective incidence,5.6 deg,5.52/5.78,OK,lom_audit.py
+7,thrust bullet,Stage 1 re-evaluated thrust,5.6-5.8 N,5.560-5.827,OK,lom_audit.py
+7,thrust bullet,Stage 1 10 N speed,about 5300 rpm,5240/5365,OK,lom_audit.py
+7,thrust bullet,Stage 2 LOM-1 10 N speed,1960-2050,1962/2051 (rho 1.225),OK,lom_audit.py
+7,thrust bullet,3240-3380 rpm labelled Stage 1 rotor,3240-3380,Stage 1 as submitted 5240-5365,INCONSISTENT,lom_audit.py
+7,thrust bullet,like-for-like power change,-12 %,-12.0/-12.1 (no pitch work),OK,lom_audit.py
+7,thrust bullet,like-for-like power values,177-262 and 201-298 W,177.1/261.7 and 201.3/297.9,OK,lom_audit.py
+7,structure bullet,centrifugal load per blade,105 N,105.3,OK,S/repo_docx/stage1.txt
+7,structure bullet,bending moment supports spar change,bends spar,"3.68 N m, 1390 MPa on 3 mm rod",OK,qL^2/8
+7,mass bullet,Stage 1 mass,239 g,239,OK,S/repo_docx/stage1.txt
+8,Figure 1,Stage 1 claim thrust,11.40,"11.43 computed, 11.4 stated",OK,S/repo_docx/stage1.txt
+8,Figure 1,Stage 1 re-evaluated thrust,5.69,5.693 midpoint,OK,lom_audit.py
+8,Figure 1,Stage 1 re-evaluated power,148,147.8 midpoint,OK,lom_audit.py
+8,Figure 1,Stage 1 re-evaluated T/W,2.429,2.429 midpoint (2.372-2.486),OK,lom_audit.py
+8,Figure 1,Stage 2 thrust,14.55,14.556,OK,derive_anchor.py
+8,Figure 1,Stage 2 power,344,404,WRONG,final_numbers.py
+8,Figure 1,like-for-like comparison,same tools,different models and densities,INCONSISTENT,A02-021
+8,Figure 1,Stage 1 claimed power,159,158.8,OK,S/repo_docx/stage1.txt
+8,Figure 1,Stage 1 claimed T/W,4.870,4.87,OK,S/repo_docx/stage1.txt
+8,table,Stage 1 diameter and width,150/280 mm,150/280,OK,S/repo_docx/stage1.txt
+8,table,blade acceleration,880 to 470 g,880-960 to 473-518 (low ends quoted),OK,lom_audit.py
+8,table,flow area,0.042 to 0.055,0.042/0.055,OK,2Rb
+9,table,blade count Stage 1,3,3,OK,S/repo_docx/stage1.txt
+9,table,speed reduction with four blades,11 %,10.7/10.4,INCONSISTENT,lom_audit.py
+9,table,best test-data blade count,4,4 in thesis optimum; 2 best at constant solidity,UNSUPPORTED,project paper note
+9,table,Stage 1 chord and profile,50 mm NACA 0012,same,OK,S/repo_docx/stage1.txt
+9,table,NACA 0015 best power loading,best tested,true for 0006/0010/0015 at Re < 27000 only,UNSUPPORTED,project paper note
+9,table,acceleration at 4000 and 2480,1342 and 756 g,1341.9/756.5,OK,hand
+9,table,pitch frequency,66.7 to 41.3 Hz,66.67/41.33,OK,hand
+9,table,Stage 1 pitch law,"20 deg sinusoid, mean 0",same,OK,S/repo_docx/stage1.txt
+9,table,45/25 measured optimum,optimum,"for power loading, not thrust",UNSUPPORTED,project paper note
+9,table,thrust on Stage 1 rotor with new schedule,5.8 to 12.2,5.83 to 12.17 (cons. 5.56 to 11.21),OK,lom_audit.py
+9,table,Stage 1 mechanism,"eccentric ring, push-rods, linear actuator",same,OK,S/repo_docx/stage1.txt
+9,table,Stage 1 motor and actuator,270 KV 55 g; 15 g,same,OK,S/repo_docx/stage1.txt
+9,table,rotor torque,1.32/1.64 N m,1.553/1.926,WRONG,final_numbers.py
+9,table,Stage 1 thrust,11.4 at 4000,11.43,OK,S/repo_docx/stage1.txt
+9,table,Stage 1 power,158.8/196.6,158.8/196.6,OK,S/repo_docx/stage1.txt
+9,table,Stage 2 power,343.4/451.8,403.2/530.5,WRONG,final_numbers.py
+9,table,Stage 1 materials,"CF spar+foam, Al discs, Al 4 mm shaft",same,OK,S/repo_docx/stage1.txt
+9,table,mass change,0.239 to 0.5051 kg,same,OK,S/repo_docx/stage1.txt and CSV
+10,Figure 2,Stage 1 row,"239, 4.87, 5.6-5.8 N",same,OK,S/repo_docx/stage1.txt
+10,Figure 2,v15 T/W,1.73,1.73,OK,12/(0.707 g)
+10,Figure 2,v16 T/W,2.67,2.675,OK,12/(0.4573 g)
+10,Figure 2,v17 mass and T/W,458.8/2.66,458.8/2.667,OK,CSV
+10,Figure 2,v18 mass and T/W,460.9/2.65,460.9/2.655,OK,CSV
+10,Figure 2,v19 mass and T/W,476.7/2.56,CSV 465.5/2.62,INCONSISTENT,CSV
+10,Figure 2,v20 mass and T/W,468.4/2.61,468.4/2.612,OK,CSV
+10,Figure 2,v21 mass and T/W,477.4/2.56,477.4/2.563,OK,CSV
+10,Figure 2,final actuator and speed,#5198; 2490,#5200; 2480,WRONG,image
+10,Figure 2,production power increase,+20 %,+21 % reported basis; +42 % corrected,WRONG,final_numbers.py
+10,assumption 1,density retained,1.225,1.200 used throughout,INCONSISTENT,forcesFunctions rhoInf
+11,assumption 2,Stage 1 CL and k,0.9/0.5,same,OK,S/repo_docx/stage1.txt
+11,assumption 2,calibrated model accuracy,5 %,+3 to -18 %,WRONG,lom_audit.py
+11,assumption 3,Stage 1 drag coefficient,0.03,same,OK,S/repo_docx/stage1.txt
+11,assumption 3,LOM-1 drag range,0.05-0.12,same,OK,aero calibrations
+11,assumption 3,Stage 2 FM,0.50,0.42 rotor; 0.38 shaft,WRONG,final_numbers.py
+11,assumption 4,Stage 1 efficiencies,"85 %, 95 %, 10 %",same,OK,S/repo_docx/stage1.txt
+11,assumption 4,motor plus ESC,about 80 %,0.8075,OK,0.85 x 0.95
+11,assumption 4,10 % loss retained,retained,x1.10 changed to /0.90,INCONSISTENT,S/repo_docx/stage1.txt
+11,open questions,six Stage 1 questions,six,same six,OK,S/repo_docx/stage1.txt
+11,open question 1,2D CFD result,13.0 N,13.013,OK,cfd_power.py
+15,workflow,two wall treatments,within 5 %,5 % thrust; 4 % corrected power,OK,cfd_power_checks.py
+15,coupling 1,screening thrust at 1880,8.40 N,8.396,OK,cfd_power_checks.py
+15,coupling 1,first rated speed,2290 rpm,"2282 at k_T 0.97, rounded up",OK,hand
+15,coupling 1,4P separation at 2480,12.3 %,11.4 (cross-page),INCONSISTENT,p49 and margin study 9.8
+15,coupling 2,duty,"343.4 W, 1.32/1.64 N m","403.2, 1.553/1.926",WRONG,final_numbers.py
+15,coupling 2,motor fraction,62 %,72 %,WRONG,final_numbers.py
+15,coupling 3,pin force scaling,31.6 to 37 N,37.06,OK,(2480/2290)^2
+15,coupling 4,T/W,2.937/2.642,reproduced,OK,derive_anchor.py
+16,geometry,"blade, radius, span, pivot",70/110/250/25 %,same as case,OK,case files
+16,geometry,15 and 16 mm variants,offset only,rods 114.65/114.30 as well,INCONSISTENT,case_meta
+16,conditions,CFD density,1.2,1.2,OK,forcesFunctions
+16,conditions,1.2 is conservative,conservative,not for power or warm days,WRONG,derive_anchor.py
+16,conditions,viscosity,1.5e-5,1.5e-5,OK,physicalProperties
+16,conditions,tip (pivot-circle) speed,26.3 m/s,26.31 (28.57 at 2480),OK,derive_anchor.py
+16,conditions,chord Reynolds number,1.2e5,1.228e5 (1.333e5 at 2480),OK,derive_anchor.py
+16,conditions,cells,248 k,248194,OK,case_meta
+16,verification,turns 6-12 within 2 %,2 %,thrust 2.1 %; power 8 %,INCONSISTENT,cfd_power.py
+16,verification,statistical uncertainty,0.47/0.98 %,arithmetic reproduced; invalid for trend,UNSUPPORTED,cfd_power.py
+16,verification,wall treatments power,2 %,4 %,WRONG,cfd_power_checks.py
+16,verification,blade force uniformity,1.2 %,1.43 %,WRONG,cfd_power.py
+16,validation,measured FM range,0.44-0.64,0.32-0.72 in the cited sources,WRONG,project paper note
+16,validation,rotor FM,0.50,0.422,WRONG,final_numbers.py
+16,validation,FM rotor compared with shaft values,rotor,like basis is 0.380,INCONSISTENT,final_numbers.py
+16,limitations,k_T band,0.90-1.00,source 0.95-1.07; team 0.80-1.00,UNSUPPORTED,project paper note and CFD_methodology
+16,limitations,k_P band,1.15-1.55,source 1.03-1.67; team 1.0-2.0,UNSUPPORTED,project paper note and CFD_methodology
+16,method,disk area,2Rb,"0.055, consistent with the measured sources",OK,derive_anchor.py
+16,method,momentum plausibility,FM < 1,"FM2D 0.615, vi/U 0.37",OK,derive_anchor.py
+16,method,2D/3D source plausibility,published,source 2D FM 1.02-1.06 > ideal,UNSUPPORTED,A02-010
+16,matrix B0,thrust,8.40,8.396,OK,cfd_power_checks.py
+16,matrix B0,power and FM,101.9/0.66,112.8/0.59,WRONG,cfd_power_checks.py
+16,matrix B0,direction,+0.5 deg,0.48,OK,atan(0.07/8.40)
+17,matrix E15,thrust,9.59,9.591,OK,cfd_power_checks.py
+17,matrix E15,power and FM,140/0.58,151.6/0.54,WRONG,cfd_power_checks.py
+17,matrix E15,pitch range,+47.9/-30.6,+47.95/-30.54,OK,lom_audit.py
+17,matrix E16,thrust,9.49,9.486,OK,cfd_power_checks.py
+17,matrix E16,power and FM,159/0.51,169.6/0.47,WRONG,cfd_power_checks.py
+17,matrix E16,pitch range,+50.6/-33.8,+50.65/-33.83,OK,lom_audit.py
+17,matrix P1,2D thrust,13.01,13.013,OK,cfd_power.py
+17,matrix P1,2D power,178.8,209.95,WRONG,cfd_power.py and turntable_cfd.py
+17,matrix P1,2D FM,0.72,0.615,WRONG,final_numbers.py
+17,matrix P1,3D thrust at 2284,12.4 (11.1-13.7),12.36 (11.12-13.66),OK,derive_anchor.py
+17,matrix L1,speed sweep,1500-3000,present in rpm_points.json,OK,rpm_points.json
+17,outputs,coupling factor at 2480,applied,0.99892/0.99979,OK,final_numbers.py
+17,outputs,design thrust,14.6 (13.1-16.1),14.556 (13.097-16.106),OK,derive_anchor.py
+17,outputs,shaft power at 2284,268,315,WRONG,final_numbers.py
+17,outputs,power at 2480,343.4 (268-426),403.2 (315-500),WRONG,final_numbers.py
+17,outputs,k_P central times tare,1.35; 10 %,arithmetic reproduced,OK,derive_anchor.py
+17,outputs,blade force peak,near 16 N,12 N in 30 deg bins; peak higher,NOT_CHECKABLE,CFD auditor
+17,outputs,speed scaling evidence,within 5 % at two CFD points,cross-model; same mesh now within 2 %,INCONSISTENT,cfd_power.py
+17,outputs,E15 thrust change,+14 %,"+14.2 (schedule change, not offset alone)",INCONSISTENT,lom_audit.py
+17,outputs,E15 power change,+37 %,+34.4,WRONG,cfd_power_checks.py
+17,outputs,E16 stall onset,stall,"1 % thrust drop, inside allowance",UNSUPPORTED,CFD values
+17,outputs,near-wall thrust difference,+5 %,+5.0,OK,hand
+18,confidence,filter effect,at most 1.5 %,"+1.1 T, +1.6 P",WRONG,CFD_results 3.3a and turntable_cfd.py
+18,confidence,equations solved reliably,reliably,GCI and time step not done,UNSUPPORTED,case status
+18,confidence,T/W stays above 2.5,yes,conditional on k_T >= 0.851,UNSUPPORTED,derive_anchor.py
+18,Figure 5,design speed,2480 in caption,2490 in image,WRONG,work/p18_fig5a.png
+18,Figure 5,thrust annotation,14.6 (13.1-16.1),image 14.7 (13.2-16.2),WRONG,work/p18_fig5a.png
+18,Figure 5,power annotation,343.4 (268-426),image 348 (272-431); correct 403 (315-500),WRONG,final_numbers.py
+18,Figure 5,LOM-1 curves,calibrated model,"eta 0.9, asym schedule",WRONG,lom_audit.py
+19,table,O-grid thrust,13.0,13.01,OK,cfd_power.py
+19,table,O-grid power,178.8,210.0,WRONG,cfd_power.py
+19,table,O-grid direction,80.9,80.9,OK,cfd_power.py
+19,table,B0 scaled thrust,12.4,12.39,OK,hand
+19,table,B0 scaled power,182.7,202.2,WRONG,cfd_power_checks.py
+19,table,B0 direction,89.5,89.5,OK,hand
+19,table,LOM-1 optimistic thrust,11.8,13.28 at rho 1.2,WRONG,lom_audit.py
+19,table,LOM-1 conservative thrust,10.3,12.14 at rho 1.2,WRONG,lom_audit.py
+19,table,LOM-1 aero power,246.2/318.4,246.3/318.5 at rho 1.2 (exact schedule),OK,lom_audit.py
+19,table,LOM-1 direction,105.6/104.7,68.2/68.6 in the module frame,WRONG,lom_audit.py
+19,text,LOM-1 other side,15 deg the other way,21-22 deg same side,WRONG,lom_audit.py
+19,text,lower bound on thrust,lower bound,not a bound; as reported gives T/W 2.40,WRONG,lom_audit.py
+19,text,cause of disagreement,no unsteady lift augmentation,settings error; curvature also omitted,UNSUPPORTED,lom_audit.py
+19,roles,power upper bound,conservative bound,under-predicts both measured powers,WRONG,lom_audit.py
+19,roles,CFD confirms ranking,confirms,rankings differ,WRONG,lom_audit.py
+20,Figure 7,rated annotation,14.55; 13.09-16.10,reproduced,OK,derive_anchor.py
+20,Figure 7,T/W 2.5 line,12.38 N,12.383,OK,derive_anchor.py
+20,Figure 7,low-edge 10 N,2191 (2166),2190.5/2165.8,OK,derive_anchor.py
+20,Figure 7,-25 % compliance T/W,2.465/2.578,2.465/2.578-2.579,OK,final_numbers.py
+20,Figure 7,CFD sensitivity 14 %/mm,offset sensitivity,confounded with rod change,UNSUPPORTED,lom_audit.py
+20,Figure 7,rated thrust unchanged,unchanged,-0.11 % nominal,OK,final_numbers.py
+20,text,e at rated,14 mm,13.973 without trim,OK,final_numbers.py
+21,table,mean pitch over slot,5.7-6.5,5.70-6.52,OK,work/kin_check.py
+21,table,first harmonic over slot,24.7-41.5,24.68-41.47,OK,work/kin_check.py
+21,table,pin travel per turn,88.0 mm,87.96,OK,2 pi x 14
+21,table,turntable torque peak,0.163,0.347 with CFD moments,WRONG,turntable_cfd.py
+21,table,turntable torque mean,about 0,0.154,WRONG,turntable_cfd.py
+21,table,actuator margins,2.1/5.8/11.5x,1.0/2.7/5.4x,WRONG,turntable_cfd.py
+22,workflow,thrust magnitude,14.55 (13.09-16.10),reproduced,OK,derive_anchor.py
+22,workflow,10 N central,2089,2088.1,OK,coupled_thrust.json
+22,workflow,LOM-1 at e 10 and 14,5.4 to 9.2 N,5.376/9.182,OK,lom_audit.py
+22,workflow,LOM-1 phi0,24 to 22 deg,24.2/21.8,OK,lom_audit.py
+22,workflow,amplitude slope,2.8 deg/mm,2.80 slot mean; 2.86 local,OK,work/kin_check.py
+22,workflow,rod slope,2.7 deg/mm,2.71,OK,work/kin_check.py
+22,workflow,stall above about 50 deg,stall,"one CFD case, 1 % drop",UNSUPPORTED,CFD values
+33,Figure 16,speed and motor torque,2490; 13 695; 0.255/0.317,2480; 13 640; 0.297/0.369,WRONG,image and final_numbers.py
+43,ref 3,c/R optimum,0.5-0.8,abstract confirms,OK,project paper note
+43,ref 4,optimum c/R,0.65,0.65,OK,arXiv full text
+43,ref 4,FM without and with plates,0.54 to 0.72,0.54 (NACA 0020) / 0.72 stationary thick,OK,arXiv full text
+43,ref 4,NACA 0015 optimum,NACA 0015,only with end plates,INCONSISTENT,arXiv full text
+44,ref 5,k_T and k_P source ranges,0.95-1.07; 1.03-1.67,0.948-1.070; 1.033-1.673,OK,PAPER_0208 table
+44,ref 5,design band follows from source,derived,excludes open-end k_T and k_P; adds unsourced 5 %,UNSUPPORTED,"A02-003, A02-009"
+44,ref 6,throughflow error,5-7 %,5 and 7 %,OK,project paper note
+44,ref 6,validation benchmark,benchmark,not run,UNSUPPORTED,no case in cfd/results
+44,ref 8,four-bar agreement,0.4 deg,0.33/0.36,OK,p53 values
+44,ref 12,motor torque and speed,0.255/0.317 at 13 695,0.297/0.369 at 13 640,WRONG,final_numbers.py
+44,ref 15,belt safety factor,1.96/1.57,1.68/1.35,WRONG,final_numbers.py
+45,tools,screening thrust reproduced,8.40,8.396,OK,cfd_power_checks.py
+45,tools,agreement with calibrated model,agreement,thrust only,UNSUPPORTED,lom_audit.py
+48,glossary,k_T definition,3D/2D thrust,correct,OK,definition
+48,glossary,LOM-1 accuracy,5 %,+3 to -18 %,WRONG,lom_audit.py
+48,glossary,FM definition,ideal/actual,actual power lacked pitch work,INCONSISTENT,cfd_power.py
+48,F1,thrust arithmetic,14.556/13.097/16.106,reproduced,OK,derive_anchor.py
+48,F1,fixed-e 10 N,1953-2166,1953.97-2165.83,OK,derive_anchor.py
+48,F2,power and torque,268.9/343.3/426.0; 1.322/1.640,315.9/403.2/500.0; 1.553/1.926,WRONG,final_numbers.py
+49,F3,T/W and floor margin,2.937/2.642/+0.6 %,reproduced,OK,derive_anchor.py
+49,F5,current,25.51/31.41,29.78/36.70,WRONG,final_numbers.py
+49,F6,motor torque and belt,0.2530/0.3139; 1.97/1.59,0.2971/0.3685; 1.68/1.35,WRONG,final_numbers.py
+49,F12,runs in progress,14 Nov,1880 done,INCONSISTENT,cfd/results
+50,A1,B0 thrust and direction,8.40; 89.5,reproduced,OK,cfd_power_checks.py
+50,A1,B0 power,101.9,112.8,WRONG,cfd_power_checks.py
+50,A4,LOM-1 1880 thrust,8.40-9.18,reproduced at rho 1.225 (8.23-8.99 at 1.2),INCONSISTENT,lom_audit.py
+50,A4,LOM-1 shaft power compared with CFD aero,156/202,aero 137-178 at rho 1.2 against 112.8,INCONSISTENT,lom_audit.py
+50,A4,LOM-1 phi0,21.4/21.8,reproduced,OK,lom_audit.py
+50,A6b,history FM,0.50 (0.34-0.74),0.42 (0.29-0.63),WRONG,final_numbers.py
+50,A7,Stage 1 own model,11.43,11.425,OK,evolution_numbers.json and hand
+50,A7,Stage 1 LOM-1,5.83/5.56; 112/183,reproduced,OK,lom_audit.py
+51,A8,thrust and direction,13.01; 80.9,reproduced,OK,cfd_power.py
+51,A8,power and FM,178.8/0.723,209.95/0.615,WRONG,cfd_power.py
+51,A8,per-blade force,3.25-3.29,3.30-3.35 magnitude,WRONG,cfd_power.py
+51,M2,v20 mass,474.7,468.4 in the cited CSV,INCONSISTENT,CSV
+53,C.8,Parsons agreement,24.40/26.47 vs 24.07/26.11,differences 0.33/0.36,OK,hand
+53,C.8,quad LOM-1,1.96 (+2.7 %),1.962 (+2.7 %),OK,lom_audit.py
+53,C.8,pair accuracy,+4/-5 %,+2.7/-8.0 %,WRONG,lom_audit.py
+53,C.8,LOM-1 passed as validation,Passed,calibration points,UNSUPPORTED,lom_audit.py
+53,C.8,CFD inside LOM-1 band,8.40-9.18,thrust yes at equal rho; power no,INCONSISTENT,lom_audit.py
+53,C.8,Irwin measured FM,0.39-0.65 measured,2D URANS,WRONG,project paper note and arXiv
+53,C.8,Li measured FM,0.54-0.72,confirmed,OK,arXiv full text
+53,C.8,k_P range,1.0-1.4,1.15-1.55 used,INCONSISTENT,derive_anchor.py
+53,C.8,wall-resolved power difference,-2 %,+4 %,WRONG,cfd_power_checks.py
+53,C.8,"checkMesh, B0 coverage and FEA rows",as printed,not in this scope,NOT_CHECKABLE,other auditors

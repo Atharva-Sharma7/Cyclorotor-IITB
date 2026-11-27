@@ -1,0 +1,303 @@
+page,location,quantity,report_value,recomputed_value,status,source_or_method
+4,The design,module mass,505.1 g,>= 561.0 g as documented,WRONG,A07-001; mass_ledger_corrected.csv
+4,The design,thrust used for T/W,14.6 N,14.55 N,INCONSISTENT,A07-024
+4,The design,T/W central,2.937,2.645 (proven only),WRONG,A07-001
+4,The design,T/W low edge,2.642,2.379 (proven only),WRONG,A07-001
+4,The design,pitch range at e 14,+45.7 / -27.1,+45.705 / -27.127,OK,geometry_audit.py
+4,The design,belt ratio,5.5 : 1,88/16 = 5.500,OK,hand arithmetic
+4,table,pivot circle,220,220.00,OK,STEP spar axes
+4,table,blade sweep diameter,≈ 304,283.71,WRONG,A07-008
+4,table,blade span,250,250.00 (z 4..254),OK,STEP
+4,table,envelope x,331.8,331.77,OK,geometry_audit.py
+4,table,envelope y,312.5,331.85 running,WRONG,A07-007
+4,table,envelope z,465.6,465.60,OK,geometry_audit.py
+4,table,number of blades,4,4,OK,STEP
+4,table,chord,70,70.00,OK,STEP
+4,table,chord/radius,0.64,0.636,OK,hand arithmetic
+4,table,section thickness,10.5,10.5,OK,NACA 0015 x 70
+4,table,pivot,25 % chord,17.5 mm from LE,OK,STEP
+5,summary,module mass,0.5051 kg,0.5051 CAD subtotal; >= 0.5610 complete,WRONG,A07-001
+5,summary,geometric mass,476.6,476.572 (342.072 computed + 134.500 assigned),INCONSISTENT,A07-027
+5,summary,purchased,28.5,28.50,OK,mass_rebuild.py
+5,summary,rotating,216.4,216.431 as modelled,OK,mass_rebuild.py
+5,summary,solids,83,83,OK,mass_rebuild.py; STEP and SAT
+5,summary,CAD total arithmetic,505.1,505.072,OK,mass_rebuild.py
+5,summary,T/W formula with printed 14.6 N,2.937,2.9475,INCONSISTENT,A07-024
+5,summary,"T/W arithmetic with 14.55 N, 505.1 g",2.937,2.93741,OK,mass_scenarios.py
+5,summary,"T/W low arithmetic with 13.09 N, 505.1 g",2.642,2.64266,OK,mass_scenarios.py
+5,summary,"T/W central, complete module",2.937,2.645 proven; 2.486 likely,WRONG,A07-001
+5,summary,"T/W low, complete module",2.642,2.379 proven; 2.237 likely,WRONG,A07-001
+5,summary,"margin over 2.5, central",+17.4 %,"+17.49 % truncated, on printed mass",OK,hand arithmetic
+5,summary,"margin over 2.5, low",+5.6 %,"+5.68 % truncated, on printed mass",OK,hand arithmetic
+5,summary,electrical power arithmetic,451.8,343.4/0.76 = 451.84,OK,hand arithmetic; input wrong per A01-001
+5,margins,thrust surplus central,+45.5 %,45.5 %,OK,hand arithmetic
+5,margins,thrust surplus low,+30.8 %,30.9 %,WRONG,A07-029
+5,margins,"mass limit 2.625, low",508.5,"508.498, rounded down 508.4",INCONSISTENT,A07-023
+5,margins,headroom to floor,3.4,"3.398, rounded down 3.3 (negative when complete)",WRONG,A07-023; A07-001
+5,margins,"mass limit 2.5, low",533.9,533.923,OK,mass_scenarios.py
+5,margins,headroom to 2.5,28.8,28.823 on printed mass; -27.0 complete,WRONG,A07-001
+5,margins,motor margin high edge arithmetic,+5.2 %,1 - 31.41/33.12 = 5.16 %,OK,hand arithmetic; inputs wrong per A01-001
+5,margins,motor margin design arithmetic,-2.7 %,-2.70 %,OK,hand arithmetic; inputs wrong per A01-001
+5,margins,throttle margin,+4.1 %,85/81.6 - 1 = 4.17 %; page 32 prints +3.6,INCONSISTENT,A06-014
+5,margins,ESC margins arithmetic,+7.8 / +22.5,7.80 / 22.57,OK,hand arithmetic
+5,margins,belt margins arithmetic,+31.3 / +13.5,31.33 / 13.57,OK,hand arithmetic
+5,margins,actuator ratio arithmetic,2.1x,0.944/0.432 = 2.185,OK,hand arithmetic; demand wrong per A02-002
+5,margins,bearing ratios arithmetic,20x / 3.3x,20.1 / 3.34,OK,hand arithmetic
+5,margins,shaft margin arithmetic,+53 %,53 %,OK,hand arithmetic
+6,margins,spar margins arithmetic,+14 / +236,14.0 / 236.7,OK,hand arithmetic
+6,margins,skin margin,+88 %,87.5 % (rounded up despite the stated rule),INCONSISTENT,hand arithmetic
+6,margins,boss margins arithmetic,+66 / +30,66.0 / 30.5,OK,hand arithmetic
+6,margins,crank margins arithmetic,+180 / +64 / +8.6,180 / 64.7 / 8.67,OK,hand arithmetic
+6,margins,pin and insert margins arithmetic,+130 / +96 / +24,130.7 / 96.7 / 24.0,OK,hand arithmetic
+6,margins,rod and strut margins arithmetic,+48 / +12.5,48.0 / 12.5,OK,hand arithmetic; rod FOS disputed by A08-004
+6,margins,vibration margin arithmetic,+2.0 %,2.0 %,OK,hand arithmetic; must be re-run with corrected masses
+6,margins,fold margin arithmetic,+9.2 %,9.24 %,OK,hand arithmetic
+6,reason 1,every part defined in CAD,every part,"spacer, ballast, mounts, plugs, inserts, belt, ESC and cable absent",WRONG,A07-014
+6,reason 1,"no collisions, any position",0,0 moving; 20 permanent overlaps,WRONG,A07-006
+6,reason 1,"moving-part collisions, e 14, 5° steps",0,0 in 72 positions,OK,motion_interference_0.txt
+6,reason 1,"moving-part collisions, e 10/12.4/16",0,0 in 72 positions,OK,motion_interference_3.txt
+6,reason 1,nine drawings,9,"9, with gaps",OK,drawings_extract.py
+6,risk 1,low-edge surplus,+30.8 %,+30.9 %,WRONG,A07-029
+6,fallback,V3115 mass,534 g,537.7 g (540.3 untrimmed) before omissions,WRONG,A02-005; A06-004
+6,fallback,V3115 T/W low,2.52,2.482,WRONG,A01-013; A06-004
+6,fallback,speed cap for T/W 2.5,≈ 2400 rpm,>= 2412 rpm before omissions,WRONG,A06-005
+6,fallback,shroud,"+2-3 g, floor held",2.632-2.627 on printed mass only,OK,mass_scenarios.py
+7,open items,team target shortfall,3.9 %,3.93 % (4.0 rounded against design) on printed mass,INCONSISTENT,hand arithmetic; page 49 prints 4.0
+7,open items,motor listed mass,78.6 g with leads,78.6 g with cable,OK,coordinator; ligpower.com
+7,open items,motor booked mass,76.0 g,72.3-78.8; weigh,UNSUPPORTED,A07-025
+7,open items,#5200 mass not published,not published,11 g published,WRONG,A06-007; pololu.com/product/5200/specs
+7,open items,#5200 booked mass,≈ 11 g,11 g,OK,pololu.com
+7,open items,"rotating mass ""as built""",as-built,as modelled; nothing built,UNSUPPORTED,A07-027
+7,section 2,Stage 1 centrifugal force,≈ 105 N,0.008 x 418.9^2 x 0.075 = 105.3 N,OK,hand arithmetic
+7,section 2,Stage 1 mass,239 g,239 g,OK,stage1.txt:73
+7,section 2,every mass from CAD and catalogue,every mass,densities and five lumps assumed,UNSUPPORTED,A07-027
+7,section 2,power saving arithmetic,12 %,1 - 177/201 = 11.9 %,OK,hand arithmetic
+8,Figure 1,Stage 1 T/W,4.870,11.43/(0.239 x 9.80665) = 4.877,OK,hand arithmetic
+8,Figure 1,Stage 1 re-evaluated T/W,2.429,5.693/2.3438 = 2.429,OK,hand arithmetic
+8,Figure 1,Stage 2 mass bar,505.1,>= 561.0,WRONG,A07-001
+8,Figure 1,Stage 2 T/W bars,2.937 / 2.642,2.645 / 2.379,WRONG,A07-001
+8,evolution,flow area,0.042 -> 0.055,0.0420 -> 0.0550,OK,hand arithmetic
+8,evolution,blade acceleration at 10 N,≈ 880 -> ≈ 470 g,880 -> 472,OK,hand arithmetic
+9,evolution,rated acceleration,1342 -> 756 g,1342 -> 756.5,OK,hand arithmetic
+9,evolution,pitch frequency,66.7 -> 41.3 Hz,66.67 -> 41.33,OK,hand arithmetic
+9,evolution,steering gear,4.53 : 1,68/15 = 4.533,OK,hand arithmetic
+9,evolution,Stage 1 electrical,196.6 W,196.65,OK,hand arithmetic
+9,evolution,module mass,0.5051 kg,>= 0.5610,WRONG,A07-001
+9,evolution,T/W at 14.6 N,2.937,2.948 at 14.6; 2.645 corrected at 14.55,WRONG,A07-024; A07-001
+9,evolution,shaft,20 x 17.5,RO 10.0 / RI 8.75,OK,STEP
+10,Figure 2,v15 mass / T/W,707 / 1.73,707 / 1.731,OK,cad_v15_report.md
+10,Figure 2,v16 mass,457.3,CSV 436.7; report 457.3,INCONSISTENT,A07-028
+10,Figure 2,v17 mass / T/W,458.8 / 2.66,458.8 / 2.667,OK,CSV
+10,Figure 2,v18 mass / T/W,460.9 / 2.65,460.9 / 2.655,OK,CSV
+10,Figure 2,v19 mass / T/W,476.7 / 2.56,465.5 / 2.628,WRONG,A07-028
+10,Figure 2,v20 mass / T/W,468.4 / 2.61,468.4 / 2.612,OK,CSV
+10,Figure 2,v21 mass / T/W,477.4 / 2.56,477.4 / 2.563,OK,CSV
+10,Figure 2,v21.1 actuator,#5198,#5200,WRONG,A07-028
+11,assumption 5,mass history,239 -> 505.1,239 -> >= 561.0,WRONG,A07-001
+11,question 2,adjustable rod ends,adjustable,fixed,WRONG,A07-016
+11,question 2,no collisions,0,0 moving; 20 static,INCONSISTENT,A07-006
+11,question 5,balance G6.3,G6.3,G192 as designed,WRONG,A07-015
+12,requirements,central margin over 2.75,+6.7 %,+6.8 % on printed mass; negative corrected,WRONG,A07-029; A07-001
+12,requirements,low edge meets 2.5,+5.6 %,-4.8 % proven only,WRONG,A07-001
+12,architecture,spar,8 x 6.4,RO 4.0 / RI 3.2,OK,STEP
+12,architecture,radius,110,110.00,OK,STEP
+12,architecture,crank length,25,25.00,OK,STEP pin centres
+12,architecture,rod length,115.08,115.08,OK,STEP eye centres
+12,architecture,eccentric pin,Ø4,Ø4.00,OK,STEP
+12,architecture,slot,10-16,10.0-16.0,OK,STEP; LISP
+12,architecture,slot pin clamp,implied,nut cannot fit,WRONG,A07-011
+12,architecture,turntable teeth / ratio,68 / 15 = 4.53,4.533,OK,STEP; LISP
+12,architecture,gear centre distance,33.2,(68+15) x 0.8/2 = 33.20,OK,hand arithmetic
+12,architecture,turntable bearing,6800,10 x 19 x 5,OK,STEP
+12,architecture,#5200 a drop-in for #5198 modelled,#5198 modelled,CAD models and labels #5200,WRONG,A06-026
+12,architecture,gearmotor drives pinion,drives,no mount; 17.6-21.6 mm from a 10 mm shaft,WRONG,A07-013
+12,architecture,shaft pulley,88T,pitch dia 56.02,OK,geometry_audit.py
+12,architecture,belt length,130T,130.05 teeth at C 74.5,OK,geometry_audit.py
+12,architecture,centre distance,74.5,74.501,OK,geometry_audit.py
+12,architecture,belt plane,set by standoffs,88T 347.00-361.00; 16T 346.95-361.05,OK,geometry_audit.py
+12,architecture,belt wrap on 16T,(implicit),144.2°; 6.4 teeth,OK,geometry_audit.py
+12,architecture,motor standoffs,4,4 x 32.80 mm,OK,geometry_audit.py
+12,architecture,motor envelope,V2812 KV925,envelope and 5 mm shaft of another 2812,WRONG,A06-011
+12,architecture,main bearings,"61804, 70 mm apart",20 x 32 x 7; centres 270.5 / 340.5,OK,STEP
+12,architecture,axial location,rotor hangs from them,"no spacer, shoulder or collar",WRONG,A07-003
+13,frame,standoffs and struts,3 + 3,3 + 3,OK,STEP
+13,frame,bolts to vehicle at both plates,claimed,"no hole, plug or insert",WRONG,A07-014
+13,Figure 3,callout 11,gearmotor,points at the plate arm,WRONG,A07-030
+13,Figure 3,callout 1,belt,belt not modelled,INCONSISTENT,A07-030
+13,Figure 3,callouts 2-9,part names,point at the named parts,OK,render p13
+13,frame,centre of mass,(absent),"(13.0, 6.8, 179.1) mm, solids",UNSUPPORTED,A07-026
+21,table,adjustable rod ends,±1 mm,none,WRONG,A07-016
+22,table,threaded rod ends,±1 mm,none,WRONG,A07-016
+22,table,pitch at slot ends,+32 ... +54,32.07 / 54.13,OK,geometry_audit.py
+30,text,plug mass,+2.4 g,2.431,OK,mass_rebuild.py
+33,Figure 16,speed,2490 rpm; 13 695,2480; 13 640,WRONG,A02-015; A08-032
+33,DFMA,blade balance,±0.3 mm on pivot,"needs >= 41.1 g, not booked",WRONG,A07-001
+33,DFMA,plies,93 g/m2,dry fabric; ≈169 cured,INCONSISTENT,A07-004
+33,DFMA,shaft cartridge length,77,77.00,OK,STEP
+33,DFMA,struts bolted,bolted,bonded; no holes,WRONG,A07-014
+34,DFMA,rod section,"tubes, 1.5 mm wall",6 x 1.5 strips,WRONG,A07-017
+34,DFMA,pinion on gearmotor shaft,on shaft,cannot reach,WRONG,A07-013
+34,DFMA,gear centre,33.2,33.20,OK,STEP
+34,assembly,slide spar through both bushings,feasible,"impossible: 12/19.5 mm needed, 3.5/2 available",WRONG,A07-010
+34,assembly,G6.3 as mass at 110 mm per spider,0.024 g,2.62/110 = 0.0238,OK,hand arithmetic
+34,assembly,G6.3 achieved by design,G6.3,30.4x over,WRONG,A07-015
+31,motor,module at 78.6,507.7,507.7 (subtotal only),OK,mass_scenarios.py
+31,motor,T/W at 78.6,2.922 / 2.629,2.9223 / 2.6291 (subtotal only),OK,mass_scenarios.py
+31,motor,still above 2.5,yes,"no, when complete",WRONG,A07-001
+31,motor,motor speed,13 640,2480 x 5.5 = 13 640,OK,hand arithmetic
+31,motor,V3115 +32.6 g,+32.6,111.2 - 78.6 = 32.6,OK,hand arithmetic
+31,motor,V3115 total and T/W,534; 2.52 / 2.80,537.7; 2.482 / 2.759,WRONG,A06-004
+31,ESC,mass,5.7,6.6 with 50 V capacitor,WRONG,A07-022; A06-022
+31,battery,excluded from module,excluded,not in the official list,OK,challenge_requirements.md
+31,actuator,mass,≈ 11,11 + 0.3 driver + cable + mount,INCONSISTENT,A07-005; A07-013
+31,actuator,drop-in for #5198 in CAD,#5198,#5200 in CAD,WRONG,A06-026
+31,bearings,size,20 x 32 x 7,20 x 32 x 7,OK,STEP
+31,controller,mass outside module,3 g,"508.1 g, 2.920/2.627 if counted on subtotal",NOT_CHECKABLE,definition does not name the controller
+32,electronics,sum,24.0,5.7+11.3+1+6 = 24.0,OK,hand arithmetic
+32,electronics,completeness,24.0,>= 26.4,WRONG,A07-005; A07-022
+32,electronics,throttle margin,+3.6 %,4.1 by page 5 rule,INCONSISTENT,A06-014
+35,Figure 18,ballast to 25 % chord,required,">= 10.27 g per blade, not booked",WRONG,A07-001
+35,Figure 18,rod length tolerance,115.08 ±0.05,115.08,OK,STEP
+35,Figure 17,gearmotor,shown,no mount,WRONG,A07-013
+36,Figure 19,order,pulley before cartridge,impossible,WRONG,A07-021
+36,Figure 20,span,70,70.00,OK,STEP
+36,Figure 20,cartridge,"OD 35, L 77",35.0; 77.0,OK,STEP
+36,Figure 20,riser,32.8,32.80,OK,STEP
+36,Figure 20,plate,0.3/14/0.3,14.60,OK,STEP
+36,Figure 20,cartridge can be assembled,one piece through plate,cannot be inserted,WRONG,A07-009
+36,Figure 20,spider to bearing gap,(drawn),2.0 mm,OK,geometry_audit.py
+37,DFMA,both plates one panel,one,two (14.6 / 12.6),WRONG,A07-019
+37,DFMA,spiders one program,one,same outline,OK,STEP equal volumes
+37,DFMA,four blades identical,identical,equal volumes,OK,STEP
+37,DFMA,four rods identical,identical,1392.63 mm3 each,OK,STEP
+37,DFMA,threaded crank pins,threaded,plain; 2.5 of 4 mm engaged,WRONG,A07-012
+37,DFMA,actuator saving,-6.7 g,18.0 - 11.3 = 6.7,OK,hand arithmetic
+37,DFMA,thinner blade plies saving,valid,dry used as cured,WRONG,A07-004
+37,Figure 21,v21 to v21.1 bridge,477.4 -> 505.1,+21.2-6.7+5.6+4.6+4.5+3.3-4.8 = +27.7,OK,hand arithmetic
+37,Figure 21,bearing step,+21.2,36.0 - 14.8 = 21.2,OK,CSV
+37,Figure 21,shaft step,+3.3,41.54 - 38.28 = 3.26,OK,CSV
+37,Figure 21,v19 bar,466,465.5,OK,CSV
+37,Figure 21,v16 bar,457,CSV 436.7,INCONSISTENT,A07-028
+37,Figure 21,limit line,508.5,508.4,INCONSISTENT,A07-023
+37,package,"DWG, STEP, SAT, LISP, CSV exist",yes,yes,OK,directory listing
+37,package,SAT content,83,"83 bodies, 967 faces as STEP",OK,record count
+37,package,DWG content,final CAD,not opened,NOT_CHECKABLE,no DWG reader
+37,package,drawings complete,Yes,holes and parts missing; stale notes,WRONG,A07-014; A07-020
+38,readiness,thrust surplus,+46 / +31,45.5 / 30.9,INCONSISTENT,A07-024; A07-029
+38,readiness,T/W > 2.5 over band,yes,no,WRONG,A07-001
+38,package,risk count,42,44; page 40 prints 34,WRONG,A08-022; A08-030
+40,R1,sum of mass levers,-13.1,2.76+6.70+0.57+1.93+1.17 = 13.13,OK,cad_v21_1_report.md 4b
+40,R1,v16 mass,437,CSV 436.7; Figures 457,INCONSISTENT,A07-028
+40,R1,headroom,3.3,3.398 down; negative when complete,WRONG,A07-001
+40,BT-2,hard gate,513,508.4 (513 -> 2.601),WRONG,A07-023
+41,BT-5b,hard gate,508.4,508.4,OK,mass_scenarios.py
+41,BT-5b,pre-set pitch,+39.87 / -23.37,39.875 / -23.372,OK,geometry_audit.py
+41,BT-5b,working pitch,+45.70 / -27.13,45.705 / -27.127,OK,geometry_audit.py
+41,BT-5a,spider lay-up,0.5/6/0.5,7.00 mm,OK,STEP; LISP
+41,Figure 22,bbox,331.8 x 312.5 x 465.6,static only; 331.9 in y running,WRONG,A07-007
+41,Figure 22,mass note,505.1,subtotal,WRONG,A07-001
+41,Figure 22,rated speed note,2480,2480,OK,design_point.json
+41,Figure 22,standoff circle,360,360,OK,STEP
+41,Figure 22,overall x dimension,331.77,331.77,OK,geometry_audit.py
+41,Figure 22,M3 end plugs,6 places,absent,WRONG,A07-014
+41,Figure 22,title block revision,v21.1,v21.1 on all 9,OK,drawings_extract.py
+42,Figure 23,turntable pitch diameter,54.4,54.40,OK,hand arithmetic
+42,Figure 23,insert diameter,22,22.00,OK,STEP
+42,Figure 23,pin length,28.5,28.50,OK,STEP
+42,Figure 23,stop range with full nut,10.35-16,10.35-16,OK,LISP stop-geom formula
+42,Figure 23,turn per 1/8,0.06,0.5/8 = 0.0625,OK,hand arithmetic
+42,Figure 23,screw clearance over pinion,0.16,5.5 - 1.3375 - 4 = 0.1625,OK,hand arithmetic
+42,Figure 23,M4 nut clamp,fits,collides,WRONG,A07-011
+42,Figure 23,nominal pre-set and trim speed,12.42 at 2480,same on report and sheet,OK,drawings_extract.py
+42,Figure 24,seat,Ø32,32.00,OK,STEP
+42,Figure 24,relief OD / land OD,34 / 35,34.0 / 35.0,OK,STEP
+42,Figure 24,land wall,1.5,1.50 (1.00 at the relief),OK,geometry_audit.py
+42,Figure 24,flange height,22.6,8.0 + 14.6,OK,STEP
+42,Figure 24,hangs below plate,8.0,8.00,OK,STEP
+42,Figure 24,integral lug pair,one piece,cannot be assembled,WRONG,A07-009
+37 (sheet 02),drawing 02,blade mass,14.50,14.502 at assumed density,OK,mass_rebuild.py
+37 (sheet 03),drawing 03,density note,264,266.0 + resin,WRONG,A07-022; A07-002
+37 (sheet 03),drawing 03,spiders identical,identical,lower has doublers,INCONSISTENT,A07-020
+37 (sheet 04),drawing 04,shaft length,364,364.00,OK,STEP
+37 (sheet 04),drawing 04,upper hub OD,23,27.00,WRONG,A07-020
+37 (sheet 05),drawing 05,spar root FOS note,2.02,report 2.28,INCONSISTENT,A07-020
+37 (sheet 05),drawing 05,plug position,z 4-24,4.00-24.00,OK,STEP
+37 (sheet 07),drawing 07,upper plate,14.6,14.60,OK,STEP
+43,Figure 25 parts list,Motor_V2812_KV925: modelled mass (qty 1),76.0,76.000,OK,mass_rebuild.py: STEP volume x LISP density
+43,Figure 25 parts list,Blade: modelled mass (qty 4),58.01,58.007,OK,"mass_rebuild.py: STEP volume x LISP density; physical mass differs, A07-004/001"
+43,Figure 25 parts list,MainShaft: modelled mass (qty 1),41.54,41.542,OK,mass_rebuild.py: STEP volume x LISP density
+43,Figure 25 parts list,MainBearing_61804: modelled mass (qty 2),36.0,36.000,OK,mass_rebuild.py: STEP volume x LISP density
+43,Figure 25 parts list,Spar: modelled mass (qty 4),32.26,32.255,OK,mass_rebuild.py: STEP volume x LISP density
+43,Figure 25 parts list,BearingCartridge: modelled mass (qty 1),26.59,26.591,OK,mass_rebuild.py: STEP volume x LISP density
+43,Figure 25 parts list,LowerSidePlate: modelled mass (qty 1),18.11,18.107,OK,"mass_rebuild.py: STEP volume x LISP density; physical mass differs, A07-002"
+43,Figure 25 parts list,UpperSidePlate: modelled mass (qty 1),16.86,16.864,OK,"mass_rebuild.py: STEP volume x LISP density; physical mass differs, A07-002"
+43,Figure 25 parts list,Crank: modelled mass (qty 4),14.01,14.011,OK,mass_rebuild.py: STEP volume x LISP density
+43,Figure 25 parts list,ShaftPulley_2MGT_88T: modelled mass (qty 1),12.45,12.447,OK,"mass_rebuild.py: STEP volume x LISP density; physical mass differs, A07-022"
+43,Figure 25 parts list,VectorServo_Pololu5200: modelled mass (qty 1),11.3,11.300,OK,mass_rebuild.py: STEP volume x LISP density
+43,Figure 25 parts list,LowerSpider: modelled mass (qty 1),9.53,9.534,OK,"mass_rebuild.py: STEP volume x LISP density; physical mass differs, A07-002/022"
+43,Figure 25 parts list,UpperSpider: modelled mass (qty 1),9.53,9.534,OK,"mass_rebuild.py: STEP volume x LISP density; physical mass differs, A07-002/022"
+43,Figure 25 parts list,Rod: modelled mass (qty 4),8.63,8.634,OK,mass_rebuild.py: STEP volume x LISP density
+43,Figure 25 parts list,CrankPin: modelled mass (qty 4),7.3,7.300,OK,mass_rebuild.py: STEP volume x LISP density
+43,Figure 25 parts list,TurntableInsert_6061: modelled mass (qty 1),5.93,5.934,OK,mass_rebuild.py: STEP volume x LISP density
+43,Figure 25 parts list,MotorStandoff: modelled mass (qty 4),5.57,5.567,OK,mass_rebuild.py: STEP volume x LISP density
+43,Figure 25 parts list,MotorPadRoot: modelled mass (qty 1),5.5,5.503,OK,"mass_rebuild.py: STEP volume x LISP density; physical mass differs, A07-002"
+43,Figure 25 parts list,StrutCollar: modelled mass (qty 1),5.11,5.113,OK,mass_rebuild.py: STEP volume x LISP density
+43,Figure 25 parts list,VectorTurntable_Gear_m08_68T: modelled mass (qty 1),5.07,5.065,OK,"mass_rebuild.py: STEP volume x LISP density; physical mass differs, A07-022"
+43,Figure 25 parts list,PivotBushing: modelled mass (qty 8),5.04,5.045,OK,"mass_rebuild.py: STEP volume x LISP density; physical mass differs, A07-018/022"
+43,Figure 25 parts list,TurntableBearing_6800: modelled mass (qty 1),5.0,5.000,OK,mass_rebuild.py: STEP volume x LISP density
+43,Figure 25 parts list,Standoff_330: modelled mass (qty 1),4.78,4.783,OK,mass_rebuild.py: STEP volume x LISP density
+43,Figure 25 parts list,Standoff_90: modelled mass (qty 1),4.78,4.783,OK,mass_rebuild.py: STEP volume x LISP density
+43,Figure 25 parts list,Standoff_210: modelled mass (qty 1),4.78,4.783,OK,mass_rebuild.py: STEP volume x LISP density
+43,Figure 25 parts list,UpperHub: modelled mass (qty 1),4.13,4.135,OK,mass_rebuild.py: STEP volume x LISP density
+43,Figure 25 parts list,LowerHub: modelled mass (qty 1),4.13,4.135,OK,mass_rebuild.py: STEP volume x LISP density
+43,Figure 25 parts list,RodBrg684: modelled mass (qty 4),4.0,4.000,OK,mass_rebuild.py: STEP volume x LISP density
+43,Figure 25 parts list,MotorPad: modelled mass (qty 1),3.86,3.856,OK,"mass_rebuild.py: STEP volume x LISP density; physical mass differs, A07-002"
+43,Figure 25 parts list,TurntableSpigot: modelled mass (qty 1),3.44,3.435,OK,mass_rebuild.py: STEP volume x LISP density
+43,Figure 25 parts list,EccentricPin: modelled mass (qty 1),2.81,2.811,OK,mass_rebuild.py: STEP volume x LISP density
+43,Figure 25 parts list,Strut_210: modelled mass (qty 1),2.75,2.746,OK,mass_rebuild.py: STEP volume x LISP density
+43,Figure 25 parts list,Strut_330: modelled mass (qty 1),2.75,2.746,OK,mass_rebuild.py: STEP volume x LISP density
+43,Figure 25 parts list,Strut_90: modelled mass (qty 1),2.75,2.746,OK,mass_rebuild.py: STEP volume x LISP density
+43,Figure 25 parts list,SparRootPlug: modelled mass (qty 4),2.43,2.431,OK,mass_rebuild.py: STEP volume x LISP density
+43,Figure 25 parts list,MotorPulley_2MGT_16T_hubless: modelled mass (qty 1),2.41,2.412,OK,mass_rebuild.py: STEP volume x LISP density
+43,Figure 25 parts list,RodBrgMR84: modelled mass (qty 4),2.2,2.200,OK,mass_rebuild.py: STEP volume x LISP density
+43,Figure 25 parts list,StrutFoot_90: modelled mass (qty 1),1.68,1.680,OK,mass_rebuild.py: STEP volume x LISP density
+43,Figure 25 parts list,StrutFoot_210: modelled mass (qty 1),1.68,1.680,OK,mass_rebuild.py: STEP volume x LISP density
+43,Figure 25 parts list,StrutFoot_330: modelled mass (qty 1),1.68,1.680,OK,mass_rebuild.py: STEP volume x LISP density
+43,Figure 25 parts list,ServoPinion_m08_15T: modelled mass (qty 1),1.27,1.271,OK,mass_rebuild.py: STEP volume x LISP density
+43,Figure 25 parts list,BossDoubler: modelled mass (qty 4),1.22,1.222,OK,mass_rebuild.py: STEP volume x LISP density
+43,Figure 25 parts list,ServoOutputShaft: modelled mass (qty 1),0.98,0.977,OK,mass_rebuild.py: STEP volume x LISP density
+43,Figure 25 parts list,EccStop_SetScrew_M3x10: modelled mass (qty 1),0.41,0.415,OK,mass_rebuild.py: STEP volume x LISP density
+43,Figure 25 parts list,EccStop_JamNut_M3: modelled mass (qty 1),0.29,0.292,OK,mass_rebuild.py: STEP volume x LISP density
+43,Figure 25 purchased rows,ESC,5.7,6.6,WRONG,A07-022
+43,Figure 25 purchased rows,Wiring,6.0,6-13,UNSUPPORTED,A07-005
+43,Figure 25 purchased rows,Fasteners_adhesive,11.5,"11.3 hardware alone, before inserts and adhesive",WRONG,A07-005; A07-002
+43,Figure 25 purchased rows,Belt,4.3,3.6-4.4 by belt linear mass,OK,estimate; weigh
+43,Figure 25 purchased rows,Hall_index,1.0,sensor and magnet only; no bracket,UNSUPPORTED,A07-005
+43,Figure 25,geometric subtotal arithmetic,476.6,476.572,OK,mass_rebuild.py
+43,Figure 25,total arithmetic,505.1,505.072,OK,mass_rebuild.py
+43,Figure 25,module total as complete mass,505.1,>= 561.0,WRONG,A07-001
+45,tools,mass from solids,505.1,342.1 from volume x density,UNSUPPORTED,A07-027
+45,tools,no collisions in any sweep,0,0 moving; 20 static,INCONSISTENT,A07-006
+49,F3,part rows sum,505.05,505.050,OK,mass_rebuild.py
+49,F3,floor surplus,+0.6 %,+0.65 % on subtotal; -9.4 % proven,WRONG,A07-001
+49,F3,headroom arithmetic,3.39,3.398,OK,mass_scenarios.py
+49,F3,team target shortfall,-4.0 %,-3.93 % rounded against,OK,hand arithmetic
+49,F10,pitch at e 14,45.705 / -27.127,45.705 / -27.127,OK,geometry_audit.py
+49,F10,pitch at 12.4,39.874 / -23.372,39.875 / -23.372,OK,geometry_audit.py
+49,F10,collisions,0,20 static,WRONG,A07-006
+49,F10,number of sweeps vs list,9,the list on this page makes 7; page 54 lists 9,INCONSISTENT,hand arithmetic
+49,F13,rod wall,1.5 mm wall,1.5 mm strip,INCONSISTENT,A07-017
+51,M2,v20 mass and solids,474.7; 72,468.4; 73,WRONG,A07-028
+52,C1,collision statement,0,20 static,WRONG,A07-006
+52,C2,final body count,83,83,OK,STEP
+52,C2,v19 bodies,61,61,OK,STEP
+52,C2,v20 bodies,72,73,WRONG,A07-028
+52,S7,final rod section,1.5 mm wall,6 x 1.5 strip,INCONSISTENT,A07-017
+53,C3,CAD pitch equals solver,equal,within 0.0005°,OK,geometry_audit.py
+54,sweeps,all solids checked,all,filtered pairs,WRONG,A07-006
+54,sweeps,interference passed,Passed,20 failures,WRONG,A07-006
+54,integrity,every material has a density,none missing,every body has a positive density,OK,mass_rebuild.py
+54,bookkeeping,v21.1 rows vs total,505.05 vs 505.1,505.050 vs 505.072,OK,mass_rebuild.py
+54,bookkeeping,v19 rows vs total,465.43 vs 465.5,465.43 vs 465.5,OK,CSV
+54,bookkeeping,v20 rows vs total,474.66 vs 474.7,468.43 vs 468.4,WRONG,A07-028
+54,bookkeeping,rev 5 and 08:38 exports,502.62; 501.56,files overwritten,NOT_CHECKABLE,not in the repository

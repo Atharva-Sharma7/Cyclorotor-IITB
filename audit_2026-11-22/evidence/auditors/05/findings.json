@@ -1,0 +1,1902 @@
+[
+ {
+  "id": "A05-001",
+  "title": "The Campbell frequencies behind '10.2 % verified' are mathematically impossible: the Coriolis matrix was assembled wrongly",
+  "severity": "CRITICAL",
+  "type": "MISCALCULATION",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 4,
+    "location": "Evidence paragraph",
+    "previous": "the vibration margin (10.2 %) is verified on the final geometry",
+    "corrected": null,
+    "action": "REWORD",
+    "replacement_text": "Vibration separation: not yet established. The Campbell analysis is being repeated with a corrected solver, the as-built mass distribution and support stiffness, and the linkage inertia coupling. No resonance-free speed band is claimed until the tap test (BT-5b) and the run-up with order tracking (BT-6) are complete."
+   },
+   {
+    "page": 6,
+    "location": "margins table, Vibration separation, Design value",
+    "previous": "10.2 % over 2455–2505 rpm",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "Not yet established: Campbell re-run, tap test and BT-6 run-up required"
+   },
+   {
+    "page": 6,
+    "location": "margins table, Vibration separation, Margin",
+    "previous": "+2.0 %",
+    "corrected": null,
+    "action": "DELETE"
+   },
+   {
+    "page": 7,
+    "location": "open items, Vibration margin",
+    "previous": "10.2 % verified by FEA on CAD v21.1 rev 6",
+    "corrected": null,
+    "action": "REWORD",
+    "replacement_text": "Vibration separation: not yet established. The Campbell analysis is being repeated with a corrected solver, the as-built mass distribution and support stiffness, and the linkage inertia coupling. No resonance-free speed band is claimed until the tap test (BT-5b) and the run-up with order tracking (BT-6) are complete."
+   },
+   {
+    "page": 11,
+    "location": "§2.2 row 5",
+    "previous": "Worst separation from 1P/2P/4P and frame modes 10.2 % over the governed band",
+    "corrected": null,
+    "action": "REWORD",
+    "replacement_text": "Not yet established: Campbell re-run, tap test and BT-6 run-up required"
+   },
+   {
+    "page": 15,
+    "location": "cross-domain item 4",
+    "previous": "thrust, T/W and the vibration window all hold their margins",
+    "corrected": null,
+    "action": "REWORD",
+    "replacement_text": "thrust and T/W set the speed; the vibration separation at that speed is still to be established"
+   },
+   {
+    "page": 30,
+    "location": "Figure 15 left and caption",
+    "previous": "vibration-safe speed window",
+    "corrected": null,
+    "action": "DELETE",
+    "replacement_text": "Remove the left panel until the Campbell analysis has been repeated."
+   },
+   {
+    "page": 30,
+    "location": "structural conclusion",
+    "previous": "vibration margin 10.2 % over 2455–2505 rpm at the as-built rotating mass",
+    "corrected": null,
+    "action": "REWORD",
+    "replacement_text": "Vibration separation: not yet established. The Campbell analysis is being repeated with a corrected solver, the as-built mass distribution and support stiffness, and the linkage inertia coupling. No resonance-free speed band is claimed until the tap test (BT-5b) and the run-up with order tracking (BT-6) are complete."
+   },
+   {
+    "page": 30,
+    "location": "structural conclusion",
+    "previous": "so the ±25 rpm governor band stays inside the ≥ 10 % vibration window",
+    "corrected": null,
+    "action": "DELETE"
+   },
+   {
+    "page": 30,
+    "location": "design changes",
+    "previous": "a vibration-safe window at the rated speed",
+    "corrected": null,
+    "action": "REWORD",
+    "replacement_text": "stiffness and critical speed"
+   },
+   {
+    "page": 39,
+    "location": "open items, Vibration margin",
+    "previous": "10.2 % verified by FEA on CAD v21.1 rev 6",
+    "corrected": null,
+    "action": "REWORD",
+    "replacement_text": "Vibration separation: not yet established. The Campbell analysis is being repeated with a corrected solver, the as-built mass distribution and support stiffness, and the linkage inertia coupling. No resonance-free speed band is claimed until the tap test (BT-5b) and the run-up with order tracking (BT-6) are complete."
+   },
+   {
+    "page": 49,
+    "location": "evidence F8",
+    "previous": "10.2 %",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "Not yet established: Campbell re-run, tap test and BT-6 run-up required"
+   },
+   {
+    "page": 49,
+    "location": "evidence F8",
+    "previous": "92.0 Hz",
+    "corrected": "107.0 Hz forward and 97.8 Hz backward with the same inputs (not design values, see A05-002 to 004)",
+    "action": "RERUN"
+   },
+   {
+    "page": 52,
+    "location": "evidence S9",
+    "previous": "1P margin ≥ 63 %, 4P ≥ 13 %",
+    "corrected": null,
+    "action": "DELETE",
+    "replacement_text": "S9 withdrawn: these modes come from the faulty Coriolis step."
+   },
+   {
+    "page": 9,
+    "location": "rotor specification, Operating RPM, basis",
+    "previous": "Speed that gives the thrust and T/W margins inside the ≥ 10 % vibration window",
+    "corrected": null,
+    "action": "REWORD",
+    "replacement_text": "Speed that gives the thrust and T/W margins; the vibration window at this speed is still to be established"
+   },
+   {
+    "page": 15,
+    "location": "Structural analysis, method",
+    "previous": "rotor modes with gyroscopic effects",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "rotor modes (gyroscopic step being re-run: the CalculiX Coriolis result failed an eigenvalue-bound check)"
+   },
+   {
+    "page": 22,
+    "location": "§6.1 Rotor speed row, limit",
+    "previous": "(as-built Campbell, design_margin_study.md §9.8)",
+    "corrected": null,
+    "action": "DELETE"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "tools/fea/cage_netload.py",
+    "line": 235,
+    "previous": "campbell_steps(): *COMPLEX FREQUENCY,CORIOLIS on an MPC-expanded B32R model",
+    "corrected": "do not use this CalculiX step with MPCs. Patch mafillcorio.f (negate when row and column are swapped) or use a verified Coriolis assembly, and test against the lower bound sqrt(W^2 + fmin^2) - W"
+   },
+   {
+    "file": "tools/fea/post_netload.py",
+    "line": 133,
+    "previous": "kind = \"F\" if slope < -0.5 else (\"B\" if slope > 0.5 else \"0\")",
+    "corrected": "classify whirl direction and nodal diameter from the complex mode shape"
+   },
+   {
+    "file": "docs/research/design_point.json",
+    "line": 70,
+    "previous": "\"vibration_margin_pct\": 10.2",
+    "corrected": "null until re-run"
+   },
+   {
+    "file": "docs/research/FEA_template_tables.md",
+    "line": 323,
+    "previous": "10.2 % soft support (2P vs 92.0 Hz at 2505)",
+    "corrected": "withdraw"
+   },
+   {
+    "file": "docs/research/design_margin_study.md",
+    "line": 13,
+    "previous": "Campbell, as built: 10.2 % (2P vs the 92.0 Hz forward whirl)",
+    "corrected": "withdraw"
+   }
+  ],
+  "why_wrong": "All 116 stored CalculiX whirl cases that keep both the real and the complex mode list break a mathematical lower bound on gyroscopic eigenvalues. CalculiX 2.23 mafillcorio.f loses a sign in the skew Coriolis matrix when a row is MPC-dependent, which is the normal situation in expanded beams. The 92.0 Hz 'forward whirl' that sets 10.2 % does not exist.",
+  "derivation": "(a) PROOF IN THE PROJECT DATA. Runs built by cage_netload.py:235-241. For (-w^2 M + i w C + K)x = 0 with |x*Cx| <= 2W x*Mx the lowest root is >= sqrt(W^2 + wmin^2) - W. netload_final.json, 15 N/um, 2290 rpm: W = 38.17 Hz, lowest real mode 63.59 Hz, so the lowest complex root is at least 36.00 Hz. The stored value is 26.77 Hz. All 116 stored cases that keep both lists violate the bound.\nCAUSE, external code: CalculiX 2.23 src/mafillcorio.f, branch with exactly one free DOF, 'if(jdof1.le.0) then idof1=jdof2; idof2=jdof1' followed by 'value=-coefmpc(index)*s(jj,ll)/coefmpc(ist)' has no sign change, while add_sm_st_corio.f assumes (row, column) order of an antisymmetric matrix. https://sources.debian.org/data/main/c/calculix-ccx/2.23-1/ccx_2.23/src/mafillcorio.f\nREPRODUCTION BEFORE CORRECTION. ccx_replica.py with that slip returns 26.78 / 98.06 / 147.03 Hz (stored 26.77 / 98.06 / 147.03) and every point of campbell_v211_asbuilt.json within 0.057 Hz, including 92.02 Hz and so (92.03 - 83.50)/83.50 = 10.2 %. The assembled matrix norm is 2.05 x 2W, the physical maximum is 1.\nCORRECTION OF THIS ERROR ONLY (same deck, exact congruence T'CT, norm 0.999). At 2480 rpm and 7.5 / 15 / 30 N/um: backward 97.8 / 103.0 / 105.8 Hz, forward 107.0 / 112.5 / 115.7 Hz. The closest 2P separation in 2455-2505 rpm becomes 17.1 %, and the project metric is then set by its 186 Hz frame mode at 11.4 %. That 11.4 % is NOT a usable correction, because A05-002, 003, 004 and 006 are further errors in the same number.\nINDEPENDENT PHYSICAL CHECK (r17, lumped Rayleigh model with CAD masses): the gyroscopic split of this rotor is about 9 Hz with the forward branch on top (exact FE: 9.2 to 9.8 Hz). The project has the 'forward' whirl 43 Hz BELOW the 'backward' one.\nSENSITIVITY OF THE CORRECTION OF THIS ERROR ALONE: 17.1 / 23.2 / 26.7 % from 2P at 7.5 / 15 / 30 N/um (project inputs).",
+  "reproduce": "python -B r01_validate_replica.py; python -B r02_coriolis_proof.py; python -B r03_find_asbuilt.py; python -B r04_campbell.py; python -B r17_checks.py (iii); python -B r18_margins.py",
+  "refutation_tried": "Modal truncation cannot lower a Rayleigh-Ritz root below the bound. Spin softening and prestress are already in the real modes used in the bound. A replica that differs only in this one assembly branch reproduces all wrong values to 0.01 Hz and obeys the bound when the branch is corrected.",
+  "downstream": [
+   "every Campbell figure and window (window_v21.json, final_v21_1/campbell_*.json, netload_*.json)",
+   "choice of the shaft, the 70 mm span and the 2480 rpm rated speed",
+   "risk register R6, R7, R19",
+   "T/W: the rated speed was fixed by this window; T/W changes 0.8 % per 10 rpm"
+  ]
+ },
+ {
+  "id": "A05-002",
+  "title": "The 'as-built' rotor model has Ø2 crank pins, 39 g of hubs and no cranks: with these inputs fixed its own 2P separation is 3.0 %",
+  "severity": "CRITICAL",
+  "type": "CODE_BUG",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 6,
+    "location": "margins table, Vibration separation",
+    "previous": "10.2 % over 2455–2505 rpm",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "Below the 10 % target in a re-computation with the CAD mass distribution; design action and re-run required"
+   },
+   {
+    "page": 7,
+    "location": "open items, Vibration margin",
+    "previous": "(as-built rotating mass)",
+    "corrected": null,
+    "action": "DELETE"
+   },
+   {
+    "page": 30,
+    "location": "structural conclusion",
+    "previous": "at the as-built rotating mass",
+    "corrected": null,
+    "action": "DELETE"
+   },
+   {
+    "page": 49,
+    "location": "evidence F8",
+    "previous": "10.2 %",
+    "corrected": "no single valid value: 3.0 / 8.3 / 11.2 % at 7.5 / 15 / 30 N/µm in the project's formulation with CAD inputs; 0–9.5 % at the soft end over the replacement models",
+    "action": "RERUN"
+   },
+   {
+    "page": 26,
+    "location": "§7.1 Components analysed",
+    "previous": "rotor and shaft (beam model with gyroscopic modes)",
+    "corrected": null,
+    "action": "REWORD",
+    "replacement_text": "rotor and shaft (beam model; gyroscopic modes to be re-run with the CAD mass distribution)"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "tools/fea/cage_netload.py",
+    "line": 187,
+    "previous": "SECTION=CIRC with the pin radius (EPIN_R)",
+    "corrected": "pass the diameter: CalculiX CIRC takes thickness = diameter"
+   },
+   {
+    "file": "tools/fea/window_v21.py",
+    "line": 19,
+    "previous": "EPIN_R=\"2.0\"",
+    "corrected": "4.0 (or double it in cage_netload.py)"
+   },
+   {
+    "file": "tools/fea/final_checks_v21_1.py",
+    "line": 350,
+    "previous": "EPIN_R=\"2.0\"",
+    "corrected": "4.0 (or double it in cage_netload.py)"
+   },
+   {
+    "file": "tools/fea/cage_netload.py",
+    "line": 185,
+    "previous": "four overlapping RECT 6 x 20 Al hub beams per spider plus EHUBV",
+    "corrected": "hub mass 4.13 g per spider"
+   },
+   {
+    "file": "tools/fea/cage_netload.py",
+    "line": 149,
+    "previous": "spar feet without attached parts",
+    "corrected": "add cranks 3.50 g each, rod crank-end share, bushings, boss doublers, and the plug at its CAD position"
+   },
+   {
+    "file": "docs/research/FEA_template_tables.md",
+    "line": 331,
+    "previous": "Campbell at the as-built rotating mass",
+    "corrected": "the model mass is 206.3 g, not 216.4 g"
+   }
+  ],
+  "why_wrong": "CalculiX reads the CIRC value as a diameter, so the crank pins are solved as Ø2 with a quarter of their mass. The hub beams carry 39.1 g against 8.26 g in CAD, the cranks and other rim parts are absent, and the model totals 206.3 g rather than 216.4 g.",
+  "derivation": "(a) PROOF IN THE PROJECT CODE AND DATA. tools/fea/cage_netload.py:187 writes the radius where CalculiX CIRC takes the diameter. The replica reproduces the stored CalculiX statics digit for digit only with the diameter reading: pins -2.46853 / +1.12160 mm and 2656 MPa, against 307 MPa for a real Ø3. cage_v21_1_stats.json itself stores 1163 MPa in EPIN where the solid model gives 118 MPa. cage_netload.py:185 gives 39.1 g of hubs (CAD 8.26 g). :149 gives bare spar feet (CAD cranks 14.01 g). The model totals 206.3 g, not 216.4 g.\nREPRODUCTION BEFORE CORRECTION: 92.02 Hz and 10.2 % (every stored point within 0.057 Hz, see A05-001).\n(b) PROJECT MODEL WITH THESE INPUTS CORRECTED (exact Coriolis, the project's own springs, materials and formulation, no linkage coupling). Ø4 pins alone: backward whirl 92.47 Hz at 2505 rpm, 7.5 N/um, 10.7 %. Plus CAD masses and z levels (212.3 g modelled, the remaining small parts omitted): 86.04 / 90.44 / 92.89 Hz at 7.5 / 15 / 30 N/um, so 3.0 / 8.3 / 11.2 % from 2P = 83.50 Hz.\nThe input errors are proven. The frequencies come from the validated replica, so their magnitude carries the model's own uncertainty.\nINDEPENDENT CHECK (r17 lumped model): 91.4 Hz backward at 7.5 N/um, 9.5 %, also under the rule.\nSENSITIVITY: about -0.6 Hz per gram added at the lower rim (0.7 points of margin per gram). Shaft modulus +0.27 Hz per GPa (90 to 130 GPa: -5.7 to +4.9 Hz). Rotor torque: none. Linkage coupling (A05-004) turns 3.0 / 8.3 % into 9.2 / 14.5 % (5.0 / 10.4 % with a skin-and-foam shell inertia), so at the soft support that 'sets' the margin it stays under 10 %.",
+  "reproduce": "python -B r01_validate_replica.py; python -B r11_statics.py (mass lines); python -B r14_campbell_corrected.py (rows B, C); python -B r17_checks.py; python -B r20_linkage_span.py; python -B r21_linkage_range.py",
+  "refutation_tried": "The near-equal total was checked: it is a coincidence of surplus mass on the axis and missing mass at the rim, and it is still 10 g short. The x1.9 steel density meant for the 684ZZ is applied to the Ø2 section, so it does not repair the mass.",
+  "downstream": [
+   "vibration margin",
+   "c_total, see A05-009",
+   "every cage run since v20 uses Ø2 for Ø4, and v19 uses Ø1.5 for Ø3"
+  ]
+ },
+ {
+  "id": "A05-003",
+  "title": "Support stiffness 'calibrated' at 7.5-30 N/µm comes from the v20 frame and a plate 2.4-5.5 times too stiff in its plane",
+  "severity": "HIGH",
+  "type": "MISCALCULATION",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 6,
+    "location": "margins table, Vibration separation",
+    "previous": "7.5–30 N/µm supports",
+    "corrected": null,
+    "action": "REWORD",
+    "replacement_text": "support stiffness to be measured by tap test"
+   },
+   {
+    "page": 7,
+    "location": "open items, Vibration margin",
+    "previous": "for bearing supports of 7.5–30 N/µm; the soft-support end sets it",
+    "corrected": null,
+    "action": "REWORD",
+    "replacement_text": "the two seats differ: about 4 N/µm at the lower seat and 13 N/µm at the upper (estimate, to be measured)"
+   },
+   {
+    "page": 26,
+    "location": "§7.1 Constraints",
+    "previous": "springs of 7.5–15 N/µm (bearing + frame, calibrated)",
+    "corrected": "lower seat ≈ 4.1 (3.7–4.9) N/µm, upper ≈ 12.9 (9.5–13.0) N/µm, frame only, coupled",
+    "action": "RERUN",
+    "replacement_text": "Rotor on the two 61804 bearings with a coupled 2 × 2 support matrix of the as-built frame (to be confirmed by tap test)"
+   },
+   {
+    "page": 30,
+    "location": "Figure 15 caption",
+    "previous": "over the bearing-stiffness range",
+    "corrected": null,
+    "action": "DELETE"
+   },
+   {
+    "page": 39,
+    "location": "open items, Vibration margin",
+    "previous": "for bearing supports of 7.5–30 N/µm; the soft-support end sets it",
+    "corrected": null,
+    "action": "REWORD"
+   },
+   {
+    "page": 49,
+    "location": "evidence F8",
+    "previous": "at 7.5 N/µm soft support",
+    "corrected": null,
+    "action": "RERUN"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "tools/fea/frame_opt.py",
+    "line": 49,
+    "previous": "teq(): one solid section used for bending and in-plane stiffness",
+    "corrected": "separate membrane EA = 2 tf b E, bending EI and core shear"
+   },
+   {
+    "file": "docs/research/handover/drivetrain-select.md",
+    "line": 229,
+    "previous": "Justified bracket ≈ 7–14 N/µm",
+    "corrected": "withdraw"
+   }
+  ],
+  "why_wrong": "frame_kbrg_v21.json is not the v21.1 frame: it is reproduced only by the v20 plate, 5 × 3 struts and 50 mm span. The solid-equivalent plate beam also overstates the in-plane stiffness of the skins, which is what holds the lower bearing. The report further quotes two different brackets (7.5-30 and 7.5-15).",
+  "derivation": "(a) PROOF IN THE PROJECT MODEL. frame_opt.build() with core 5 / skin 0.5, 5 x 3 struts and span 50 gives 12.488 / 11.768 N/um and cross -0.012100 mm/kN. The stored file has 12.487 / 11.768 and -0.012096, so that is the configuration it came from. In that model the arm EA is E*kscale*t_eq*20, which is 2.42 times (v20) and 5.52 times (M2 plate) the skins' 2*tf*20*E. Replacing only that EA changes the lower seat 12.49 to 5.71 (v20) and to 3.70 N/um (M2 plate, 4.5 x 2.5 struts, same script).\n(c) REPLACEMENT MODEL (r08, sandwich shell on the v21.1 outline, rigid mounts, calibrated on the project's layered solids: plate tilt 690 vs 674 N m/rad, pad tilt 0.298 vs 0.28 deg): lower 4.08, upper 12.93 N/um, cross +0.0129 mm/kN. A separate plane-stress check gives 5.4-5.7 N/um in-plane before the 1.2 lever of the bearing.\nEFFECT (exact Coriolis, CAD masses, these seats plus 60 N/um bearings): backward whirl 83.25 to 83.15 Hz over 2455-2505 rpm, which CROSSES 2P (81.83 to 83.50 Hz) inside the governor band.\nSENSITIVITY of the corrected whirl at 2480 rpm: 77.2 to 88.1 Hz (plate skin 50-60 GPa, struts 80-110 GPa, rigid or pinned spar bushings, shaft 90-130 GPa, spar EI x1-3, spider E x0.5-1). The worst 2P separation in the band is 0 to 5.5 % in every one of these cases. The r17 lumped model gives 87.9 Hz, 5.3 %. These figures omit the linkage coupling, as the project does. With it (r20) the worst separation over the band is 5.2 %, or 0 % with a skin-and-foam shell inertia. The crossing is therefore model-dependent. The shortfall against 10 % is not.",
+  "reproduce": "python -B r05_frame_project.py; python -B r06_frame_v211.py; python -B r08_plate_shell.py; python -B r14_campbell_corrected.py (rows D); python -B r17_checks.py; python -B r20_linkage_span.py",
+  "refutation_tried": "The project's layered model only calibrated tilt and has no in-plane case. Struts cannot help the lower seat, which is 71 mm below the collar. Rigid mounts are assumed here, so the estimate is on the stiff side.",
+  "downstream": [
+   "whirl frequencies",
+   "c_frame",
+   "bearing reaction distribution is unchanged (statically determinate)"
+  ]
+ },
+ {
+  "id": "A05-004",
+  "title": "Campbell model omits the four-bar pitch coupling, which moves one whirl down about 34–40 Hz and changes every 1P and 2P separation",
+  "severity": "HIGH",
+  "type": "MISSING",
+  "confidence": "LIKELY",
+  "changes": [
+   {
+    "page": 26,
+    "location": "§7.1 Components analysed",
+    "previous": "rotor and shaft (beam model with gyroscopic modes)",
+    "corrected": null,
+    "action": "ADD",
+    "replacement_text": "The rotor modes do not yet include the coupling through the four-bar linkage (pitch inertia); this is part of the re-run."
+   },
+   {
+    "page": 6,
+    "location": "margins table, Vibration separation",
+    "previous": "10.2 % over 2455–2505 rpm",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "Not yet established: Campbell re-run, tap test and BT-6 run-up required"
+   },
+   {
+    "page": 49,
+    "location": "evidence F8",
+    "previous": "10.2 %",
+    "corrected": null,
+    "action": "RERUN"
+   },
+   {
+    "page": 52,
+    "location": "evidence S9",
+    "previous": "1P margin ≥ 63 %",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "1P separation to be recomputed with the linkage coupling (estimates 2.5–54 %)"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "tools/fea/cage_netload.py",
+    "line": 235,
+    "previous": "cage only",
+    "corrected": "add the linearised four-bar linkage at the crank-pin planes"
+   }
+  ],
+  "why_wrong": "A lateral hub movement changes every blade's pitch. The resulting inertia is of the order of the cage's modal mass and its static part is the same −dF/de the report uses for the limit speed. The eigenproblem contains neither.",
+  "derivation": "(c) REPLACEMENT MODEL. It proves the omission, not a failure by itself. linkage_dyn.py linearises the rigid four-bar (pitch inertia, rod inertia, CG offset at each part's real spanwise position) about the periodic orbit and solves the Floquet problem on the replica's modes.\nCHECKS BEFORE USE: the static limit equals the project's own curve (mean force -31.6046 N, Kxx = -4.2148 N/mm = -dF/de, Kyy = -2.2575 N/mm = -F/e at 2290 rpm, r13); the linearisation matches finite differences to 5e-7 (r17); the Floquet solver returns the eigen-solution to 0.001 Hz without coupling (r17); the span-distributed form collapses on the verified one to 4e-16 (r20).\nRESULTS at 2505 rpm, lower / upper whirl, worst separation from 1P and from 2P:\n  project inputs, project LOAD-1 masses, 7.5 N/um: 97.8 / 107.0 -> 59.8 / 94.8 Hz; 1P 43 %, 2P 17.1 -> 13.5 %.\n  same at 15 N/um: 64.1 / 99.5 Hz; 1P 54 %, 2P 23.2 -> 19.2 %.\n  CAD inputs, 7.5 N/um: 86.0 / 95.9 -> 52.0 / 91.1 Hz; 1P 24 %, 2P 3.0 -> 9.2 % (5.0 % with skin-and-foam inertia).\n  CAD inputs, 15 N/um: 55.3 / 95.6 Hz; 1P 32 %, 2P 8.3 -> 14.5 % (10.4 %).\n  CAD inputs, frame seats: 49.4 / 87.8 Hz; 1P 18 %, 2P 5.2 % (with skin-and-foam inertia 1P 2.5 %, 2P 0 %).\nROBUST: one whirl moves down about 34-40 Hz and the 1P separation falls from over 80 % to tens of per cent or less. NOT ROBUST, NOT CLAIMED: a 1P critical speed at rated, parametric instability, or a failure on the project's own inputs.\nSENSITIVITY: the 2P result depends on where the CG-offset terms act. All at the rod plane (r14 rows E, superseded): 5.4 % on project inputs. At the real positions (r20): 13.5 %. Balanced blades (r19): 17 %. The model is undamped, with rigid links and no aerodynamic pitch damping.",
+  "reproduce": "python -B r13_test_linkage.py; python -B r17_checks.py; python -B r19_linkage_balance.py; python -B r20_linkage_span.py; python -B r21_linkage_range.py",
+  "refutation_tried": "The first version lumped the CG-offset terms at the rod plane and gave 5.4 % on project inputs. That result did not survive moving them to their real positions and is withdrawn. A static softening alone could also have been wrong, so the full periodic velocity-dependent linearisation was used. Pitch is free in the real rotor and locked in the cage model, so nothing is counted twice.",
+  "downstream": [
+   "1P separation (S9: ≥ 63 %)",
+   "2P separation, see A05-002 and A05-003",
+   "balance requirement (A05-014)",
+   "run-up order tracking must look for a whirl near 45–65 Hz"
+  ]
+ },
+ {
+  "id": "A05-005",
+  "title": "'≥ 10 % from every excitation' omitted 3P, 6P, 8P, motor and drive torsion: the project's own file has modes on them",
+  "severity": "HIGH",
+  "type": "MISSING",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 6,
+    "location": "margins table, row name",
+    "previous": "Vibration separation (1P/2P/4P, frame)",
+    "corrected": null,
+    "action": "REWORD",
+    "replacement_text": "Vibration separation (1P–4P, 6P, 8P, motor 5.5P, frame and drive torsion): to be completed"
+   },
+   {
+    "page": 26,
+    "location": "§7.1 Failure criteria",
+    "previous": "vibration modes ≥ 10 % away from the excitation at rated speed",
+    "corrected": null,
+    "action": "REWORD",
+    "replacement_text": "modes ≥ 10 % away from every excitation order that can drive them, over the whole governor band"
+   },
+   {
+    "page": 30,
+    "location": "Figure 15 caption",
+    "previous": "≥ 10 % from every excitation",
+    "corrected": null,
+    "action": "DELETE"
+   },
+   {
+    "page": 48,
+    "location": "glossary, Campbell diagram",
+    "previous": "used to keep modes away from 1P/2P/4P",
+    "corrected": null,
+    "action": "REWORD",
+    "replacement_text": "used to keep modes away from the rotor-order and motor excitations"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "tools/fea/final_checks_v21_1.py",
+    "line": 369,
+    "previous": "for h in (1, 2, 4)",
+    "corrected": "all orders allowed by nodal diameter, 3P and 2P by dissimilarity, motor 5.5P"
+   },
+   {
+    "file": "tools/fea/window_v21.py",
+    "line": 48,
+    "previous": "for h in (1, 2, 4)",
+    "corrected": "as above"
+   }
+  ],
+  "why_wrong": "Only three orders and one frame frequency were tested. In campbell_v211_asbuilt.json modes coincide with 3P, 6P and 8P inside 2455-2505 rpm. Figure 15 says 'every excitation'.",
+  "derivation": "(a) ARITHMETIC ON THE PROJECT'S as-built JSON (these three modes hardly feel the Coriolis error: unchanged to 0.1 Hz in the replica). Torsion 125.86 Hz at 2505 rpm against 3P = 125.25 Hz: 0.5 % (1.5 % at 2480). Collective axial 250.6 Hz against 6P = 245.5-250.5 Hz: 0.0 %. Collective blade tangential 327.3 Hz against 8P = 327.3-334.0 Hz: 0.0 %.\nADMISSIBILITY: 8P drives this mode (nodal diameter 0) even with four identical blades. 3P and 6P need blade-to-blade differences, exactly as 2P does, and the design has them (crank pins of 1.09 to 2.56 g and four rod planes 5 mm apart give a computed 2.3 N 2P and 1.1 N 3P on the pin, plus 0.15 / 0.12 N m stack moments).\nWith CAD masses the torsion mode is 108 Hz (90-113), 11.8 % from 3P (8-26 % over the sensitivities). A locked pulley is also an artificial boundary: the motor inertia through the belt is absent (see A05-029). The motor turns at 225-230 Hz, an order that is also absent.",
+  "reproduce": "python -B r04_campbell.py; python -B r10_cfd_moment.py; arithmetic on tools/fea/runs/final_v21_1/campbell_v211_asbuilt.json",
+  "refutation_tried": "Symmetry was used to test which orders can act. It removes neither 8P nor, given the designed dissimilarity, 3P. The project's own justification for checking 2P applies equally to 3P and 6P.",
+  "downstream": [
+   "governor band",
+   "8P and 6P depend on blade-shell stiffness that the beam model omits, so they need a re-run"
+  ]
+ },
+ {
+  "id": "A05-006",
+  "title": "The 186 Hz frame mode is for 5 × 3 struts: the project's own model with the as-built struts gives 183.7 Hz and 10.0 %",
+  "severity": "HIGH",
+  "type": "STALE",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 15,
+    "location": "cross-domain item 1",
+    "previous": "at 2480 rpm the worst 4P separation is 12.3 %",
+    "corrected": "10.0 % at 2505 rpm (project frame model with the as-built struts; uncertainty includes resonance)",
+    "action": "REPLACE",
+    "replacement_text": "the frame-to-4P separation is about 10 % at the top of the governor band on paper and must be confirmed by tap test"
+   },
+   {
+    "page": 49,
+    "location": "evidence F8",
+    "previous": "11.4 % frame-4P",
+    "corrected": "10.0 % in the project model (7–19 % shell model; crosses 4P if the mounts are not clamped, A05-027)",
+    "action": "REPLACE"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "tools/fea/final_checks_v21_1.py",
+    "line": 359,
+    "previous": "F_FRAME = 186.0",
+    "corrected": "183.7 with 4.5 × 2.5 struts in the same model, then a re-run on the v21.1 frame"
+   },
+   {
+    "file": "tools/fea/frame_opt.py",
+    "line": 180,
+    "previous": "MMOTOR lumped at node mot[2], 13 mm above the plate",
+    "corrected": "motor CG is 52 mm above the plate mid-plane"
+   }
+  ],
+  "why_wrong": "186.49 Hz is the M2 plate with the superseded 5 × 3 struts. The same script with the built 4.5 × 2.5 struts gives 183.73 Hz. Page 15 still carries the older 188.3 Hz and 2515 rpm value of 12.3 %.",
+  "derivation": "(a) PROOF IN THE PROJECT MODEL (replica of frame_opt.build). REPRODUCTION: M2 plate with 5 x 3 struts gives 186.49 / 188.33 Hz, equal to frame_opt4.json. CORRECTION: only the strut tube changed to 4.5 x 2.5 gives 183.73 Hz, and (183.73 - 167.00)/167.00 = 10.0 % at 2505 rpm. The real skin EA in the same beam model gives 178.7 Hz, 7.0 %.\n12.3 % = 188.3/(4 x 2515/60) - 1, the v20 frame at the old band top.\n(c) REPLACEMENT MODEL (shell, motor CG and riser included): 186 Hz by a different mode (tangential motor rocking), range 179-199 Hz, so 7-19 %.\nSENSITIVITY: f goes with the square root of stiffness. 183.7 Hz sits exactly on the 10 % limit, so any loss of stiffness breaks the rule. -17 % puts it on 4P, well inside the project's own ±30 % frame uncertainty.\nMOUNTING (r16): the same mode is 184.1 Hz with six clamped mounts and 138.2 Hz with single bolts acting as pins, a range that contains 4P (163.7-167.0 Hz), see A05-027.",
+  "reproduce": "python -B r05_frame_project.py; python -B r08_plate_shell.py; python -B r16_mounting.py",
+  "refutation_tried": "No frame run with 4.5 × 2.5 struts exists in runs/frameopt. The 186 and 188.3 values both match stored 5 × 3 runs exactly.",
+  "downstream": [
+   "A02-027 reports the same stale 12.3 % from the aerodynamic side",
+   "BT tap-test acceptance ±10 % cannot protect a 0-1 % margin"
+  ]
+ },
+ {
+  "id": "A05-007",
+  "title": "Steady linkage force uses the v19 linkage: with the CAD v21.1 parts it is 46.3 N at 2480 rpm, not ≈ 37 N",
+  "severity": "HIGH",
+  "type": "STALE",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 15,
+    "location": "cross-domain item 3",
+    "previous": "31.6 N at 2290 rpm, ≈ 37 N at 2480 rpm",
+    "corrected": "39.5 N at 2290 rpm, 46.3 N at 2480 rpm (≈ 59 N if the shell mass sits in the skin)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 26,
+    "location": "§7.1 Loads applied",
+    "previous": "steady linkage force (31.6 N at 2290 rpm, ≈ 37 N at 2480 rpm, 60 N design)",
+    "corrected": "39.5 N at 2290 rpm, 46.3 N at 2480 rpm; peak 77 N (CAD parts, inertia only)",
+    "action": "REPLACE",
+    "replacement_text": "steady linkage force 46 N at 2480 rpm with the as-built linkage (peak about 77 N); blade pitch inertia to be measured"
+   },
+   {
+    "page": 51,
+    "location": "evidence K7",
+    "previous": "≈ 37 / 54 N at 2490 rpm",
+    "corrected": "46.7 / 77.7 N at 2490 rpm with the CAD v21.1 parts",
+    "action": "REPLACE"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "tools/fea/post_final.py",
+    "line": 22,
+    "previous": "G19 = v.GEOM.with_(m_blade=0.0145)",
+    "corrected": "v21.1 pitching assembly, crank-pin bearing and rod inertia"
+   },
+   {
+    "file": "tools/cyclo/margin_study.py",
+    "line": 151,
+    "previous": "fpin_curve() reads F_pin_curve_v19",
+    "corrected": "regenerate for v21.1"
+   },
+   {
+    "file": "tools/cyclo/coupled_thrust.py",
+    "line": 40,
+    "previous": "_E, _F = ms.fpin_curve()",
+    "corrected": "use the v21.1 curve"
+   }
+  ],
+  "why_wrong": "F(e) still has Ø3 crank pins, the 10 × 4 crank and the 8 × 6 spar, and omits the 684ZZ and the rods. The project's own final-check mass model already gives +14.8 %, yet was never fed into the pre-set, limit speed, bearings or shaft.",
+  "derivation": "(a) REPRODUCTION: own Newton-Euler linkage code returns 31.604583 N (project 31.604583) and the whole curve to 2e-15, with the 45.5 N peak. The mean agrees with d<T>/de in every case.\nPROVEN INPUT CORRECTIONS, e = 14, 2290 rpm: project final_checks_v21_1.py masses 36.29 N (42.6 at 2480). CAD crank, spar and plug 33.14; + Ø4 pins of CAD length 34.93; + 684ZZ 37.35; + rod inertia 39.47 N, that is 46.29 N mean and 77.0 N peak at 2480 rpm (x1.249). CAD masses checked: crank 3.503 g (3.50), rod 2.152 g (2.16).\n(c) LIKELY further correction: 14.5 g as a 0.19 mm skin over 32 kg/m3 foam, as built and as the project's own blade FE meshes it, instead of uniform density: I_p 12.4e-6 and 58.8 N mean, 95 N peak (56.1 N with 52 kg/m3 foam).\nAerodynamics from the per-blade CFD moments adds +1.4 N along and 10.4 N across the eccentric.\nSENSITIVITY: F is linear in pitch inertia and in rpm^2. Bearing P +4.8 N per N, shaft +0.87 MPa per N, pre-set -0.043 mm per N.",
+  "reproduce": "python -B r09_pin_force.py; python -B r10_cfd_moment.py",
+  "refutation_tried": "Balancing the CG does not change the mean (46.29 N either way). The 60 N design value is not a cover: scaled it is 70.4 N at 2480 rpm, below the 77 N peak of the CAD parts.",
+  "downstream": [
+   "A05-008, A05-012, A05-013, A05-022",
+   "A04 crank, pins, rods and insert loads",
+   "turntable torque (A01-002, A02-002, A06-002, A06-016)",
+   "same staleness as A06-016 from the actuator side: merge"
+  ]
+ },
+ {
+  "id": "A05-008",
+  "title": "The +9.2 % limit-speed pass and the 12.4 mm pre-set do not survive the as-built linkage force: 2675 rpm by the project's own method",
+  "severity": "CRITICAL",
+  "type": "MISCALCULATION",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 6,
+    "location": "margins table, Offset-growth limit speed, Design value",
+    "previous": "2980 rpm",
+    "corrected": "2675 rpm with only the linkage force corrected; 2370–2920 rpm with all corrections",
+    "action": "REPLACE"
+   },
+   {
+    "page": 6,
+    "location": "margins table, Offset-growth limit speed, Margin",
+    "previous": "+9.2 %",
+    "corrected": "−1.9 % (range −13 to +7 %): pass not supported",
+    "action": "REPLACE"
+   },
+   {
+    "page": 6,
+    "location": "risk (2)",
+    "previous": "an eccentric pre-set of 12.4 mm hold the working eccentricity at 14 mm",
+    "corrected": "12.4 mm gives ≈ 14.5 mm (14.0–15.5); 14 mm needs 11.5–12.4 mm (12.03 with only the force corrected), to be measured",
+    "action": "REPLACE",
+    "replacement_text": "the eccentric pre-set is found on the spin rig (first estimate 11.5–12.4 mm); it is not yet a verified value"
+   },
+   {
+    "page": 6,
+    "location": "risk (2)",
+    "previous": "the limit speed is 2980 rpm even with 25 % more compliance (+9.2 % over the 1.1 × rated rule)",
+    "corrected": "2675 rpm at +25 % compliance (2370–2920): the 1.1 × rated rule is not shown to be met",
+    "action": "REPLACE"
+   },
+   {
+    "page": 7,
+    "location": "open items, Working offset pre-set",
+    "previous": "12.4 mm static pre-set predicted for 14 mm at 2480 rpm",
+    "corrected": "≈ 12.0 mm (11.5–12.4)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 15,
+    "location": "cross-domain item 3",
+    "previous": "offset pre-set of 12.4 mm keep the offset at 14 mm, with the limit speed at 2980 rpm even with 25 % more compliance",
+    "corrected": "pre-set ≈ 12.0 mm (11.5–12.4); limit speed 2675 rpm (2370–2920) at +25 % compliance",
+    "action": "REPLACE"
+   },
+   {
+    "page": 20,
+    "location": "Figure 7 and caption",
+    "previous": "12.4 mm slot pre-set opens to 13.97 mm at 2480 rpm",
+    "corrected": "14.54 mm (13.98–15.53) from the 12.42 mm pre-set",
+    "action": "RERUN"
+   },
+   {
+    "page": 20,
+    "location": "§6 text",
+    "previous": "pre-set to 12.4 mm so that the working offset is 14 mm",
+    "corrected": "≈ 12.0 mm (provisional)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 22,
+    "location": "§6.1 Rotor speed row",
+    "previous": "12.4 → 14.0 mm at 2480 rpm",
+    "corrected": "12.4 → 14.5 mm",
+    "action": "REPLACE"
+   },
+   {
+    "page": 22,
+    "location": "§6.1 slot row",
+    "previous": "set to 12.4",
+    "corrected": "≈ 12.0 (provisional)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 23,
+    "location": "Final settings",
+    "previous": "12.4 mm static pre-set",
+    "corrected": "≈ 12.0 mm (provisional)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 30,
+    "location": "Figure 15 right and caption",
+    "previous": "slot pre-set 12.4 mm gives 14 mm at 2480 rpm; limit speed 2980 rpm",
+    "corrected": "12.4 mm gives 14.5 mm (14.0–15.5); limit 2675 rpm (2370–2920)",
+    "action": "RERUN"
+   },
+   {
+    "page": 30,
+    "location": "design changes",
+    "previous": "eccentric pre-set 12.4 mm (working offset 14 mm, limit speed 2980 rpm even at +25 % compliance)",
+    "corrected": "pre-set ≈ 12.0 mm (11.5–12.4); limit 2675 rpm (2370–2920) at +25 %",
+    "action": "REPLACE"
+   },
+   {
+    "page": 40,
+    "location": "open items, Working offset pre-set",
+    "previous": "12.4 mm static pre-set predicted for 14 mm at 2480 rpm",
+    "corrected": "≈ 12.0 mm (11.5–12.4)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 41,
+    "location": "BT-5b gate",
+    "previous": "+39.87 / −23.37° (pre-set)",
+    "corrected": null,
+    "action": "RERUN"
+   },
+   {
+    "page": 49,
+    "location": "evidence F8",
+    "previous": "2980 rpm",
+    "corrected": "2675 rpm (2370–2920)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 49,
+    "location": "evidence F8",
+    "previous": "3346 rpm nominal",
+    "corrected": "2991 rpm nominal (2650–3270)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 49,
+    "location": "evidence F8",
+    "previous": "static pre-set 12.42 mm",
+    "corrected": "12.03 mm with only the force corrected (11.5–12.4), to be measured",
+    "action": "REPLACE"
+   },
+   {
+    "page": 49,
+    "location": "evidence F10",
+    "previous": "+39.87 / −23.37° at the 12.4 mm pre-set",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "pitch range at the re-trimmed pre-set"
+   },
+   {
+    "page": 51,
+    "location": "evidence K2, static pre-set pitch",
+    "previous": "at the 12.4 mm pre-set",
+    "corrected": null,
+    "action": "RERUN"
+   },
+   {
+    "page": 54,
+    "location": "CAD collision sweeps",
+    "previous": "e 10 / 12.0 / 12.4 / 12.9",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "repeat the sweep and stop check over the new pre-set range (≈ 11.3–12.6 mm)"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/research/design_point.json",
+    "line": 68,
+    "previous": "\"static_preset_mm\": 12.4",
+    "corrected": "12.0, provisional"
+   },
+   {
+    "file": "docs/research/design_point.json",
+    "line": 72,
+    "previous": "\"fold_soft_rpm\": 2980",
+    "corrected": "2675"
+   },
+   {
+    "file": "cyclorotor_v21_1.lsp",
+    "line": 98,
+    "previous": "C211_ECC_STATIC 12.4, stop range 12.0–12.9",
+    "corrected": "stop range must reach about 11.3"
+   },
+   {
+    "file": "cyclorotor_v21_1.lsp",
+    "line": 19,
+    "previous": "stop range 12.0-12.9 (nominal 12.4)",
+    "corrected": "must reach about 11.3"
+   },
+   {
+    "file": "cyclorotor_v21_1.lsp",
+    "line": 580,
+    "previous": "static pre-set 12.0-12.9 mm, screw innermost below e = 11.55",
+    "corrected": "as above"
+   }
+  ],
+  "why_wrong": "Pre-set and limit speed were computed with the superseded pin-force curve. Feeding the CAD part masses through the project's own equation and its own compliance flips the 1.1 × rated pass and moves the working offset outside the 14.0-14.5 mm gate.",
+  "derivation": "(a) e - es = c F(e) (n/2290)^2 with c = 0.04258 mm/N, fold = 2290 sqrt(max (e - es)/(c F(e))).\nREPRODUCTION with the project's F(e): pre-set 12.422 mm, e_eff 13.973 from 12.4, fold 3342 rpm nominal and 2989 at +25 % (2982 with the stale window inputs, reported 2980).\nCORRECTED F ONLY (CAD v21.1 parts, A05-007): pre-set 12.03 mm. From 12.42: e_eff 14.54 mm, top pitch 47.9 deg, power +6 % (LOM-1). Fold 2991 rpm nominal, 2675 at +25 % (2728 required). Trimmed to 12.03: 2785, +2.1 %. At +25 % and 12.42 the offset is 15.44 mm.\nWith only the project's own final-check masses: 12.19 mm, e_eff 14.31, 2790 rpm.\nThe arithmetic and the CAD inputs are proven. The spread below comes from the other corrections.\n(c) SENSITIVITY (r12). Real shell inertia with project c: pre-set 11.50 mm (outside the 12.0-12.9 stop), e_eff 15.53 mm, top pitch 52 deg (past the stated 50 deg stall), fold 2373 rpm at +25 %, BELOW RATED: no equilibrium, runaway. Corrected compliance and thrust counter-shift (A05-009) offset part of this: CAD parts then 12.44 mm and 2920 rpm, real shell 11.95 mm and 2566 rpm.\nLoop gain at 14 mm is 0.21-0.33 (< 1), so the equilibrium is locally stable below the fold. Past the fold there is no return until the speed drops well below it (hysteresis). Sensitivity: de_eff/dF = c/(1-gain) = 0.055 mm/N, fold ~ F^-0.5 at a fixed pre-set. Rotor torque has no first-order effect. Non-pitching rotating mass has none.",
+  "reproduce": "python -B r12_eccentric.py",
+  "refutation_tried": "The project's compliance, curve method, scaling and +25 % definition were all retained, and the original numbers were reproduced first. Trimming recovers only +2.1 % and needs a pre-set at the very end of the adjuster's range. The pass can return (+7 %) if the corrected compliance and the thrust counter-shift are right and the shell inertia is that of a uniform body. None of these three is measured, so the pass is unsupported rather than certainly failed.",
+  "downstream": [
+   "thrust: k_LOM 0.999-1.025, but 0.976 in the low-F / thrust-offset case (T/W low edge 2.584)",
+   "power +6 to +19 % before trim, on top of A01-001 / A02-001 / A06-001",
+   "motor current, belt, crank and pin loads",
+   "A02-019 (10 N speed range)"
+  ]
+ },
+ {
+  "id": "A05-009",
+  "title": "Eccentric compliance mixes a pin-bending artefact, double-counted frame and no thrust counter-deflection",
+  "severity": "HIGH",
+  "type": "MISCALCULATION",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 20,
+    "location": "Figure 7 x-axis",
+    "previous": "nominal (0.0426 mm/N)",
+    "corrected": "≈ 0.039 (0.035–0.046) mm/N, plus a thrust counter-shift of ≈ 0.24 mm",
+    "action": "RERUN"
+   },
+   {
+    "page": 30,
+    "location": "Figure 15 right legend",
+    "previous": "nominal c = 0.043 mm/N",
+    "corrected": "≈ 0.039 (0.035–0.046) mm/N",
+    "action": "RERUN"
+   },
+   {
+    "page": 27,
+    "location": "§7.2 frame, Max Deflection",
+    "previous": "0.008 mm/N at the rods",
+    "corrected": "≈ 0.009 mm/N, pin side included (0.0083–0.0101)",
+    "action": "REPLACE"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "tools/fea/window_v21.py",
+    "line": 62,
+    "previous": "c = -(r35[\"pins\"] - r0[\"pins\"])/35 + C_FRAME",
+    "corrected": "shift of the pivot axes at the rod planes; rigid or bearing-only supports plus the as-built frame matrix; thrust as a load"
+   },
+   {
+    "file": "tools/fea/window_v21.py",
+    "line": 31,
+    "previous": "C_FRAME = 0.008 (v20) added to springs that already include the frame",
+    "corrected": "count the frame once"
+   }
+  ],
+  "why_wrong": "The displacement is read at the tips of crank pins that the deck makes Ø2, so pin bending is counted as hub shift. The frame is inside the 15 N/µm springs and is added again. The steady thrust, which opposes the shift, is cancelled out by the difference method.",
+  "derivation": "(a) REPRODUCTION: 0.041576 mm/N (project 0.041576), +0.001 = 0.04258. Correcting the pin diameter alone changes the pin-tip compliance 0.03358 to 0.03145 mm/N, so c_total falls 0.00213 (-5.0 %). That part is proven. At the pivot axis it is 0.03130.\n(c) REPLACEMENT: rigid-bearing rotor 0.02866 + seats and bearings + pin side = 0.0389 mm/N. Range 0.0349 (shaft 130 GPa) to 0.0462 (90 GPa, pinned bushings). Thrust moves the hub back 0.0169 mm/N, that is 0.22-0.28 mm at 14.55 N, equal to about 6 N of linkage force.\nNot modelled on either side: 61804 clearance (5-20 um) gives 0.02-0.10 mm free shift at the rods, the 6800 turntable bearing up to about 0.07 mm, rod eyes and bushings more. These offsets and any hysteresis from them must be trimmed and measured.",
+  "reproduce": "python -B r11_statics.py; python -B r12_eccentric.py",
+  "refutation_tried": "The 15 N/µm spring was checked against the report (page 26: 'bearing + frame') and handover: it is the series value. Thrust direction was taken from the project's CFD, about 9° from the eccentric.",
+  "downstream": [
+   "pre-set, fold and T/W. With the project's F, 12.42 mm would give 13.54 mm and low-edge T/W 2.584 (LOM-1)"
+  ]
+ },
+ {
+  "id": "A05-010",
+  "title": "2980 rpm, 3346 rpm and the rounded 12.4 mm do not come from the stated as-built inputs, and 12.4 fails the trim gate",
+  "severity": "MEDIUM",
+  "type": "INCONSISTENT",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 20,
+    "location": "Figure 7 caption",
+    "previous": "so the rated thrust is unchanged",
+    "corrected": "0.1 % lower (LOM-1) or 0.4 % lower (−14 %/mm)",
+    "action": "REWORD",
+    "replacement_text": "so the rated thrust is slightly lower until the slot is trimmed"
+   },
+   {
+    "page": 30,
+    "location": "Figure 15 right",
+    "previous": "1.1 x rated = 2739",
+    "corrected": "1.1 × 2480 = 2728 (2756 if the 2505 rpm band top is used)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 30,
+    "location": "Figure 15 right",
+    "previous": "rated 2490",
+    "corrected": "rated 2480",
+    "action": "RERUN"
+   },
+   {
+    "page": 30,
+    "location": "Figure 15 right legend",
+    "previous": "nominal c = 0.043 mm/N: fold > 3000 rpm",
+    "corrected": "fold 3342 rpm with the project inputs (before A05-008)",
+    "action": "RERUN"
+   },
+   {
+    "page": 6,
+    "location": "risk (2)",
+    "previous": "The speed governor caps the rotor at 2480 rpm",
+    "corrected": "2505 rpm is the top of the governed band",
+    "action": "REWORD",
+    "replacement_text": "The governor holds 2480 ± 25 rpm, so every check uses 2505 rpm"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "tools/cyclo/optimise_v21_1.py",
+    "line": 244,
+    "previous": "f_soft = min(f_soft, fea_fold125)",
+    "corrected": "evaluate at the as-built pre-set and compliance"
+   },
+   {
+    "file": "tools/cyclo/optimise_v21_1.py",
+    "line": 232,
+    "previous": "e_cad = round(e_set, 1)",
+    "corrected": "keep 12.42, or trim, and make the thrust statement agree"
+   },
+   {
+    "file": "tools/fea/eeff_v21_1.py",
+    "line": 19,
+    "previous": "RPM, C = 2490.0, 0.043",
+    "corrected": "2480, regenerated"
+   }
+  ],
+  "why_wrong": "2980 comes from a 2400 rpm design (pre-set 12.557 mm, c 0.0416). 12.4 mm gives 13.97 mm, below the report's own 14.0-14.5 mm acceptance gate. The figure is for 2490 rpm under a 2480 rpm caption.",
+  "derivation": "Project inputs, continuous solution: c 0.04258, pre-set 12.4217 gives fold 2989 rpm at +25 % and 3342 nominal. The window inputs (12.5567 mm, 0.041576) give 2982, or 2980 on the 5 rpm grid. 12.4 gives e_eff 13.973 and k = 0.99893 (LOM-1) or 0.99617 (CFD slope). 3346 rpm belongs to the 2490 rpm pre-set (12.41 mm, cyclorotor_v21_1.lsp:96), not to 12.42 mm (3342) or 12.4 mm (3350).",
+  "reproduce": "python -B r12_eccentric.py (REPRODUCTION block)",
+  "refutation_tried": "The difference is larger than the 5 rpm scan step and the trim gate is printed on page 41.",
+  "downstream": [
+   "superseded by A05-008 once the linkage force is corrected"
+  ]
+ },
+ {
+  "id": "A05-011",
+  "title": "The report's own −25 % compliance case breaks the official T/W, yet the text calls +5.6 % a margin",
+  "severity": "HIGH",
+  "type": "WORDING",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 5,
+    "location": "margins table, Thrust-to-weight",
+    "previous": "2.937 / 2.642",
+    "corrected": "2.642 after a successful slot trim; 2.465–2.578 without trim at −25 % compliance",
+    "action": "REWORD",
+    "replacement_text": "2.937 / 2.642 (conditional on the build trim; 2.47–2.58 at the low edge if the compliance is 25 % lower and the slot is not trimmed)"
+   },
+   {
+    "page": 6,
+    "location": "risk (2)",
+    "previous": "hold the working eccentricity at 14 mm",
+    "corrected": null,
+    "action": "REWORD",
+    "replacement_text": "can hold 14 mm only after a measured trim; a fixed pre-set with 25 % lower compliance gives T/W 2.47 (CFD slope), under 2.5"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/research/design_point.json",
+    "line": 31,
+    "previous": "\"TW_lit_low\": 2.642",
+    "corrected": "state that it is conditional on the slot trim"
+   }
+  ],
+  "why_wrong": "Figure 7 prints T/W 2.465 at −25 % compliance, below the official 2.5, and the uncertainty is the report's own band. The text and margins table mention only the +25 % case that passes.",
+  "derivation": "coupled_thrust.json compliance_pm25['0.75']: e_eff 13.510 mm, T/W 2.465 (CFD slope) and 2.578 (LOM-1). Reproduced e 13.510 in r12. The −14 %/mm slope is itself unreliable (A01-009, A02-012); with LOM-1 the case is 2.578, below the team's 2.625 floor.",
+  "reproduce": "python -B r12_eccentric.py; docs/research/figures/summary/coupled_thrust.json",
+  "refutation_tried": "The trim is described as planned. A planned mitigation cannot support a 'predicted met' margin by the project's own rules.",
+  "downstream": [
+   "coincides with A02-013: merge"
+  ]
+ },
+ {
+  "id": "A05-012",
+  "title": "Bearing 'L10 at peak load / s0' combines two load cases, and neither uses the as-built linkage force",
+  "severity": "HIGH",
+  "type": "INCONSISTENT",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 5,
+    "location": "margins table, Main bearings",
+    "previous": "10 050 h / 5.01",
+    "corrected": "3 900 h / 4.8 (one case: as-built linkage peak, belt 130 N; range 2 500–6 100 h / 4.2–5.6)",
+    "action": "REPLACE",
+    "replacement_text": "≈ 3 900 h / 4.8 at the as-built peak load with a 130 N belt (both passes hold; linkage force to be measured)"
+   },
+   {
+    "page": 5,
+    "location": "margins table, Main bearings, Margin",
+    "previous": "20× / 3.3×",
+    "corrected": "7.8× / 3.2×",
+    "action": "REPLACE"
+   },
+   {
+    "page": 11,
+    "location": "§2.2 row 6",
+    "previous": "L10 10 050 h at the peak load, s0 5.01",
+    "corrected": "L10 ≈ 3 900 h and s0 ≈ 4.8 in one as-built load case",
+    "action": "REPLACE"
+   },
+   {
+    "page": 27,
+    "location": "§7.2 Shaft and bearings, Design Action",
+    "previous": "L10 10 050 h, s0 5.01",
+    "corrected": "L10 ≈ 3 900 h, s0 ≈ 4.8 (as-built linkage peak, belt 130 N)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 30,
+    "location": "structural conclusion",
+    "previous": "main bearings L10 10 050 h",
+    "corrected": "main bearings L10 ≈ 3 900 h",
+    "action": "REPLACE"
+   },
+   {
+    "page": 31,
+    "location": "§8 Bearings, text",
+    "previous": "Main pair at the peak load: L10 10 050 h, static factor 5.01",
+    "corrected": "at the as-built peak load: L10 ≈ 3 900 h, static factor ≈ 4.8",
+    "action": "REPLACE"
+   },
+   {
+    "page": 31,
+    "location": "§8 component table, Bearings row",
+    "previous": "L10 10 050 h",
+    "corrected": "L10 ≈ 3 900 h",
+    "action": "REPLACE"
+   },
+   {
+    "page": 39,
+    "location": "readiness table",
+    "previous": "bearings L10 10 050 h",
+    "corrected": "bearings L10 ≈ 3 900 h",
+    "action": "REPLACE"
+   },
+   {
+    "page": 44,
+    "location": "reference 16",
+    "previous": "L10 10 050 h at the peak load, s0 5.01",
+    "corrected": "L10 ≈ 3 900 h and s0 ≈ 4.8, same load case",
+    "action": "REPLACE"
+   },
+   {
+    "page": 49,
+    "location": "evidence F9",
+    "previous": "L10 10 050 h at peak load, s0 5.01",
+    "corrected": "L10 ≈ 3 900 h, s0 ≈ 4.8, same load case",
+    "action": "REPLACE"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "tools/cyclo/optimise_v21_1.py",
+    "line": 249,
+    "previous": "Pp = (117 + 6 Fp) rr for L10, Pd = (117 + 6 Fd + 36) rr for s0",
+    "corrected": "one named case for both; vector reactions on the v21.1 geometry"
+   },
+   {
+    "file": "tools/fea/post_netload.py",
+    "line": 61,
+    "previous": "centrifugal loads are self-balanced",
+    "corrected": "they are not: unequal crank pins"
+   }
+  ],
+  "why_wrong": "L10 is evaluated at 53.8 N of linkage force with a 100 N belt and s0 at 70.9 N with 130 N, yet both are labelled 'at the peak load'. The reaction formula is a 6802, 50 mm fit multiplied by one span factor.",
+  "derivation": "(a) PROOF IN THE PROJECT CODE, tools/cyclo/optimise_v21_1.py:249. REPRODUCTION (2490 rpm): Pp = (117 + 6 x 53.79) x 0.8003 = 351.9 N gives (4030/351.9)^3 x 1e6/(60 x 2490) = 10 050 h and s0 = 6.59. Pd = (117 + 6 x 70.94 + 36) x 0.8003 = 463.1 N gives s0 = 5.01 and L10 = 4 412 h. Both printed numbers are reproduced, from different cases. If the project inputs are kept, print 10 050 h / 6.6 (peak, belt 100 N) or 4 400 h / 5.0 (design, belt 130 N).\n(b) CORRECTED LOADS (r15: vector statics on the v21.1 geometry, CAD linkage, CFD pitching moments, belt 130 N in the worst direction, 2480 rpm): P mean 357 N, P max 483 N, so 3 900 h held at the peak (9 700 h at the cubic mean) and s0 = 4.80. The project's own formula with the 77 N peak gives 4 400 h / 5.0.\nSKF 61804-2RS1: C 4.03 kN, C0 2.32 kN, limiting speed 13 000 rpm, correct and adequate for 2505 rpm (https://sg.rs-online.com/web/p/ball-bearings/2850582).\nSENSITIVITY: 2 500-6 100 h and s0 4.2-5.6 over inertia (CAD or skin-and-foam), CFD moment and belt 100/130 N. +4.8 N of P per N of linkage force (-4 % life per N). +1.19 N per N of belt pull (the +17.4 % torque of A01-001 costs about 15 % of life). +5.3 N lower and +4.3 N upper per N of rotating unbalance.",
+  "reproduce": "python -B r15_bearings_shaft.py; hand arithmetic above",
+  "refutation_tried": "optimise_v21_1.py:247-249 confirms the two variables Fp and Fd. No other file computes 5.01.",
+  "downstream": [
+   "the passes against 500 h and 1.5 are kept in every case"
+  ]
+ },
+ {
+  "id": "A05-013",
+  "title": "Shaft FOS 3.06 becomes ≈ 2.1 with as-built loads, and its '60 N design load' is really 70.9 N",
+  "severity": "HIGH",
+  "type": "INCONSISTENT",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 5,
+    "location": "margins table, Shaft",
+    "previous": "3.06",
+    "corrected": "≈ 2.1 (1.73–2.34) at the as-built peak",
+    "action": "REPLACE"
+   },
+   {
+    "page": 5,
+    "location": "margins table, Shaft, Margin",
+    "previous": "+53 %",
+    "corrected": "+5 % (−13 to +17 %)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 11,
+    "location": "§2.2 row 3",
+    "previous": "shaft 3.06",
+    "corrected": "shaft ≈ 2.1",
+    "action": "REPLACE"
+   },
+   {
+    "page": 27,
+    "location": "§7.2 Shaft, Max Stress",
+    "previous": "≈ 49 MPa at peak load",
+    "corrected": "≈ 71 MPa (64–87) at the as-built peak",
+    "action": "REPLACE"
+   },
+   {
+    "page": 27,
+    "location": "§7.2 Shaft, Max Stress",
+    "previous": "≈ 65 MPa at the 60 N design load",
+    "corrected": "≈ 65 MPa at 70.9 N (≈ 55 MPa at a true 60 N)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 27,
+    "location": "§7.2 Shaft, FOS",
+    "previous": "3.06 vs 150 MPa (peak)",
+    "corrected": "≈ 2.1 vs 150 MPa (as-built peak)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 27,
+    "location": "§7.2 Shaft, FOS",
+    "previous": "3.72 vs 240 MPa (60 N design load)",
+    "corrected": "2.32 vs 150 MPa (3.72 vs an assumed 240 MPa) at 70.9 N",
+    "action": "REPLACE"
+   },
+   {
+    "page": 27,
+    "location": "§7.2 Shaft, Critical Load Case",
+    "previous": "60 N design linkage force + belt",
+    "corrected": "70.9 N linkage force (60 N scaled to 2490 rpm) + belt 100 N",
+    "action": "REPLACE"
+   },
+   {
+    "page": 30,
+    "location": "structural conclusion",
+    "previous": "shaft 3.06 (3.72 at the 60 N design load)",
+    "corrected": "shaft ≈ 2.1 at the as-built peak (150 MPa screen)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 38,
+    "location": "readiness table",
+    "previous": "shaft 3.06",
+    "corrected": "shaft ≈ 2.1",
+    "action": "REPLACE"
+   },
+   {
+    "page": 49,
+    "location": "evidence F9",
+    "previous": "3.06 / 4.90 at peak, 3.72 at the 60 N design load",
+    "corrected": "≈ 2.1 / 3.4 at the as-built peak; 3.72 vs 240 MPa at 70.9 N",
+    "action": "REPLACE"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "tools/cyclo/optimise_v21_1.py",
+    "line": 246,
+    "previous": "sig = vm35 x F/35 with F_d = 60 (n/2290)^2",
+    "corrected": "label the force and use the v21.1 loads"
+   }
+  ],
+  "why_wrong": "The peak uses the superseded linkage force. The design force was scaled to 70.9 N but printed as 60 N, and the quoted FOS rises at the higher load only because the allowable changes from 150 to an assumed 240 MPa.",
+  "derivation": "(a) PROOF IN THE PROJECT CODE, tools/cyclo/optimise_v21_1.py:243-246. REPRODUCTION: 31.862 MPa at 35 N (replica 31.862). x 53.79/35 = 48.97 MPa, 150/48.97 = 3.06. x 70.94/35 = 64.58 MPa, 240/64.58 = 3.72, but 150/64.58 = 2.32. A true 60 N gives 54.6 MPa.\n(b) CORRECTED LOADS. The project's method with the 77.0 N as-built peak (A05-007): 70.1 MPa, 2.14. My vector statics with the CAD linkage and CFD moment (r15): 70.9 MPa, 2.11. The same vector model with project loads returns 49.2 MPa and 3.05, so it reproduces the report before correction.\nThe load is fixed in the frame, so this is fully reversed rotating bending (1.5e5 cycles/h). Torsion adds 2.5 MPa shear at 1.64 N m. The bonded, uninterfered bearing fit adds no hoop stress.\nSENSITIVITY: 1.73-2.34 over inertia and CFD moment (target 2.0). +0.87 MPa per N of linkage force. Rotor torque +17 % changes the stress by under 1 %. Rotating mass enters only through pitch inertia and unbalance.",
+  "reproduce": "python -B r11_statics.py; python -B r15_bearings_shaft.py",
+  "refutation_tried": "optimise_v21_1.py:243-246 defines Fd = 60 x s with s = (n/2290)^2. Nothing uses a true 60 N.",
+  "downstream": [
+   "A04 owns component strength: merge with its load corrections"
+  ]
+ },
+ {
+  "id": "A05-014",
+  "title": "Stepped crank pins give about 11 N of 1P unbalance by design, 30 times G6.3, with no balance mass booked",
+  "severity": "HIGH",
+  "type": "MISSING",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 11,
+    "location": "§2.2 row 5",
+    "previous": "balance G6.3; blades matched ±0.02 g",
+    "corrected": null,
+    "action": "REWORD",
+    "replacement_text": "balance G6.3 needs a designed counterweight for the stepped crank pins (≈ 1.4 g at 110 mm, not yet in the mass ledger); blade shells matched ±0.02 g"
+   },
+   {
+    "page": 34,
+    "location": "assembly steps",
+    "previous": "balance grade G6.3 (0.024 g at 110 mm per spider)",
+    "corrected": null,
+    "action": "ADD",
+    "replacement_text": "The four crank pins differ by design (1.09–2.56 g), so about 1.4 g of counterweight at 110 mm must be added and booked before trim balancing."
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/research/manufacturing_assembly_plan.md",
+    "line": 238,
+    "previous": "match each set (cranks, rods and crank pins) within ±0.02 g",
+    "corrected": "pins cannot match: add the counterweight"
+   }
+  ],
+  "why_wrong": "The four pins must have different lengths for the stacked rods. Their mass difference is a deterministic 160 g·mm against a G6.3 allowance of 5.3 g·mm.",
+  "derivation": "CAD pins 1.085 / 1.578 / 2.072 / 2.565 g at 0 / 90 / 180 / 270 deg. Vector sum |sum m exp(i psi)| = 1.396 g at r = 113-115 mm: about 160 g mm, m r W^2 = 10.7 N at 2480 rpm. G6.3: 6.3/259.7 x 216.4 g = 5.25 g mm for the whole rotor, so 30 times over. The arm is radius-modulated by pitch, so part of it appears at 2P and cannot be balanced by a fixed weight (pin resultant: 15.6 N 1P, 2.3 N 2P, 1.1 N 3P).",
+  "reproduce": "python -B r10_cfd_moment.py; hand arithmetic above",
+  "refutation_tried": "Searched the CAD CSV, BOM and mass ledger: no counterweight. The unequal pin masses are also printed in cad_v21_1_report.md R6-3.",
+  "downstream": [
+   "mass +1.4 to 1.7 g of the 3.4 g headroom",
+   "if left: +57 N lower and +46 N upper bearing load, rotating",
+   "A02-029"
+  ]
+ },
+ {
+  "id": "A05-015",
+  "title": "The required blade chordwise balance ('balance point on the pivot') needs 8–27 g that is in no mass ledger",
+  "severity": "HIGH",
+  "type": "MISSING",
+  "confidence": "LIKELY",
+  "changes": [
+   {
+    "page": 34,
+    "location": "assembly steps",
+    "previous": "with the balance point on the pivot",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "chordwise balance: ballast not yet designed or booked (estimate 2–7 g per blade); mass, pitch inertia and T/W to be updated"
+   },
+   {
+    "page": 5,
+    "location": "margins table, Module mass for the 2.625 floor",
+    "previous": "3.4 g",
+    "corrected": "negative once ballast is added (−5 to −24 g)",
+    "action": "RERUN"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/research/risk_register.md",
+    "line": 152,
+    "previous": "R36: Count the added mass in the R1 ledger (open)",
+    "corrected": "design and book the ballast"
+   }
+  ],
+  "why_wrong": "A symmetric section with its pivot at 25 % chord has its shell CG 13-16 mm behind the pivot. Putting the balance point on the pivot needs leading-edge mass, which the 505.1 g does not contain.",
+  "derivation": "Own section integrals: shell CG 13.25 mm (uniform) to 15.89 mm (skin + foam) aft. Whole pitching assembly, with crank and pins counted ahead of the axis: 2.37 to 3.66 mm aft on about 29 g, 70-108 g mm. With the lever between 16 mm (inside the blade) and 35 mm (crank extension) that is 2.0-6.7 g per blade, 8-27 g per module, low-edge T/W 2.60-2.51 against the 2.625 floor. Balancing the shell alone ('CG at 25 % c ±0.3 mm') needs about 14 g per blade and breaks 2.5.",
+  "reproduce": "python -B r09_pin_force.py (CG column)",
+  "refutation_tried": "The mean pin force does not need a balanced blade, so the requirement could be dropped. It is stated as an acceptance step on page 34 and in R36, where the mass is admitted to be open.",
+  "downstream": [
+   "pitch inertia and so every linkage load rises with ballast",
+   "T/W, mass owner to merge"
+  ]
+ },
+ {
+  "id": "A05-016",
+  "title": "The inner-ring spacer tube that the preload scheme needs is not in the CAD, BOM or 505.1 g",
+  "severity": "HIGH",
+  "type": "MISSING",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 5,
+    "location": "margins table, Module mass for the 2.625 floor",
+    "previous": "505.1 g",
+    "corrected": "505.1 g + spacer ≈ 3.5–10.7 g (not yet designed)",
+    "action": "RERUN"
+   },
+   {
+    "page": 36,
+    "location": "Figure 20",
+    "previous": "Drive end in half-section: bearing pair 70 mm apart in the cartridge",
+    "corrected": null,
+    "action": "RERUN"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/research/manufacturing_assembly_plan.md",
+    "line": 122,
+    "previous": "Al spacer tube between the inner rings",
+    "corrected": "add the part to CAD, BOM and ledger, or change the scheme"
+   },
+   {
+    "file": "docs/research/manufacturing_assembly_plan.md",
+    "line": 182,
+    "previous": "with the inner spacer between them",
+    "corrected": "as above"
+   }
+  ],
+  "why_wrong": "Two assembly steps rely on a 63 mm spacer tube that exists in no solid, BOM line or mass row. Its mass uses all of the stated 3.4 g headroom.",
+  "derivation": "Length 70 - 7 = 63 mm, ID 20.1. Al OD 22: 62.8 mm2 x 63 x 2.70e-3 = 10.7 g. OD 21 (0.45 mm wall): 5.0 g. CFRP OD 22: 6.1 g, OD 21.2: about 3.5 g. Any of these uses the whole 3.39 g to the 2.625 floor. 10.7 g gives a low-edge T/W of 2.587.",
+  "reproduce": "hand arithmetic; grep 'spacer' in the BOM, mass CSV and cyclorotor_v21_1.lsp",
+  "refutation_tried": "The 11.5 g fasteners lump lists wave washers and shims but no tube, and Figure 20 shows none.",
+  "downstream": [
+   "T/W",
+   "without a spacer the axial preload and clearance are undefined, which adds free eccentric shift"
+  ]
+ },
+ {
+  "id": "A05-017",
+  "title": "The 2750 rpm proof run sits on the project's own 2P and frame resonances and differs from both project test plans",
+  "severity": "HIGH",
+  "type": "INCONSISTENT",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 41,
+    "location": "Next phase",
+    "previous": "a 2750 rpm proof run (passing the 2P crossing briefly, governor held off)",
+    "corrected": null,
+    "action": "REWORD",
+    "replacement_text": "an overspeed proof at 1.1 × rated (2728 rpm) with pitch locked (e = 0), only after a tap test and run-up show that this speed and its approach are free of resonance"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/research/build_test_plan.md",
+    "line": 44,
+    "previous": "Overspeed proof at 1.1 × rated (2740 rpm, 60 s) at e = 0",
+    "corrected": "re-select after the Campbell re-run"
+   },
+   {
+    "file": "docs/research/manufacturing_assembly_plan.md",
+    "line": 258,
+    "previous": "proof spin at 2604 rpm (1.05 x rated), fold limit 2720 rpm",
+    "corrected": "one proof speed in all documents"
+   }
+  ],
+  "why_wrong": "At 2750 rpm the project's table puts 2P 0.4 % from the whirl and 4P 1.4 % from the frame mode, so the run dwells on crossings that it claims to pass briefly. The build plan says 2740 rpm for 60 s at e = 0, the assembly plan 2604 rpm, the report 2750 rpm.",
+  "derivation": "Project numbers: 2P at 2750 = 91.67 Hz vs 92.0 Hz: 0.4 %. 4P = 183.3 Hz vs 186 Hz: 1.4 %, vs 183.7 Hz: 0.2 %. If run with pitch: the corrected +25 % fold is 2675 rpm (A05-008), below 2750. With exact Coriolis the frame-4P coincidence is unchanged. The backward whirl is 0.7-6.7 % from 2P at 2750 rpm with CAD masses and 6-15 % with project inputs (no linkage coupling, r14).",
+  "reproduce": "arithmetic on campbell_v211_asbuilt.json; r14_campbell_corrected.py rows at 2750 rpm",
+  "refutation_tried": "'Passing briefly' does not fit a proof run whose set speed is the crossing. The build plan does gate the run on a Campbell re-check, raise the 2515 rpm trip only for it and lock the pitch. The report carries none of those conditions and a different speed.",
+  "downstream": [
+   "A06-020 (the drive cannot do it either)",
+   "containment energy"
+  ]
+ },
+ {
+  "id": "A05-018",
+  "title": "The 10 N speeds and the 2100 rpm vectoring test lie in the project's own forbidden crossing band",
+  "severity": "HIGH",
+  "type": "INCONSISTENT",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 6,
+    "location": "build-ready reason (2)",
+    "previous": "10 N is reached at 1976–2191 rpm, well below the rated speed",
+    "corrected": null,
+    "action": "ADD",
+    "replacement_text": "These speeds are not yet cleared for continuous running: they lie below the checked vibration band."
+   },
+   {
+    "page": 41,
+    "location": "BT-8",
+    "previous": "at 2100 and 2480 rpm",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "at two speeds cleared by the BT-6 run-up"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/research/build_test_plan.md",
+    "line": 93,
+    "previous": "phase sweep at 2100 and 2480 rpm",
+    "corrected": "cleared speeds only (rule 5 forbids dwell below 2300 rpm)"
+   }
+  ],
+  "why_wrong": "The project's own window gives 0.1-5.3 % separation at 1950-2200 rpm and bans dwell below 2300 rpm, yet offers 10 N there and plans a 24-point sweep at 2100 rpm.",
+  "derivation": "window_v21.json s20x17_5_span70 worst_margin at 1950 / 2000 / 2050 / 2100 / 2150 / 2200 = 1.4 / 0.1 / 0.1 / 1.8 / 3.6 / 5.3 %. The old backward-whirl crossing is a solver artefact, but with exact Coriolis the project's deck still has torsion 3.9 % from 4P at 1976 rpm and 9.7 % at 2100, and with CAD masses the forward whirl is 1.1-3.8 % from 3P at 1976 rpm and torsion 3.2 % from 3P at 2100 rpm (linkage omitted).",
+  "reproduce": "tools/fea/runs/netload/window_v21.json; r04_campbell.json; r14_campbell_corrected.json",
+  "refutation_tried": "Run-up transits are allowed. Hover at 10 N and a vectoring sweep are dwells.",
+  "downstream": [
+   "throttle range of a vehicle",
+   "10 N demonstration test"
+  ]
+ },
+ {
+  "id": "A05-019",
+  "title": "Figure 15 left is an older, artefact-ridden run and does not show the claimed final window",
+  "severity": "MEDIUM",
+  "type": "STALE",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 30,
+    "location": "Figure 15 left",
+    "previous": "≥ 13 N above 2375 rpm",
+    "corrected": null,
+    "action": "DELETE"
+   },
+   {
+    "page": 30,
+    "location": "Figure 15 caption",
+    "previous": "vibration-safe speed window of the final 20 × 17.5 shaft, span 70",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "Re-plot from the corrected Campbell analysis, with every order and the 2455–2505 rpm band marked."
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "tools/fea/window_v21.py",
+    "line": 130,
+    "previous": "plot from window_v21.json (pre-plug, F_FRAME 188.3, N_MIN_THRUST 2375)",
+    "corrected": "regenerate"
+   },
+   {
+    "file": "tools/fea/window_v21.py",
+    "line": 32,
+    "previous": "N_MIN_THRUST from the 2400 rpm study",
+    "corrected": "2480 rpm point"
+   }
+  ],
+  "why_wrong": "The plot predates the plugs, uses the 188.3 Hz frame and a 13 N line from the 2400 rpm study, clips its title, and its V-shaped lines at 2200 and 2300 rpm are spurious roots joined up by the tracker.",
+  "derivation": "window_v21.json k = 15000 at 2200 and 2300 rpm holds 109.08, 91.2, 172.99 and 116.46 Hz entries, which are not continuations of any mode. The green band is 2275-2525 rpm, the grid points ±25 rpm, which is wider than the verified band.",
+  "reproduce": "python -c reading tools/fea/runs/netload/window_v21.json; page image p30",
+  "refutation_tried": "final_v21_1/campbell_v211_asbuilt.json has no such points and is not what was plotted.",
+  "downstream": [
+   "A05-001"
+  ]
+ },
+ {
+  "id": "A05-020",
+  "title": "Evidence for vibration and bearings compares text with text but is labelled as verification",
+  "severity": "MEDIUM",
+  "type": "UNSUPPORTED",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 49,
+    "location": "evidence F8, Re-run result",
+    "previous": "Asserted against the FEA FINAL text",
+    "corrected": null,
+    "action": "REWORD",
+    "replacement_text": "Not re-run: the number was only compared with the sentence it was copied from"
+   },
+   {
+    "page": 54,
+    "location": "FEA method row, Status",
+    "previous": "Passed",
+    "corrected": null,
+    "action": "REWORD",
+    "replacement_text": "Reactions and parser only; the Coriolis modal step failed an eigenvalue-bound check"
+   },
+   {
+    "page": 15,
+    "location": "Structural analysis, check column",
+    "previous": "force balance within 2 %",
+    "corrected": "static spring check 1.4 % (v19); 4.7 % on v21.1",
+    "action": "REWORD",
+    "replacement_text": "static checks only (beam deflection 0.3 %); spring reactions and equilibrium differ by 4.7 % on v21.1; modal method not verified"
+   },
+   {
+    "page": 26,
+    "location": "§7.1 Checks",
+    "previous": "reactions vs force balance 2 %",
+    "corrected": "4.7 % on v21.1 (the equilibrium omits centrifugal unbalance)",
+    "action": "REPLACE"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/report/evidence_repro.py",
+    "line": 277,
+    "previous": "regex on the Markdown sentence compared with design_point.json",
+    "corrected": "recompute from modal results and run the bound test"
+   }
+  ],
+  "why_wrong": "The only 'vibration' check reads the sentence '10.2 %' out of a Markdown file and compares it with the JSON copy. It cannot detect a wrong analysis.",
+  "derivation": "evidence_repro.py:277-279. r11: largest spring reaction 274.1 N against 261.7 N from equilibrium in the v21.1 35 N case, +4.7 %. CAUSE PROVEN (r17): the same deck without spin returns 261.7 N, equal to equilibrium, so all 12.4 N is centrifugal unbalance that post_netload.py:61 assumes to be zero.",
+  "reproduce": "read evidence_repro.py; python -B r11_statics.py",
+  "refutation_tried": "No other block of evidence_repro.py opens final_v21_1/campbell_*.json.",
+  "downstream": [
+   "all 'verified' wording"
+  ]
+ },
+ {
+  "id": "A05-021",
+  "title": "Report states three different speeds and a 25-step method for the Campbell run",
+  "severity": "MEDIUM",
+  "type": "INCONSISTENT",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 26,
+    "location": "§7.1 Loads applied",
+    "previous": "Blade, crank, crank pin and the Campbell model were re-run on the final CAD v21.1 geometry at 2480 rpm with 25 load steps",
+    "corrected": "blade and crank at 2490 rpm with 25 load steps; Campbell at seven speeds, 2400–2600 rpm, no azimuth steps",
+    "action": "REPLACE"
+   },
+   {
+    "page": 11,
+    "location": "§2.2 row 3",
+    "previous": "final-geometry runs at 2480 rpm",
+    "corrected": "final-geometry runs at 2490 rpm",
+    "action": "REPLACE"
+   },
+   {
+    "page": 29,
+    "location": "Figure 13 caption",
+    "previous": "Beam model of the rotor cage at 2480 rpm",
+    "corrected": "at 2490 rpm (as the image title says)",
+    "action": "REPLACE"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "tools/fea/final_checks_v21_1.py",
+    "line": 35,
+    "previous": "RPM = 2490.0",
+    "corrected": "2480 (or label the results 2490)"
+   },
+   {
+    "file": "tools/fea/final_checks_v21_1.py",
+    "line": 358,
+    "previous": "rpms = [2400, ..., 2600]",
+    "corrected": "include 2455, 2480 and 2505"
+   }
+  ],
+  "why_wrong": "final_checks_v21_1.py runs blade and crank at 2490 rpm with 25 steps and the Campbell model as an eigen-solution at seven speeds. Nothing was run at 2480 rpm.",
+  "derivation": "final_checks_v21_1.py:30 RPM = 2490 and :356 rpms = [2400, 2440, 2465, 2490, 2515, 2540, 2600]; JSON rpm fields agree.",
+  "reproduce": "tools/fea/runs/final_v21_1/*.json",
+  "refutation_tried": "No 2480 rpm result file exists.",
+  "downstream": []
+ },
+ {
+  "id": "A05-022",
+  "title": "Strut buckling 2.25 is an unscaled v19 number, inconsistent with 'scaled to 2480 rpm'",
+  "severity": "MEDIUM",
+  "type": "STALE",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 6,
+    "location": "margins table, Rods / frame struts",
+    "previous": "2.96 / 2.25",
+    "corrected": "struts ≈ 3.5 on the v21.1 geometry at the scaled design load",
+    "action": "REPLACE"
+   },
+   {
+    "page": 27,
+    "location": "§7.2 Frame, FOS",
+    "previous": "2.25 (strut buckling)",
+    "corrected": "≈ 3.5 (strut buckling, v21.1 beam model)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 30,
+    "location": "structural conclusion",
+    "previous": "struts 2.25",
+    "corrected": "struts ≈ 3.5",
+    "action": "REPLACE"
+   },
+   {
+    "page": 49,
+    "location": "evidence F13",
+    "previous": "struts 4.5 × 2.5 Euler 2.25",
+    "corrected": "≈ 3.5",
+    "action": "REPLACE"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "tools/cyclo/optimise_v21_1.py",
+    "line": 308,
+    "previous": "value=2.25 (constant at every speed)",
+    "corrected": "recompute per speed on the v21.1 geometry"
+   }
+  ],
+  "why_wrong": "2.25 = 3.32 × 0.68 from a 2290 rpm, span-50 run with a 185 mm strut and was never speed-scaled. By the report's own scaling it would be about 1.9, below target; the real v21.1 geometry gives a higher value.",
+  "derivation": "v19 run: 254 N, Pcr from L = 185.4 mm, 3.32 for 5 x 3; x 18.2/26.7 gives 2.25. Scaling the load by (2490/2290)^2 = 1.18 gives 1.90. v21.1 (L = 161.1 mm, Pcr 762 N at E 110, all load directions, 70.4 N + 130 N belt + 3 g): 214.5 N, SF 3.55. At the 77 N as-built peak about 3.2, at 95 N about 2.6. E 80 GPa multiplies these by 0.73.",
+  "reproduce": "python -B r07_frame_loads.py",
+  "refutation_tried": "optimise_v21_1.py:308 is a literal constant.",
+  "downstream": [
+   "rods: A04. The compressive rod force rises to 37-52 N with the corrected inertia"
+  ]
+ },
+ {
+  "id": "A05-023",
+  "title": "Frame results (pad tilt 0.21°, 11/25/25 MPa, Figures 12 and 14) describe the superseded v20 frame",
+  "severity": "MEDIUM",
+  "type": "STALE",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 27,
+    "location": "§7.2 Frame, Max Deflection",
+    "previous": "Pad tilt 0.21°",
+    "corrected": "≈ 0.26° (0.22–0.30) at 100 N belt, ≈ 0.34° at 130 N",
+    "action": "REPLACE"
+   },
+   {
+    "page": 27,
+    "location": "§7.2 Frame, Max Stress",
+    "previous": "Plate / pad / strut 11 / 25 / 25 MPa",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "v20 values; v21.1 frame to be re-run"
+   },
+   {
+    "page": 29,
+    "location": "Figure 14 caption",
+    "previous": "run on the v20 frame",
+    "corrected": null,
+    "action": "ADD",
+    "replacement_text": "(superseded geometry: 0.5/5/0.5 plate, 5 × 3 struts, 50 mm span)"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "tools/fea/pad_v20.py",
+    "line": 32,
+    "previous": "LEVER = 50.0, pad 0.5/10/0.5, bore 14.1",
+    "corrected": "lever 71.7, 0.3/14/0.3, bore 18"
+   }
+  ],
+  "why_wrong": "The belt plane rose to 354 mm and the pad became 0.3/14/0.3, so the moment is 43 % higher on skins 40 % thinner. The table is presented under the final design.",
+  "derivation": "Reproduction on v20.1: shell 0.298° and beam 0.265° against the project's layered 0.28° at 130 N. Corrected v21.1 shell: 0.264° at 100 N (0.31° at the motor with the riser). Pad nominal skin stress at 130 N: M/(h tf b) = 9 320/(14.3 x 0.3 x 46) = 47 MPa plus 5 MPa membrane = 52 MPa, not 25 MPa.",
+  "reproduce": "python -B r07_frame_loads.py; python -B r08_plate_shell.py",
+  "refutation_tried": "No v21.1 pad or frame-stress run exists in tools/fea/runs.",
+  "downstream": [
+   "belt alignment: still inside the project's 0.25-0.5° limit",
+   "skin bearing at the bolts and plate bore: A04"
+  ]
+ },
+ {
+  "id": "A05-024",
+  "title": "Shaft modulus 110 GPa and an isotropic shear modulus of 42 GPa are unsupported for a roll-wrapped tube",
+  "severity": "MEDIUM",
+  "type": "UNSUPPORTED",
+  "confidence": "LIKELY",
+  "changes": [
+   {
+    "page": 26,
+    "location": "§7.1 Material properties",
+    "previous": "CFRP tube 110 GPa",
+    "corrected": "110 GPa assumed (roll-wrapped data ≈ 90 GPa axial, 5–9 GPa shear)",
+    "action": "REWORD",
+    "replacement_text": "CFRP tube 110 GPa assumed [HYP]; a bend and torsion test of the purchased tube replaces it"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "tools/fea/cage_netload.py",
+    "line": 176,
+    "previous": "CF_TUBE isotropic E 110000, nu 0.3 (G 42 GPa)",
+    "corrected": "orthotropic properties from the supplier or a test"
+   }
+  ],
+  "why_wrong": "Whirl, torsion, compliance and fold all hinge on these values. Published roll-wrapped tubes are near 90 GPa axial and 5-9 GPa shear, about 8 times less in torsion than modelled.",
+  "derivation": "https://www.easycomposites.co.uk/50-3mm-roll-wrapped-carbon-fibre-tube (90 GPa, G 4.6 GPa), https://www.rockwestcomposites.com/45562-group.html (92 GPa, G 9 GPa). 90 GPa lowers the whirl 5.7 Hz and raises c_total by 15 %. 130 GPa (pultruded class) does +4.9 Hz and -10 %.",
+  "reproduce": "python -B r11_statics.py; python -B r14_campbell_corrected.py",
+  "refutation_tried": "No supplier sheet for the 20 × 17.5 tube is in the repository.",
+  "downstream": [
+   "A05-003, A05-009, A05-029"
+  ]
+ },
+ {
+  "id": "A05-025",
+  "title": "'Direction unchanged' ignores a 10 N transverse linkage reaction that rotates the eccentric by about 1.7°",
+  "severity": "MEDIUM",
+  "type": "MISSING",
+  "confidence": "LIKELY",
+  "changes": [
+   {
+    "page": 22,
+    "location": "§6.1 Rotor speed row",
+    "previous": "Direction unchanged (the shift lies along the eccentric)",
+    "corrected": null,
+    "action": "REWORD",
+    "replacement_text": "The shift is mainly along the eccentric; the aerodynamic pitching moments add an estimated 1–2° phase shift at rated speed, growing with rpm, to be included in φ₀(rpm)"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "tools/fea/window_v21.py",
+    "line": 62,
+    "previous": "scalar compliance along the eccentric",
+    "corrected": "2D load and deflection"
+   }
+  ],
+  "why_wrong": "The LOAD-1 curve has zero pitching moment. The project's CFD moments give a 10.4 N mean force across the eccentric, so the hub moves sideways.",
+  "derivation": "r10: aerodynamic pin resultant at 2480 rpm = (+1.4, -10.4) N. x 0.039 mm/N = 0.41 mm transverse, atan(0.41/14) = 1.7°, larger than the stated ±1.14° RSS direction budget and proportional to rpm^2. The non-zero turntable torque itself is A01-002 / A02-002 / A06-002.",
+  "reproduce": "python -B r10_cfd_moment.py",
+  "refutation_tried": "A single calibration at each speed absorbs it. The statement 'unchanged' and a speed-independent φ₀ budget do not.",
+  "downstream": [
+   "A03 vectoring error budget"
+  ]
+ },
+ {
+  "id": "A05-026",
+  "title": "The published bearing-stiffness model says it reproduces C0 and misses it by 27 %",
+  "severity": "LOW",
+  "type": "UNSUPPORTED",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 26,
+    "location": "§7.1 Constraints",
+    "previous": "calibrated",
+    "corrected": null,
+    "action": "REWORD",
+    "replacement_text": "estimated"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "tools/fea/bearing_stiffness.py",
+    "line": 11,
+    "previous": "reproduces the SKF catalogue C0",
+    "corrected": "gives 1704 N against 2320 N: not a fit"
+   }
+  ],
+  "why_wrong": "The chosen 13 balls of 3.175 mm give C0 = 1704 N against the catalogue 2320 N, so the geometry is not fitted to the rating as claimed.",
+  "derivation": "runs/bearing_stiffness.json C0_ISO76_check_N 1703.6 against C0_catalogue_N 2320. The effect is small: the bearing is much stiffer than the seat.",
+  "reproduce": "tools/fea/runs/bearing_stiffness.json",
+  "refutation_tried": "The same script fits the 6802 to within 6 %, so it is not a units problem.",
+  "downstream": [
+   "negligible on the whirl"
+  ]
+ },
+ {
+  "id": "A05-027",
+  "title": "Frame modes assume six clamped mounts: with single-bolt joints the lower-plate mode spans 138–184 Hz, across 4P",
+  "severity": "HIGH",
+  "type": "METHOD",
+  "confidence": "LIKELY",
+  "changes": [
+   {
+    "page": 26,
+    "location": "§7.1 Constraints",
+    "previous": "frame bolted at both plates",
+    "corrected": null,
+    "action": "REWORD",
+    "replacement_text": "frame assumed clamped at six points; the M3 joints and the mounting structure are not modelled and must be tap-tested"
+   },
+   {
+    "page": 49,
+    "location": "evidence F8",
+    "previous": "11.4 % frame-4P",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "frame-to-4P separation depends on the mounting (138–184 Hz against 4P at 164–167 Hz): to be measured"
+   },
+   {
+    "page": 41,
+    "location": "drawing 01 note",
+    "previous": "M3 through each standoff end plug (6 places)",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "detail the upper joint: the strut-foot spigot occupies the same end of the standoff"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "cyclorotor_v21_1.lsp",
+    "line": 719,
+    "previous": "Ø4.9 × 8 foot spigot in the Ø5 standoff bore at the upper plate",
+    "corrected": "detail how the M3 mounting bolt shares this end"
+   }
+  ],
+  "why_wrong": "Every frame frequency and seat stiffness fixes all six DOF at six points. The module hangs on single M3 bolts into standoff ends, and at the upper plate the CAD puts a bonded strut-foot spigot where the bolt should be.",
+  "derivation": "r16, project frame formulation on the v21.1 geometry. REPRODUCTION: six clamped mounts give 184.1 Hz (project script with as-built struts 183.7, A05-006). CHANGE OF BOUNDARY CONDITION ONLY: bolts as pins 138.2 Hz (next 258.6 Hz); so the mode lies between 138 and 184 Hz and 4P (163.7-167.0 Hz over the band) is inside that range.\nSENSITIVITY: elastic mounts of 5 / 1 N/um per point leave 183.8 / 182.7 Hz but bring the next mode to 269.9 / 223.6 Hz, the latter on the motor's 225-230 Hz. Upper plate only: 28.6 Hz. Lower only: 16.6 Hz. Both plates must be mounted.\nCAD: cyclorotor_v21_1.lsp:719 and manufacturing_assembly_plan.md:86 put the spigot and the bolt in the same standoff end.",
+  "reproduce": "python -B r16_mounting.py; read cyclorotor_v21_1.lsp:719",
+  "refutation_tried": "A wide, preloaded bolt head on a stiff insert gives some moment fixity, so the truth lies between the two ends. No insert, washer or mounting-structure detail in the project narrows the range.",
+  "downstream": [
+   "A05-006 frame-4P margin",
+   "seat stiffness and whirl (A05-003)",
+   "tap-test acceptance"
+  ]
+ },
+ {
+  "id": "A05-028",
+  "title": "Rod-eye and turntable bearings are not checked for the final loads or for small oscillation",
+  "severity": "LOW",
+  "type": "MISSING",
+  "confidence": "LIKELY",
+  "changes": [
+   {
+    "page": 11,
+    "location": "§2.2 row 6",
+    "previous": "ball-bearing rod eyes",
+    "corrected": null,
+    "action": "ADD",
+    "replacement_text": "(recomputed: L10 ≥ 10 000 h and s0 ≥ 2.2 at the as-built linkage loads; wear under oscillation at 41 Hz to be proven on the rig)"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/research/component_selection.md",
+    "line": 376,
+    "previous": "MR85ZZ / 693ZZ lives at 2290 rpm",
+    "corrected": "MR84ZZ and 684ZZ at 2480 rpm with v21.1 loads"
+   }
+  ],
+  "why_wrong": "The lives on file are for MR85ZZ and 693ZZ at 2290 rpm. The built parts are MR84ZZ and 684ZZ, with 25-60 % more linkage force.",
+  "derivation": "Ratings: MR84 C 395-435 N, C0 139 N; 684 C 640 N, C0 224 N (NSK, Misumi and Applied listings). r15, three linkage inertia cases: MR84ZZ L10 >= 10 600 h, s0 >= 2.3. 684ZZ L10 >= 92 600 h, s0 >= 4.9 (69° total swing at 41 Hz). 6800 turntable bearing s0 2.2-3.8. All pass on fatigue and static load. False brinelling and grease fretting of the oscillating 684ZZ are not covered by ISO 281.",
+  "reproduce": "python -B r15_bearings_shaft.py",
+  "refutation_tried": "component_selection.md §5.4 was read: no v21.1 update.",
+  "downstream": [
+   "pitch slop and free eccentric shift"
+  ]
+ },
+ {
+  "id": "A05-029",
+  "title": "Drive torsion (motor, belt, shaft) was never solved and can fall on 4P",
+  "severity": "MEDIUM",
+  "type": "MISSING",
+  "confidence": "NEEDS_DATA",
+  "changes": [
+   {
+    "page": 26,
+    "location": "§7.1 Constraints",
+    "previous": "torque taken at the pulley",
+    "corrected": null,
+    "action": "ADD",
+    "replacement_text": "The coupled motor–belt–rotor torsional mode is still to be calculated and identified in the run-up."
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "tools/fea/cage_netload.py",
+    "line": 210,
+    "previous": "NPUL rotation fixed",
+    "corrected": "rotor-belt-motor torsional model"
+   }
+  ],
+  "why_wrong": "The model locks the pulley. The real mode is the rotor against the reflected motor inertia through the belt and an orthotropic shaft, and the linkage and blades give a 4P torque.",
+  "derivation": "Order of magnitude: J_rotor 1.5e-3, reflected motor 30.25 x (0.6-1.2e-5) = 1.8-3.6e-4 kg m2, series stiffness 200-1000 N m/rad (belt 450-1400, shaft and cage 240-750): about 100-400 Hz, which includes 4P = 165 Hz. With a locked pulley and G = 5-9 GPa the mode is 60-80 Hz, near 2P.",
+  "reproduce": "two-inertia formula f = sqrt(k (1/J1 + 1/J2))/2pi; needs motor rotor inertia, Gates belt stiffness and tube shear modulus",
+  "refutation_tried": "No torsional calculation exists in tools/ or docs/research.",
+  "downstream": [
+   "belt peak tension",
+   "governor stability"
+  ]
+ },
+ {
+  "id": "A05-030",
+  "title": "Main-bearing fit and preload scheme is self-contradictory",
+  "severity": "LOW",
+  "type": "INCONSISTENT",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 33,
+    "location": "manufacturing table, shaft row",
+    "previous": "Journal 20 −0.005/−0.025",
+    "corrected": null,
+    "action": "REWORD",
+    "replacement_text": "Journal 20 −0.005/−0.025, bonded slip fit on CFRP (no interference: creep and fretting test required)"
+   },
+   {
+    "page": 34,
+    "location": "assembly steps",
+    "previous": "bearing preload (0.1–0.2 mm axial play)",
+    "corrected": null,
+    "action": "REWORD",
+    "replacement_text": "bearing axial location (inner spacer tube to be added; one ring left free to slide for the wave-washer preload, or no preload claimed)"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/research/manufacturing_assembly_plan.md",
+    "line": 121,
+    "previous": "inner rings bonded to a slip-fit journal",
+    "corrected": "state which ring may slide"
+   },
+   {
+    "file": "docs/research/manufacturing_assembly_plan.md",
+    "line": 197,
+    "previous": "bond both journals, then fit the washer and set 0.1-0.2 mm play",
+    "corrected": "preload before cure, or leave one ring free"
+   },
+   {
+    "file": "docs/research/DFMA_template_tables.md",
+    "line": 11,
+    "previous": "Al seat sleeve or bonded fit on the CFRP",
+    "corrected": "bonded fit only: no sleeve fits between a Ø20 tube and a Ø20 bore"
+   }
+  ],
+  "why_wrong": "All four rings are bonded, so a wave washer fitted afterwards cannot preload the pair, and 0.1–0.2 mm of play is not a preload. The alternative 'Al seat sleeve' cannot fit a Ø20 tube in a Ø20 bore.",
+  "derivation": "Plan :120-121: outer rings Loctite 641, inner rings 638. :182 bonds both outer rings, :197 both inner rings, then adds the washer. The journal 20 -0.005/-0.025 in a 20 0/-0.010 bore is a fit of 0.025 mm clearance to 0.005 mm interference, where a rotating inner-ring load normally needs k5-class interference.",
+  "reproduce": "read the cited lines; tolerance arithmetic",
+  "refutation_tried": "The two retaining compounds are for two different joints and are consistent. The retainer may replace interference, but that needs a test and does not solve the preload order.",
+  "downstream": [
+   "free axial and radial shift at the rods (A05-009)",
+   "A05-016 spacer mass"
+  ]
+ },
+ {
+  "id": "A05-031",
+  "title": "Hub-to-spider and hub-to-shaft bonds, which carry the whole overhung tilt moment, are never checked",
+  "severity": "MEDIUM",
+  "type": "MISSING",
+  "confidence": "NEEDS_DATA",
+  "changes": [
+   {
+    "page": 27,
+    "location": "§7.2 Hub and spider bosses, Design Action",
+    "previous": "One-face doubler on the lower bosses; bonded bushings",
+    "corrected": null,
+    "action": "ADD",
+    "replacement_text": "The hub-to-spider and hub-to-shaft bonds still need a check and a reversed-bending coupon."
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "tools/fea/cage_netload.py",
+    "line": 185,
+    "previous": "hubs as rigid-like Al beams, joints not assessed",
+    "corrected": "extract the hub moments and check bond and core"
+   }
+  ],
+  "why_wrong": "The spiders are the moment frame of the cage, so each bonded hub carries a reversed tilt moment at 41 Hz. Only the bushing bosses at the rim were analysed.",
+  "derivation": "r17, 77 N pin load, CAD geometry: lower hub 932 N mm: bond shear 0.93 MPa, peel 0.70 MPa if one face carries it. Upper hub 1 699 N mm: 1.34 and 1.27 MPa. Fully reversed, 1.5e5 cycles/h, into a 0.5 mm skin over low-density PMI foam. Pulley bond under torque: 0.19 MPa shear, uncritical. The cross-pin diameter is not specified.",
+  "reproduce": "python -B r17_checks.py (iv)",
+  "refutation_tried": "The epoxy shear values are uncritical. The foam tensile and peel allowable was not found in the project or in a data sheet read here, so a failure is not claimed.",
+  "downstream": [
+   "A04 owns component strength: merge",
+   "compliance and whirl if the joint softens"
+  ]
+ }
+]

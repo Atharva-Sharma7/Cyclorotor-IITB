@@ -1,0 +1,197 @@
+page,location,quantity,report_value,recomputed_value,status,source_or_method
+6;11;27;30;38;49,margins table; 7.2; F13,FOS: Spar mid-span vs 150 MPa,2.28,2.27 at 2490 rpm (2.2758); 2.24 at 2505 rpm,INCONSISTENT,"blade_v211_plug20.json | confidence PROVEN | ARITHMETIC | sensitivity: rod: +/-2 % | air: +/-1.4 % (set by centrifugal load, Omega^2)"
+27;30;49,7.2; conclusion; F13,FOS: Spar mid-span vs 300 MPa,4.55,4.49 at 2505 rpm,INCONSISTENT,"blade_v211_plug20.json | confidence PROVEN | ARITHMETIC | sensitivity: rod: +/-2 % | air: +/-1.4 % (set by centrifugal load, Omega^2)"
+6;27;30,margins table; 7.2,"FOS: Spar mid-span, drawn skin lay-up",2.28,estimate: 1.91,UNSUPPORTED,"s10_blade_fe.py final_layup | confidence LIKELY | OWN_MODEL | sensitivity: rod: +/-2 % | air: +/-1.4 % (set by centrifugal load, Omega^2)"
+6;11;27;30;38;49,margins table; 7.2,FOS: Spar at the lower bushing (absent from the FE),2.28 claimed governing,estimate: 1.68 (1.60-1.78) corrected; 1.78-2.01 project mass model; 3.2-3.6 vs 300 MPa,UNSUPPORTED,s22_central.py | confidence LIKELY | OWN_MODEL | sensitivity: rod 1.85/1.52 | air 1.65/1.70
+29,Figure 13 caption,"FOS: Spar without plug, quoted as final",2.02 / 4.05,2.27 / 4.55,INCONSISTENT,"blade_v211.json | confidence PROVEN | PROJECT_FE | sensitivity: rod: +/-2 % | air: +/-1.4 % (set by centrifugal load, Omega^2)"
+29,Figure 13 caption,FOS: Spar with debonded skin,1.30 / 2.6,0.80 / 1.60,WRONG,FEA_template_tables.md:268 | confidence PROVEN | ARITHMETIC | sensitivity: rod about +/-2 % | air about +/-3 %
+6;11;27;30;38;49,margins table; 7.2,"FOS: Spar fatigue, Goodman",5.05,2.52 (2.24 at 500 h),WRONG,"s19_attribution.py | confidence PROVEN | PROVEN_ERROR | sensitivity: rod: +/-2 % | air: +/-1.4 % (set by centrifugal load, Omega^2)"
+6;27;49,margins table; 7.2; F13,FOS: Blade skin,3.75,estimate: 3.29; 2.7 in the 0/90 ply with the drawn lay-up,UNSUPPORTED,"s10_blade_fe.py | confidence LIKELY | OWN_MODEL | sensitivity: rod: +/-2 % | air: +/-1.4 % (set by centrifugal load, Omega^2)"
+51,S1,"FOS: Blade skin, v19 method run",8.9 / 4.4,8.87 / 4.43,OK,s04_dat.py | confidence PROVEN | PROJECT_FE | sensitivity: not applicable (history or no load dependence computed)
+51,S1,FOS: Foam core at the root,peak 'artefact' (20 on the median),0.54 peak / 0.74 p95 of the root ring at 2290 rpm; 0.46 / 0.63 at 2480 (speed squared),WRONG,s05_parser_bug.py; s12_core_failure.py | confidence PROVEN | PROJECT_FE | sensitivity: follows pitch torque | air: 1.36-1.60 MPa von Mises between x1.3 and no air
+6;27;30;40;49;52,margins table; 7.2; F7,FOS: Lower boss vs 150 MPa,3.32 (3.3),estimate: 2.59 project loads; 2.51 corrected,UNSUPPORTED,s07_loads.py; s22_central.py | confidence LIKELY | OWN_MODEL | sensitivity: rod 2.63/2.41 | air 2.46/2.57
+40;49;52,R15; F7,FOS: Lower boss vs 300 MPa,6.7,estimate: 5.2 project loads; 5.0 corrected,UNSUPPORTED,s22_central.py | confidence LIKELY | OWN_MODEL | sensitivity: rod 2.63/2.41 | air 2.46/2.57 (x2)
+6;27;30;49,margins table; 7.2; F7,"FOS: Upper boss, no bond",2.61,estimate: 1.8-2.7 with pin contact; 0.97 on the same FE's p99.9,UNSUPPORTED,s20_refutation.py | confidence LIKELY | OWN_MODEL | sensitivity: rod 2.66/2.70 | air 2.64/2.72
+6;27;30;49,margins table; F7,"FOS: Upper boss, bonded",4.4 / 4.9,estimate: 2.6 on the same FE's p99.9,UNSUPPORTED,boss_upper JSON | confidence LIKELY | PROJECT_FE | sensitivity: rod 2.66/2.70 | air 2.64/2.72 (scales alike)
+52,S3b,FOS: Lower boss method run,7.2 / 3.6,estimate: 5.5 / 2.8 by the load correction,UNSUPPORTED,boss JSON | confidence LIKELY | ARITHMETIC | sensitivity: rod 2.63/2.41 | air 2.46/2.57
+6;11;27;30;38;49,margins table; 7.2,FOS: Crank 'arm',>= 4.2,estimate: 4.9-7.5 nominal arm section,UNSUPPORTED,final_checks_v21_1.py:338 | confidence LIKELY | OWN_MODEL | sensitivity: inverse to rod force | air about 1 %
+6;7;27;30;39;49,margins table; 7.2,FOS: Crank 0.25 mm from the pin,2.47,,NOT_CHECKABLE,search | confidence NEEDS_DATA | NONE | sensitivity: inverse to rod force
+6;7;27;30;39;49,margins table; 7.2,"FOS: Crank pin-exit edge, as drawn",1.63,1.22,WRONG,crank_v211_ch05.json | confidence PROVEN | PROJECT_FE | sensitivity: rod 1.32/0.93 | air 1.11/1.08
+6;7;27;30;39;49,margins table; 7.2,"FOS: Crank pin-exit edge, sign and loads corrected",1.63,"estimate: 1.52-1.54 sign only; 1.09 (0.95-1.38) corrected, before the chamfer; 1.14 press fit",WRONG,s13_small_checks.py; s22_central.py | confidence LIKELY | OWN_MODEL | sensitivity: rod 1.32/0.93 | air 1.11/1.08
+27,7.2,FOS: Crank static,6.4,5.4 as drawn (5.456),WRONG,crank_v211_ch05.json | confidence PROVEN | PROJECT_FE | sensitivity: inverse to rod force | air about 1 %
+6;27;30;38;49,margins table; 7.2,"FOS: Crank pin, as drawn",2.95,2.32,WRONG,crank_v211_ch05.json | confidence PROVEN | PROJECT_FE | sensitivity: rod 2.39/1.68 | air 2.00/1.94
+6;27;30;38;49,margins table; 7.2,"FOS: Crank pin, sign and loads corrected",2.95,estimate: 2.80 sign only; 1.97 (1.71-2.49) corrected,WRONG,s22_central.py | confidence LIKELY | OWN_MODEL | sensitivity: rod 2.39/1.68 | air 2.00/1.94
+6;27;30;49,margins table; 7.2,FOS: Eccentric pin,3.46,estimate: 2.77 project final loads; 2.10 (1.76-2.75) corrected,WRONG,s09_sections.py; s22_central.py | confidence LIKELY | OWN_MODEL | sensitivity: rod 2.62/1.75 | air 2.07/2.13
+6;27;49,margins table; 7.2,FOS: Turntable insert,1.86,estimate: 1.29 report loads; 1.12 project final loads; 0.61 corrected,WRONG,s13_small_checks.py | confidence LIKELY | OWN_MODEL | sensitivity: rod 0.76/0.51 | air 0.63/0.59
+6;27;30;49,margins table; 7.2,"FOS: Rods, Euler",2.96,1.34,WRONG,s13_small_checks.py | confidence LIKELY | PROVEN_ERROR | sensitivity: rod 1.89/1.22 | air 1.42/1.53
+52,S7,"FOS: v19 rods, Euler",28,12.7,WRONG,arithmetic | confidence LIKELY | PROVEN_ERROR | sensitivity: not applicable (history or no load dependence computed)
+6;27;30;49,margins table; 7.2,"FOS: Frame struts, Euler",2.25,estimate: 3.02 on 161.1 mm at the unscaled 252 N,UNSUPPORTED,optimise_v21_1.py:308 | confidence LIKELY | ARITHMETIC | sensitivity: inverse to the rotor reaction (pin force + belt): auditor 05
+5;11;27;30;38;49,margins table; 7.2; F9,FOS: Shaft at peak (auditor 05),3.06 / 4.90,estimate: 2.68 project final load; lower when corrected,WRONG,s01_load1_replica.py | confidence LIKELY | ARITHMETIC | sensitivity: linear in pin force plus belt | air about +/-2 % on the peak
+27;30;49,7.2; conclusion; F9,FOS: Shaft at '60 N' (auditor 05),3.72,3.72 belongs to 70.9 N,WRONG,margin_study.py:205 | confidence PROVEN | ARITHMETIC | sensitivity: fixed design load
+27,7.2 (missing),"FOS: Pivot bushing p·v, lower / upper",not given,0.31 / 0.64 dry; 0.63 / 1.28 continuous grease,WRONG,"s07_loads.py; s22_central.py | confidence PROVEN | PROVEN_ERROR | sensitivity: rod +/-3 % lower, 1 % upper | air +/-3 % | Omega^3"
+27,7.2 (missing),FOS: Spider arms in plane vs 150 MPa,not given,estimate: 0.99-1.33 (1.97-2.65 vs 300),UNSUPPORTED,"s15_cage_beam.py | confidence LIKELY | OWN_MODEL | sensitivity: rod +/-16 % lower spider, 1 % upper | air +/-4 %"
+27,7.2 (missing),FOS: Crank-to-spar bond,not given,estimate: 0.95-1.04 project loads; 0.82 (0.66-1.11) corrected,UNSUPPORTED,s09_sections.py | confidence LIKELY | OWN_MODEL | sensitivity: inverse to rod force | air about +/-4 %
+27,7.2 (missing),FOS: Strut-to-foot bond,not given,estimate: 0.35,UNSUPPORTED,s13_small_checks.py | confidence LIKELY | OWN_MODEL | sensitivity: inverse to strut force: auditor 05
+27;30,7.2; changes,FOS: Spar root plug bond,not given,,NOT_CHECKABLE,"coupon | confidence NEEDS_DATA | NONE | sensitivity: rod: +/-2 % | air: +/-1.4 % (set by centrifugal load, Omega^2)"
+52,S2,"FOS: Shaft, v19 method run",1.29 / 2.06,1.29 / 2.06,OK,s04_dat.py | confidence PROVEN | PROJECT_FE | sensitivity: not applicable (history or no load dependence computed)
+52,S5,"FOS: v19 crank / pin, Goodman",1.6 / 2.4,,WRONG,s19_attribution.py | confidence PROVEN | PROJECT_FE | sensitivity: inverse to rod force
+6,"margins table, margin column",lower boss margin,+66 %,+66 %,OK,arithmetic; input challenged
+6,"margins table, margin column",upper boss margin,+30 %,+30.5 %,OK,arithmetic; input challenged
+6,"margins table, margin column",arm margin,+180 %,+180 %,OK,arithmetic
+6,"margins table, margin column",0.25 mm margin,+64 %,+64.7 %,OK,arithmetic; input untraceable
+6,"margins table, margin column",edge margin,+8.6 %,+8.6 % on 1.63; -18.6 % as drawn,WRONG,crank_v211_ch05.json
+6,"margins table, margin column",eccentric pin margin,+130 %,+130.7 %,OK,arithmetic; input challenged
+6,"margins table, margin column",crank pin margin,+96 %,+55 % as drawn,WRONG,crank_v211_ch05.json
+6,"margins table, margin column",insert margin,+24 %,+24 %,OK,arithmetic; input challenged
+6,"margins table, margin column",rod margin,+48 %,-33 %,WRONG,s13
+6,"margins table, margin column",strut margin,+12.5 %,+12.5 % on limit 2; -25 % on the documented 3,INCONSISTENT,arithmetic
+6,"margins table, margin column",vibration margin,+2.0 %,+2.0 %,OK,arithmetic; input challenged (05)
+6,"margins table, margin column",offset-growth margin,+9.2 %,+9.2 % on 2980,OK,arithmetic; input challenged
+6,"margins table, margin column",offset limit,2728 rpm,2728,OK,arithmetic
+6,"margins table, margin column",spar margin,+14 %,+13.8 %,WRONG,rounding
+6,"margins table, margin column",skin margin,+88 %,+87.5 %,WRONG,rounding
+6,"margins table, margin column",fatigue margin,+236 %,+68 %,WRONG,s19
+7,open items; Stage 1,section thickness,10.5 mm,10.5,OK,0.15 x 70
+7,open items; Stage 1,spar,8 x 6.4,8 x 6.4,OK,CAD
+7,open items; Stage 1,Stage 1 spin load,105 N,,NOT_CHECKABLE,Stage 1 blade mass not in scope
+7,open items; Stage 1,coupon,1e6 at 35 N,1e7 and corrected load needed,UNSUPPORTED,cycles per hour
+11,open questions,final run speed,2480 rpm,2490 rpm,WRONG,final JSON
+11,open questions,balance grade,G6.3,30 times over by the pins,WRONG,s08
+11,open questions,blade matching,0.02 g,0.024 g equals the G6.3 allowance at 110 mm per spider,OK,arithmetic
+15,workflow,pin force at 2290 rpm as v19 model,31.6 N,31.606,OK,s01
+15,workflow,pin force at 2480 rpm,37 N,42.6 in the project's final model,WRONG,s01
+15,workflow,beam check,0.3 %,0.3 % (1.424 vs 1.4206 mm),OK,hand calculation
+15,workflow,force balance,2 %,1.4-3.3 %,WRONG,s16
+17,CFD discussion,spin load per blade,194 N,171.9 N (217.7 with linkage end),WRONG,s16
+21,Table 6.2,turntable peak,0.163 N m,0.326 with CAD pins; 0.58 corrected,WRONG,s08; s22
+21,Table 6.2,gear conversion,0.432 kg cm,0.432 from 0.163,OK,arithmetic; input wrong
+26,7.1 set-up,rotor torque,1.32 / 1.64,0.93 N m applied,WRONG,decks
+26,7.1 set-up,torque arithmetic,1.32 N m,343.4 W at 2480 rpm = 1.32,OK,arithmetic
+26,7.1 set-up,sideways load,3 g,present in the frame deck,OK,s03
+26,7.1 set-up,belt pull,applied,130 N in shaft and frame decks,OK,s03
+26,7.1 set-up,load steps,25,25,OK,final JSON
+26,7.1 set-up,final speed,2480 rpm,2490 rpm,WRONG,final JSON
+26,7.1 set-up,other parts' speed,2290-2400 rpm,"2290, 2400 and 2445",INCONSISTENT,decks; boss JSON
+26,7.1 set-up,air load,each blade,"LOM-1, no moment",UNSUPPORTED,s02b
+26,7.1 set-up,bearing springs,7.5-15 N/um,7.5-30 elsewhere,INCONSISTENT,"p6, p7, p49"
+26,7.1 set-up,spar constraint,held at the crank,pinned at the blade end faces,WRONG,final_checks_v21_1.py:196
+26,7.1 set-up,spider hub,bonded,fixed at hub,OK,s03
+26,7.1 set-up,frame,bolted at both plates,as modelled,OK,s03
+26,7.1 set-up,skin modulus,60 GPa,43.9 laminate,WRONG,laminate theory
+26,7.1 set-up,tube modulus,110 GPa,as decks,OK,s03
+26,7.1 set-up,foam modulus,36 MPa,36,OK,datasheet
+26,7.1 set-up,PA-CF modulus,3.86 GPa,as decks,OK,s03
+26,7.1 set-up,PA-CF strength,92 MPa,,NOT_CHECKABLE,not re-read
+26,7.1 set-up,aluminium constants,6061 / 7075,standard values,OK,decks
+26,7.1 set-up,halved strengths,halved,not in the spar fatigue,INCONSISTENT,final_checks_v21_1.py:243
+26,7.1 set-up,element type,quadratic wedges,C3D15,OK,deck
+26,7.1 set-up,blade nodes,60 758,71 280 final,WRONG,JSON
+26,7.1 set-up,crank nodes,32 162,37 023 final,WRONG,JSON
+26,7.1 set-up,boss mesh range,47 k-274 k,confirmed for the lower boss,OK,JSON
+26,7.1 set-up,point stress convergence,within 6 %,up to 9.3 %,WRONG,JSON
+26,7.1 set-up,plate mesh,36 k,,NOT_CHECKABLE,not re-counted
+26,7.1 set-up,Tsai-Wu,> 1.5,not evaluated,UNSUPPORTED,scripts
+26,7.1 set-up,static allowable,300 MPa,600 x 0.5,OK,arithmetic
+26,7.1 set-up,screen allowable,150 MPa,600 / 4,OK,arithmetic
+27,7.2 results,spar stress,65.9 MPa,65.910,OK,JSON; replica 65.7
+27,7.2 results,root without plug,74.1,74.1,OK,JSON; replica 74.2
+27,7.2 results,root with plug,44.7,,UNSUPPORTED,in no output
+27,7.2 results,skin stress,40 MPa,45.5 replica,WRONG,s10
+27,7.2 results,twist,0.58 deg,0.67 by speed scaling,WRONG,arithmetic
+27,7.2 results,shaft peak stress,49 MPa,150/3.06 = 49,OK,arithmetic (05 owns)
+27,7.2 results,shaft stress at '60 N',65 MPa,65 at 70.9 N,WRONG,arithmetic
+27,7.2 results,lower boss stress,45 MPa,44.85,OK,arithmetic; load challenged
+27,7.2 results,upper boss stress,57 MPa,57.4,OK,arithmetic; criterion challenged
+27,7.2 results,frame stresses,11 / 25 / 25,v20,UNSUPPORTED,tables
+27,7.2 results,pad tilt,0.21 deg,0.28 at 130 N,WRONG,tables
+27,7.2 results,frame compliance,0.008 mm/N,v20 value,OK,tables (05 owns)
+27,7.2 results,rod range,-34.3 / +20.1 N,-34.335 / +20.066 as that model,OK,s01
+27,7.2 results,crank stress,79.0 MPa,79.04 extraction,OK,JSON; sign wrong
+27,7.2 results,pin stress,118 MPa,118.4 extraction,OK,JSON; sign wrong
+27,7.2 results,pin tip,0.13 mm,,UNSUPPORTED,no final output
+28,Figure 12,skin plot maximum,33.7,33.7 nodal,OK,png
+28,Figure 12,crank plot maximum,109,109 nodal,OK,png
+28,Figure 12,insert plot maximum,71.6,"71.6 nodal, 113 at integration points",OK,png; .dat
+28,Figure 12,pad plot,59.1,differs from the table,INCONSISTENT,png
+29,Figures 13-14,cage maximum,115 MPa,"115 nodal, 104.1 at integration points",OK,.dat
+29,Figures 13-14,caption speed,2480 rpm,not the run speed,WRONG,deck
+29,Figures 13-14,caption arithmetic,1.30 / 2.6,150/115; 300/115,OK,arithmetic; basis wrong
+29,Figures 13-14,frame plot,26.8,v20,INCONSISTENT,png
+30,conclusion,retired crank value,1.52,1.523,OK,v19 scaled
+30,conclusion,plug mass,+2.4 g,4 x 0.608 = 2.43,OK,arithmetic
+30,conclusion,plug effect,2.02 to 2.28,"150/74.1, 150/65.9",OK,arithmetic
+30,conclusion,sub-model convergence,converged,not monotone,WRONG,JSON
+30,conclusion,figure 15 labels,2480,plot titles 2490 / 2739,INCONSISTENT,png
+34,assembly,G6.3 allowance,0.024 g at 110 mm,5.25 g mm / 2 spiders / 110,OK,arithmetic
+34,assembly,rod type,tubes,flat strips,WRONG,"CAD, BOM"
+37,DFMA,identical parts,four identical,crank pins differ,WRONG,STEP
+37,DFMA,threaded pins,threaded,"plain, too short",WRONG,STEP
+38;40,evidence and risks,unit tests,44,44 in that suite,OK,p53 output
+38;40,evidence and risks,risk count,42 / 34,44,WRONG,risk register
+38;40,evidence and risks,R15 factor,6.7,300/44.85 = 6.69,OK,arithmetic; load challenged
+41,next phase,proof run,2750 rpm,below the report's own targets,WRONG,arithmetic
+49,appendix F7-F13,F7 JSON values,55.31/50.72/49.73,same,OK,JSON
+49,appendix F7-F13,F7 scale factor,1.037,(2490/2445)^2,OK,arithmetic
+49,appendix F7-F13,F7 mid levels,2.85 / 2.91,2.85 / 2.91,OK,arithmetic
+49,appendix F7-F13,F7 bonded,4.48/4.79/4.94,same,OK,arithmetic
+49,appendix F7-F13,F7 worst,3.34 / 2.62,3.32 / 2.61 in the tables,INCONSISTENT,arithmetic
+51,"appendix S1, K7, K8",skin maximum,33.83,33.826,OK,s04
+51,"appendix S1, K7, K8",spar maximum,53.03,53.032,OK,s04
+51,"appendix S1, K7, K8",core median,0.02,0.02,OK,s04
+51,"appendix S1, K7, K8",core maximum,20.91,1.158,WRONG,s05
+51,"appendix S1, K7, K8",pin force 2290,31.61 / 45.48,same,OK,s01
+51,"appendix S1, K7, K8",rod compression,39.5 N,39.49,OK,s01
+51,"appendix S1, K7, K8",pivot moment,0.953 N m,0.953,OK,s01
+51,"appendix S1, K7, K8",scale factor,1.182,(2490/2290)^2,OK,arithmetic
+51,"appendix S1, K7, K8",scaled pin force,37.4 / 53.8,42.9 / 61.9 final model,WRONG,s01
+51,"appendix S1, K7, K8",v18 history,34.8 / 50.1,,NOT_CHECKABLE,v18 not re-run
+51,"appendix S1, K7, K8",twist history,0.58,0.575 at 2290 rpm,OK,s04
+52,appendix S2-S10,shaft maxima,116.3 / 67.5,same,OK,s04
+52,appendix S2-S10,mean-load stress,61,61,OK,arithmetic
+52,appendix S2-S10,shift,0.081 mm/N,"extraction OK, model has wrong pins",WRONG,s18b
+52,appendix S2-S10,spider maxima,207 / 102 / 139.7,same,OK,s04
+52,appendix S2-S10,S3b values,33.69 / 14.32 / 41.67,same,OK,JSON
+52,appendix S2-S10,S3 explanation,bimaterial corner,one material,WRONG,s03
+52,appendix S2-S10,frame S4,128.8 / 19.79 / 8.29,same,OK,s04
+52,appendix S2-S10,frame compliance S4,0.268 / 0.0047,same,OK,s04
+52,appendix S2-S10,crank S5,161.10 / 273.02,same,OK,s04; sign wrong
+52,appendix S2-S10,eccentric S6,84.73/50.21/39.24/12.30/113.35,same,OK,s04
+52,appendix S2-S10,rod Pcr at 110 GPa,1107 N,1107,OK,arithmetic; modulus wrong
+52,appendix S2-S10,S8-S10,"bearings, Campbell",,NOT_CHECKABLE,auditor 05
+53,appendix C.8,beam check,1.424 vs 1.420 mm,1.4206 by hand,OK,hand
+53,appendix C.8,beam deck,archived?,,NOT_CHECKABLE,"deck absent, as stated"
+54,appendix C.8,v19 blade nodes,60 758,60 758,OK,deck
+54,appendix C.8,spider nodes,55 225,55 225,OK,deck
+54,appendix C.8,v19 crank nodes,32 162,32 162,OK,deck
+54,appendix C.8,eccentric nodes,18 000,about 18 000,OK,deck
+54,appendix C.8,cage nodes,549,549,OK,deck
+54,appendix C.8,frame nodes,340,340,OK,deck
+54,appendix C.8,boss convergence,6 %,up to 9.3 %,WRONG,JSON
+54,appendix C.8,parser,static output parsed,C3D15 set bug,WRONG,s05
+54,appendix C.8,reaction balance,2 %,1.4-3.3 %,WRONG,s16
+26-54,general checks of the archived decks,method-deck speed,2290 rpm,2290.0 in all eleven,OK,s03
+26-54,general checks of the archived decks,eccentric deck resultant,60 N,60 N,OK,s03
+26-54,general checks of the archived decks,spider deck resultant,0,0,OK,s03
+26-54,general checks of the archived decks,cage deck resultants,70 / 12 / 0.93,as scripted,OK,s03
+26-54,general checks of the archived decks,crank deck magnitude,39.5 N,39.49,OK,s03
+26-54,general checks of the archived decks,crank deck sign,rod load,reversed,WRONG,s19
+26-54,general checks of the archived decks,v19 blade section equilibrium,balanced,-1.5 %,OK,s04
+26-54,general checks of the archived decks,shell mass,14.5 g,14.50 in deck,OK,s06
+26-54,general checks of the archived decks,upper-boss load,81.2 N,statics within 3 %,OK,s07
+26-54,general checks of the archived decks,cycles to 1e7,,67 h,OK,arithmetic
+26-54,general checks of the archived decks,foam strengths,0.4 / 1.0 / 0.4 MPa,datasheet,OK,notes section 9
+26-54,general checks of the archived decks,iglidur J limit,0.34 MPa m/s,datasheet,OK,notes section 9
+39,build-readiness,every part claim,all meet target,not supported,UNSUPPORTED,findings
+39,build-readiness,open item edge,1.63,1.22 as drawn,WRONG,crank_v211_ch05.json
+39,build-readiness,actuator margin,2.1,1.09 from the pins alone,WRONG,s08
+39,build-readiness,vibration,10.2 %,,NOT_CHECKABLE,auditor 05
+50,appendix F14,gearmotor torque,0.436 kg cm,0.437 from 0.165,OK,arithmetic; input wrong
+50,appendix F14,turntable torque,0.165 N m,0.326 with CAD pins,WRONG,s08
+50,appendix F14,margin arithmetic,2.16,0.944 / 0.437,OK,arithmetic; input wrong
+50,appendix F14,A-rows,CFD history,,NOT_CHECKABLE,auditors 01 and 02
+27,"modes the report omits (screening, corrected loads)",crank pin shear,not given,5 MPa: not critical,OK,s25 (own model)
+27,"modes the report omits (screening, corrected loads)",crank pin prying bearing in the bore,not given,78 MPa against 503 yield: not critical,OK,s25 (own model)
+27,"modes the report omits (screening, corrected loads)",eccentric pin shear,not given,11 MPa: not critical,OK,s25 (own model)
+27,"modes the report omits (screening, corrected loads)",rod net tension,not given,5 MPa: not critical,OK,s25 (own model)
+27,"modes the report omits (screening, corrected loads)",blade skin wrinkling,not given,137 MPa allowable against about 40: about 3.4,OK,s13 (own model)
+27,"modes the report omits (screening, corrected loads)",spider skin wrinkling,not given,203 MPa against 152: about 1.33,UNSUPPORTED,s13; s15 (own model)

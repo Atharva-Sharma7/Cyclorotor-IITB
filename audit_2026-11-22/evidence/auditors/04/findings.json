@@ -1,0 +1,4499 @@
+[
+ {
+  "id": "A04-001",
+  "title": "Linkage loads behind every linkage FOS, the pre-set and the limit speed use the wrong blade mass distribution and omit known loads",
+  "severity": "CRITICAL",
+  "type": "MISCALCULATION",
+  "confidence": "LIKELY",
+  "error_confidence": "PROVEN",
+  "change_source": "PROVEN_ERROR in the load inputs; estimates from OWN_MODEL (Newton-Euler)",
+  "changes": [
+   {
+    "page": 26,
+    "location": "7.1, Loads applied",
+    "previous": "steady linkage force (31.6 N at 2290 rpm, ≈ 37 N at 2480 rpm, 60 N design)",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "Re-run LOAD-1 with the CAD mass distribution (skin separated from core), four pin lengths, rod inertia and the CFD force and pivot moment, then re-run the part FEA.",
+    "auditor_estimate": "≈ 61 N mean / 100 N peak at 2480 rpm (range 46-68 / 76-111); 62 / 103 N at 2505 rpm",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   },
+   {
+    "page": 15,
+    "location": "workflow item 3",
+    "previous": "31.6 N at 2290 rpm, ≈ 37 N at 2480 rpm",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "Re-run LOAD-1 with the CAD mass distribution (skin separated from core), four pin lengths, rod inertia and the CFD force and pivot moment, then re-run the part FEA.",
+    "auditor_estimate": "≈ 52 N at 2290 rpm, ≈ 61 N at 2480 rpm",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   },
+   {
+    "page": 27,
+    "location": "7.2, crank row, load case",
+    "previous": "Rod force −34.3 … +20.1 N",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "Re-run LOAD-1 with the CAD mass distribution (skin separated from core), four pin lengths, rod inertia and the CFD force and pivot moment, then re-run the part FEA.",
+    "auditor_estimate": "≈ -46 ... +47 N with CFD air load (-52 ... +32 N without air)",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   },
+   {
+    "page": 51,
+    "location": "K7, claim",
+    "previous": "≈ 37 / 54 N at 2490 rpm",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "Re-run LOAD-1 with the CAD mass distribution (skin separated from core), four pin lengths, rod inertia and the CFD force and pivot moment, then re-run the part FEA.",
+    "auditor_estimate": "≈ 61 / 101 N at 2490 rpm",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   },
+   {
+    "page": 6,
+    "location": "margins table, offset-growth limit, design value",
+    "previous": "2980 rpm",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "Re-run LOAD-1 with the CAD mass distribution (skin separated from core), four pin lengths, rod inertia and the CFD force and pivot moment, then re-run the part FEA.",
+    "auditor_estimate": "≈ 2610 rpm with the pre-set re-trimmed; ≈ 2385 rpm if left at 12.42 mm",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   },
+   {
+    "page": 6,
+    "location": "margins table, offset-growth limit, margin",
+    "previous": "+9.2 %",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "Re-run LOAD-1 with the CAD mass distribution (skin separated from core), four pin lengths, rod inertia and the CFD force and pivot moment, then re-run the part FEA.",
+    "auditor_estimate": "≈ -4 % against 2728 rpm",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   },
+   {
+    "page": 6,
+    "location": "risk (2)",
+    "previous": "eccentric pre-set of 12.4 mm",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "Re-run LOAD-1 with the CAD mass distribution (skin separated from core), four pin lengths, rod inertia and the CFD force and pivot moment, then re-run the part FEA.",
+    "auditor_estimate": "≈ 11.5 mm",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   },
+   {
+    "page": 6,
+    "location": "risk (2)",
+    "previous": "2980 rpm even with 25 % more compliance",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "Re-run LOAD-1 with the CAD mass distribution (skin separated from core), four pin lengths, rod inertia and the CFD force and pivot moment, then re-run the part FEA.",
+    "auditor_estimate": "≈ 2610 rpm",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   },
+   {
+    "page": 7,
+    "location": "open items, pre-set",
+    "previous": "12.4 mm static pre-set predicted for 14 mm at",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "Re-run LOAD-1 with the CAD mass distribution (skin separated from core), four pin lengths, rod inertia and the CFD force and pivot moment, then re-run the part FEA.",
+    "auditor_estimate": "≈ 11.5 mm",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   },
+   {
+    "page": 15,
+    "location": "workflow item 3",
+    "previous": "offset pre-set of 12.4 mm keep the offset at 14 mm, with the limit speed at 2980 rpm",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "Re-run LOAD-1 with the CAD mass distribution (skin separated from core), four pin lengths, rod inertia and the CFD force and pivot moment, then re-run the part FEA.",
+    "auditor_estimate": "≈ 11.5 mm; ≈ 2610 rpm at +25 %",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   },
+   {
+    "page": 20,
+    "location": "vectoring text and Figure 7 caption",
+    "previous": "set to 12.4 mm so that the working offset is 14 mm",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "Re-run LOAD-1 with the CAD mass distribution (skin separated from core), four pin lengths, rod inertia and the CFD force and pivot moment, then re-run the part FEA.",
+    "auditor_estimate": "≈ 11.5 mm",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   },
+   {
+    "page": 23,
+    "location": "final settings",
+    "previous": "12.4 mm static pre-set",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "Re-run LOAD-1 with the CAD mass distribution (skin separated from core), four pin lengths, rod inertia and the CFD force and pivot moment, then re-run the part FEA.",
+    "auditor_estimate": "≈ 11.5 mm",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   },
+   {
+    "page": 30,
+    "location": "Figure 15 caption",
+    "previous": "slot pre-set 12.4 mm gives 14 mm at 2480 rpm; limit speed 2980 rpm",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "Re-run LOAD-1 with the CAD mass distribution (skin separated from core), four pin lengths, rod inertia and the CFD force and pivot moment, then re-run the part FEA.",
+    "auditor_estimate": "at 12.42 mm the offset becomes ≈ 15.5 mm at 2480 rpm",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   },
+   {
+    "page": 30,
+    "location": "design changes",
+    "previous": "eccentric pre-set 12.4 mm (working offset 14 mm, limit speed 2980 rpm",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "Re-run LOAD-1 with the CAD mass distribution (skin separated from core), four pin lengths, rod inertia and the CFD force and pivot moment, then re-run the part FEA.",
+    "auditor_estimate": "≈ 11.5 mm; ≈ 2610 rpm",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   },
+   {
+    "page": 40,
+    "location": "open items, pre-set",
+    "previous": "12.4 mm static pre-set predicted for 14 mm",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "Re-run LOAD-1 with the CAD mass distribution (skin separated from core), four pin lengths, rod inertia and the CFD force and pivot moment, then re-run the part FEA.",
+    "auditor_estimate": "≈ 11.5 mm",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   },
+   {
+    "page": 49,
+    "location": "F8",
+    "previous": "2980",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "Re-run LOAD-1 with the CAD mass distribution (skin separated from core), four pin lengths, rod inertia and the CFD force and pivot moment, then re-run the part FEA.",
+    "auditor_estimate": "≈ 2610 rpm",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   },
+   {
+    "page": 6,
+    "location": "margins table, eccentric pin / crank pin / insert",
+    "previous": "3.46 / 2.95 / 1.86",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "Re-run LOAD-1 with the CAD mass distribution (skin separated from core), four pin lengths, rod inertia and the CFD force and pivot moment, then re-run the part FEA.",
+    "auditor_estimate": "≈ 2.10 / 1.97 / 0.61 (ranges 1.76-2.75 / 1.71-2.49 / 0.56-0.72)",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   },
+   {
+    "page": 6,
+    "location": "margins table, crank pin-exit edge",
+    "previous": "1.63",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "Re-run LOAD-1 with the CAD mass distribution (skin separated from core), four pin lengths, rod inertia and the CFD force and pivot moment, then re-run the part FEA.",
+    "auditor_estimate": "≈ 1.09 (0.95-1.38), before the chamfer penalty of A04-002",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   },
+   {
+    "page": 7,
+    "location": "each repeat of a linkage FOS",
+    "previous": "1.63",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "Re-run LOAD-1 with the CAD mass distribution (skin separated from core), four pin lengths, rod inertia and the CFD force and pivot moment, then re-run the part FEA.",
+    "auditor_estimate": "≈ 1.09",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   },
+   {
+    "page": 27,
+    "location": "each repeat of a linkage FOS",
+    "previous": "1.63",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "Re-run LOAD-1 with the CAD mass distribution (skin separated from core), four pin lengths, rod inertia and the CFD force and pivot moment, then re-run the part FEA.",
+    "auditor_estimate": "≈ 1.09",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   },
+   {
+    "page": 30,
+    "location": "each repeat of a linkage FOS",
+    "previous": "1.63",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "Re-run LOAD-1 with the CAD mass distribution (skin separated from core), four pin lengths, rod inertia and the CFD force and pivot moment, then re-run the part FEA.",
+    "auditor_estimate": "≈ 1.09",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   },
+   {
+    "page": 39,
+    "location": "each repeat of a linkage FOS",
+    "previous": "1.63",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "Re-run LOAD-1 with the CAD mass distribution (skin separated from core), four pin lengths, rod inertia and the CFD force and pivot moment, then re-run the part FEA.",
+    "auditor_estimate": "≈ 1.09",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   },
+   {
+    "page": 49,
+    "location": "each repeat of a linkage FOS",
+    "previous": "1.63",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "Re-run LOAD-1 with the CAD mass distribution (skin separated from core), four pin lengths, rod inertia and the CFD force and pivot moment, then re-run the part FEA.",
+    "auditor_estimate": "≈ 1.09",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   },
+   {
+    "page": 27,
+    "location": "each repeat of a linkage FOS",
+    "previous": "2.95",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "Re-run LOAD-1 with the CAD mass distribution (skin separated from core), four pin lengths, rod inertia and the CFD force and pivot moment, then re-run the part FEA.",
+    "auditor_estimate": "≈ 1.97",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   },
+   {
+    "page": 30,
+    "location": "each repeat of a linkage FOS",
+    "previous": "crank pin 2.95",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "Re-run LOAD-1 with the CAD mass distribution (skin separated from core), four pin lengths, rod inertia and the CFD force and pivot moment, then re-run the part FEA.",
+    "auditor_estimate": "≈ 1.97",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   },
+   {
+    "page": 38,
+    "location": "each repeat of a linkage FOS",
+    "previous": "pin 2.95",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "Re-run LOAD-1 with the CAD mass distribution (skin separated from core), four pin lengths, rod inertia and the CFD force and pivot moment, then re-run the part FEA.",
+    "auditor_estimate": "≈ 1.97",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   },
+   {
+    "page": 49,
+    "location": "each repeat of a linkage FOS",
+    "previous": "2.95",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "Re-run LOAD-1 with the CAD mass distribution (skin separated from core), four pin lengths, rod inertia and the CFD force and pivot moment, then re-run the part FEA.",
+    "auditor_estimate": "≈ 1.97",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   },
+   {
+    "page": 27,
+    "location": "each repeat of a linkage FOS",
+    "previous": "3.46 / 1.86",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "Re-run LOAD-1 with the CAD mass distribution (skin separated from core), four pin lengths, rod inertia and the CFD force and pivot moment, then re-run the part FEA.",
+    "auditor_estimate": "≈ 2.10 / 0.61",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   },
+   {
+    "page": 30,
+    "location": "each repeat of a linkage FOS",
+    "previous": "eccentric pin 3.46",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "Re-run LOAD-1 with the CAD mass distribution (skin separated from core), four pin lengths, rod inertia and the CFD force and pivot moment, then re-run the part FEA.",
+    "auditor_estimate": "≈ 2.10",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   },
+   {
+    "page": 49,
+    "location": "each repeat of a linkage FOS",
+    "previous": "3.46",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "Re-run LOAD-1 with the CAD mass distribution (skin separated from core), four pin lengths, rod inertia and the CFD force and pivot moment, then re-run the part FEA.",
+    "auditor_estimate": "≈ 2.10",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   },
+   {
+    "page": 49,
+    "location": "each repeat of a linkage FOS",
+    "previous": "1.86",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "Re-run LOAD-1 with the CAD mass distribution (skin separated from core), four pin lengths, rod inertia and the CFD force and pivot moment, then re-run the part FEA.",
+    "auditor_estimate": "≈ 0.61",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "tools/cyclo/vectoring.py",
+    "line": 333,
+    "previous": "Ib = mb * Jp_net / A_net * g.c ** 2 (14.5 g uniform over the profile)",
+    "corrected": "skin 11.13 g on the perimeter plus core 3.37 g over the area; same for xb on line 334"
+   },
+   {
+    "file": "tools/cyclo/margin_study.py",
+    "line": 205,
+    "previous": "31.6 and 45.5 N of v19, scaled",
+    "corrected": "loads of the current geometry, not scaled history"
+   },
+   {
+    "file": "tools/fea/final_checks_v21_1.py",
+    "line": 39,
+    "previous": "one averaged pin; no rod inertia; LOM-1 force without moment",
+    "corrected": "four CAD pins, rod inertia, CFD force and moment"
+   },
+   {
+    "file": "docs/research/kinematics_vectoring_report.md",
+    "line": 141,
+    "previous": "uniform-density NACA 0015 shell",
+    "corrected": "two-density shell"
+   }
+  ],
+  "why_wrong": "LOAD-1 spreads the 14.5 g shell uniformly over the aerofoil area although 11.13 g of it is skin. It also uses one average pin, no rod inertia and no CFD pivot moment. The printed 37 / 54 N are the v19 values times speed squared.",
+  "derivation": "Moments about the moving pivot: M_rod + M_aero = Ip theta_dd - S Omega^2 R cos(theta) (notes section 2). Shell S / Ip: uniform -192.2 g mm / 6739 g mm2; 11.13 g spread on the perimeter -229.5 / 9475; project's own FE mesh -263.7 / 11192 (upper bound, its solid trailing-edge wedge carries skin density). At 2480 rpm, pin mean / peak: project final G 42.6/61.4 N; + skin on perimeter 54.9/79.2; + CAD crank, plug and pins 55.8/90.5; + rod inertia 58.3/94.2; + CFD 60.6/100.5; + greased bushing friction 62.6/108.8. Lower bushing 170 -> 177 N. Coupling uses the project's own c_total 0.04258 mm/N and no air load (CFD air raises the mean pin force another 4 %).",
+  "reproduce": "python -B -I s01_load1_replica.py; s07_loads.py; s21_mass_range.py; s22_central.py",
+  "refutation_tried": "My solver reproduces LOAD-1 (-39.49 N, 31.60 N, -34.33/+20.07 N) with the project's inputs. Even the lowest mass case (project's uniform shell, CAD pins, rod) gives 45.9/76.4 N. Independent auditors agree: A03-004 (58-63 N, 95-109 N), A05-007 (46.3 N with a uniform shell).",
+  "downstream": [
+   "Every linkage FOS is inversely proportional to load: rod force x0.8 / x1.2 gives crank edge 1.32/0.93, pin 2.39/1.68, eccentric pin 2.62/1.75, insert 0.76/0.51, rods (E 50) 1.89/1.22",
+   "Air force and moment +/-30 % move crank edge by about 1 %, rods by 4 %, pin mean by 1.2 %",
+   "Shaft, bearings, modes: auditor 05 (A05-007, A05-008); also A03-007, A09-013, A10-014; turntable A04-008"
+  ]
+ },
+ {
+  "id": "A04-002",
+  "title": "The project's FEA of the crank as drawn gives 1.22, below the 1.5 target; the report quotes the geometry without the chamfer",
+  "severity": "CRITICAL",
+  "type": "UNSUPPORTED",
+  "confidence": "PROVEN",
+  "error_confidence": "PROVEN",
+  "change_source": "PROJECT_FE",
+  "changes": [
+   {
+    "page": 6,
+    "location": "margins table, crank, design value",
+    "previous": "1.63",
+    "corrected": "1.22",
+    "action": "REPLACE",
+    "replacement_text": "1.22 as drawn (bonded-corner model; below target, coupon and refined model open)",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "PROJECT_FE"
+   },
+   {
+    "page": 6,
+    "location": "margins table, crank, margin",
+    "previous": "+8.6 %",
+    "corrected": "-18.6 %",
+    "action": "REPLACE",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "PROJECT_FE"
+   },
+   {
+    "page": 6,
+    "location": "margins table, crank pin",
+    "previous": "2.95",
+    "corrected": "2.32",
+    "action": "REPLACE",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "PROJECT_FE"
+   },
+   {
+    "page": 6,
+    "location": "margins table, crank pin, margin",
+    "previous": "+96 %",
+    "corrected": "+55 %",
+    "action": "REPLACE",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "PROJECT_FE"
+   },
+   {
+    "page": 7,
+    "location": "open items, crank edge",
+    "previous": "Final FEA: 1.63",
+    "corrected": "Final FEA as drawn: 1.22",
+    "action": "REPLACE",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "PROJECT_FE"
+   },
+   {
+    "page": 7,
+    "location": "open items, crank edge",
+    "previous": "The chamfer gives no model gain",
+    "corrected": "the chamfer lowers the edge to 1.22 and the pin to 2.32 in the model",
+    "action": "REWORD",
+    "replacement_text": "Final FEA as drawn: 1.22 at the bonded pin-exit corner, below the 1.5 target; the pass is not shown.",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "PROJECT_FE"
+   },
+   {
+    "page": 27,
+    "location": "7.2, crank, max stress",
+    "previous": "79.0 MPa static",
+    "corrected": "92.2 MPa static",
+    "action": "REPLACE",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "PROJECT_FE"
+   },
+   {
+    "page": 27,
+    "location": "7.2, crank, FOS",
+    "previous": "Static 6.4",
+    "corrected": "Static 5.4",
+    "action": "REPLACE",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "PROJECT_FE"
+   },
+   {
+    "page": 27,
+    "location": "7.2, crank, FOS",
+    "previous": "1.63",
+    "corrected": "1.22",
+    "action": "REPLACE",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "PROJECT_FE"
+   },
+   {
+    "page": 27,
+    "location": "7.2, crank pin, max stress",
+    "previous": "118 MPa (final FEA)",
+    "corrected": "139 MPa",
+    "action": "REPLACE",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "PROJECT_FE"
+   },
+   {
+    "page": 27,
+    "location": "7.2, crank pin, FOS",
+    "previous": "2.95",
+    "corrected": "2.32",
+    "action": "REPLACE",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "PROJECT_FE"
+   },
+   {
+    "page": 30,
+    "location": "conclusion",
+    "previous": "with 1.63 only at the singular bonded pin-exit corner; crank pin 2.95",
+    "corrected": "with 1.22 at the bonded pin-exit corner as drawn, below the 1.5 target; crank pin 2.32",
+    "action": "REPLACE",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "PROJECT_FE"
+   },
+   {
+    "page": 30,
+    "location": "changes",
+    "previous": "gives no gain in the model",
+    "corrected": "lowers the edge to 1.22 and the pin to 2.32 in the model",
+    "action": "REWORD",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "PROJECT_FE"
+   },
+   {
+    "page": 38,
+    "location": "readiness, stress",
+    "previous": "pin 2.95",
+    "corrected": "pin 2.32",
+    "action": "REPLACE",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "PROJECT_FE"
+   },
+   {
+    "page": 39,
+    "location": "open items",
+    "previous": "Final FEA: 1.63",
+    "corrected": "Final FEA as drawn: 1.22",
+    "action": "REPLACE",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "PROJECT_FE"
+   },
+   {
+    "page": 39,
+    "location": "open items",
+    "previous": "The chamfer gives no model gain",
+    "corrected": "the chamfer lowers the edge to 1.22",
+    "action": "REWORD",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "PROJECT_FE"
+   },
+   {
+    "page": 49,
+    "location": "F13",
+    "previous": "1.63",
+    "corrected": "1.22",
+    "action": "REPLACE",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "PROJECT_FE"
+   },
+   {
+    "page": 49,
+    "location": "F13",
+    "previous": "2.95",
+    "corrected": "2.32",
+    "action": "REPLACE",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "PROJECT_FE"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/research/FEA_template_tables.md",
+    "line": 322,
+    "previous": "pin edge 1.63; pin 2.95",
+    "corrected": "as drawn: 1.22; 2.32"
+   },
+   {
+    "file": "docs/research/FEA_template_tables.md",
+    "line": 330,
+    "previous": "Crank values stay as verified",
+    "corrected": "values of the drawn geometry"
+   }
+  ],
+  "why_wrong": "The released drawing specifies the 0.5 x 45 deg chamfer, and the project solved that geometry. It kept the results of the unchamfered model, so the printed factors are not those of the part to be made.",
+  "derivation": "crank_v211_ch05.json: ECRANK goodman_min 1.22146, vm_max 92.186, static 5.456; EPIN 2.32610, vm_max 138.53. crank_v211.json: 1.62878 / 2.94649. Drawing: cyclorotor_v21_1_drawings.lsp:329-330.",
+  "reproduce": "read tools/fea/runs/final_v21_1/crank_v211_ch05.json",
+  "refutation_tried": "The project argues that the new corner is singular (FEA_template_tables.md:328). The 1.63 it reports is the same kind of bonded-corner point, so the criterion cannot be dropped for one geometry only. A contact model could change both; until then a pass is not shown.",
+  "downstream": [
+   "Same loads and the reversed rod force as A04-013; corrected loads lower it further (A04-001)",
+   "also A10-004",
+   "coupon gate A04-030"
+  ]
+ },
+ {
+  "id": "A04-003",
+  "title": "The governing spar section, the bare tube at the lower pivot bushing, is absent from the blade FEA",
+  "severity": "CRITICAL",
+  "type": "MISSING",
+  "confidence": "LIKELY",
+  "error_confidence": "PROVEN",
+  "change_source": "PROVEN omission; value from OWN_MODEL (statically determinate beam)",
+  "changes": [
+   {
+    "page": 6,
+    "location": "margins table, spar",
+    "previous": "2.28 (mid-span; root 44.7 MPa)",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "Model the spar from crank to upper bushing on its two bushings with the rod and crank loads; report the section at the bushing.",
+    "auditor_estimate": "≈ 1.68 (1.60-1.78) corrected loads; 1.78-2.01 project mass model; 3.2-3.6 against 300 MPa",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   },
+   {
+    "page": 6,
+    "location": "margins table, spar, margin",
+    "previous": "+14 %",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "",
+    "auditor_estimate": "≈ -16 %",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   },
+   {
+    "page": 11,
+    "location": "open question 3",
+    "previous": "blade spar 2.28 with the root plug",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "",
+    "auditor_estimate": "≈ 1.68",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   },
+   {
+    "page": 26,
+    "location": "7.1, constraints",
+    "previous": "blade spar held at the crank",
+    "corrected": "spar pinned at both blade end faces; crank overhang and bushings not modelled",
+    "action": "REWORD",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "PROVEN_ERROR"
+   },
+   {
+    "page": 27,
+    "location": "7.2, blade, stress",
+    "previous": "65.9 MPa mid- span (governs)",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "",
+    "auditor_estimate": "≈ 84-94 MPa von Mises at the lower bushing governs (70-80 MPa bending, 30 MPa torsion)",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   },
+   {
+    "page": 27,
+    "location": "7.2, blade, FOS",
+    "previous": "Spar 2.28",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "",
+    "auditor_estimate": "≈ 1.68",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   },
+   {
+    "page": 30,
+    "location": "conclusion",
+    "previous": "blade spar 2.28 against the 150 MPa screen",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "",
+    "auditor_estimate": "≈ 1.68",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   },
+   {
+    "page": 30,
+    "location": "conclusion",
+    "previous": "governed mid-span",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "",
+    "auditor_estimate": "governed at the lower bushing",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   },
+   {
+    "page": 30,
+    "location": "changes",
+    "previous": "lifts the spar from 2.02 to 2.28",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "The plug changes the blade-root section only; it does not reach the bushing.",
+    "auditor_estimate": "no effect at the governing section",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   },
+   {
+    "page": 38,
+    "location": "readiness, stress",
+    "previous": "spar 2.28",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "",
+    "auditor_estimate": "≈ 1.68",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   },
+   {
+    "page": 49,
+    "location": "F13",
+    "previous": "2.28",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "",
+    "auditor_estimate": "≈ 1.68",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "tools/fea/final_checks_v21_1.py",
+    "line": 196,
+    "previous": "*BOUNDARY on both end faces of the 250 mm blade",
+    "corrected": "spar z -19.5 to 268, supports at the bushings, crank loads"
+   },
+   {
+    "file": "tools/fea/final_checks_v21_1.py",
+    "line": 88,
+    "previous": "span 250 only",
+    "corrected": "include both overhangs"
+   }
+  ],
+  "why_wrong": "The FE starts at the blade root and pins both end faces. The rod, crank and pin loads cross 13 to 36 mm of overhang to the lower bushing and bend and twist a bare 8 x 6.4 tube there, outside the model.",
+  "derivation": "M = sum of F (z - zi) for rod, crank, pin and bearing about the bushing (statically determinate); Z 29.67 mm3; tau = T/(2Z). Corrected loads: M 2.05-2.43 N m, tau 30.5 MPa, vM 84.5-93.8 MPa (contact at edge to centre of the bushing). Halved-strength Goodman there 1.15-1.31.",
+  "reproduce": "python -B -I s22_central.py (stub); s09_sections.py; s10_blade_fe.py supports (83.9 MPa with project loads)",
+  "refutation_tried": "No skin or plug is present at z -8 to 0 (blade starts at z 4, plug z 4-24), so no load sharing can be credited. The section at z -8 lies outside every possible bushing contact, so its moment is independent of the contact model and gives the upper value 1.78. With the project's uniform-shell mass it is 1.78-2.01.",
+  "downstream": [
+   "Sensitivity: rod force x0.8 / x1.2 gives 1.85 / 1.52; air +/-30 % gives 1.70 / 1.65; 2505 rpm 1.65; 2750 rpm 1.37"
+  ]
+ },
+ {
+  "id": "A04-004",
+  "title": "The foam core at the blade root exceeds its strength in the project's own FEA; the report calls the peak an artefact",
+  "severity": "CRITICAL",
+  "type": "MISSING",
+  "confidence": "PROVEN",
+  "error_confidence": "PROVEN",
+  "change_source": "PROJECT_FE re-read from blade.dat",
+  "changes": [
+   {
+    "page": 51,
+    "location": "S1, claim",
+    "previous": "core peak 20.9 MPa (mesh artefact; median 0.02)",
+    "corrected": "core at the root 1.16 MPa von Mises, 0.67 MPa shear: FOS 0.54 at the peak and 0.74 at the 95th percentile of the root ring at 2290 rpm",
+    "action": "REPLACE",
+    "replacement_text": "Core at the root: 1.16 MPa von Mises, 0.67 MPa maximum shear (FOS below 1 at 2290 rpm); open, needs a root rib or a higher-density insert and a re-run.",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "PROJECT_FE re-read from blade.dat"
+   },
+   {
+    "page": 27,
+    "location": "7.2, blade row (core absent)",
+    "previous": "skin 3.75",
+    "corrected": "foam core at the root: 0.54 peak / 0.74 (95th percentile of the root ring) at 2290 rpm",
+    "action": "ADD",
+    "replacement_text": "",
+    "auditor_estimate": "0.46 / 0.63 at 2480 rpm by speed squared",
+    "value_confidence": "LIKELY",
+    "value_basis": "ARITHMETIC on PROJECT_FE"
+   },
+   {
+    "page": 6,
+    "location": "reason (3)",
+    "previous": "every part meets its target at 2480 rpm",
+    "corrected": "the foam core at the blade root does not meet its strength in the project's own FEA",
+    "action": "REWORD",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "PROJECT_FE re-read from blade.dat"
+   },
+   {
+    "page": 30,
+    "location": "conclusion, first sentence",
+    "previous": "Factors of safety at the rated speed are predicted to meet their targets",
+    "corrected": "not for the foam core at the blade root",
+    "action": "REWORD",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "PROJECT_FE re-read from blade.dat"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/research/FEA_template_tables.md",
+    "line": 195,
+    "previous": "FOS 20 on the median",
+    "corrected": "maximum and root percentile against compressive and shear strength"
+   }
+  ],
+  "why_wrong": "The true core elements of the archived blade run reach sigma3 -0.740, tau_max 0.668 and von Mises 1.158 MPa against ROHACELL 31 strengths of 0.4 compressive and 0.4 shear. A median is no strength margin, and the 20.9 MPa 'artefact' is a skin element mis-read by the parser.",
+  "derivation": "blade.dat, true element sets: FOS = 0.4/0.740 = 0.54 compression, 0.4/0.668 = 0.60 shear; 95th percentile of the root ring 1.35 on the same index. Final blade runs print no core output.",
+  "reproduce": "python -B -I s05_parser_bug.py; s12_core_failure.py",
+  "refutation_tried": "Tested as an artefact. The overload is local to the bonded root edge, but it is not one point: 13.7 % of the root ring exceeds its strength at 2290 rpm and 20.9 % at 2480. In my replica the peak rises 1.09 -> 1.24 MPa on refinement and the ring mean stays 0.27 MPa, so part of the peak is an edge concentration. Even the median of that ring gives only 1.39 at 2480 rpm, below 2.0. The trailing-edge wedge adds about 10 % of torque, too little to change this.",
+  "downstream": [
+   "Set by centrifugal and pitch-torque transfer from spar to skin: von Mises 1.36-1.60 MPa at 2480 rpm between no air and air x1.3",
+   "A04-033"
+  ]
+ },
+ {
+  "id": "A04-005",
+  "title": "The pivot bushings exceed their p·v limit at rated speed, even with the project's own loads and continuous grease",
+  "severity": "CRITICAL",
+  "type": "MISCALCULATION",
+  "confidence": "PROVEN",
+  "error_confidence": "PROVEN",
+  "change_source": "PROVEN_ERROR; project's own load model",
+  "changes": [
+   {
+    "page": 27,
+    "location": "7.2 (row absent)",
+    "previous": "Design Action",
+    "corrected": "lower / upper bushing p·v ≈ 1.08 / 0.53 MPa·m/s; limit 0.34 dry, 0.44 greased once, 0.68 continuously greased: FOS 0.31 / 0.64 dry, 0.63 / 1.28 continuously greased",
+    "action": "ADD",
+    "replacement_text": "Pivot bushings (iglidur J 8 x 8): over the p·v limit at 2480 rpm; change to needle or ball bearings, or qualify by a wear rig at load and frequency.",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "PROVEN_ERROR; project's own load model"
+   },
+   {
+    "page": 11,
+    "location": "open question 6",
+    "previous": "greased pivot bushings",
+    "corrected": "greased pivot bushings are over their p·v limit at rated speed (open)",
+    "action": "REWORD",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "PROVEN_ERROR; project's own load model"
+   },
+   {
+    "page": 31,
+    "location": "sub-system table",
+    "previous": "greased iglidur J",
+    "corrected": "iglidur J bushings over the p·v limit at rated speed (open)",
+    "action": "REWORD",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "PROVEN_ERROR; project's own load model"
+   },
+   {
+    "page": 37,
+    "location": "lower risk by design",
+    "previous": "greased 8 mm pivot bushings",
+    "corrected": "pivot bushings over the p·v limit at rated speed (open)",
+    "action": "REWORD",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "PROVEN_ERROR; project's own load model"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "tools/fea/composite_checks.py",
+    "line": 152,
+    "previous": "55 N of v16 on 8 x 4 mm",
+    "corrected": "current lower / upper bushing loads on 8 x 8 mm with the current sliding speed"
+   },
+   {
+    "file": "docs/research/component_selection.md",
+    "line": 367,
+    "previous": "p·v ≈ 0.49 scaled",
+    "corrected": "≈ 1.08 lower"
+   },
+   {
+    "file": "docs/research/manufacturing_assembly_plan.md",
+    "line": 126,
+    "previous": "p·v ≤ 0.63 against ≈ 0.68 greased",
+    "corrected": "≈ 1.08 against 0.68 at best"
+   }
+  ],
+  "why_wrong": "p·v was scaled from a v16 load of 55 N. The present lower bushing carries about 170 N from centrifugal load and linkage overhang.",
+  "derivation": "v = r mean|theta_dot| = 0.420 m/s at 2480 rpm; p = F/(d L) = F/64. Project final-geometry loads: lower 1.08, upper 0.53 MPa m/s (even the report's boss loads give 0.87 / 0.55). Datasheet 9700 psi fpm = 0.34 MPa m/s dry, x1.3 greased once, x2 continuous grease (URLs in notes section 9). Friction loss 24-73 W for mu 0.06-0.18.",
+  "reproduce": "python -B -I s07_loads.py; s22_central.py",
+  "refutation_tried": "A longer contact cannot be credited (the CAD bushing is 8 mm). The oscillation is at 41 Hz and nearly continuous, so mean sliding speed applies. Continuous greasing, the best case, still gives 0.63.",
+  "downstream": [
+   "Corrected loads give 1.05 / 0.47 (unchanged conclusion); p·v is proportional to Omega^3; air +/-30 % moves it 3 %, rod +/-20 % by 3 %",
+   "Loss is missing from the power chain: A03-008, A06-024, A08-008"
+  ]
+ },
+ {
+  "id": "A04-006",
+  "title": "Rod buckling uses a tube modulus for a quasi-isotropic plate strip: 2.96 becomes about 1.34",
+  "severity": "CRITICAL",
+  "type": "MISCALCULATION",
+  "confidence": "LIKELY",
+  "error_confidence": "PROVEN",
+  "change_source": "PROVEN_ERROR (material input); ARITHMETIC with the project's own table",
+  "changes": [
+   {
+    "page": 6,
+    "location": "margins table, rods, design value",
+    "previous": "2.96",
+    "corrected": "1.34",
+    "action": "REPLACE",
+    "replacement_text": "1.34 (below target; thicken the strip or use a pultruded section)",
+    "auditor_estimate": null,
+    "value_confidence": "LIKELY",
+    "value_basis": "PROVEN_ERROR (material input); ARITHMETIC with the project's own table"
+   },
+   {
+    "page": 6,
+    "location": "margins table, rods, margin",
+    "previous": "+48 %",
+    "corrected": "-33 %",
+    "action": "REPLACE",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "LIKELY",
+    "value_basis": "PROVEN_ERROR (material input); ARITHMETIC with the project's own table"
+   },
+   {
+    "page": 27,
+    "location": "7.2, rods",
+    "previous": "2.96 (buckling)",
+    "corrected": "1.34 (buckling)",
+    "action": "REPLACE",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "LIKELY",
+    "value_basis": "PROVEN_ERROR (material input); ARITHMETIC with the project's own table"
+   },
+   {
+    "page": 30,
+    "location": "conclusion",
+    "previous": "rods 2.96",
+    "corrected": "rods 1.34",
+    "action": "REPLACE",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "LIKELY",
+    "value_basis": "PROVEN_ERROR (material input); ARITHMETIC with the project's own table"
+   },
+   {
+    "page": 49,
+    "location": "F13",
+    "previous": "Euler 2.96",
+    "corrected": "Euler 1.34",
+    "action": "REPLACE",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "LIKELY",
+    "value_basis": "PROVEN_ERROR (material input); ARITHMETIC with the project's own table"
+   },
+   {
+    "page": 52,
+    "location": "S7, claim",
+    "previous": "P_cr 1108 N, SF 28",
+    "corrected": "P_cr 503 N, SF 12.7",
+    "action": "REPLACE",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "LIKELY",
+    "value_basis": "PROVEN_ERROR (material input); ARITHMETIC with the project's own table"
+   },
+   {
+    "page": 52,
+    "location": "S7, result",
+    "previous": "Euler 2.96",
+    "corrected": "Euler 1.34",
+    "action": "REPLACE",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "LIKELY",
+    "value_basis": "PROVEN_ERROR (material input); ARITHMETIC with the project's own table"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "tools/cyclo/margin_study.py",
+    "line": 244,
+    "previous": "8.3 / k_rod (derived with E 110 GPa)",
+    "corrected": "Pcr with E of the QI plate"
+   },
+   {
+    "file": "docs/research/FEA_template_tables.md",
+    "line": 187,
+    "previous": "CFRP strip, E 110 GPa [HYP]",
+    "corrected": "QI plate 50 GPa (FEA_report_v16.md:22) or a measured value"
+   }
+  ],
+  "why_wrong": "The BOM rod is a 6 x 1.5 strip cut from quasi-isotropic plate. The project's material table gives that plate 50 GPa, while the buckling check uses 110 GPa, the value of the pultruded tube.",
+  "derivation": "I = 6 x 1.5^3/12 = 1.6875 mm4, L 115.08: Pcr = 62.88 N at 50 GPa (138.3 N at 110). At the report's own 46.69 N: 1.34; at 70 GPa still 1.89.",
+  "reproduce": "python -B -I s13_small_checks.py; s22_central.py",
+  "refutation_tried": "Pin ends are correct, as each eye is a ball bearing. Bearing tilt stiffness cannot be credited without a test. No plausible QI modulus (45-70 GPa) reaches 2.0. Eye offsets of 0.75 and 1.25 mm make it worse: about 3.6 mm bow at the critical compression.",
+  "downstream": [
+   "Corrected loads: ≈ 1.48 (1.16-2.20; rod x0.8 / x1.2: 1.89 / 1.22; air +/-30 %: 1.53 / 1.42)",
+   "also A03-005, A08-004, A09-015"
+  ]
+ },
+ {
+  "id": "A04-007",
+  "title": "The insert factor was never scaled to the Ø4 x 7 seat; any geometric scaling puts it below 1.5",
+  "severity": "CRITICAL",
+  "type": "MISCALCULATION",
+  "confidence": "LIKELY",
+  "error_confidence": "PROVEN",
+  "change_source": "PROVEN_ERROR (missing geometry scaling); value from OWN_MODEL",
+  "changes": [
+   {
+    "page": 6,
+    "location": "margins table, insert",
+    "previous": "1.86",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "Contact FEA of the slotted Ø4 x 7 seat with the set screw and the corrected pin loads.",
+    "auditor_estimate": "≈ 1.29 at the report's loads; 1.12 with the project's final-geometry loads; ≈ 0.61 corrected",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   },
+   {
+    "page": 6,
+    "location": "margins table, insert, margin",
+    "previous": "+24 %",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "",
+    "auditor_estimate": "≈ -14 % at the report's loads",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   },
+   {
+    "page": 27,
+    "location": "7.2, eccentric pin and insert",
+    "previous": "3.46 / 1.86",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "",
+    "auditor_estimate": "insert ≈ 1.29 at the report's loads",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   },
+   {
+    "page": 49,
+    "location": "F13",
+    "previous": "1.86",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "",
+    "auditor_estimate": "≈ 1.29 at the report's loads",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "tools/cyclo/optimise_v21_1.py",
+    "line": 263,
+    "previous": "PIN4 scales only the eccentric pin",
+    "corrected": "scale the insert for d 5 -> 4 and L 8 -> 7 as well"
+   },
+   {
+    "file": "tools/cyclo/margin_study.py",
+    "line": 247,
+    "previous": "2.2 / k_peak from the Ø5 x 8 FE",
+    "corrected": "FE of the present seat"
+   },
+   {
+    "file": "tools/fea/template_fea.py",
+    "line": 415,
+    "previous": "seat 8 mm long, Ø5",
+    "corrected": "Ø4 slot, 7 mm"
+   }
+  ],
+  "why_wrong": "The 2.2 of the bonded Ø5 x 8 sleeve was carried to the Ø4 x 7 slotted seat. The optimiser scaled the pin for PIN4 and left the insert untouched.",
+  "derivation": "Nominal bearing pressure F/(dL) alone rises x1.43, beam on elastic foundation x1.42: 1.86/1.42 = 1.31; with the alternating/mean split 1.29. Diameter alone (x1.25) already gives 1.49.",
+  "reproduce": "python -B -I s13_small_checks.py",
+  "refutation_tried": "Looked for a later FE of the Ø4 seat: none in the run folders. The slot with one set-screw line contact is less favourable than the bonded sleeve that was solved.",
+  "downstream": [
+   "Inversely proportional to pin load: rod x0.8 / x1.2 gives 0.76 / 0.51 at corrected loads; air +/-30 % 0.59 / 0.63",
+   "A04-023; also A03-004"
+  ]
+ },
+ {
+  "id": "A04-008",
+  "title": "The four crank-pin lengths alone double the turntable torque and remove the 2x actuator margin",
+  "severity": "CRITICAL",
+  "type": "MISSING",
+  "confidence": "PROVEN",
+  "error_confidence": "PROVEN",
+  "change_source": "PROVEN_ERROR re-run in the project's own LOAD-1 replica; totals from OWN_MODEL",
+  "changes": [
+   {
+    "page": 21,
+    "location": "Table 6.2, actuator torque",
+    "previous": "0.163 N·m at 2480 rpm",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "Re-run the turntable torque with the four CAD pins and the CFD pivot moment, then re-size the actuator.",
+    "auditor_estimate": "0.326 N·m from the pin lengths alone (project model); ≈ 0.58 N·m with corrected mass and CFD moment",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   },
+   {
+    "page": 21,
+    "location": "Table 6.2, actuator torque",
+    "previous": "0.432 kg·cm",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "Re-run the turntable torque with the four CAD pins and the CFD pivot moment, then re-size the actuator.",
+    "auditor_estimate": "0.86 kg·cm from the pins alone; ≈ 1.5 kg·cm in total",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   },
+   {
+    "page": 25,
+    "location": "vectoring text",
+    "previous": "a peak of 0.163 N·m",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "Re-run the turntable torque with the four CAD pins and the CFD pivot moment, then re-size the actuator.",
+    "auditor_estimate": "0.326 N·m or more; not four equal ripples",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   },
+   {
+    "page": 5,
+    "location": "every statement of the actuator margin",
+    "previous": "2.1×",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "Re-run the turntable torque with the four CAD pins and the CFD pivot moment, then re-size the actuator.",
+    "auditor_estimate": "1.09 from the pins alone; ≈ 0.6 in total",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   },
+   {
+    "page": 9,
+    "location": "every statement of the actuator margin",
+    "previous": "2.1×",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "Re-run the turntable torque with the four CAD pins and the CFD pivot moment, then re-size the actuator.",
+    "auditor_estimate": "1.09 from the pins alone; ≈ 0.6 in total",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   },
+   {
+    "page": 11,
+    "location": "every statement of the actuator margin",
+    "previous": "2.1×",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "Re-run the turntable torque with the four CAD pins and the CFD pivot moment, then re-size the actuator.",
+    "auditor_estimate": "1.09 from the pins alone; ≈ 0.6 in total",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   },
+   {
+    "page": 12,
+    "location": "every statement of the actuator margin",
+    "previous": "2.1×",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "Re-run the turntable torque with the four CAD pins and the CFD pivot moment, then re-size the actuator.",
+    "auditor_estimate": "1.09 from the pins alone; ≈ 0.6 in total",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   },
+   {
+    "page": 21,
+    "location": "every statement of the actuator margin",
+    "previous": "2.1×",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "Re-run the turntable torque with the four CAD pins and the CFD pivot moment, then re-size the actuator.",
+    "auditor_estimate": "1.09 from the pins alone; ≈ 0.6 in total",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   },
+   {
+    "page": 25,
+    "location": "every statement of the actuator margin",
+    "previous": "2.1×",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "Re-run the turntable torque with the four CAD pins and the CFD pivot moment, then re-size the actuator.",
+    "auditor_estimate": "1.09 from the pins alone; ≈ 0.6 in total",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   },
+   {
+    "page": 31,
+    "location": "every statement of the actuator margin",
+    "previous": "2.1×",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "Re-run the turntable torque with the four CAD pins and the CFD pivot moment, then re-size the actuator.",
+    "auditor_estimate": "1.09 from the pins alone; ≈ 0.6 in total",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   },
+   {
+    "page": 32,
+    "location": "every statement of the actuator margin",
+    "previous": "2.1×",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "Re-run the turntable torque with the four CAD pins and the CFD pivot moment, then re-size the actuator.",
+    "auditor_estimate": "1.09 from the pins alone; ≈ 0.6 in total",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   },
+   {
+    "page": 39,
+    "location": "every statement of the actuator margin",
+    "previous": "2.1×",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "Re-run the turntable torque with the four CAD pins and the CFD pivot moment, then re-size the actuator.",
+    "auditor_estimate": "1.09 from the pins alone; ≈ 0.6 in total",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   },
+   {
+    "page": 44,
+    "location": "every statement of the actuator margin",
+    "previous": "2.1×",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "Re-run the turntable torque with the four CAD pins and the CFD pivot moment, then re-size the actuator.",
+    "auditor_estimate": "1.09 from the pins alone; ≈ 0.6 in total",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   },
+   {
+    "page": 50,
+    "location": "every statement of the actuator margin",
+    "previous": "2.1×",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "Re-run the turntable torque with the four CAD pins and the CFD pivot moment, then re-size the actuator.",
+    "auditor_estimate": "1.09 from the pins alone; ≈ 0.6 in total",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   },
+   {
+    "page": 51,
+    "location": "every statement of the actuator margin",
+    "previous": "2.1×",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "Re-run the turntable torque with the four CAD pins and the CFD pivot moment, then re-size the actuator.",
+    "auditor_estimate": "1.09 from the pins alone; ≈ 0.6 in total",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   },
+   {
+    "page": 51,
+    "location": "K8, claim",
+    "previous": "0.165 N·m",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "Re-run the turntable torque with the four CAD pins and the CFD pivot moment, then re-size the actuator.",
+    "auditor_estimate": "≈ 0.58 N·m",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "tools/fea/final_checks_v21_1.py",
+    "line": 39,
+    "previous": "one 2.92 g pin",
+    "corrected": "pins of 11, 16, 21 and 26 mm"
+   },
+   {
+    "file": "cyclorotor_v21_1.lsp",
+    "line": 460,
+    "previous": "pin length differs for each rod layer",
+    "corrected": "no change, but the dynamics must use it"
+   }
+  ],
+  "why_wrong": "The torque model assumes four identical pitch assemblies. The CAD pins are 11, 16, 21 and 26 mm long, so the four first moments differ and their 1P parts no longer cancel.",
+  "derivation": "Project LOAD-1 with only the four CAD pins: peak 0.326 N m against 0.168. Capacity 0.944 x 0.09807 x 4.533 x 0.85 = 0.357 N m, so 1.09. Corrected mass plus CFD moment: 0.579 N m (0.62); friction 0.721 N m.",
+  "reproduce": "python -B -I s08_unequal_pins.py; s22_central.py",
+  "refutation_tried": "Identical pins reproduce the printed 0.163-0.168 N m, so the increase is not a solver difference.",
+  "downstream": [
+   "Aerodynamic moment: verified by A01-002, A02-002, A03-002, A06-002 and A10-002 (0.128 N m per blade mean at 2284 rpm); use their value for the total"
+  ]
+ },
+ {
+  "id": "A04-009",
+  "title": "Balancing the blade on its pivot, as specified, needs at least 11 g per blade and breaks T/W 2.5 at the low edge",
+  "severity": "CRITICAL",
+  "type": "MISSING",
+  "confidence": "PROVEN",
+  "error_confidence": "PROVEN",
+  "change_source": "ARITHMETIC on CAD masses; conditional on the specified balance",
+  "changes": [
+   {
+    "page": 33,
+    "location": "manufacturing table, blade tolerance",
+    "previous": "balance point on the pivot",
+    "corrected": "as designed the blade CG is 8.3-9.9 mm behind the pivot; balancing needs ≥ 11.0 g per blade, ≥ 43.9 g in total",
+    "action": "REWORD",
+    "replacement_text": "Either drop the on-pivot balance and keep the loads of an unbalanced blade, or book the ballast and re-issue mass, T/W and loads.",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "ARITHMETIC on CAD masses; conditional on the specified balance"
+   },
+   {
+    "page": 34,
+    "location": "steps that need care",
+    "previous": "with the balance point on the pivot",
+    "corrected": "as designed the blade CG is 8.3-9.9 mm behind the pivot",
+    "action": "REWORD",
+    "replacement_text": "Either drop the on-pivot balance and keep the loads of an unbalanced blade, or book the ballast and re-issue mass, T/W and loads.",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "ARITHMETIC on CAD masses; conditional on the specified balance"
+   },
+   {
+    "page": 4,
+    "location": "every low-edge T/W, if the balance is kept",
+    "previous": "2.642",
+    "corrected": "≤ 2.430 if the on-pivot balance is kept",
+    "action": "REWORD",
+    "replacement_text": "Either drop the on-pivot balance and keep the loads of an unbalanced blade, or book the ballast and re-issue mass, T/W and loads.",
+    "auditor_estimate": "≈ 2.35 with the skin on the perimeter and putty at 14.5 mm",
+    "value_confidence": "PROVEN",
+    "value_basis": "ARITHMETIC, upper bound of T/W"
+   },
+   {
+    "page": 5,
+    "location": "every low-edge T/W, if the balance is kept",
+    "previous": "2.642",
+    "corrected": "≤ 2.430 if the on-pivot balance is kept",
+    "action": "REWORD",
+    "replacement_text": "Either drop the on-pivot balance and keep the loads of an unbalanced blade, or book the ballast and re-issue mass, T/W and loads.",
+    "auditor_estimate": "≈ 2.35 with the skin on the perimeter and putty at 14.5 mm",
+    "value_confidence": "PROVEN",
+    "value_basis": "ARITHMETIC, upper bound of T/W"
+   },
+   {
+    "page": 7,
+    "location": "every low-edge T/W, if the balance is kept",
+    "previous": "2.642",
+    "corrected": "≤ 2.430 if the on-pivot balance is kept",
+    "action": "REWORD",
+    "replacement_text": "Either drop the on-pivot balance and keep the loads of an unbalanced blade, or book the ballast and re-issue mass, T/W and loads.",
+    "auditor_estimate": "≈ 2.35 with the skin on the perimeter and putty at 14.5 mm",
+    "value_confidence": "PROVEN",
+    "value_basis": "ARITHMETIC, upper bound of T/W"
+   },
+   {
+    "page": 12,
+    "location": "every low-edge T/W, if the balance is kept",
+    "previous": "2.642",
+    "corrected": "≤ 2.430 if the on-pivot balance is kept",
+    "action": "REWORD",
+    "replacement_text": "Either drop the on-pivot balance and keep the loads of an unbalanced blade, or book the ballast and re-issue mass, T/W and loads.",
+    "auditor_estimate": "≈ 2.35 with the skin on the perimeter and putty at 14.5 mm",
+    "value_confidence": "PROVEN",
+    "value_basis": "ARITHMETIC, upper bound of T/W"
+   },
+   {
+    "page": 15,
+    "location": "every low-edge T/W, if the balance is kept",
+    "previous": "2.642",
+    "corrected": "≤ 2.430 if the on-pivot balance is kept",
+    "action": "REWORD",
+    "replacement_text": "Either drop the on-pivot balance and keep the loads of an unbalanced blade, or book the ballast and re-issue mass, T/W and loads.",
+    "auditor_estimate": "≈ 2.35 with the skin on the perimeter and putty at 14.5 mm",
+    "value_confidence": "PROVEN",
+    "value_basis": "ARITHMETIC, upper bound of T/W"
+   },
+   {
+    "page": 37,
+    "location": "every low-edge T/W, if the balance is kept",
+    "previous": "2.642",
+    "corrected": "≤ 2.430 if the on-pivot balance is kept",
+    "action": "REWORD",
+    "replacement_text": "Either drop the on-pivot balance and keep the loads of an unbalanced blade, or book the ballast and re-issue mass, T/W and loads.",
+    "auditor_estimate": "≈ 2.35 with the skin on the perimeter and putty at 14.5 mm",
+    "value_confidence": "PROVEN",
+    "value_basis": "ARITHMETIC, upper bound of T/W"
+   },
+   {
+    "page": 38,
+    "location": "every low-edge T/W, if the balance is kept",
+    "previous": "2.642",
+    "corrected": "≤ 2.430 if the on-pivot balance is kept",
+    "action": "REWORD",
+    "replacement_text": "Either drop the on-pivot balance and keep the loads of an unbalanced blade, or book the ballast and re-issue mass, T/W and loads.",
+    "auditor_estimate": "≈ 2.35 with the skin on the perimeter and putty at 14.5 mm",
+    "value_confidence": "PROVEN",
+    "value_basis": "ARITHMETIC, upper bound of T/W"
+   },
+   {
+    "page": 39,
+    "location": "every low-edge T/W, if the balance is kept",
+    "previous": "2.642",
+    "corrected": "≤ 2.430 if the on-pivot balance is kept",
+    "action": "REWORD",
+    "replacement_text": "Either drop the on-pivot balance and keep the loads of an unbalanced blade, or book the ballast and re-issue mass, T/W and loads.",
+    "auditor_estimate": "≈ 2.35 with the skin on the perimeter and putty at 14.5 mm",
+    "value_confidence": "PROVEN",
+    "value_basis": "ARITHMETIC, upper bound of T/W"
+   },
+   {
+    "page": 40,
+    "location": "every low-edge T/W, if the balance is kept",
+    "previous": "2.642",
+    "corrected": "≤ 2.430 if the on-pivot balance is kept",
+    "action": "REWORD",
+    "replacement_text": "Either drop the on-pivot balance and keep the loads of an unbalanced blade, or book the ballast and re-issue mass, T/W and loads.",
+    "auditor_estimate": "≈ 2.35 with the skin on the perimeter and putty at 14.5 mm",
+    "value_confidence": "PROVEN",
+    "value_basis": "ARITHMETIC, upper bound of T/W"
+   },
+   {
+    "page": 49,
+    "location": "every low-edge T/W, if the balance is kept",
+    "previous": "2.642",
+    "corrected": "≤ 2.430 if the on-pivot balance is kept",
+    "action": "REWORD",
+    "replacement_text": "Either drop the on-pivot balance and keep the loads of an unbalanced blade, or book the ballast and re-issue mass, T/W and loads.",
+    "auditor_estimate": "≈ 2.35 with the skin on the perimeter and putty at 14.5 mm",
+    "value_confidence": "PROVEN",
+    "value_basis": "ARITHMETIC, upper bound of T/W"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/research/manufacturing_assembly_plan.md",
+    "line": 57,
+    "previous": "Add tungsten putty until the CG is at 25 % c",
+    "corrected": "delete, or book the mass"
+   },
+   {
+    "file": "docs/research/mass_ledger_v21_1.md",
+    "line": 130,
+    "previous": "CG ballast 0 to +6 g",
+    "corrected": "≥ +43.9 g"
+   }
+  ],
+  "why_wrong": "The shell CG lies aft of the quarter chord and nothing in the CAD compensates it. The build plan orders tungsten putty up to balance, but the mass budget allows at most 6 g for it.",
+  "derivation": "m >= |S|/x: uniform shell 192.2/17.5 = 10.98 g at the leading-edge tip (a lower bound); skin on the perimeter 229.5/14.5 = 15.8 g. T/W low = 2.642 x 505.1/(505.1 + 43.9) = 2.430; with 63.3 g, 2.348.",
+  "reproduce": "python -B -I s22_central.py (ballast)",
+  "refutation_tried": "The bound uses the least unfavourable mass distribution and the furthest possible ballast position. Balancing the whole pitch assembly is not what p33 specifies.",
+  "downstream": [
+   "Ballast also adds centrifugal load to spar, bushings and bosses and changes the linkage loads",
+   "also A03-003, A05-015, A07-001, A08-003, A09-003, A10-005"
+  ]
+ },
+ {
+  "id": "A04-010",
+  "title": "'Every load-carrying part analysed and meeting its target' is false",
+  "severity": "CRITICAL",
+  "type": "UNSUPPORTED",
+  "confidence": "PROVEN",
+  "error_confidence": "PROVEN",
+  "change_source": "PROVEN_ERROR (coverage) and project outputs",
+  "changes": [
+   {
+    "page": 4,
+    "location": "executive summary",
+    "previous": "every load- carrying part predicted to meet its factor-of-safety target at 2480 rpm",
+    "corrected": "Screening FEA covers the spar span, crank, pins and bosses. Open or below target: spar at the pivot bushing, foam core at the root, bushing p·v, rods, insert, joints and spider in-plane loads.",
+    "action": "REWORD",
+    "replacement_text": "Screening FEA covers the spar span, crank, pins and bosses. Open or below target: spar at the pivot bushing, foam core at the root, bushing p·v, rods, insert, joints and spider in-plane loads.",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "PROVEN_ERROR (coverage) and project outputs"
+   },
+   {
+    "page": 6,
+    "location": "reason (3)",
+    "previous": "finite-element analysis of every load-carrying part",
+    "corrected": "Screening FEA covers the spar span, crank, pins and bosses. Open or below target: spar at the pivot bushing, foam core at the root, bushing p·v, rods, insert, joints and spider in-plane loads.",
+    "action": "REWORD",
+    "replacement_text": "Screening FEA covers the spar span, crank, pins and bosses. Open or below target: spar at the pivot bushing, foam core at the root, bushing p·v, rods, insert, joints and spider in-plane loads.",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "PROVEN_ERROR (coverage) and project outputs"
+   },
+   {
+    "page": 6,
+    "location": "reason (3)",
+    "previous": "every part meets its target at 2480 rpm",
+    "corrected": "Screening FEA covers the spar span, crank, pins and bosses. Open or below target: spar at the pivot bushing, foam core at the root, bushing p·v, rods, insert, joints and spider in-plane loads.",
+    "action": "REWORD",
+    "replacement_text": "Screening FEA covers the spar span, crank, pins and bosses. Open or below target: spar at the pivot bushing, foam core at the root, bushing p·v, rods, insert, joints and spider in-plane loads.",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "PROVEN_ERROR (coverage) and project outputs"
+   },
+   {
+    "page": 11,
+    "location": "open question 3",
+    "previous": "CalculiX models of every load-carrying part",
+    "corrected": "CalculiX screening models of the main parts",
+    "action": "REWORD",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "PROVEN_ERROR (coverage) and project outputs"
+   },
+   {
+    "page": 11,
+    "location": "open question 3",
+    "previous": "Factors of safety at or above target",
+    "corrected": "several checks are open or below target",
+    "action": "REWORD",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "PROVEN_ERROR (coverage) and project outputs"
+   },
+   {
+    "page": 30,
+    "location": "conclusion, first sentence",
+    "previous": "Factors of safety at the rated speed are predicted to meet their targets",
+    "corrected": "Screening FEA covers the spar span, crank, pins and bosses. Open or below target: spar at the pivot bushing, foam core at the root, bushing p·v, rods, insert, joints and spider in-plane loads.",
+    "action": "REWORD",
+    "replacement_text": "Screening FEA covers the spar span, crank, pins and bosses. Open or below target: spar at the pivot bushing, foam core at the root, bushing p·v, rods, insert, joints and spider in-plane loads.",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "PROVEN_ERROR (coverage) and project outputs"
+   },
+   {
+    "page": 38,
+    "location": "readiness, stress",
+    "previous": "every factor of safety meets its target at 2480 rpm",
+    "corrected": "not shown: several checks are open or below target",
+    "action": "REWORD",
+    "replacement_text": "Screening FEA covers the spar span, crank, pins and bosses. Open or below target: spar at the pivot bushing, foam core at the root, bushing p·v, rods, insert, joints and spider in-plane loads.",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "PROVEN_ERROR (coverage) and project outputs"
+   },
+   {
+    "page": 39,
+    "location": "build-readiness statement",
+    "previous": "every load-carrying part is predicted to meet its safety target at the rated speed",
+    "corrected": "Screening FEA covers the spar span, crank, pins and bosses. Open or below target: spar at the pivot bushing, foam core at the root, bushing p·v, rods, insert, joints and spider in-plane loads.",
+    "action": "REWORD",
+    "replacement_text": "Screening FEA covers the spar span, crank, pins and bosses. Open or below target: spar at the pivot bushing, foam core at the root, bushing p·v, rods, insert, joints and spider in-plane loads.",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "PROVEN_ERROR (coverage) and project outputs"
+   },
+   {
+    "page": 40,
+    "location": "R15",
+    "previous": "Closed-A for the bosses",
+    "corrected": "open",
+    "action": "REPLACE",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "PROVEN_ERROR (coverage) and project outputs"
+   }
+  ],
+  "project_files_to_fix": [],
+  "why_wrong": "Project outputs already put the drawn crank edge, rods and foam below target and the bushings over their limit. Many load paths have no check at all.",
+  "derivation": "Failing on project data: A04-002, A04-004, A04-005, A04-006. Never or not validly checked: A04-003, A04-011, A04-022, A04-025, A04-023, A04-007; full list in notes section 5.",
+  "reproduce": "notes.md section 5; fos_table.csv",
+  "refutation_tried": "Searched tools/fea, all run folders and the research tables for each missing part.",
+  "downstream": [
+   "also A09-020"
+  ]
+ },
+ {
+  "id": "A04-011",
+  "title": "Spider arms were never loaded in plane; their steady bending is near the 150 MPa screen",
+  "severity": "HIGH",
+  "type": "MISSING",
+  "confidence": "LIKELY",
+  "error_confidence": "PROVEN",
+  "change_source": "PROVEN omission; value from OWN_MODEL beam",
+  "changes": [
+   {
+    "page": 27,
+    "location": "7.2, hub and spider row (arms absent)",
+    "previous": "Hub and spider",
+    "corrected": null,
+    "action": "ADD",
+    "replacement_text": "Run the spider with the tangential bushing reactions of all four blades.",
+    "auditor_estimate": "arms ≈ 113-152 MPa: 0.99-1.33 vs 150, 1.97-2.65 vs 300",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   },
+   {
+    "page": 26,
+    "location": "7.1, components",
+    "previous": "spider boss (refined 3D sub-model)",
+    "corrected": "spider boss sub-model only; arms and rims not checked for in-plane load",
+    "action": "REWORD",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "LIKELY",
+    "value_basis": "PROVEN omission; value from OWN_MODEL beam"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "tools/fea/template_fea.py",
+    "line": 291,
+    "previous": "f_boss radial only",
+    "corrected": "add the tangential reactions"
+   },
+   {
+    "file": "tools/fea/cage_netload.py",
+    "line": 183,
+    "previous": "RECT 5.02 x 6",
+    "corrected": "true skins, core shear"
+   }
+  ],
+  "why_wrong": "The chordwise CG offset puts opposite steady torques of about 2.4-3.9 N m into the two spiders. All spider decks apply radial boss load only.",
+  "derivation": "Project masses at 2480 rpm: mean spider torque -2.40 / +3.64 N m. Arm Z = 2 x 0.5 x 6^2/6 = 6 mm3. Hand: T/4 x 93/110 / Z = 143 MPa plus 12 MPa axial; beam model 113-152 MPa. Skin wrinkling allowable ≈ 203 MPa.",
+  "reproduce": "python -B -I s15b_spider_equilibrium.py; s15_cage_beam.py; s20_refutation.py",
+  "refutation_tried": "Rim action is included in the beam model. The torques follow from statics of the project's own masses, so they are not a product of my mass model. The mostly steady stress passes 2.0 only marginally even against 300 MPa.",
+  "downstream": [
+   "Set by S Omega^2: air +/-30 % moves it 4 %; rod +/-20 % moves the lower spider torque 16 %, the upper 1 %"
+  ]
+ },
+ {
+  "id": "A04-012",
+  "title": "The project's own final-geometry pin load (42.6 / 61.4 N) was never propagated",
+  "severity": "HIGH",
+  "type": "STALE",
+  "confidence": "PROVEN",
+  "error_confidence": "PROVEN",
+  "change_source": "ARITHMETIC in the project's own final-geometry load model",
+  "changes": [
+   {
+    "page": 26,
+    "location": "7.1, loads",
+    "previous": "≈ 37 N at 2480 rpm",
+    "corrected": "≥ 42.6 N mean, 61.4 N peak (project model), above the 60 N 'design' load",
+    "action": "REPLACE",
+    "replacement_text": "Correct further with A04-001.",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "ARITHMETIC in the project's own final-geometry load model"
+   },
+   {
+    "page": 15,
+    "location": "workflow item 3",
+    "previous": "≈ 37 N at 2480 rpm",
+    "corrected": "≥ 42.6 N",
+    "action": "REPLACE",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "ARITHMETIC in the project's own final-geometry load model"
+   },
+   {
+    "page": 51,
+    "location": "K7, claim",
+    "previous": "≈ 37 / 54 N at 2490 rpm",
+    "corrected": "≥ 42.9 / 61.9 N at 2490 rpm",
+    "action": "REPLACE",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "ARITHMETIC in the project's own final-geometry load model"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/research/design_margin_study.md",
+    "line": 501,
+    "previous": "pin force at rated 37.4 N",
+    "corrected": "42.9 N at 2490 rpm in the same model"
+   },
+   {
+    "file": "tools/cyclo/margin_study.py",
+    "line": 205,
+    "previous": "v19 31.6 / 45.5 N",
+    "corrected": "final G"
+   }
+  ],
+  "why_wrong": "final_checks_v21_1.py computes the linkage with the v21.1 masses for the crank run, while the report, the coupling, shaft, bearings, insert and eccentric pin keep the v19 values.",
+  "derivation": "G of final_checks_v21_1.py:39 in LOAD-1: rod -34.335 / +20.066 N (identical to the crank JSON), pin 42.90 / 61.88 N at 2490 rpm, 42.56 / 61.4 at 2480. Pre-set 12.19 mm; +25 % limit 2790 rpm at 12.42 mm.",
+  "reproduce": "python -B -I s01_load1_replica.py; s22_central.py",
+  "refutation_tried": "The rod extremes match the JSON to five digits, so this is the project's model, not mine.",
+  "downstream": [
+   "Superseded by A04-001; also A10-014, A09-013"
+  ]
+ },
+ {
+  "id": "A04-013",
+  "title": "The crank and crank-pin FEA applies the rod force reversed",
+  "severity": "HIGH",
+  "type": "CODE_BUG",
+  "confidence": "LIKELY",
+  "error_confidence": "PROVEN",
+  "change_source": "PROVEN_ERROR in the deck; new values from OWN_MODEL",
+  "changes": [
+   {
+    "page": 27,
+    "location": "7.2, crank, max stress",
+    "previous": "79.0 MPa static",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "Re-run both crank geometries with F = +T u, the bearing at the CAD position and the corrected loads.",
+    "auditor_estimate": null,
+    "value_confidence": null,
+    "value_basis": null
+   },
+   {
+    "page": 27,
+    "location": "7.2, crank pin, max stress",
+    "previous": "118 MPa (final FEA)",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": null,
+    "value_basis": null
+   },
+   {
+    "page": 27,
+    "location": "7.2, crank pin, FOS",
+    "previous": "2.95",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "",
+    "auditor_estimate": "≈ 2.80 from the sign alone (unchamfered)",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   },
+   {
+    "page": 6,
+    "location": "margins table, crank",
+    "previous": "≥ 4.2 / 2.47 / 1.63",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "",
+    "auditor_estimate": "edge ≈ 1.52-1.54 from the sign alone (unchamfered)",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   },
+   {
+    "page": 30,
+    "location": "conclusion",
+    "previous": "crank pin 2.95",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "",
+    "auditor_estimate": "≈ 2.80",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   },
+   {
+    "page": 49,
+    "location": "F13",
+    "previous": "1.63",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "",
+    "auditor_estimate": "≈ 1.52-1.54",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   },
+   {
+    "page": 28,
+    "location": "Figure 12, crank panel",
+    "previous": "crank with the Ø4 pin",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": null,
+    "value_basis": null
+   },
+   {
+    "page": 52,
+    "location": "S5",
+    "previous": "161 MPa",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": null,
+    "value_basis": null
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "tools/fea/final_checks_v21_1.py",
+    "line": 313,
+    "previous": "-float(L['T_rod'][i]) * u[i]",
+    "corrected": "+float(L['T_rod'][i]) * u[i]"
+   },
+   {
+    "file": "tools/fea/template_fea.py",
+    "line": 353,
+    "previous": "F = -Trod * u",
+    "corrected": "F = +Trod * u"
+   }
+  ],
+  "why_wrong": "With tension positive and u from crank pin to eccentric, the force on the crank is +T u. Both scripts apply -T u, the opposite of their own comment for a compressed rod.",
+  "derivation": "Archived crank.inp CLOAD (+38.613, -8.283) N gives -0.95281 N m about the spar; LOAD-1 requires +0.95281 N m. vectoring.py:452 and :474 define tension by M_rod = T a (c x u); :475 gives -T u as the force on the ECCENTRIC pin, which both scripts copied onto the crank pin.",
+  "reproduce": "python -B -I s03_decks.py; s19_attribution.py (crank_sign)",
+  "refutation_tried": "Checked against the deck itself and against the moment equation of the project's LOAD-1. The sign matters because the pin's centrifugal bending does not reverse with it.",
+  "downstream": [
+   "also A03-009; A04-002; corrected loads A04-001"
+  ]
+ },
+ {
+  "id": "A04-014",
+  "title": "The specified press fit adds mean stress at the governing crank edge and is not in the fatigue check",
+  "severity": "HIGH",
+  "type": "MISSING",
+  "confidence": "LIKELY",
+  "error_confidence": "PROVEN",
+  "change_source": "OWN_MODEL (Lame hoop stress as mean stress)",
+  "changes": [
+   {
+    "page": 6,
+    "location": "margins table, crank edge",
+    "previous": "1.63",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "Include the fit and a machined-surface endurance limit in a contact FEA.",
+    "auditor_estimate": "≈ 1.14 at the tightest H7/m6; 0.95 at the allowed p6; ≈ 1.38 for surface factor alone",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   },
+   {
+    "page": 27,
+    "location": "7.2, crank, FOS",
+    "previous": "1.63",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "",
+    "auditor_estimate": "≈ 1.14 at the tightest m6",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   },
+   {
+    "page": 30,
+    "location": "conclusion",
+    "previous": "with 1.63 only at the singular",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "",
+    "auditor_estimate": "≈ 1.14 at the tightest m6",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "tools/fea/final_checks_v21_1.py",
+    "line": 254,
+    "previous": "bonded pin, Se 159 MPa of polished specimens",
+    "corrected": "interference plus contact, surface factor"
+   }
+  ],
+  "why_wrong": "The drawing specifies H7/m6 (p6 allowed) with Loctite 648. The model bonds a stress-free pin and uses the polished-specimen endurance limit.",
+  "derivation": "Lame, D 10 / d 4, 7075 and steel: hoop stress up to 152 MPa at 12 µm interference. Added to the mean at the hot spot: 1.14 (mean fit 1.20, p6 20 µm 0.95). ka ≈ 0.84 for a machined surface: 1.38.",
+  "reproduce": "python -B -I s13_small_checks.py",
+  "refutation_tried": "Interference raises mean stress and can lower the alternating share; a contact model is needed, hence LIKELY and no replacement value.",
+  "downstream": [
+   "A04-002, A04-001; coupon A04-030"
+  ]
+ },
+ {
+  "id": "A04-015",
+  "title": "The unequal crank pins build in 30 times the G6.3 unbalance",
+  "severity": "HIGH",
+  "type": "MISSING",
+  "confidence": "PROVEN",
+  "error_confidence": "PROVEN",
+  "change_source": "ARITHMETIC on CAD pin geometry",
+  "changes": [
+   {
+    "page": 34,
+    "location": "acceptance",
+    "previous": "balance grade G6.3 (0.024 g at 110 mm per spider)",
+    "corrected": "as designed 160 g·mm (up to 214) against 5.25 allowed; add ≈ 1.62 + 0.16 g correction masses at R 110",
+    "action": "REPLACE",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "ARITHMETIC on CAD pin geometry"
+   },
+   {
+    "page": 37,
+    "location": "fewer unique parts",
+    "previous": "spars, cranks and rods are identical",
+    "corrected": "spars, cranks and rods are identical; the four crank pins (11/16/21/26 mm) are not",
+    "action": "REWORD",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "ARITHMETIC on CAD pin geometry"
+   },
+   {
+    "page": 11,
+    "location": "open question 5",
+    "previous": "balance grade G6.3",
+    "corrected": "G6.3 needs correction masses; pins alone give 30 times the limit",
+    "action": "REWORD",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "ARITHMETIC on CAD pin geometry"
+   },
+   {
+    "page": 26,
+    "location": "7.1, loads",
+    "previous": "belt pull",
+    "corrected": "belt pull; 10.8 N rotating 1P force from the unequal pins",
+    "action": "ADD",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "ARITHMETIC on CAD pin geometry"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "cyclorotor_v21_1.lsp",
+    "line": 460,
+    "previous": "four pin lengths",
+    "corrected": "equal rotating moments or booked balance masses"
+   }
+  ],
+  "why_wrong": "Pins of 1.09, 1.58, 2.07 and 2.57 g at 90 degree spacing do not balance. No correction mass or 1P load case exists.",
+  "derivation": "|sum m r| = 159.9 g mm at the mean pin radius (213.5 max); G6.3 allows 5.25 g mm; F = U Omega^2 = 10.8 N at 41.3 Hz.",
+  "reproduce": "python -B -I s08_unequal_pins.py; s17_step_check.py",
+  "refutation_tried": "Spars and rods are equal and cannot cancel it. The four lengths were confirmed in the STEP.",
+  "downstream": [
+   "also A03-010, A05-014, A07-015, A08-007"
+  ]
+ },
+ {
+  "id": "A04-016",
+  "title": "Every crank pin ends 1.5 mm inside its bearing; the claimed thread and clip do not fit",
+  "severity": "HIGH",
+  "type": "MISCALCULATION",
+  "confidence": "PROVEN",
+  "error_confidence": "PROVEN",
+  "change_source": "STEP geometry",
+  "changes": [
+   {
+    "page": 27,
+    "location": "7.2, crank pin, action",
+    "previous": "Hardened dowel; 684ZZ rod- eye bearing",
+    "corrected": "pins must be lengthened: each ends 1.5 mm inside the 4 mm wide 684ZZ",
+    "action": "REWORD",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "STEP geometry"
+   },
+   {
+    "page": 37,
+    "location": "lower risk by design",
+    "previous": "threaded crank pins that cannot walk out",
+    "corrected": "plain dowels that stop inside the bearings (open)",
+    "action": "REWORD",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "STEP geometry"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "cyclorotor_v21_1.lsp",
+    "line": 460,
+    "previous": "cylinder to rodz - 1.0",
+    "corrected": "through the bearing plus clip and thread length"
+   }
+  ],
+  "why_wrong": "The pin bottoms lie at -26-5j and the bearing outer faces at -27.5-5j. No length exists for a clip, and the nut end is absent.",
+  "derivation": "STEP extents: bearing overhang 1.5 mm on all four; only 2.5 of 4 mm engaged. Correction adds ≈ 0.6-1.2 g.",
+  "reproduce": "python -B -I s17_step_check.py",
+  "refutation_tried": "BOM line 12 asks for a thread and clip; neither is in the solid, and adding them lengthens the lever of every pin.",
+  "downstream": [
+   "Raises pin bending and unbalance; the FE loads the assumed lever",
+   "also A07-012, A08-010, A09-033"
+  ]
+ },
+ {
+  "id": "A04-017",
+  "title": "Cage beam decks have half-diameter pins, five-times-too-stiff spider arms and no core shear",
+  "severity": "HIGH",
+  "type": "CODE_BUG",
+  "confidence": "LIKELY",
+  "error_confidence": "PROVEN",
+  "change_source": "PROVEN_ERROR in the decks; frequency effects from OWN_MODEL",
+  "changes": [
+   {
+    "page": 52,
+    "location": "S2",
+    "previous": "0.081 mm/N",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "Correct the beam sections and re-run: the pin share of the hub shift is 16 times too large.",
+    "auditor_estimate": null,
+    "value_confidence": null,
+    "value_basis": null
+   },
+   {
+    "page": 6,
+    "location": "margins table, vibration",
+    "previous": "10.2 %",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "Auditor 05 owns the corrected modes (A05-001, A05-002).",
+    "auditor_estimate": "first whirl ≈ 5.5 % lower with true pins alone",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   },
+   {
+    "page": 27,
+    "location": "7.2, frame row",
+    "previous": "0.008 mm/N",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "Part of the compliance used for the pre-set.",
+    "auditor_estimate": null,
+    "value_confidence": null,
+    "value_basis": null
+   },
+   {
+    "page": 29,
+    "location": "Figure 13",
+    "previous": "Beam model of the rotor cage",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": null,
+    "value_basis": null
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "tools/fea/cage_netload.py",
+    "line": 187,
+    "previous": "SECTION=CIRC with EPIN_R (a radius)",
+    "corrected": "CIRC takes the diameter: 2 x radius"
+   },
+   {
+    "file": "tools/fea/cage_netload.py",
+    "line": 183,
+    "previous": "RECT 5.02 x 6 solid",
+    "corrected": "general section of two skins with core shear"
+   },
+   {
+    "file": "tools/fea/cage_netload.py",
+    "line": 185,
+    "previous": "RECT 6 x 20 hub beams",
+    "corrected": "CAD hub mass and stiffness"
+   },
+   {
+    "file": "tools/fea/render_cage_v21_1.py",
+    "line": 25,
+    "previous": "stubs omitted from the plot",
+    "corrected": "show the pins (1164 MPa in the deck)"
+   }
+  ],
+  "why_wrong": "CalculiX reads the CIRC value as a diameter, so the pins have 1/4 of the mass and 1/16 of the bending stiffness. The solid RECT arm is five times too stiff in plane.",
+  "derivation": "In the archived .dat the pin-minus-foot deflection is 0.6997 mm; closed form gives 0.6932 for Ø1.5 and 0.0433 for the intended Ø3. Arm in-plane I 90 against 18 mm4; hub beams 36 g against 8.3 g.",
+  "reproduce": "python -B -I s18_beam_pin.py; s18b_pin_proof.py; s20_refutation.py",
+  "refutation_tried": "The diameter reading was confirmed both in the CalculiX manual (notes section 9) and by the closed form on the project's own output.",
+  "downstream": [
+   "A05-002 owns the modal consequence (2P separation 3.0 %); compliance c_total feeds pre-set and fold"
+  ]
+ },
+ {
+  "id": "A04-018",
+  "title": "Both skin plies are modelled at 60 GPa although one is at 45 degrees",
+  "severity": "HIGH",
+  "type": "MISCALCULATION",
+  "confidence": "LIKELY",
+  "error_confidence": "PROVEN",
+  "change_source": "PROVEN_ERROR (lay-up input); stresses from OWN_MODEL",
+  "changes": [
+   {
+    "page": 26,
+    "location": "7.1, materials",
+    "previous": "Woven CFRP 60 GPa",
+    "corrected": "skin laminate Ex ≈ 43.9 GPa, G ≈ 16.8 GPa",
+    "action": "REPLACE",
+    "replacement_text": "Skin [0/90, ±45] woven: Ex ≈ 43.9 GPa, G ≈ 16.8 GPa",
+    "auditor_estimate": null,
+    "value_confidence": "LIKELY",
+    "value_basis": "ARITHMETIC (laminate theory)"
+   },
+   {
+    "page": 6,
+    "location": "margins table, spar",
+    "previous": "2.28",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "Re-run the blade with the laminate properties.",
+    "auditor_estimate": "≈ 1.91 mid-span",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   },
+   {
+    "page": 27,
+    "location": "7.2, blade, skin",
+    "previous": "skin 3.75",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "",
+    "auditor_estimate": "0/90 ply ≈ 2.7",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "tools/fea/final_checks_v21_1.py",
+    "line": 183,
+    "previous": "CF_WOVEN 60000",
+    "corrected": "laminate constants"
+   },
+   {
+    "file": "tools/fea/template_fea.py",
+    "line": 228,
+    "previous": "CF_WOVEN 60000",
+    "corrected": "laminate constants"
+   }
+  ],
+  "why_wrong": "Drawing line 271, the BOM and the plan (line 50) specify one 0/90 and one ±45 ply. A woven ±45 ply has about a quarter of the 0/90 axial modulus, so the skin takes less of the bending and the spar more.",
+  "derivation": "CLT with E1=E2=60, G12 5 GPa: Ex 43.9, Gxy 16.8 GPa. Blade FE replica: spar 65.7 -> 78.5 MPa, 2.28 -> 1.91. Using the tube lay-up modulus as well gives about 2.4 but more than 1 degree of twist.",
+  "reproduce": "python -B -I s19_attribution.py (skin_layup); s10_blade_fe.py final_layup",
+  "refutation_tried": "The replica reproduces the project's 65.91 MPa within 0.3 % with its inputs.",
+  "downstream": [
+   "Spar sensitivity: linkage +/-20 % moves mid-span moment 2 %, air +/-30 % by 1.4 %"
+  ]
+ },
+ {
+  "id": "A04-019",
+  "title": "The skin factor 3.75 is scaled from a run with a different spar and azimuth",
+  "severity": "HIGH",
+  "type": "MISCALCULATION",
+  "confidence": "LIKELY",
+  "error_confidence": "PROVEN",
+  "change_source": "PROVEN_ERROR (scaled superseded run); value from OWN_MODEL replica",
+  "changes": [
+   {
+    "page": 6,
+    "location": "margins table, skin",
+    "previous": "3.75",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "Request skin output in the final 25-step blade run.",
+    "auditor_estimate": "≈ 3.29 (≈ 2.7 in the 0/90 ply with the drawn lay-up)",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   },
+   {
+    "page": 6,
+    "location": "margins table, skin, margin",
+    "previous": "+88 %",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "",
+    "auditor_estimate": "≈ +64 %",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   },
+   {
+    "page": 27,
+    "location": "7.2, blade, stress",
+    "previous": "skin ≈ 40 MPa (scaled)",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "",
+    "auditor_estimate": "≈ 45.5 MPa",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   },
+   {
+    "page": 27,
+    "location": "7.2, blade, FOS",
+    "previous": "skin 3.75",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "",
+    "auditor_estimate": "≈ 3.29",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   },
+   {
+    "page": 49,
+    "location": "F13",
+    "previous": "skin 3.75",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "",
+    "auditor_estimate": "≈ 3.29",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "tools/cyclo/margin_study.py",
+    "line": 237,
+    "previous": "150 / (33.8 * s)",
+    "corrected": "final-run skin output"
+   },
+   {
+    "file": "tools/fea/final_checks_v21_1.py",
+    "line": 217,
+    "previous": "*EL PRINT,ELSET=ESPAR only",
+    "corrected": "also ESKIN and ECORE"
+   }
+  ],
+  "why_wrong": "33.8 MPa is the v19 8 x 6 blade at azimuth 178 degrees. The thinner v21.1 spar passes more bending to the skin, and the worst azimuth is 270 degrees.",
+  "derivation": "Replica of the final model at 2480 rpm: skin maximum 45.6 MPa, 150/45.6 = 3.29.",
+  "reproduce": "python -B -I s10_blade_fe.py final_plug_2480",
+  "refutation_tried": "The final blade JSON contains spar output only, so no project value supports 3.75.",
+  "downstream": [
+   "Proportional to Omega^2; CFD air with true supports lowers mid-span skin stress; still above 2.0"
+  ]
+ },
+ {
+  "id": "A04-020",
+  "title": "Boss factors use a point stress 1 mm into a 1.45 mm ligament and call converged ring bending a singularity",
+  "severity": "HIGH",
+  "type": "METHOD",
+  "confidence": "LIKELY",
+  "error_confidence": "LIKELY",
+  "change_source": "project's own sub-model outputs; alternatives from OWN_MODEL",
+  "changes": [
+   {
+    "page": 6,
+    "location": "margins table, bosses",
+    "previous": "3.32 / 2.61",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "Re-run the boss with pin contact and the statics load; use a ligament criterion.",
+    "auditor_estimate": "upper: 0.97 on the same model's converged p99.9; ≈ 1.8-2.7 with pin contact",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   },
+   {
+    "page": 6,
+    "location": "margins table, bosses",
+    "previous": "4.4 bonded",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "Re-run the boss with pin contact and the statics load; use a ligament criterion.",
+    "auditor_estimate": "bonded ≈ 2.6 on p99.9",
+    "value_confidence": "LIKELY",
+    "value_basis": "PROJECT_FE rescaled"
+   },
+   {
+    "page": 27,
+    "location": "7.2, bosses, stress",
+    "previous": "upper ≤ 57 MPa",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "Re-run the boss with pin contact and the statics load; use a ligament criterion.",
+    "auditor_estimate": null,
+    "value_confidence": null,
+    "value_basis": null
+   },
+   {
+    "page": 27,
+    "location": "7.2, bosses, FOS",
+    "previous": "3.32 / 2.61",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "Re-run the boss with pin contact and the statics load; use a ligament criterion.",
+    "auditor_estimate": "upper ≈ 1.8-2.7",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   },
+   {
+    "page": 30,
+    "location": "conclusion",
+    "previous": "upper boss 4.4 with the bonded bushing",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "Re-run the boss with pin contact and the statics load; use a ligament criterion.",
+    "auditor_estimate": null,
+    "value_confidence": null,
+    "value_basis": null
+   },
+   {
+    "page": 40,
+    "location": "R15",
+    "previous": "3.3 vs 150",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "Re-run the boss with pin contact and the statics load; use a ligament criterion.",
+    "auditor_estimate": null,
+    "value_confidence": null,
+    "value_basis": null
+   },
+   {
+    "page": 49,
+    "location": "F7",
+    "previous": "≥ 2.6 worst case",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "Re-run the boss with pin contact and the statics load; use a ligament criterion.",
+    "auditor_estimate": "≈ 1.8-2.7",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   },
+   {
+    "page": 52,
+    "location": "S3b",
+    "previous": "Whitney– Nuismer point stress (d0 1 mm)",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "Re-run the boss with pin contact and the statics load; use a ligament criterion.",
+    "auditor_estimate": null,
+    "value_confidence": null,
+    "value_basis": null
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "tools/fea/boss_submodel.py",
+    "line": 212,
+    "previous": "point_stress d0 = 1.0",
+    "corrected": "criterion valid for a 1.45 mm ligament"
+   },
+   {
+    "file": "tools/fea/boss_submodel.py",
+    "line": 251,
+    "previous": "average = unweighted integration-point mean",
+    "corrected": "line or area average"
+   },
+   {
+    "file": "docs/research/FEA_template_tables.md",
+    "line": 36,
+    "previous": "hole-edge peak is a bimaterial-corner singularity",
+    "corrected": "converged hole-edge ring bending"
+   }
+  ],
+  "why_wrong": "A point stress at 1 mm from a hole is meant for laminates much wider than d0. Here 1 mm is 69 % of the ligament, close to its neutral axis. The hole-edge values converge, unlike a singularity.",
+  "derivation": "Ligament 7 - 5.55 = 1.45 mm. Upper p99.9: 145.3 / 149.6 / 150.7 MPa over three meshes (0.97 at 2480 rpm). My membrane model gives 139-143 MPa linearised ligament stress; with a contacting pin 1.8-2.7.",
+  "reproduce": "python -B -I s14_boss_membrane.py; s14b_boss_detail.py; s20_refutation.py",
+  "refutation_tried": "Pressure loading overstates ligament bending. Contact was therefore modelled; failure is not proven, which is why this is METHOD and not a pass/fail flip.",
+  "downstream": [
+   "Upper-boss load matches statics within 3 %; it moves 1 % for rod +/-20 %, 2 % for air +/-30 %"
+  ]
+ },
+ {
+  "id": "A04-021",
+  "title": "The lower-boss load omits the linkage overhang",
+  "severity": "HIGH",
+  "type": "MISCALCULATION",
+  "confidence": "LIKELY",
+  "error_confidence": "PROVEN",
+  "change_source": "PROVEN_ERROR (statics); factor by linear rescale in OWN_MODEL",
+  "changes": [
+   {
+    "page": 6,
+    "location": "margins table, lower boss",
+    "previous": "3.32",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "Re-run the lower boss at the statics load.",
+    "auditor_estimate": "≈ 2.59 project loads; ≈ 2.51 corrected (same criterion)",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   },
+   {
+    "page": 6,
+    "location": "margins table, lower boss, margin",
+    "previous": "+66 %",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "",
+    "auditor_estimate": "≈ +29 %",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   },
+   {
+    "page": 27,
+    "location": "7.2, bosses, stress",
+    "previous": "lower ≈ 45 MPa",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "",
+    "auditor_estimate": "≈ 58 MPa",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   },
+   {
+    "page": 30,
+    "location": "conclusion",
+    "previous": "3.32 (lower)",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "",
+    "auditor_estimate": "≈ 2.59",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   },
+   {
+    "page": 40,
+    "location": "R15",
+    "previous": "FOS 6.7 vs 300 MPa / 3.3 vs 150",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "",
+    "auditor_estimate": "≈ 5.2 / 2.6",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   },
+   {
+    "page": 49,
+    "location": "F7",
+    "previous": "worst case 3.3 vs 150",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "",
+    "auditor_estimate": "≈ 2.6",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   },
+   {
+    "page": 52,
+    "location": "S3b",
+    "previous": "3.3 vs 150",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "",
+    "auditor_estimate": "≈ 2.6",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "tools/fea/boss_submodel.py",
+    "line": 37,
+    "previous": "half centrifugal load + rod force",
+    "corrected": "reaction of the spar on two bushings, rod at its z"
+   },
+   {
+    "file": "tools/cyclo/margin_study.py",
+    "line": 214,
+    "previous": "76.8 cf + 42.1 rod",
+    "corrected": "statics"
+   }
+  ],
+  "why_wrong": "Crank, pin, bearing and rod act 13-36 mm outside the lower bushing. Their lever raises that reaction above half the centrifugal load plus the rod force.",
+  "derivation": "Project final-geometry loads: lower reaction 170 N against 132 N implied at 2490 rpm, hence 3.32 x 132/170 = 2.59. Corrected loads 177 N.",
+  "reproduce": "python -B -I s07_loads.py; s22_central.py",
+  "refutation_tried": "The upper reaction from the same statics agrees with the report's within 3 %, so the method is consistent.",
+  "downstream": [
+   "Rod x0.8 / x1.2 gives 2.63 / 2.41; air +/-30 % 2.57 / 2.46"
+  ]
+ },
+ {
+  "id": "A04-022",
+  "title": "The crank-to-spar bond is unchecked and sits near the project's epoxy allowable",
+  "severity": "HIGH",
+  "type": "MISSING",
+  "confidence": "LIKELY",
+  "error_confidence": "PROVEN",
+  "change_source": "PROVEN omission; value from OWN_MODEL elastic bond",
+  "changes": [
+   {
+    "page": 27,
+    "location": "7.2, crank, design action",
+    "previous": "bonded and pinned to the spar",
+    "corrected": null,
+    "action": "ADD",
+    "replacement_text": "Add a bond and cross-pin check and a fatigue coupon.",
+    "auditor_estimate": "bond ≈ 0.95-1.04 on 5 MPa with project loads; ≈ 0.82 corrected",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   },
+   {
+    "page": 40,
+    "location": "R21",
+    "previous": "coupon tests",
+    "corrected": null,
+    "action": "ADD",
+    "replacement_text": "Add the crank-spar joint coupon.",
+    "auditor_estimate": null,
+    "value_confidence": null,
+    "value_basis": null
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/research/manufacturing_assembly_plan.md",
+    "line": 127,
+    "previous": "bond + cross-pin, no analysis",
+    "corrected": "joint check"
+   }
+  ],
+  "why_wrong": "The bond carries the entire pitch torque, the overhang moment and their 41 Hz cycle, yet no calculation exists. If it lets go, the Ø1.5 cross-pin bears at about 180 MPa on the 0.8 mm tube.",
+  "derivation": "Ø8.05 x 4.5 bond, elastic split of shear and peel: tau 4.8, peel 5.3 MPa with project loads, against the project's 5 MPa; 6.1 MPa corrected.",
+  "reproduce": "python -B -I s09_sections.py; s22_central.py",
+  "refutation_tried": "Plastic redistribution may help statically but cannot be credited in fatigue without a coupon.",
+  "downstream": [
+   "Proportional to rod force; also A08-072"
+  ]
+ },
+ {
+  "id": "A04-023",
+  "title": "The adjustable eccentric pin has no defined clamp or load path",
+  "severity": "HIGH",
+  "type": "MISSING",
+  "confidence": "PROVEN",
+  "error_confidence": "PROVEN",
+  "change_source": "CAD and build documents",
+  "changes": [
+   {
+    "page": 27,
+    "location": "7.2, eccentric pin, action",
+    "previous": "Aluminium insert in the printed turntable",
+    "corrected": "pin retention in the 10-16 mm slot is undefined: one set-screw contact, no clamp in the CAD",
+    "action": "REWORD",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "CAD and build documents"
+   },
+   {
+    "page": 26,
+    "location": "7.1, components",
+    "previous": "eccentric pin and turntable insert (3D solid)",
+    "corrected": "bonded-sleeve model; the slotted, adjustable seat was not modelled",
+    "action": "REWORD",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "CAD and build documents"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "cyclorotor_v21_1.lsp",
+    "line": 650,
+    "previous": "clamp nut only in a comment ('not modelled')",
+    "corrected": "model the shoulder and clamp"
+   },
+   {
+    "file": "docs/research/manufacturing_assembly_plan.md",
+    "line": 98,
+    "previous": "slot with 'bore 4 H7'",
+    "corrected": "a slot cannot be an H7 press fit"
+   },
+   {
+    "file": "docs/research/manufacturing_assembly_plan.md",
+    "line": 189,
+    "previous": "press the pin, then trim",
+    "corrected": "contradictory"
+   }
+  ],
+  "why_wrong": "The solid is a plain Ø4 dowel in a 4 mm wide through slot, pushed by one cup-point screw. A press fit contradicts trimming, and the M5 clamp nut named in a CAD comment cannot pass or grip a Ø4 dowel in that slot.",
+  "derivation": "BOM: ISO 8734 Ø4 x 30, light press. The load (≥ 61 N peak) reverses relative to the screw over the cycle and with the pitch of the four rods.",
+  "reproduce": "inspection of the files listed",
+  "refutation_tried": "Searched the CAD, BOM and plan for a clamp: only the comment exists (also A07-011).",
+  "downstream": [
+   "A04-007; also A07-011, A08-011"
+  ]
+ },
+ {
+  "id": "A04-024",
+  "title": "3.46 for the eccentric pin is neither final FEA nor Goodman",
+  "severity": "HIGH",
+  "type": "MISCALCULATION",
+  "confidence": "LIKELY",
+  "error_confidence": "PROVEN",
+  "change_source": "PROVEN mislabel; value from OWN_MODEL",
+  "changes": [
+   {
+    "page": 6,
+    "location": "margins table, label",
+    "previous": "(final FEA, Goodman)",
+    "corrected": "(scaled v19 FEA, endurance limit / peak stress) for the eccentric pin; (scaled) for the insert",
+    "action": "REPLACE",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "PROVEN_ERROR"
+   },
+   {
+    "page": 6,
+    "location": "margins table, eccentric pin",
+    "previous": "3.46",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "FEA of the Ø4 pin with four load levels.",
+    "auditor_estimate": "≈ 2.77 project final loads (4.17 by Goodman); ≈ 2.10 corrected",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   },
+   {
+    "page": 27,
+    "location": "7.2, eccentric pin",
+    "previous": "3.46 / 1.86",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "",
+    "auditor_estimate": "pin ≈ 2.77",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   },
+   {
+    "page": 30,
+    "location": "conclusion",
+    "previous": "eccentric pin 3.46",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "",
+    "auditor_estimate": "≈ 2.77",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   },
+   {
+    "page": 49,
+    "location": "F13",
+    "previous": "Ø4 3.46",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "",
+    "auditor_estimate": "≈ 2.77",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "tools/cyclo/optimise_v21_1.py",
+    "line": 263,
+    "previous": "(4/5)^3 on a v19 one-resultant run",
+    "corrected": "FEA of the actual pin"
+   }
+  ],
+  "why_wrong": "3.46 is 400 MPa divided by a scaled Ø5 stress in which one resultant acts at the mean arm. The four rods act at four heights up to 33 mm above the insert.",
+  "derivation": "3.46 = 8.0/1.182 x (4/5)^3 (margin_study.py:248, optimise_v21_1.py:263), where 8.0 = 400/50.2 at 60 N, so it belongs to 70.9 N. Project final loads with the four bearing heights: M 907 N mm, Z 6.283 mm3, 144 MPa, 400/144 = 2.77.",
+  "reproduce": "python -B -I s09_sections.py; s22_central.py",
+  "refutation_tried": "No v21.1 eccentric-pin run exists in the run folders.",
+  "downstream": [
+   "Rod x0.8 / x1.2 gives 2.62 / 1.75 at corrected loads; air +/-30 % 2.13 / 2.07"
+  ]
+ },
+ {
+  "id": "A04-025",
+  "title": "The struts enter their feet by 0.8 mm and that joint was never checked",
+  "severity": "HIGH",
+  "type": "MISSING",
+  "confidence": "LIKELY",
+  "error_confidence": "PROVEN",
+  "change_source": "CAD geometry; stress from OWN_MODEL hand check",
+  "changes": [
+   {
+    "page": 27,
+    "location": "7.2, frame",
+    "previous": "2.25 (strut",
+    "corrected": "2.25 is buckling only; the strut-foot joint is not checked",
+    "action": "ADD",
+    "replacement_text": "Extend the engagement and check the bond.",
+    "auditor_estimate": "foot bond ≈ 0.35 on 8 MPa",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   },
+   {
+    "page": 30,
+    "location": "conclusion",
+    "previous": "struts 2.25",
+    "corrected": "struts 2.25 in buckling only; foot joint open",
+    "action": "REWORD",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "LIKELY",
+    "value_basis": "CAD geometry; stress from OWN_MODEL hand check"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "cyclorotor_v21_1.lsp",
+    "line": 723,
+    "previous": "strut end at foot mid-height",
+    "corrected": "engagement of several diameters"
+   },
+   {
+    "file": "cyclorotor_v21_1.lsp",
+    "line": 872,
+    "previous": "moving parts only in the sweep",
+    "corrected": "check fixed against fixed"
+   }
+  ],
+  "why_wrong": "The socket is 0.8 mm deep for a Ø4.5 strut carrying 252 N.",
+  "derivation": "tau = 252/(pi x 4.5 x 0.8) = 22 MPa against 8 MPa: 0.35.",
+  "reproduce": "python -B -I s13_small_checks.py",
+  "refutation_tried": "If the joint is meant to be deeper, the CAD and collision check do not show it.",
+  "downstream": [
+   "also A05-027, A08-044, A08-053"
+  ]
+ },
+ {
+  "id": "A04-026",
+  "title": "The buckling limit was lowered from 3 to 2 after the results; on the documented limit rods and struts fail",
+  "severity": "HIGH",
+  "type": "INCONSISTENT",
+  "confidence": "PROVEN",
+  "error_confidence": "PROVEN",
+  "change_source": "ARITHMETIC against the project's documented criterion",
+  "changes": [
+   {
+    "page": 6,
+    "location": "margins table, rods / struts, limit",
+    "previous": "≥ 2.0",
+    "corrected": "≥ 3 (documented criterion), or justify the change",
+    "action": "REPLACE",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "ARITHMETIC against the project's documented criterion"
+   },
+   {
+    "page": 6,
+    "location": "margins table, rods / struts, margin",
+    "previous": "+48 % / +12.5 %",
+    "corrected": "-1.3 % / -25 % against 3, before A04-006",
+    "action": "REPLACE",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "ARITHMETIC against the project's documented criterion"
+   },
+   {
+    "page": 27,
+    "location": "7.2",
+    "previous": "2.96 (buckling)",
+    "corrected": "below the documented limit of 3",
+    "action": "REWORD",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "ARITHMETIC against the project's documented criterion"
+   },
+   {
+    "page": 30,
+    "location": "conclusion",
+    "previous": "rods 2.96, struts 2.25",
+    "corrected": "both below the documented limit of 3",
+    "action": "REWORD",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "ARITHMETIC against the project's documented criterion"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/research/FEA_template_tables.md",
+    "line": 106,
+    "previous": "SF ≥ 3 (also lines 114, 187)",
+    "corrected": "one criterion everywhere"
+   }
+  ],
+  "why_wrong": "The research tables set Euler SF ≥ 3 for both parts. The report compares with 2.0 and prints positive margins.",
+  "derivation": "2.96/3 - 1 = -1.3 %; 2.25/3 - 1 = -25 %.",
+  "reproduce": "hand arithmetic",
+  "refutation_tried": "No file explains the relaxation (also A09-047).",
+  "downstream": [
+   "A04-006"
+  ]
+ },
+ {
+  "id": "A04-027",
+  "title": "The planned 2750 rpm proof run breaks the report's own structural limits",
+  "severity": "HIGH",
+  "type": "MISSING",
+  "confidence": "PROVEN",
+  "error_confidence": "PROVEN",
+  "change_source": "ARITHMETIC by the report's own speed-squared rule",
+  "changes": [
+   {
+    "page": 41,
+    "location": "next phase",
+    "previous": "2750 rpm proof run",
+    "corrected": "at 2750 rpm the report's own rule gives spar 1.86 and crank edge 1.33 (1.00 as drawn); lower or re-qualify",
+    "action": "REWORD",
+    "replacement_text": "Delete the 2750 rpm proof run until the structure is re-qualified.",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "ARITHMETIC by the report's own speed-squared rule"
+   },
+   {
+    "page": 6,
+    "location": "margins table (case absent)",
+    "previous": "Requirement / check",
+    "corrected": "proof case: spar 1.86, crank edge 1.33 (1.00 as drawn)",
+    "action": "ADD",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "ARITHMETIC by the report's own speed-squared rule"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/research/manufacturing_assembly_plan.md",
+    "line": 258,
+    "previous": "proof at 2604 rpm",
+    "corrected": "one proof speed, analysed"
+   },
+   {
+    "file": "docs/research/build_test_plan.md",
+    "line": 132,
+    "previous": "2740 rpm overspeed proof",
+    "corrected": "one proof speed, analysed"
+   }
+  ],
+  "why_wrong": "No FOS is computed at the proof speed, and the three plans use 2604, 2740 and 2750 rpm.",
+  "derivation": "(2490/2750)^2 = 0.820: 2.276 -> 1.86, 1.629 -> 1.33, 1.221 -> 1.00. At 2728 rpm 1.89 / 1.35. Offset growth makes it worse.",
+  "reproduce": "python -B -I s19_attribution.py (own_rule)",
+  "refutation_tried": "Even without any of my corrections the targets are missed.",
+  "downstream": [
+   "Corrected loads at 2750 rpm: crank edge 0.89, spar stub 1.37, rods 1.20",
+   "also A06-020, A08-015, A09-017"
+  ]
+ },
+ {
+  "id": "A04-028",
+  "title": "The 'skin-debonded bound' 115 MPa needs clamped spar ends and is no bound",
+  "severity": "HIGH",
+  "type": "MISCALCULATION",
+  "confidence": "PROVEN",
+  "error_confidence": "PROVEN",
+  "change_source": "ARITHMETIC in the project's own hand check",
+  "changes": [
+   {
+    "page": 29,
+    "location": "Figure 13 caption",
+    "previous": "115 MPa, a skin-debonded bound",
+    "corrected": "186 MPa with the pinned (running-fit) supports",
+    "action": "REPLACE",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "ARITHMETIC in the project's own hand check"
+   },
+   {
+    "page": 29,
+    "location": "Figure 13 caption",
+    "previous": "FOS 1.30",
+    "corrected": "FOS 0.80",
+    "action": "REPLACE",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "ARITHMETIC in the project's own hand check"
+   },
+   {
+    "page": 29,
+    "location": "Figure 13 caption",
+    "previous": "2.6 against",
+    "corrected": "1.60 against",
+    "action": "REPLACE",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "ARITHMETIC in the project's own hand check"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/research/FEA_template_tables.md",
+    "line": 270,
+    "previous": "upper bound 115 MPa, 1.30 / 2.6",
+    "corrected": "186 MPa, 0.80 / 1.60"
+   }
+  ],
+  "why_wrong": "The project's hand check two lines earlier gives 62 MPa clamped to 186 MPa pinned. The spar turns in 8 mm clearance bushings, so pinned is the bound.",
+  "derivation": "wL/8 = 167 x 265/8 = 5532 N mm; / 29.67 = 186.4 MPa; 150/186.4 = 0.80, 300/186.4 = 1.60.",
+  "reproduce": "python -B -I s16_balance_sensitivity.py (debond)",
+  "refutation_tried": "Elastic clamping by the spiders through a clearance bushing was tested (s20): it cannot be relied on.",
+  "downstream": [
+   "With CFD air and corrected masses 0.74-0.79 (own model)"
+  ]
+ },
+ {
+  "id": "A04-029",
+  "title": "Spar fatigue uses the full 600 MPa although the report says strengths were halved",
+  "severity": "HIGH",
+  "type": "MISCALCULATION",
+  "confidence": "PROVEN",
+  "error_confidence": "PROVEN",
+  "change_source": "PROVEN_ERROR; arithmetic on the project's FE amplitude and mean",
+  "changes": [
+   {
+    "page": 6,
+    "location": "margins table, fatigue",
+    "previous": "5.05",
+    "corrected": "2.52",
+    "action": "REPLACE",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "PROVEN_ERROR; arithmetic on the project's FE amplitude and mean"
+   },
+   {
+    "page": 6,
+    "location": "margins table, fatigue, margin",
+    "previous": "+236 %",
+    "corrected": "+68 %",
+    "action": "REPLACE",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "PROVEN_ERROR; arithmetic on the project's FE amplitude and mean"
+   },
+   {
+    "page": 11,
+    "location": "open question 3",
+    "previous": "5.05",
+    "corrected": "2.52",
+    "action": "REPLACE",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "PROVEN_ERROR; arithmetic on the project's FE amplitude and mean"
+   },
+   {
+    "page": 27,
+    "location": "7.2, blade",
+    "previous": "fatigue 5.05",
+    "corrected": "fatigue 2.52",
+    "action": "REPLACE",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "PROVEN_ERROR; arithmetic on the project's FE amplitude and mean"
+   },
+   {
+    "page": 30,
+    "location": "conclusion",
+    "previous": "fatigue 5.05",
+    "corrected": "fatigue 2.52",
+    "action": "REPLACE",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "PROVEN_ERROR; arithmetic on the project's FE amplitude and mean"
+   },
+   {
+    "page": 38,
+    "location": "readiness",
+    "previous": "fatigue 5.05",
+    "corrected": "fatigue 2.52",
+    "action": "REPLACE",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "PROVEN_ERROR; arithmetic on the project's FE amplitude and mean"
+   },
+   {
+    "page": 49,
+    "location": "F13",
+    "previous": "Goodman 5.05",
+    "corrected": "Goodman 2.52",
+    "action": "REPLACE",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "PROVEN_ERROR; arithmetic on the project's FE amplitude and mean"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "tools/fea/final_checks_v21_1.py",
+    "line": 243,
+    "previous": "S_ult = 600.0",
+    "corrected": "300.0"
+   }
+  ],
+  "why_wrong": "Section 7.1 states 'composite strengths halved for screening'. The Goodman line takes both the ultimate and the S-N curve from the unhalved 600 MPa.",
+  "derivation": "amp 13.359, mean 51.907 MPa; S_N = Su N^-0.1; N = 1e7: 1/(13.359/59.86 + 51.907/300) = 2.52. 1e7 cycles is only 67 h at 41.3 Hz; 2.24 at 500 h.",
+  "reproduce": "python -B -I s19_attribution.py (spar_goodman)",
+  "refutation_tried": "The replica gives the same 5.06 with 600 MPa and 2.53 with 300 MPa.",
+  "downstream": [
+   "The same basis at the bushing section gives ≈ 1.15-1.31 (A04-003)"
+  ]
+ },
+ {
+  "id": "A04-030",
+  "title": "The crank coupon gate (1e6 cycles at ±35 N) cannot validate the part",
+  "severity": "HIGH",
+  "type": "METHOD",
+  "confidence": "PROVEN",
+  "error_confidence": "PROVEN",
+  "change_source": "ARITHMETIC and the project's own LOAD-1",
+  "changes": [
+   {
+    "page": 7,
+    "location": "crank-pin coupon",
+    "previous": "10⁶ cycles at ±35",
+    "corrected": "≥ 10⁷ cycles at the corrected load range and mean, tightest fit, longest pin",
+    "action": "REPLACE",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "ARITHMETIC and the project's own LOAD-1"
+   },
+   {
+    "page": 30,
+    "location": "crank-pin coupon",
+    "previous": "10⁶ cycles at ±35",
+    "corrected": "≥ 10⁷ cycles at the corrected load range and mean, tightest fit, longest pin",
+    "action": "REPLACE",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "ARITHMETIC and the project's own LOAD-1"
+   },
+   {
+    "page": 39,
+    "location": "crank-pin coupon",
+    "previous": "10⁶ cycles at ±35",
+    "corrected": "≥ 10⁷ cycles at the corrected load range and mean, tightest fit, longest pin",
+    "action": "REPLACE",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "ARITHMETIC and the project's own LOAD-1"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/research/FEA_template_tables.md",
+    "line": 330,
+    "previous": "coupon is the gate",
+    "corrected": "representative load, fit and life"
+   }
+  ],
+  "why_wrong": "1e6 cycles are 6.7 h at rated speed, and 35 N is below the rod load the project's own model gives once the CAD pin lengths are used.",
+  "derivation": "148 800 cycles/h. LOAD-1 with CAD pins: -39.1 N; corrected -46 / +47 N (-52 N without air).",
+  "reproduce": "python -B -I s08_unequal_pins.py; s22_central.py",
+  "refutation_tried": "A coupon at higher load for fewer cycles would need an S-N slope that is not stated.",
+  "downstream": [
+   "also A08-019"
+  ]
+ },
+ {
+  "id": "A04-031",
+  "title": "Pages disagree on the FEA speed, and 2490 rpm is not conservative for the 2505 rpm governor top",
+  "severity": "MEDIUM",
+  "type": "INCONSISTENT",
+  "confidence": "PROVEN",
+  "error_confidence": "PROVEN",
+  "change_source": "run files; ARITHMETIC",
+  "changes": [
+   {
+    "page": 26,
+    "location": "7.1, loads",
+    "previous": "re-run on the final CAD v21.1 geometry at 2480 rpm with 25 load steps",
+    "corrected": "re-run at 2490 rpm with 25 load steps",
+    "action": "REPLACE",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "run files; ARITHMETIC"
+   },
+   {
+    "page": 11,
+    "location": "open question 3",
+    "previous": "geometry runs at 2480 rpm",
+    "corrected": "geometry runs at 2490 rpm",
+    "action": "REPLACE",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "run files; ARITHMETIC"
+   },
+   {
+    "page": 29,
+    "location": "Figure 13 caption",
+    "previous": "at 2480 rpm",
+    "corrected": "state the speed actually run",
+    "action": "REWORD",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "run files; ARITHMETIC"
+   },
+   {
+    "page": 4,
+    "location": "executive summary",
+    "previous": "(10 rpm above rated, conservative)",
+    "corrected": "(15 rpm below the governor top; scale by 1.0121)",
+    "action": "REPLACE",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "run files; ARITHMETIC"
+   },
+   {
+    "page": 6,
+    "location": "reason (3)",
+    "previous": "(10 rpm above rated, conservative)",
+    "corrected": "(15 rpm below the governor top; scale by 1.0121)",
+    "action": "REPLACE",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "run files; ARITHMETIC"
+   },
+   {
+    "page": 30,
+    "location": "conclusion",
+    "previous": "10 rpm above the rated speed (conservative)",
+    "corrected": "15 rpm below the governor top: spar 2.24, crank edge 1.60 (1.20 as drawn), crank pin 2.91 there",
+    "action": "REPLACE",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "run files; ARITHMETIC"
+   },
+   {
+    "page": 49,
+    "location": "F7",
+    "previous": "computed at 2490 rpm, conservative for 2480",
+    "corrected": "run at 2400 (lower) and 2445 rpm (upper), scaled to 2490",
+    "action": "REPLACE",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "run files; ARITHMETIC"
+   },
+   {
+    "page": 49,
+    "location": "F13",
+    "previous": "conservative for 2480",
+    "corrected": "not conservative for the 2505 rpm governor top",
+    "action": "REWORD",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "run files; ARITHMETIC"
+   },
+   {
+    "page": 51,
+    "location": "C.5 heading",
+    "previous": "conservative for 2480",
+    "corrected": "not conservative for the 2505 rpm governor top",
+    "action": "REWORD",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "run files; ARITHMETIC"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "tools/fea/final_checks_v21_1.py",
+    "line": 35,
+    "previous": "RPM = 2490.0",
+    "corrected": "2505 (governor top)"
+   }
+  ],
+  "why_wrong": "The final blade and crank JSON say 2490 rpm, while pp. 11 and 26 say 2480. The governor allows 2505 rpm, where every quadratic load is 1.2 % higher.",
+  "derivation": "2.2758 x (2490/2505)^2 = 2.249; 1.6288 -> 1.609; 1.2215 -> 1.207; 2.9465 -> 2.911. The boss JSONs carry 2400 and 2445 rpm (the x1.076 and x1.037 factors of F7).",
+  "reproduce": "python -B -I s19_attribution.py (own_rule)",
+  "refutation_tried": "All eleven archived method decks are at 2290.0 rpm (omega^2 read from the decks, s03).",
+  "downstream": [
+   "All quadratic quantities x1.0203 from 2480 to 2505 rpm, p·v x1.031",
+   "also A03-036, A09-031, A09-072, A05-021, A08-068"
+  ]
+ },
+ {
+  "id": "A04-032",
+  "title": "Figure 13's caption and the released drawing still carry the spar without plug",
+  "severity": "MEDIUM",
+  "type": "STALE",
+  "confidence": "PROVEN",
+  "error_confidence": "PROVEN",
+  "change_source": "PROJECT_FE",
+  "changes": [
+   {
+    "page": 29,
+    "location": "Figure 13 caption",
+    "previous": "74.1 MPa at the root: FOS 2.02",
+    "corrected": "65.9 MPa mid-span: FOS 2.27",
+    "action": "REPLACE",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "PROJECT_FE"
+   },
+   {
+    "page": 29,
+    "location": "Figure 13 caption",
+    "previous": "4.05 against",
+    "corrected": "4.55 against",
+    "action": "REPLACE",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "PROJECT_FE"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "cyclorotor_v21_1_drawings.lsp",
+    "line": 334,
+    "previous": "Spar root FOS 2.02 (FEA, 2490 rpm)",
+    "corrected": "current value after A04-003"
+   }
+  ],
+  "why_wrong": "The plug run superseded 74.1 MPa and the rest of the report uses 65.9 MPa.",
+  "derivation": "blade_v211.json 74.1 MPa; blade_v211_plug20.json 65.910 MPa.",
+  "reproduce": "read both JSON files",
+  "refutation_tried": "None; the report's own page 30 states the change.",
+  "downstream": [
+   "also A10-019"
+  ]
+ },
+ {
+  "id": "A04-033",
+  "title": "parse_dat.py reads element continuation lines as elements and puts skin stress into the core",
+  "severity": "MEDIUM",
+  "type": "CODE_BUG",
+  "confidence": "PROVEN",
+  "error_confidence": "PROVEN",
+  "change_source": "PROJECT_FE re-parsed",
+  "changes": [
+   {
+    "page": 51,
+    "location": "S1, result",
+    "previous": "20.91 MPa",
+    "corrected": "1.158 MPa",
+    "action": "REPLACE",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "PROJECT_FE re-parsed"
+   },
+   {
+    "page": 54,
+    "location": "FEA method, reactions and parsing",
+    "previous": "parser takes static output",
+    "corrected": "parser mis-assigns C3D15 elements (1238 skin elements read as core)",
+    "action": "REWORD",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "PROJECT_FE"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "tools/fea/parse_dat.py",
+    "line": 24,
+    "previous": "e2set[int(line.split(',')[0])] = cur for every data line",
+    "corrected": "skip continuation lines of multi-line elements"
+   }
+  ],
+  "why_wrong": "C3D15 records span two lines. The first node id on each second line is taken for an element id and overwrites its set.",
+  "derivation": "34 669 map entries for 21 288 elements. The 20.914 MPa 'core' value is element 18813 of ESKIN; the true core maximum is 1.158 MPa.",
+  "reproduce": "python -B -I s05_parser_bug.py",
+  "refutation_tried": "Skin and spar maxima are unaffected (33.826 and 53.032 MPa reproduced).",
+  "downstream": [
+   "A04-004"
+  ]
+ },
+ {
+  "id": "A04-034",
+  "title": "Blade twist 0.58 degrees is the 2290 rpm v19 value",
+  "severity": "MEDIUM",
+  "type": "STALE",
+  "confidence": "PROVEN",
+  "error_confidence": "PROVEN",
+  "change_source": "ARITHMETIC (speed scaling of the project's run)",
+  "changes": [
+   {
+    "page": 27,
+    "location": "7.2, blade, deflection",
+    "previous": "Tip twist 0.58°",
+    "corrected": "≥ 0.67°",
+    "action": "REPLACE",
+    "replacement_text": "",
+    "auditor_estimate": "≈ 0.85-0.92° from the crank with corrected loads (auditor screening model, LIKELY)",
+    "value_confidence": "PROVEN",
+    "value_basis": "ARITHMETIC"
+   },
+   {
+    "page": 30,
+    "location": "conclusion",
+    "previous": "Blade tip twist is 0.58°",
+    "corrected": "Blade tip twist is at least 0.67°",
+    "action": "REPLACE",
+    "replacement_text": "",
+    "auditor_estimate": "≈ 0.85-0.92° (auditor screening model, LIKELY)",
+    "value_confidence": "PROVEN",
+    "value_basis": "ARITHMETIC"
+   },
+   {
+    "page": 51,
+    "location": "S1",
+    "previous": "tip twist 0.58°",
+    "corrected": "tip twist 0.58° at 2290 rpm (0.67° at 2480)",
+    "action": "REPLACE",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "ARITHMETIC (speed scaling of the project's run)"
+   }
+  ],
+  "project_files_to_fix": [],
+  "why_wrong": "Twist under inertia and air load grows with speed squared and the v21.1 spar is thinner.",
+  "derivation": "0.575 x (2480/2290)^2 = 0.674; replica of the final blade 0.68. Corrected pitch inertia and the crank-to-root tube add about 0.2.",
+  "reproduce": "python -B -I s10_blade_fe.py final_plug_2480",
+  "refutation_tried": "Still below the 1 degree limit, so MEDIUM.",
+  "downstream": [
+   "Adds to pitch error; aerodynamics"
+  ]
+ },
+ {
+  "id": "A04-035",
+  "title": "Structural air loads come from LOM-1, whose per-blade force differs from the production CFD by its own size",
+  "severity": "MEDIUM",
+  "type": "METHOD",
+  "confidence": "PROVEN",
+  "error_confidence": "PROVEN",
+  "change_source": "project CFD files against project LOM-1",
+  "changes": [
+   {
+    "page": 26,
+    "location": "7.1, loads",
+    "previous": "air loads on each blade",
+    "corrected": "air loads from LOM-1, not from the production CFD; re-run with CFD force and moment",
+    "action": "REWORD",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "project CFD files against project LOM-1"
+   },
+   {
+    "page": 27,
+    "location": "7.2, blade, load case",
+    "previous": "air load",
+    "corrected": "air load (LOM-1)",
+    "action": "REWORD",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "project CFD files against project LOM-1"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "tools/fea/final_checks_v21_1.py",
+    "line": 208,
+    "previous": "F_aero of LOM-1, no moment",
+    "corrected": "CFD force and pivot moment per azimuth"
+   }
+  ],
+  "why_wrong": "The production CFD was available but not used for the structure, and its pivot moment is absent from every FE.",
+  "derivation": "At 2284 rpm the vector RMS difference is 17.1 N on an RMS force of 15.7 N; Radial force at 270 deg: -25.8 N (CFD) against +4.0 N (LOM-1); revolution mean -11.8 against +2.9 N.",
+  "reproduce": "python -B -I s02b_air_compare.py",
+  "refutation_tried": "CFD lowers mid-span spar stress, so this is not only adverse. The moment is covered by A01-002, A02-002, A06-002.",
+  "downstream": [
+   "Air +/-30 % moves linkage factors 1-4 %, mid-span moment 1.4 %"
+  ]
+ },
+ {
+  "id": "A04-036",
+  "title": "The stated rotor torques were not applied in the FEA decks",
+  "severity": "MEDIUM",
+  "type": "UNSUPPORTED",
+  "confidence": "PROVEN",
+  "error_confidence": "PROVEN",
+  "change_source": "deck contents",
+  "changes": [
+   {
+    "page": 26,
+    "location": "7.1, loads",
+    "previous": "rotor torque 1.32 N·m (1.64 N·m high-power edge)",
+    "corrected": "0.93 N·m as applied; re-run at the design and high-power torque",
+    "action": "REPLACE",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "deck contents"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "tools/fea/cage_netload.py",
+    "line": 73,
+    "previous": "TORQUE_NMM = 930.0",
+    "corrected": "1320 and 1640"
+   },
+   {
+    "file": "tools/fea/cage_netload.py",
+    "line": 225,
+    "previous": "constant 46 N rod pulling inward",
+    "corrected": "compression pushes outward and varies with azimuth"
+   }
+  ],
+  "why_wrong": "The cage decks apply 0.93 N m. Their rod load is a constant inward 46 N although the load case it stands for is compression.",
+  "derivation": "Deck resultants (s03): torque -0.93 N m in every cage deck.",
+  "reproduce": "python -B -I s03_decks.py",
+  "refutation_tried": "No other archived deck applies it either; the moment about the shaft axis in the frame deck comes from the belt pull at the motor.",
+  "downstream": [
+   "Shaft and hub: auditor 05"
+  ]
+ },
+ {
+  "id": "A04-037",
+  "title": "The rods are fixed flat strips, not tubes or adjustable rods",
+  "severity": "MEDIUM",
+  "type": "WORDING",
+  "confidence": "PROVEN",
+  "error_confidence": "PROVEN",
+  "change_source": "CAD, drawing, BOM",
+  "changes": [
+   {
+    "page": 34,
+    "location": "linkages",
+    "previous": "rods are CFRP tubes with 1.5 mm wall",
+    "corrected": "rods are 6 x 1.5 mm quasi-isotropic CFRP strips",
+    "action": "REPLACE",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "CAD, drawing, BOM"
+   },
+   {
+    "page": 21,
+    "location": "Table 6.2",
+    "previous": "adjustable rod ends (±1 mm)",
+    "corrected": "fixed rods; mean pitch is not adjustable",
+    "action": "REPLACE",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "CAD, drawing, BOM"
+   },
+   {
+    "page": 22,
+    "location": "design table",
+    "previous": "threaded rod ends, ±1 mm, ground",
+    "corrected": "fixed rods, 115.08 ± 0.05 mm",
+    "action": "REPLACE",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "CAD, drawing, BOM"
+   },
+   {
+    "page": 27,
+    "location": "7.2, rods, component",
+    "previous": "rods 1.5 mm wall",
+    "corrected": "rods, 6 x 1.5 mm strip",
+    "action": "REPLACE",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "CAD, drawing, BOM"
+   }
+  ],
+  "project_files_to_fix": [],
+  "why_wrong": "CAD, drawing and BOM line 13 define flat QI strips with bonded eyes.",
+  "derivation": "BOM: 'CFRP strip 6 x 1.5 (1.5 mm QI plate), bonded eye bosses'.",
+  "reproduce": "inspection",
+  "refutation_tried": "No threaded end exists in the CAD.",
+  "downstream": [
+   "A04-006; also A03-017, A07-016, A07-017, A09-014"
+  ]
+ },
+ {
+  "id": "A04-038",
+  "title": "'Scaled with speed squared' is applied to a fixed design load and not applied to the struts",
+  "severity": "MEDIUM",
+  "type": "MISCALCULATION",
+  "confidence": "PROVEN",
+  "error_confidence": "PROVEN",
+  "change_source": "ARITHMETIC",
+  "changes": [
+   {
+    "page": 26,
+    "location": "7.1, loads",
+    "previous": "scaled with speed squared",
+    "corrected": "scaled case by case; the 60 N results are at 70.9 N and the strut value is unscaled",
+    "action": "REWORD",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "ARITHMETIC"
+   },
+   {
+    "page": 27,
+    "location": "7.2, shaft",
+    "previous": "65 MPa at the",
+    "corrected": "≈ 65 MPa at 70.9 N (≈ 55 MPa at a true 60 N)",
+    "action": "REPLACE",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "ARITHMETIC"
+   },
+   {
+    "page": 27,
+    "location": "7.2, shaft, FOS",
+    "previous": "3.72 vs 240",
+    "corrected": "3.72 at 70.9 N (≈ 4.4 at a true 60 N)",
+    "action": "REPLACE",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "ARITHMETIC"
+   },
+   {
+    "page": 27,
+    "location": "7.2, eccentric pin and insert, load case",
+    "previous": "60 N design force",
+    "corrected": "pin: 70.9 N single resultant (scaled); insert: 37.4 ± 16.3 N (scaled)",
+    "action": "REPLACE",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "ARITHMETIC"
+   },
+   {
+    "page": 30,
+    "location": "conclusion",
+    "previous": "3.72 at the 60 N design",
+    "corrected": "3.72 at 70.9 N",
+    "action": "REPLACE",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "ARITHMETIC"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "tools/cyclo/margin_study.py",
+    "line": 205,
+    "previous": "60 * k_peak * s",
+    "corrected": "60 N is a fixed load"
+   },
+   {
+    "file": "tools/cyclo/optimise_v21_1.py",
+    "line": 308,
+    "previous": "2.25 constant",
+    "corrected": "scale with load and the 161.1 mm length"
+   }
+  ],
+  "why_wrong": "60 N is a design force and must not grow with speed. The strut factor is a v20 length and load with no scaling at all.",
+  "derivation": "60 x (2490/2290)^2 = 70.9 N; 3.72 x 70.9/60 = 4.4. Final strut 161.1 mm at the same 252 N gives 3.02.",
+  "reproduce": "python -B -I s13_small_checks.py",
+  "refutation_tried": "Belt load is included in the linear scaling, so 4.4 is approximate.",
+  "downstream": [
+   "auditor 05: A05-013, A05-022; also A09-036"
+  ]
+ },
+ {
+  "id": "A04-039",
+  "title": "Frame stresses and pad tilt belong to v20 at 2290 rpm and a lighter load",
+  "severity": "MEDIUM",
+  "type": "STALE",
+  "confidence": "PROVEN",
+  "error_confidence": "PROVEN",
+  "change_source": "project tables",
+  "changes": [
+   {
+    "page": 27,
+    "location": "7.2, frame, deflection",
+    "previous": "Pad tilt 0.21°",
+    "corrected": "0.28° at 130 N belt (0.21° was at 100 N)",
+    "action": "REPLACE",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "project tables"
+   },
+   {
+    "page": 27,
+    "location": "7.2, frame, stress",
+    "previous": "11 / 25 / 25 MPa",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "Re-run with 4.5 x 2.5 struts at 2505 rpm.",
+    "auditor_estimate": null,
+    "value_confidence": null,
+    "value_basis": null
+   }
+  ],
+  "project_files_to_fix": [],
+  "why_wrong": "The values are from the v20 frame with 5 x 3 struts at 2290 rpm.",
+  "derivation": "FEA tables give 0.28 deg for the 130 N case.",
+  "reproduce": "inspection of FEA_template_tables.md",
+  "refutation_tried": "No final frame run exists.",
+  "downstream": [
+   "auditor 05; also A09-018, A09-071"
+  ]
+ },
+ {
+  "id": "A04-040",
+  "title": "Figure 12 shows superseded parts and its scaling note is false for the crank",
+  "severity": "MEDIUM",
+  "type": "STALE",
+  "confidence": "PROVEN",
+  "error_confidence": "PROVEN",
+  "change_source": "figure and .dat",
+  "changes": [
+   {
+    "page": 28,
+    "location": "Figure 12 caption",
+    "previous": "Final factors at 2480 rpm are scaled by (rpm/2290)²",
+    "corrected": "v19/v20 method runs (Ø5 sleeve); final crank and pin factors come from separate 2490 rpm runs and are not scaled",
+    "action": "REPLACE",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "figure and .dat"
+   },
+   {
+    "page": 28,
+    "location": "Figure 12 caption",
+    "previous": "eccentric pin in the aluminium insert",
+    "corrected": "Ø5 pin in a bonded sleeve (nodal 71.6 MPa; integration-point insert peak 113 MPa)",
+    "action": "REPLACE",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "figure and .dat"
+   }
+  ],
+  "project_files_to_fix": [],
+  "why_wrong": "None of the four panels is the final part, and the crank panel cannot be scaled to the reported 2490 rpm factors.",
+  "derivation": "ecc_insert.dat: insert 113.35 MPa at integration points; the plot's averaged nodal maximum is 71.6 MPa.",
+  "reproduce": "python -B -I s04_dat.py",
+  "refutation_tried": "None.",
+  "downstream": [
+   "A04-013"
+  ]
+ },
+ {
+  "id": "A04-041",
+  "title": "'2.47 at 0.25 mm' has no source, and 'arm ≥ 4.2' is a whole-part percentile",
+  "severity": "MEDIUM",
+  "type": "UNSUPPORTED",
+  "confidence": "NEEDS_DATA",
+  "error_confidence": "PROVEN",
+  "change_source": "NONE (no output exists)",
+  "changes": [
+   {
+    "page": 6,
+    "location": "margins table",
+    "previous": "2.47",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "Archive a banded post-process of the corrected crank run, or delete the value.",
+    "auditor_estimate": null,
+    "value_confidence": null,
+    "value_basis": null
+   },
+   {
+    "page": 7,
+    "location": "open items",
+    "previous": "2.47",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "Archive a banded post-process of the corrected crank run, or delete the value.",
+    "auditor_estimate": null,
+    "value_confidence": null,
+    "value_basis": null
+   },
+   {
+    "page": 27,
+    "location": "7.2",
+    "previous": "2.47",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "Archive a banded post-process of the corrected crank run, or delete the value.",
+    "auditor_estimate": null,
+    "value_confidence": null,
+    "value_basis": null
+   },
+   {
+    "page": 30,
+    "location": "conclusion",
+    "previous": "2.47",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "Archive a banded post-process of the corrected crank run, or delete the value.",
+    "auditor_estimate": null,
+    "value_confidence": null,
+    "value_basis": null
+   },
+   {
+    "page": 39,
+    "location": "open items",
+    "previous": "2.47",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "Archive a banded post-process of the corrected crank run, or delete the value.",
+    "auditor_estimate": null,
+    "value_confidence": null,
+    "value_basis": null
+   },
+   {
+    "page": 49,
+    "location": "F13",
+    "previous": "2.47",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "Archive a banded post-process of the corrected crank run, or delete the value.",
+    "auditor_estimate": null,
+    "value_confidence": null,
+    "value_basis": null
+   },
+   {
+    "page": 6,
+    "location": "margins table",
+    "previous": "4.2",
+    "corrected": null,
+    "action": "REWORD",
+    "replacement_text": "State it as the 0.1st percentile over the whole crank, or compute the arm section.",
+    "auditor_estimate": "nominal arm ≈ 4.9-7.5 (own model)",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   },
+   {
+    "page": 11,
+    "location": "open question 3",
+    "previous": "4.2",
+    "corrected": null,
+    "action": "REWORD",
+    "replacement_text": "State it as the 0.1st percentile over the whole crank, or compute the arm section.",
+    "auditor_estimate": "nominal arm ≈ 4.9-7.5 (own model)",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   },
+   {
+    "page": 27,
+    "location": "7.2",
+    "previous": "4.2",
+    "corrected": null,
+    "action": "REWORD",
+    "replacement_text": "State it as the 0.1st percentile over the whole crank, or compute the arm section.",
+    "auditor_estimate": "nominal arm ≈ 4.9-7.5 (own model)",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   },
+   {
+    "page": 30,
+    "location": "conclusion",
+    "previous": "4.2",
+    "corrected": null,
+    "action": "REWORD",
+    "replacement_text": "State it as the 0.1st percentile over the whole crank, or compute the arm section.",
+    "auditor_estimate": "nominal arm ≈ 4.9-7.5 (own model)",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   },
+   {
+    "page": 38,
+    "location": "readiness",
+    "previous": "4.2",
+    "corrected": null,
+    "action": "REWORD",
+    "replacement_text": "State it as the 0.1st percentile over the whole crank, or compute the arm section.",
+    "auditor_estimate": "nominal arm ≈ 4.9-7.5 (own model)",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   },
+   {
+    "page": 49,
+    "location": "F13",
+    "previous": "4.2",
+    "corrected": null,
+    "action": "REWORD",
+    "replacement_text": "State it as the 0.1st percentile over the whole crank, or compute the arm section.",
+    "auditor_estimate": "nominal arm ≈ 4.9-7.5 (own model)",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "tools/fea/final_checks_v21_1.py",
+    "line": 338,
+    "previous": "np.percentile(nG, 0.1) reported as 'arm'",
+    "corrected": "select arm elements"
+   }
+  ],
+  "why_wrong": "No script, JSON or .dat produces 2.47. The 'arm' value is the Goodman factor exceeded by 99.9 % of all integration points of the crank.",
+  "derivation": "crank_v211.json goodman_p001 = 4.2203. The banded values in FEA_template_tables.md:322 and :328 exist only as text.",
+  "reproduce": "search of tools/ and the run folders",
+  "refutation_tried": "Searched for a banding routine and for 2.47 and 2.68 in every final JSON: none.",
+  "downstream": [
+   "A04-002"
+  ]
+ },
+ {
+  "id": "A04-042",
+  "title": "Pin-tip deflection is a v20 value at 2290 rpm under the reversed load",
+  "severity": "MEDIUM",
+  "type": "UNSUPPORTED",
+  "confidence": "NEEDS_DATA",
+  "error_confidence": "PROVEN",
+  "change_source": "NONE",
+  "changes": [
+   {
+    "page": 27,
+    "location": "7.2, crank, deflection",
+    "previous": "Pin tip 0.13 mm (≈ 0.3°)",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "Request displacements in the corrected crank run.",
+    "auditor_estimate": null,
+    "value_confidence": null,
+    "value_basis": null
+   },
+   {
+    "page": 27,
+    "location": "7.2, crank pin, deflection",
+    "previous": "0.13 mm",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": null,
+    "value_basis": null
+   }
+  ],
+  "project_files_to_fix": [],
+  "why_wrong": "The final crank run writes no displacement, and the older value predates the load, length and sign corrections.",
+  "derivation": "crank_v211.json has stress and Goodman keys only.",
+  "reproduce": "read crank_v211.json",
+  "refutation_tried": "None.",
+  "downstream": [
+   "pitch error budget"
+  ]
+ },
+ {
+  "id": "A04-043",
+  "title": "'44.7 MPa at the root' is in no output and omits the new peak at the plug end",
+  "severity": "MEDIUM",
+  "type": "UNSUPPORTED",
+  "confidence": "NEEDS_DATA",
+  "error_confidence": "PROVEN",
+  "change_source": "NONE in project output; check with OWN_MODEL",
+  "changes": [
+   {
+    "page": 6,
+    "location": "margins table",
+    "previous": "44.7",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "Print root and plug-end spar stresses.",
+    "auditor_estimate": "≈ 46 MPa at the root but ≈ 55 MPa at the plug end (z 20)",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   },
+   {
+    "page": 27,
+    "location": "7.2",
+    "previous": "44.7",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "Print root and plug-end spar stresses.",
+    "auditor_estimate": "≈ 46 MPa at the root but ≈ 55 MPa at the plug end (z 20)",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   },
+   {
+    "page": 30,
+    "location": "conclusion",
+    "previous": "44.7",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "Print root and plug-end spar stresses.",
+    "auditor_estimate": "≈ 46 MPa at the root but ≈ 55 MPa at the plug end (z 20)",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   },
+   {
+    "page": 49,
+    "location": "F13",
+    "previous": "44.7",
+    "corrected": null,
+    "action": "RERUN",
+    "replacement_text": "Print root and plug-end spar stresses.",
+    "auditor_estimate": "≈ 46 MPa at the root but ≈ 55 MPa at the plug end (z 20)",
+    "value_confidence": "LIKELY",
+    "value_basis": "OWN_MODEL"
+   }
+  ],
+  "project_files_to_fix": [],
+  "why_wrong": "blade_v211_plug20.json stores per-step and global spar maxima only.",
+  "derivation": "Replica: 45.9 MPa at the root, 55 MPa at the section step at the end of the plug.",
+  "reproduce": "python -B -I s11_root_profile.py",
+  "refutation_tried": "Looked through final_v21_1 and the template tables; the number appears only in text.",
+  "downstream": [
+   "plug bond unchecked (notes section 5)"
+  ]
+ },
+ {
+  "id": "A04-044",
+  "title": "The quoted meshes are those of the v19 decks",
+  "severity": "MEDIUM",
+  "type": "STALE",
+  "confidence": "PROVEN",
+  "error_confidence": "PROVEN",
+  "change_source": "PROJECT_FE",
+  "changes": [
+   {
+    "page": 26,
+    "location": "7.1, mesh",
+    "previous": "Blade 60 758 nodes",
+    "corrected": "Blade 71 280 nodes (final run)",
+    "action": "REPLACE",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "PROJECT_FE"
+   },
+   {
+    "page": 26,
+    "location": "7.1, mesh",
+    "previous": "crank 32 162",
+    "corrected": "crank 37 023 (36 979 with chamfer)",
+    "action": "REPLACE",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "PROJECT_FE"
+   },
+   {
+    "page": 54,
+    "location": "FEA meshes",
+    "previous": "60 758 nodes",
+    "corrected": "71 280 nodes (final), 60 758 (v19 method run)",
+    "action": "REPLACE",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "PROJECT_FE"
+   },
+   {
+    "page": 54,
+    "location": "FEA meshes",
+    "previous": "crank 32",
+    "corrected": "crank 37 023 (final)",
+    "action": "REPLACE",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "PROJECT_FE"
+   }
+  ],
+  "project_files_to_fix": [],
+  "why_wrong": "The final JSON files record other node counts.",
+  "derivation": "blade_v211_plug20.json n_nodes 71280; crank_v211.json 37023; crank_v211_ch05.json 36979.",
+  "reproduce": "read the JSON files",
+  "refutation_tried": "None.",
+  "downstream": [
+   "also A09-032"
+  ]
+ },
+ {
+  "id": "A04-045",
+  "title": "The mesh-convergence and 2 % force-balance claims do not hold",
+  "severity": "MEDIUM",
+  "type": "UNSUPPORTED",
+  "confidence": "PROVEN",
+  "error_confidence": "PROVEN",
+  "change_source": "PROJECT_FE",
+  "changes": [
+   {
+    "page": 26,
+    "location": "7.1, mesh",
+    "previous": "point stress within 6 %",
+    "corrected": "point stress changes up to 9.3 % between levels, not monotonically",
+    "action": "REPLACE",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "PROJECT_FE"
+   },
+   {
+    "page": 30,
+    "location": "conclusion",
+    "previous": "mesh-converged sub-models",
+    "corrected": "sub-models at three mesh levels (changes up to 9.3 %)",
+    "action": "REPLACE",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "PROJECT_FE"
+   },
+   {
+    "page": 54,
+    "location": "FEA meshes, status",
+    "previous": "point stress within ±6 %",
+    "corrected": "point stress changes up to 9.3 %, not monotonic",
+    "action": "REPLACE",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "PROJECT_FE"
+   },
+   {
+    "page": 26,
+    "location": "7.1, checks",
+    "previous": "force balance 2 %",
+    "corrected": "force balance 1.4-3.3 %",
+    "action": "REPLACE",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "PROJECT_FE"
+   },
+   {
+    "page": 15,
+    "location": "workflow",
+    "previous": "force balance within 2 %",
+    "corrected": "force balance within 3.3 %",
+    "action": "REPLACE",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "PROJECT_FE"
+   },
+   {
+    "page": 45,
+    "location": "tool table",
+    "previous": "force balance 2 %",
+    "corrected": "force balance 3.3 %",
+    "action": "REPLACE",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "PROJECT_FE"
+   },
+   {
+    "page": 54,
+    "location": "reactions",
+    "previous": "Within 2 %",
+    "corrected": "1.4-3.3 % on the archived decks",
+    "action": "REPLACE",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "PROJECT_FE"
+   }
+  ],
+  "project_files_to_fix": [],
+  "why_wrong": "Successive levels change by -9.3/+5.7 %, -4.5/+6.2 % and -8.3/-1.9 %. The archived bearing springs differ from statics by up to 3.3 %.",
+  "derivation": "lower pin bearing 41.67/37.80/39.95; bonded 33.69/32.19/34.19; upper 55.31/50.72/49.73 MPa.",
+  "reproduce": "python -B -I s16_balance_sensitivity.py (equilibrium); boss JSON files",
+  "refutation_tried": "The report's ±6 % is the last step alone and has no order of convergence.",
+  "downstream": [
+   "also A09-046"
+  ]
+ },
+ {
+  "id": "A04-046",
+  "title": "The spider S3 peak is explained by a bimaterial corner that its model does not contain",
+  "severity": "MEDIUM",
+  "type": "WORDING",
+  "confidence": "PROVEN",
+  "error_confidence": "PROVEN",
+  "change_source": "deck contents",
+  "changes": [
+   {
+    "page": 52,
+    "location": "S3b",
+    "previous": "the 207 MPa peak of S3 is a bimaterial-corner singularity",
+    "corrected": "the 207 MPa peak of S3 comes from a homogenised single-material solid with radial boss load",
+    "action": "REPLACE",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "deck contents"
+   }
+  ],
+  "project_files_to_fix": [],
+  "why_wrong": "spider_lower.inp is one homogeneous equivalent material, so it has no bimaterial corner.",
+  "derivation": "Deck sections and materials listed by s03; peak 29.575 x 7 = 207.0 MPa, p99 102.2.",
+  "reproduce": "python -B -I s03_decks.py; s04_dat.py",
+  "refutation_tried": "The sub-model has two materials; the statement is about S3.",
+  "downstream": [
+   "A04-020"
+  ]
+ },
+ {
+  "id": "A04-047",
+  "title": "The solver decks behind the final blade, crank and boss values are not in the package",
+  "severity": "MEDIUM",
+  "type": "UNSUPPORTED",
+  "confidence": "PROVEN",
+  "error_confidence": "PROVEN",
+  "change_source": "folder contents",
+  "changes": [
+   {
+    "page": 48,
+    "location": "package table",
+    "previous": "solver input decks",
+    "corrected": "input decks for the v19/v20 method runs; JSON summaries only for the final blade, crank and bosses",
+    "action": "REPLACE",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "folder contents"
+   },
+   {
+    "page": 38,
+    "location": "package table",
+    "previous": "Structural analysis files",
+    "corrected": "final decks and .dat files missing",
+    "action": "ADD",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "folder contents"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "tools/fea/runs/final_v21_1/",
+    "line": 0,
+    "previous": "JSON only",
+    "corrected": "add .inp and .dat"
+   }
+  ],
+  "why_wrong": "final_v21_1 holds JSON summaries only, so the headline FOS cannot be re-extracted from solver output.",
+  "derivation": "Directory listing.",
+  "reproduce": "ls tools/fea/runs/final_v21_1",
+  "refutation_tried": "Searched the whole tree for the job names.",
+  "downstream": [
+   "also A10-015"
+  ]
+ },
+ {
+  "id": "A04-048",
+  "title": "Spin load per blade is 172 N, not 194 N",
+  "severity": "MEDIUM",
+  "type": "STALE",
+  "confidence": "PROVEN",
+  "error_confidence": "PROVEN",
+  "change_source": "ARITHMETIC on CAD masses",
+  "changes": [
+   {
+    "page": 17,
+    "location": "CFD discussion",
+    "previous": "≈ 194 N at 2480 rpm",
+    "corrected": "≈ 172 N (blade, spar, plug); 218 N for the whole pitching assembly",
+    "action": "REPLACE",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "ARITHMETIC on CAD masses"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/research/build_test_plan.md",
+    "line": 134,
+    "previous": "≈ 195 N at 2490 rpm",
+    "corrected": "≈ 173 N"
+   }
+  ],
+  "why_wrong": "194 N belongs to an older blade mass.",
+  "derivation": "(14.5 + 8.065 + 0.608) g x 7419 m/s2 = 171.9 N; with crank, pin and bearing 217.7 N.",
+  "reproduce": "python -B -I s16_balance_sensitivity.py (loads)",
+  "refutation_tried": "The rod and bearing are carried partly by the eccentric.",
+  "downstream": [
+   "also A09-043"
+  ]
+ },
+ {
+  "id": "A04-049",
+  "title": "The Tsai–Wu criterion is listed but was never evaluated for the final parts",
+  "severity": "MEDIUM",
+  "type": "UNSUPPORTED",
+  "confidence": "PROVEN",
+  "error_confidence": "PROVEN",
+  "change_source": "absence in scripts",
+  "changes": [
+   {
+    "page": 26,
+    "location": "7.1, failure criteria",
+    "previous": "Tsai–Wu ratio > 1.5",
+    "corrected": "von Mises against 300 / 150 MPa; Tsai–Wu only in the v16 screening",
+    "action": "REPLACE",
+    "replacement_text": "",
+    "auditor_estimate": "stub ≈ 2.4 with project loads (auditor screening model, LIKELY)",
+    "value_confidence": "PROVEN",
+    "value_basis": "absence in the project scripts"
+   }
+  ],
+  "project_files_to_fix": [],
+  "why_wrong": "final_checks_v21_1.py and the boss scripts have no ply stresses.",
+  "derivation": "composite_checks.py holds v16 stresses only.",
+  "reproduce": "search of tools/fea",
+  "refutation_tried": "None.",
+  "downstream": [
+   "von Mises on an orthotropic laminate is a screen only"
+  ]
+ },
+ {
+  "id": "A04-050",
+  "title": "Factors are rounded up although the report says rounded against the design",
+  "severity": "LOW",
+  "type": "INCONSISTENT",
+  "confidence": "PROVEN",
+  "error_confidence": "PROVEN",
+  "change_source": "ARITHMETIC",
+  "changes": [
+   {
+    "page": 6,
+    "location": "margins table",
+    "previous": "2.28",
+    "corrected": "2.27",
+    "action": "REPLACE",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "ARITHMETIC"
+   },
+   {
+    "page": 6,
+    "location": "margins table",
+    "previous": "5.05",
+    "corrected": "5.04",
+    "action": "REPLACE",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "ARITHMETIC"
+   },
+   {
+    "page": 6,
+    "location": "margins table",
+    "previous": "2.95",
+    "corrected": "2.94",
+    "action": "REPLACE",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "ARITHMETIC"
+   },
+   {
+    "page": 6,
+    "location": "margins table",
+    "previous": "1.63",
+    "corrected": "1.62",
+    "action": "REPLACE",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "ARITHMETIC"
+   },
+   {
+    "page": 6,
+    "location": "margins table",
+    "previous": "+14 %",
+    "corrected": "+13 %",
+    "action": "REPLACE",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "ARITHMETIC"
+   },
+   {
+    "page": 6,
+    "location": "margins table",
+    "previous": "+88 %",
+    "corrected": "+87 %",
+    "action": "REPLACE",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "ARITHMETIC"
+   }
+  ],
+  "project_files_to_fix": [],
+  "why_wrong": "Page 5 promises rounding against the design.",
+  "derivation": "2.27582, 5.04797, 2.94649, 1.62878; +13.8 %; +87.5 %.",
+  "reproduce": "JSON values",
+  "refutation_tried": "Superseded if the corrections above are adopted.",
+  "downstream": [
+   "also A09-026"
+  ]
+ },
+ {
+  "id": "A04-051",
+  "title": "F7 gives slightly different boss factors from the tables",
+  "severity": "LOW",
+  "type": "INCONSISTENT",
+  "confidence": "PROVEN",
+  "error_confidence": "PROVEN",
+  "change_source": "ARITHMETIC",
+  "changes": [
+   {
+    "page": 49,
+    "location": "F7, result",
+    "previous": "3.34",
+    "corrected": "3.32",
+    "action": "REPLACE",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "ARITHMETIC"
+   },
+   {
+    "page": 49,
+    "location": "F7, result",
+    "previous": "2.62",
+    "corrected": "2.61",
+    "action": "REPLACE",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "ARITHMETIC"
+   }
+  ],
+  "project_files_to_fix": [],
+  "why_wrong": "The appendix rescales with rounded factors.",
+  "derivation": "41.67 x 1.076 = 44.84: 3.345; the tables carry 3.32 and 2.614.",
+  "reproduce": "hand arithmetic",
+  "refutation_tried": "None.",
+  "downstream": []
+ },
+ {
+  "id": "A04-052",
+  "title": "Figures 14 and 15 carry superseded frame and speed labels",
+  "severity": "LOW",
+  "type": "STALE",
+  "confidence": "PROVEN",
+  "error_confidence": "PROVEN",
+  "change_source": "figures",
+  "changes": [
+   {
+    "page": 29,
+    "location": "Figure 14",
+    "previous": "run on the v20 frame",
+    "corrected": "v20 frame at 2290 rpm; not the 4.5 x 2.5 strut design",
+    "action": "REWORD",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "figures"
+   },
+   {
+    "page": 30,
+    "location": "Figure 15",
+    "previous": "vibration-safe speed window",
+    "corrected": "regenerate: the plot titles say 2490 and 2739 rpm",
+    "action": "REWORD",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "figures"
+   }
+  ],
+  "project_files_to_fix": [],
+  "why_wrong": "The plots were not regenerated for the final design point.",
+  "derivation": "Rendered p29 and p30.",
+  "reproduce": "inspection of the page images",
+  "refutation_tried": "None.",
+  "downstream": [
+   "also A09-021, A10-019"
+  ]
+ },
+ {
+  "id": "A04-053",
+  "title": "The risk count is 44, printed as 42 and 34",
+  "severity": "LOW",
+  "type": "INCONSISTENT",
+  "confidence": "PROVEN",
+  "error_confidence": "PROVEN",
+  "change_source": "risk register",
+  "changes": [
+   {
+    "page": 38,
+    "location": "evidence matrix",
+    "previous": "42 risks",
+    "corrected": "44 risks",
+    "action": "REPLACE",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "risk register"
+   },
+   {
+    "page": 40,
+    "location": "top-risk table",
+    "previous": "34 risks",
+    "corrected": "44 risks",
+    "action": "REPLACE",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "risk register"
+   }
+  ],
+  "project_files_to_fix": [],
+  "why_wrong": "The register has 44 entries.",
+  "derivation": "Count of risk ids in risk_register.md.",
+  "reproduce": "inspection",
+  "refutation_tried": "None.",
+  "downstream": [
+   "also A03-027, A08-030"
+  ]
+ },
+ {
+  "id": "A04-054",
+  "title": "The final blade body force omits the cross term of rotation and pitching",
+  "severity": "LOW",
+  "type": "CODE_BUG",
+  "confidence": "PROVEN",
+  "error_confidence": "PROVEN",
+  "change_source": "own FE replica of the project's load function",
+  "changes": [
+   {
+    "page": 26,
+    "location": "7.1, loads",
+    "previous": "Spin, pitch acceleration",
+    "corrected": "spin, pitch rate and acceleration",
+    "action": "REWORD",
+    "replacement_text": "",
+    "auditor_estimate": null,
+    "value_confidence": "PROVEN",
+    "value_basis": "own FE replica of the project's load function"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "tools/fea/final_checks_v21_1.py",
+    "line": 203,
+    "previous": "no 2 Omega theta_dot r term",
+    "corrected": "include it"
+   }
+  ],
+  "why_wrong": "omega^2 of the blade is (Omega + pitch rate)^2; the cross term is missing from the body force.",
+  "derivation": "With the term: spar maximum +0.5 %, stress amplitude +1.5 %, Goodman 5.055 -> 5.020.",
+  "reproduce": "python -B -I s11b_coriolis.py; s11c_coriolis_amp.py",
+  "refutation_tried": "The load range changes more (A03-025), but the governing spar stress range does not.",
+  "downstream": [
+   "also A03-025"
+  ]
+ }
+]
