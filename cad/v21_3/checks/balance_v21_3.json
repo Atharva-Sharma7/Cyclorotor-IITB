@@ -1,0 +1,34 @@
+{
+ "rotor_fixed": {
+  "static_1P_gmm": 4.5094435479739476e-15,
+  "plane_lo_1P_gmm": 0.3900464321041022,
+  "plane_hi_1P_gmm": 0.3900464321041067,
+  "mean_offset_gmm": 85.89464339573384,
+  "mean_couple_gmm2": 32430.186299443645
+ },
+ "rods": {
+  "static_1P_gmm": 1.781284329696495e-14,
+  "plane_lo_1P_gmm": 14.571517549574722,
+  "plane_hi_1P_gmm": 14.571517549574716,
+  "mean_offset_gmm": 169.4592561664078,
+  "mean_couple_gmm2": 5490.983907746286
+ },
+ "total": {
+  "static_1P_gmm": 2.1349152226595846e-15,
+  "plane_lo_1P_gmm": 14.9615639816559,
+  "plane_hi_1P_gmm": 14.961563981655898,
+  "mean_offset_gmm": 86.97815502764824,
+  "mean_couple_gmm2": 37827.72823442903
+ },
+ "allowance": {
+  "G": 6.3,
+  "rpm": 2505.0,
+  "e_per_um": 24.016195005483606,
+  "U_per_total_gmm": 5.456479505245875,
+  "U_per_plane_gmm": 2.7282397526229376
+ },
+ "old_balance_masses": {
+  "mass_g": 2.02,
+  "note": "booked for the unequal v21.2 pins (audit A07-015)"
+ }
+}

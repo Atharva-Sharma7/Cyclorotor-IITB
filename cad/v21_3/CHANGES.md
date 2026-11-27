@@ -612,3 +612,24 @@ The expected build is about 535.4 g, giving **low-edge T/W 2.503** and central 2
 - **Gearbox:** 12.0 × 10.0 section, L 9 for every ratio except 1000:1, OL max 32.5. This matches the window and sleeve.
 - **Encoder end:** 13.6 × 13, wider than the gearbox, but it stays below the plate.
 - **Face holes:** 2 × M1.6 tapped at ±4.5 mm from the shaft. They are an option for positive axial retention: a 0.5 mm strap across the face, under the 1.5 mm hub gap, with M1.6 heads. Today retention is by bonding the gearbox in the sleeve, which is how Pololu's brackets clamp the gearbox.
+
+## Two-plane balance check (27 Nov 2026, checklist "After the CAD")
+
+**Method.** `cad/v21_3/checks/balance_v21_3.py`, with its output in `balance_v21_3.json`.
+- At 24 rotor angles, AutoCAD gives the mass, from volume × density, and the centroid of every moving solid. The model is at e 14 and turntable 0°.
+- The once-per-revolution (1P) harmonic is the unbalance that turns with the shaft.
+- It is resolved into the two spider mid-planes (z −3.5 and 261.5), and compared with ISO 21940-11 **G6.3 at 2505 rpm** (e_per 24.0 µm). That gives 5.46 g·mm for the 227.2 g rotor, or 2.73 g·mm per plane.
+- The mean part is a centre-of-mass offset fixed in the frame (the pitch pattern and the eccentric). It does not rotate, so it does not excite 1P.
+
+| 1P unbalance | Value | Allowance |
+|---|---|---|
+| Static, whole rotor | **0** (4-fold symmetric with the equal pins) | 5.46 g·mm |
+| Couple, rotor-fixed parts | 0.39 g·mm per plane (retainers at four heights) | 2.73 g·mm per plane |
+| Couple, rod stack (rods and eye bearings at four heights, 90° apart) | **14.6 g·mm per plane** | 2.73 g·mm per plane |
+| Total | 14.96 g·mm per plane | 2.73 g·mm per plane |
+
+**Conclusions:**
+- **The 2.02 g of balance masses for the unequal v21.2 pins are not needed.** The 534.0 g expected build already assumed dropping them, and this confirms it.
+- **A design couple remains from the rod stack.** It needs about **0.14 g per spider plane at r 110** (0.27 g in total). It is booked as **+0.3 g** in `design_point_v21_3.json`: expected build 535.7 g, T/W 2.775 / 2.501. Sheets 01 and 09 were re-plotted with these values.
+- **Option to halve it:** give opposite blades rod layers 5 mm apart (layer order 0 / 10 / 5 / 15 instead of 0 / 5 / 10 / 15). That changes the crank-pin bearing heights, so it is next-phase work.
+- **The assembled rotor is still shop-balanced to G6.3** (BT-5). Blade matching to ±0.02 g at r 110 alone gives up to 2.2 g·mm per blade.
