@@ -16,6 +16,8 @@ cyclo2d_og_rod1135_2495|og_rod1135_2495|rod1135_2495|56160bd3916cc85892f2ddf993e
 cyclo2d_og_rod1135_2495_hot40|og_rod1135_2495_hot40|rod1135_2495|56160bd3916cc85892f2ddf993eae616
 cyclo2d_og_rod1141|og_rod1141|rod1141|d334c734f0657c848adce54289d31669
 cyclo2d_og_2495|og_2495|r2495|0e2c49064d969ee91ce2a8e1dd552eb8
+cyclo2d_og_2495_xw4p|og_2495_xw4p|r2495|0e2c49064d969ee91ce2a8e1dd552eb8
+cyclo2d_og_2495_xw4m|og_2495_xw4m|r2495|0e2c49064d969ee91ce2a8e1dd552eb8
 cyclo2d_og_gridcheck|og_gridcheck|prod|0e2c49064d969ee91ce2a8e1dd552eb8
 "
 want=" ${*:-all} "

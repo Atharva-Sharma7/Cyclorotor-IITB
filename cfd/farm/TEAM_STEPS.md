@@ -22,8 +22,12 @@ The team lead tells you your case name.
 | `cyclo2d_og_rod1135_2495_hot40` | **Do not run.** (113.5 mm rods in 40 °C air) |
 | `cyclo2d_og_rod1141` | **Do not run.** (114.1 mm rods) |
 | `cyclo2d_og_gridcheck` | Grid check for the review (8 revolutions) |
+| `cyclo2d_og_2495_xw4p` | **New 27 Nov.** Design point 2495 rpm in a 4 m/s crosswind blowing along +x (square to the thrust) |
+| `cyclo2d_og_2495_xw4m` | **New 27 Nov.** The same, wind along -x (the other side of the rotor) |
 
 Give `og_2495` to the fastest laptop.
+
+> **27 Nov, lead's case list for the three free laptops:** `cyclo2d_og_2495`, `cyclo2d_og_2495_xw4p`, `cyclo2d_og_2495_xw4m`. The two crosswind cases are new and untested: after `run`, check the log after about 50 time steps (`status`) and tell the team if it stops with an error.
 
 ## Step 1. Install Ubuntu (one time, about 10 minutes)
 
