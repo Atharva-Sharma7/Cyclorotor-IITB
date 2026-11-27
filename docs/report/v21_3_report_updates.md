@@ -11,7 +11,7 @@ Drop-in text for the final Stage 2 report, built on the audited OpenFOAM report 
 - **T/W:** **2.775 central, 2.501 at the low edge.**
 - **Envelope:** 331.8 × 312.5 × 454.5 mm (CAD bounding box; drawing 01).
 - **Build-ready evidence:**
-  - 108 CAD solids, with 0 static overlaps and 0 collisions over 8 turntable angles × 36 rotor angles (`cad/v21_3/CHANGES.md`);
+  - 108 CAD solids, with 0 static overlaps and 0 collisions over 8 turntable angles × 24 rotor angles, and over 36 rotor angles after the last change (`cad/v21_3/CHANGES.md`);
   - nine dimensioned drawing sheets (`cad/drawings/CycloDrone-M2_RevV21.3/`);
   - a costed BOM: Rs 90,347 for the prototype, with 11 new lines still to quote (`docs/research/BOM_v21_3.csv`).
 
@@ -56,10 +56,10 @@ Drop-in text for the final Stage 2 report, built on the audited OpenFOAM report 
 
 | Finding (22 Nov audit, 26 Nov checks) | Change in CAD v21.3 | Mass |
 |---|---|---|
-| Gearmotor bolted to nothing; 10 mm shaft 7.6 mm short of the pinion | Lower-plate tab with a window; gearbox face flush with the plate top; bonded PA-CF cradle with backlash slots; pinion hub (Pololu drawing 0J949) | +2.8 g, then −1.2 g in the mass cuts |
+| Gearmotor bolted to nothing; 10 mm shaft 7.6 mm short of the pinion | Lower-plate tab with a window; gearbox face flush with the plate top; bonded PA-CF cradle with backlash slots; pinion hub (Pololu drawing 0J949) | +2.8 g |
 | One-piece cartridge could not be fitted (lugs above and below the plate) | Lower pad lug made a separate bonded and bolted 6061 ring; fit checked by AutoCAD intersection | +0.9 g |
 | M4 clamp nut did not fit anywhere; plain dowel | Clamped turned pin with a captive square nut; boss 4 mm; lower stack 1.5 mm lower | +0.6 g |
-| Rotor axially located only by retaining compound | Inner-ring stack trapped between the spider and the pulley by two thin rings; upper 61804 locating (lips), lower floating | +2.5 g, then −1.1 g |
+| Rotor axially located only by retaining compound | Inner-ring stack trapped between the spider and the pulley by two thin rings; upper 61804 locating (lips), lower floating | +2.5 g |
 | Spars could slide 5.5 mm (rod tilt 1.7°) | 8 bonded stop rings; end play 0.2 mm | +0.8 g |
 | No mounting holes or vehicle interface; 20 overlapping joints | 6 × M3 vehicle points at the standoff ends; all plate holes; strut spigot joints | −0.2 g |
 | Pre-set 12.4 too large; stop could not reach it | Pre-set 11.0-11.6 trimmed on the rig; M3 × 12 stop reaches e 10.0 | +0.1 g |
