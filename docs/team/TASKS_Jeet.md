@@ -1,0 +1,91 @@
+# Jeet: Fluent wind cases (crosswind + oblique)
+
+**Written:** 27 Nov 2026 · **Stage 2 report is final on 2 Dec. Your results are due 29 Nov, 20:00.**
+
+Your laptop runs **Ansys Fluent** (free Student licence) with Akshat's wind template. Your crosswind cases are also run in OpenFOAM on Atharva's and Atharv's laptops, so they become a **two-code check**. Run them exactly as the template says.
+
+---
+
+## 1. Tonight: install (about 1-2 h, mostly download)
+
+1. **Ansys Student 2026 R1** (free): https://www.ansys.com/academic/students → *Download*. Make an Ansys account with your college e-mail. Install with the defaults; you need Fluent.
+   - You need about 40 GB free on C:, a Windows 10/11 laptop with 16 GB RAM or more, and the laptop plugged in.
+2. **Git for Windows:** https://git-scm.com/download/win (defaults).
+3. Tell Akshat when Fluent opens, so he can check the UDF compiles on your laptop too.
+
+## 2. Your cases
+
+| ID | Case | Wind |
+|---|---|---|
+| 5 | Crosswind C+4 | 4 m/s, square to the thrust axis, + side |
+| 6 | Crosswind C−4 | 4 m/s, square to the thrust axis, − side |
+| 8 | Oblique O−45 | 4 m/s at −45° (half head, half cross, other side) |
+| (9-11) | Vectoring / turbulence | Only if Atharva asks; whichever laptop is free first on 28 Nov |
+
+The wind directions are fixed in Akshat's template (`fluent/wind/AXES.md`). **Do not type your own vectors**: run the journal with the case ID.
+
+**How to run one case** (Akshat's template says the exact command):
+1. Open Fluent (2D, double precision, 4 processes).
+2. File → Read → Journal → `fluent\wind\run_wind.jou`, and enter the case ID, for example `C+4`.
+3. Each case runs 12 revolutions, about 4-8 h. Keep the laptop plugged in, and set it to never sleep (Settings → System → Power → Sleep: Never).
+4. The outputs land in `fluent\wind\<ID>\`.
+
+**Extra for the crosswind cases:**
+- Note the **resultant force angle**: how far the thrust turns away from the hover direction.
+- Note the **force per blade** over the last revolution. The two crosswind sides should load different blades.
+- Both go in `summary.md`.
+
+**Check while it runs:** the residuals should drop and stay flat, and the thrust per revolution should settle. On an error, screenshot it and send it to Akshat. Don't change settings yourself.
+
+## 3. What each case must produce (`fluent\wind\<ID>\`)
+
+- `forces.csv` (per blade and the total), `summary.md`, `contours\` (pressure, velocity, and velocity vectors: PNG), `residuals.png`, `thrust_per_rev.png`.
+- The big `.cas.h5` / `.dat.h5` files: zip them to Google Drive and put the link in `summary.md`. **Not in git.**
+
+---
+
+## 4. GitHub: get the template (first time)
+
+Repository: https://github.com/Atharva-Sharma7/Cyclorotor-IITB (private). Log in with the **team GitHub account** (ask Atharva).
+
+```powershell
+cd $HOME\Documents
+git clone https://github.com/Atharva-Sharma7/Cyclorotor-IITB.git
+cd Cyclorotor-IITB
+git config --global user.name "Jeet"
+git config --global user.email "your-github-email@example.com"
+git switch fluent-wind-v21_3
+git switch -c fluent-wind-jeet
+```
+- The first clone opens a browser: log in with the **team GitHub account** and click **Authorize**.
+- If `fluent-wind-v21_3` does not exist yet, Akshat has not pushed the template: wait for his message.
+
+## 5. GitHub: push your results (after each case)
+
+```powershell
+cd $HOME\Documents\Cyclorotor-IITB
+git status
+git add fluent/wind
+git commit -m "Wind case C+4: results"
+git push -u origin fluent-wind-jeet
+```
+- After the first push, `git push` alone is enough.
+- Then message Atharva and Akshat: "C+4 pushed on `fluent-wind-jeet`".
+
+Before adding, check that nothing big slipped in:
+```powershell
+Get-ChildItem fluent -Recurse -File | Where-Object Length -gt 50MB
+```
+If anything is listed, move it out (Google Drive) before `git add`.
+
+## 6. GitHub: get Akshat's template updates
+
+```powershell
+git fetch origin
+git merge origin/fluent-wind-v21_3
+```
+
+## 7. Rules
+
+- Never `git push --force`, never push to `main`, never edit `cad/` or anything outside `fluent/wind/`.
+- **Conflict?** Open the file, keep the right lines, delete the `<<<<<<<` / `=======` / `>>>>>>>` markers, then `git add <file>` and `git commit`. If unsure, stop and message Atharva.

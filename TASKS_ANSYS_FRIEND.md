@@ -68,14 +68,14 @@ Repository: **https://github.com/Atharva-Sharma7/Cyclorotor-IITB** (private)
 
 ### 1. One-time setup
 
-1. **Access:** you must be a collaborator. If GitHub shows "404" for the link above, tell Atharva your GitHub username. He adds you under **Settings → Collaborators**, and you accept the e-mail invitation.
+1. **Access:** log in with the **team GitHub account** (ask Atharva).
 2. **Install Git for Windows** from https://git-scm.com/download/win, with the default options. It includes Git Credential Manager, which handles the login.
 3. **Tell git who you are** (once):
    ```powershell
    git config --global user.name "Your Name"
    git config --global user.email "you@example.com"
    ```
-   Use the e-mail of your GitHub account.
+   Use your own name, so the team can see who committed what.
 
 ### 2. Get the code (first time)
 
