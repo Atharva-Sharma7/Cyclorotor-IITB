@@ -19,14 +19,14 @@ Your laptop runs **Ansys Fluent** (free Student licence) with Akshat's wind temp
 |---|---|---|
 | 5 | Crosswind C+4 | 4 m/s, square to the thrust axis, + side |
 | 6 | Crosswind C−4 | 4 m/s, square to the thrust axis, − side |
-| 8 | Oblique O−45 | 4 m/s at −45° (half head, half cross, other side) |
+| ~~8~~ | ~~Oblique O−45~~ | moved to Akshat on 28 Nov (Jeet's Ansys install came late) |
 | (9-11) | Vectoring / turbulence | Only if Atharva asks; whichever laptop is free first on 28 Nov |
 
 The wind directions are fixed in Akshat's template (`fluent/wind/AXES.md`). **Do not type your own vectors**: run the case folder Akshat built for it.
 
 **How to run one case** (Akshat's template, `fluent/wind/AXES.md`):
-1. Each case is a ready folder: `fluent\wind\<number>\` (yours: 5, 6, 8). It holds the mesh, UDF, journals and `RUN.cmd`.
-2. Copy the folder to `C:\wind\<tag>` (the folder name **must** be the tag, or post-processing fails): `5` → `C:\wind\WIND5_Cp4`, `6` → `C:\wind\WIND6_Cm4`, `8` → `C:\wind\WIND8_Om45`. Double-click `RUN.cmd` inside it. Fluent 2026 R1 Student starts and runs it: 2495 rpm, 12 revolutions, about 4-5 h; it resumes if stopped.
+1. Each case is a ready folder: `fluent\wind\<number>\` (yours: 5, 6). It holds the mesh, UDF, journals and `RUN.cmd`.
+2. Copy the folder to `C:\wind\<tag>` (the folder name **must** be the tag, or post-processing fails): `5` → `C:\wind\WIND5_Cp4` and `6` → `C:\wind\WIND6_Cm4` (or `E:\wind\...` if C: is full). Double-click `RUN.cmd` inside it. Fluent 2026 R1 Student starts and runs it: 2495 rpm, 12 revolutions, about 4-5 h; it resumes if stopped.
 3. Keep the laptop plugged in, and set it to never sleep (Settings → System → Power → Sleep: Never). Run one case at a time.
 4. When it finishes, from the repo folder run `python fluent\wind\post_wind.py C:\wind\WIND5_Cp4` (for the next cases, use their tag and folder number). Then run `python fluent\wind\make_contours.py C:\wind\WIND5_Cp4` and double-click `CONTOURS.cmd` in that folder (pressure, velocity and vector pictures; the script is new, so send your first set to Akshat). Then copy `forces.csv`, `summary.md`, `summary.json`, the PNGs and the `contours\` folder from `C:\wind\WIND5_Cp4` into `fluent\wind\5\` and commit those. **Not** the `.msh` / `.h5` files.
 5. Run your first case (5) first and send Atharva and Akshat a screenshot after the first revolution: no wind case had run before 28 Nov.

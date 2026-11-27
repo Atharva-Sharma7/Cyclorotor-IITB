@@ -1,4 +1,4 @@
-# Akshat: start here (Fluent wind template + cases 0, 3, 4)
+# Akshat: start here (Fluent wind template + cases 0, 3, 4, 8)
 
 You run the **Fluent** side of the wind study. Pritesh and Jeet start only after **your template** is on GitHub, so tonight's first job is the template.
 
@@ -35,7 +35,7 @@ If you already have a clone, skip the `git clone` line and just run `git fetch o
 
 ```
 Rename this session to "Akshat". I am Akshat, the Ansys/Fluent person on the CycloDrone-M2 Stage 2 team (team: Atharva Sharma, Akshat, Atharv Kshatriya, Pritesh, Jeet; shared Claude session "Atharva Sharma").
-First: git fetch origin, then read docs/team/TASKS_Akshat.md and TASKS_ANSYS_FRIEND.md on branch origin/cad-v21_3. Work through them with me on this laptop, in order: (1) tonight the Fluent wind template (thrust axis from the hover run, wind vectors from it, fluent/wind/run_wind.jou, vectoring check), tested on Pritesh's laptop; (2) cases 0, 3, 4.
+First: git fetch origin, then read docs/team/TASKS_Akshat.md and TASKS_ANSYS_FRIEND.md on branch origin/cad-v21_3. Work through them with me on this laptop, in order: (1) tonight the Fluent wind template (thrust axis from the hover run, wind vectors from it, fluent/wind/run_wind.jou, vectoring check), tested on Pritesh's laptop; (2) cases 0, 3, 4, then 8 (moved from Jeet on 28 Nov).
 Rules: change only the outer-boundary airflow; same mesh, UDF, time step and solver as hover; never change the pitch law; never claim 10 N unless the numbers show it; push only to my branch fluent-wind-v21_3; never force-push, never touch main or cad/. Ask me before running anything that takes more than 10 minutes.
 When the template is pushed, and when each case finishes, send a one-paragraph status to "Atharva Sharma" with SendMessage.
 ```
@@ -98,6 +98,7 @@ Start from your hover case (same mesh, UDF, solver, time step). Build **one temp
 | 0 | Hover baseline at 2495 rpm | 0 | The reference for every comparison. Also the 2485 rpm run from your earlier list |
 | 3 | Tailwind T2 | 2 m/s along +**t** | Check for reverse flow through the rotor |
 | 4 | Tailwind T4 | 4 m/s along +**t** | Same |
+| 8 | Oblique O−45 (from Jeet, 28 Nov) | 4 m/s at −45° | After case 4. Folder `C:windWIND8_Om45`; record the resultant force angle and per-blade forces |
 | (9-11) | Vectoring / turbulence | | Only if you are the first laptop free on 28 Nov |
 
 All cases: 2495 rpm, e 14, the same mesh, time step (0.5° or your production step), iterations and 12 revolutions as hover. Averages over revolutions 11-12.

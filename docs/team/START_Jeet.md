@@ -1,4 +1,4 @@
-# Jeet: start here (Fluent wind cases 5, 6, 8)
+# Jeet: start here (Fluent wind cases 5, 6)
 
 Your laptop runs **Ansys Fluent** with Akshat's wind template: crosswind ±4 m/s and oblique −45°. Your crosswind cases are also run in OpenFOAM, so they become a two-code check.
 
@@ -35,7 +35,7 @@ git fetch origin
 
 ```
 Rename this session to "Jeet". I am Jeet on the CycloDrone-M2 Stage 2 team (team: Atharva Sharma, Akshat, Atharv Kshatriya, Pritesh, Jeet; shared Claude session "Atharva Sharma").
-First: git fetch origin, then read docs/team/TASKS_Jeet.md on branch origin/cad-v21_3. Help me install Ansys Student and Git, get Akshat's template (branch fluent-wind-v21_3; if it does not exist yet, wait), and run my cases 5 (C+4), 6 (C-4) and 8 (O-45) with his per-case folders (fluent/wind/<number>/RUN.cmd). For the crosswind cases also record the resultant force angle and the per-blade force over the last revolution, and make velocity-vector plots.
+First: git fetch origin, then read docs/team/TASKS_Jeet.md on branch origin/cad-v21_3. Help me install Ansys Student and Git, get Akshat's template (branch fluent-wind-v21_3; if it does not exist yet, wait), and run my cases 5 (C+4) and 6 (C-4) with his per-case folders (fluent/wind/<number>/RUN.cmd). For the crosswind cases also record the resultant force angle and the per-blade force over the last revolution, and make velocity-vector plots.
 Rules: never type my own wind vectors or change any solver setting; push only to my branch fluent-wind-jeet; keep .cas/.dat files out of git; never force-push. If Fluent errors, show me the message and tell Akshat.
 After each case, check the outputs, push, and send a short status to "Atharva Sharma" with SendMessage.
 ```
@@ -80,14 +80,14 @@ Your laptop runs **Ansys Fluent** (free Student licence) with Akshat's wind temp
 |---|---|---|
 | 5 | Crosswind C+4 | 4 m/s, square to the thrust axis, + side |
 | 6 | Crosswind C−4 | 4 m/s, square to the thrust axis, − side |
-| 8 | Oblique O−45 | 4 m/s at −45° (half head, half cross, other side) |
+| ~~8~~ | ~~Oblique O−45~~ | moved to Akshat on 28 Nov (Jeet's Ansys install came late) |
 | (9-11) | Vectoring / turbulence | Only if Atharva asks; whichever laptop is free first on 28 Nov |
 
 The wind directions are fixed in Akshat's template (`fluent/wind/AXES.md`). **Do not type your own vectors**: run the case folder Akshat built for it.
 
 **How to run one case** (Akshat's template, `fluent/wind/AXES.md`):
-1. Each case is a ready folder: `fluent\wind\<number>\` (yours: 5, 6, 8). It holds the mesh, UDF, journals and `RUN.cmd`.
-2. Copy the folder to `C:\wind\<tag>` (the folder name **must** be the tag, or post-processing fails): `5` → `C:\wind\WIND5_Cp4`, `6` → `C:\wind\WIND6_Cm4`, `8` → `C:\wind\WIND8_Om45`. Double-click `RUN.cmd` inside it. Fluent 2026 R1 Student starts and runs it: 2495 rpm, 12 revolutions, about 4-5 h; it resumes if stopped.
+1. Each case is a ready folder: `fluent\wind\<number>\` (yours: 5, 6). It holds the mesh, UDF, journals and `RUN.cmd`.
+2. Copy the folder to `C:\wind\<tag>` (the folder name **must** be the tag, or post-processing fails): `5` → `C:\wind\WIND5_Cp4` and `6` → `C:\wind\WIND6_Cm4` (or `E:\wind\...` if C: is full). Double-click `RUN.cmd` inside it. Fluent 2026 R1 Student starts and runs it: 2495 rpm, 12 revolutions, about 4-5 h; it resumes if stopped.
 3. Keep the laptop plugged in, and set it to never sleep (Settings → System → Power → Sleep: Never). Run one case at a time.
 4. When it finishes, from the repo folder run `python fluent\wind\post_wind.py C:\wind\WIND5_Cp4` (for the next cases, use their tag and folder number). Then run `python fluent\wind\make_contours.py C:\wind\WIND5_Cp4` and double-click `CONTOURS.cmd` in that folder (pressure, velocity and vector pictures; the script is new, so send your first set to Akshat). Then copy `forces.csv`, `summary.md`, `summary.json`, the PNGs and the `contours\` folder from `C:\wind\WIND5_Cp4` into `fluent\wind\5\` and commit those. **Not** the `.msh` / `.h5` files.
 5. Run your first case (5) first and send Atharva and Akshat a screenshot after the first revolution: no wind case had run before 28 Nov.
