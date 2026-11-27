@@ -174,6 +174,8 @@
       C211_PAD_ROOT_S 42.0  C211_PAD_ROOT_CORE_RHO 205.0
       ;; motor-angle lug pair width; the rounded lug end reaches r = CFL_R + 4 = 23 (full-round option radius)
       C211_PAD_LUG_W 10.0
+      ;; v21.3 item 2: separate lower pad lug: ring wall round the cartridge land, radial bond gap
+      C211_CLUG_RING 1.5  C211_CLUG_GAP 0.05
       ;; cartridge 3-lug flange (DFM item 2): lugs at the plate-arm angles, M2.5 holes
       ;; v21.1: flange lugs follow the cartridge OD 35 (lug end r 26.5)
       C211_CFL_T 2.5  C211_CFL_R 22.5  C211_CFL_W 8.0  C211_CFL_HOLE_R 1.35
@@ -594,11 +596,28 @@
   (if (> C211_PAD_T 0.0)
     (progn (setq zp (- fz C211_PLATE_T) p (c211:pol (- (+ C211_CFL_R 4.0) (/ C211_PAD_LUG_W 2.0)) (c211:rad C211_MOTOR_ANG)))
            (c211:uni s (c211:link '(0.0 0.0) p C211_PAD_LUG_W (+ zp C211_PAD_T) C211_CFL_T))
-           (c211:uni s (c211:link '(0.0 0.0) p C211_PAD_LUG_W (- zp C211_CFL_T) C211_CFL_T))))
+           ;; v21.3 item 2: the lower lug is no longer part of the cartridge (c211:cart-lower-lug):
+           ;; with lugs above and below the plate the one-piece cartridge could not be fitted
+           ;; M2.5 clamp bolt hole through the upper pad lug, on the flange-hole radius
+           (setq p (c211:pol C211_CFL_R (c211:rad C211_MOTOR_ANG)))
+           (c211:sub s (c211:cyl (car p) (cadr p) (- fz 1.0) C211_CFL_HOLE_R (+ C211_CFL_T 2.0)))))
   (c211:sub s (c211:cyl 0.0 0.0 (- cb 1.0) C211_BRG_RO (+ C211_CART_L 2.0)))
   (foreach a C211_STANDOFF_ANGS
     (setq p (c211:pol C211_CFL_R (c211:rad a)))
     (c211:sub s (c211:cyl (car p) (cadr p) (- fz 1.0) C211_CFL_HOLE_R (+ C211_CFL_T 2.0))))
+  s)
+
+(defun c211:cart-lower-lug (fz / s zl p)
+  ;; v21.3 checklist item 2: separate 6061 lower pad lug. A ring (bore = cartridge land + 2 x GAP)
+  ;; slides up the cartridge's lower land from below after the cartridge is dropped in from the top,
+  ;; is bonded to the land (Loctite 638) and clamped to the upper pad lug through the pad root by one
+  ;; M2.5 bolt. Same lug outline and thickness as the old integral lug.
+  (setq zl (- fz C211_PLATE_T C211_CFL_T) p (c211:pol (- (+ C211_CFL_R 4.0) (/ C211_PAD_LUG_W 2.0)) (c211:rad C211_MOTOR_ANG)))
+  (setq s (c211:cyl 0.0 0.0 zl (+ C211_CART_RO C211_CLUG_RING) C211_CFL_T))
+  (c211:uni s (c211:link '(0.0 0.0) p C211_PAD_LUG_W zl C211_CFL_T))
+  (c211:sub s (c211:cyl 0.0 0.0 (- zl 1.0) (+ C211_CART_RO C211_CLUG_GAP) (+ C211_CFL_T 2.0)))
+  (setq p (c211:pol C211_CFL_R (c211:rad C211_MOTOR_ANG)))
+  (c211:sub s (c211:cyl (car p) (cadr p) (- zl 1.0) C211_CFL_HOLE_R (+ C211_CFL_T 2.0)))
   s)
 
 (defun c211:tt-windows (s ttz / a0 d k a1 a2 pts i n ri ro)
@@ -797,6 +816,7 @@
   (if root (c211:add root "MotorPadRoot" "SANDWICH_PADROOT" nil))
   (c211:struts zp)
   (c211:add cart "BearingCartridge" "AL" nil)
+  (if (> C211_PAD_T 0.0) (c211:add (c211:cart-lower-lug cz) "CartridgeLowerLug" "AL" nil))
   (foreach bz (list (c211:zcart) (- (+ (c211:zcart) C211_CART_L) C211_BRG_W))
     (c211:add (c211:ring 0.0 0.0 bz C211_BRG_RO C211_BRG_RI C211_BRG_W) "MainBearing_61804" "BRG61804" nil))
   ;; motor stack: PA-CF riser, V2812 envelope with its shaft stub, hubbed 16T pulley

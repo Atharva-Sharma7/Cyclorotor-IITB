@@ -227,3 +227,46 @@ Not done in Step 0: the retainer choice and the igus part number (checklist item
 - A cradle detail on sheet 06 or a new sheet.
 - BOM rows: cradle, inserts and M2 screws.
 - Sheet 01 envelope: 453.0 mm high.
+
+## Checklist item 2: bearing cartridge that fits (27 Nov 2026)
+
+**Problem.** The one-piece 6061 cartridge carried lugs on both sides of the 14.6 mm upper plate:
+- above: the 3-lug flange at the plate top and the upper motor-pad lug;
+- below: the lower motor-pad lug at 30°, reaching r 26.5.
+
+The plate has only a closed Ø35.1 hole (the cartridge land is Ø35.0), so the part could not be fitted from either side.
+
+**Fix: the lower pad lug becomes its own part, `CartridgeLowerLug` (6061, 1.53 g).**
+- **Function and parameters:** `c211:cart-lower-lug`, with `C211_CLUG_RING` 1.5 and `C211_CLUG_GAP` 0.05.
+- **Shape:** a ring, bore Ø35.1 and wall 1.5 mm, with the same lug outline (10 mm wide, to r 26.5) and thickness (2.5 mm) as the old integral lug. It sits at z 272.5-275.0 on the cartridge's lower land (z 267-275).
+- **Clamp bolt:** one M2.5 hole at r 22.5 on the 30° line, cut in both the upper pad lug and the new ring. They clamp the pad root between them. The matching hole in the pad root belongs to item 6, like the flange holes.
+- **Integral lugs kept:** the cartridge keeps the 3-lug flange and the upper pad lug.
+
+**Assembly (SA4, before the rotor shaft goes in):**
+1. Drop the cartridge into the plate from the top until the flange seats.
+2. Slide the ring up the lower land from below.
+3. Bond the ring to the land with Loctite 638.
+4. Fit the M2.5 bolt.
+
+Once bonded the cartridge cannot be taken out of the plate without heat. Leave out the bond if the clamp bolt and land fit prove enough on the bench.
+
+**Fit check (AutoCAD):** a copy of the cartridge was intersected with the region outside r 17.55 below the plate top. The overlap is 0.0 mm³, so the cartridge drops in from the top. The same test gives 261.6 mm³ at r 17.2 and 433.5 mm³ at r 17.0 (the Ø35 lands), which shows the test works.
+
+| Quantity | Before | After |
+|---|---|---|
+| Solids | 85 | 86 (+ CartridgeLowerLug) |
+| BearingCartridge | 26.59 g | 26.00 g |
+| CartridgeLowerLug | — | 1.53 g |
+| MODULE_TOTAL | 527.0 g | **527.9 g** (+0.9 g) |
+| ROTATING | 228.4 g | 228.4 g |
+
+**Checks:**
+- `param-check` and `table-check` return nil.
+- Pitch is +45.70° / −27.13°.
+- Static all-pairs: still only the 20 known item-16 overlaps.
+- Collision sweep over 36 rotor angles: 0. The change is far from the turntable, so one turntable angle was enough.
+
+**Still to do for item 2:**
+- The M2.5 hole through the pad root (item 6).
+- Drawing sheet 08: show the ring as its own part, with the bond and the bolt.
+- BOM rows: ring, M2.5 bolt and nut.

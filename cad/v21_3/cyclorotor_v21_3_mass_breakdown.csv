@@ -4,7 +4,7 @@ Blade,58.01,4,BLADE
 MainShaft,41.54,1,CFRP
 MainBearing_61804,36.00,2,BRG61804
 Spar,32.26,4,CFRP
-BearingCartridge,26.59,1,AL
+BearingCartridge,26.00,1,AL
 LowerSidePlate,18.77,1,SANDWICH_LO
 UpperSidePlate,16.86,1,SANDWICH
 Crank,14.01,4,AL7075
@@ -42,14 +42,15 @@ StrutFoot_90,1.68,1,AL
 StrutFoot_210,1.68,1,AL
 StrutFoot_330,1.68,1,AL
 ServoPinion_m08_15T,1.59,1,AL7075
+CartridgeLowerLug,1.53,1,AL
 BossDoubler,1.22,4,CFRP
 EccStop_SetScrew_M3x10,0.41,1,STAINLESS
 EccStop_JamNut_M3,0.29,1,STAINLESS
 ServoOutputShaft,0.19,1,SERVO
 
-GEOMETRIC_g,491.3
+GEOMETRIC_g,492.2
 PURCHASED_g,35.7
-MODULE_TOTAL_g,527.0
+MODULE_TOTAL_g,527.9
 ROTATING_g,228.4
 purchased:ESC_BLITZ_E55,5.7,1,-
 purchased:Wiring,6.0,1,-
