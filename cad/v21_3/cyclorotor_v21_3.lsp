@@ -145,7 +145,7 @@
       ;; the spider (carries the rotor) and the pulley (carries the torque). Outer rings: the upper 61804 locates:
       ;; integral cartridge lip under it and a strut-collar lip over it (inner radius AXL_LIP_RI, thickness
       ;; AXL_LIP_T, on the outer ring only); the lower 61804 floats axially (thermal growth)
-      C211_AXL_RO 10.8  C211_AXL_LIP_RI 14.5  C211_AXL_LIP_T 1.0
+      C211_AXL_RO 10.8  C211_AXL_LIP_RI 14.5  C211_AXL_LIP_T 1.0  C211_AXL_TAB_W 8.0
       ;; cartridge: wall 2 mm (RO 14.0), length = span + one bearing width (derived in c211:derive)
       ;; v21.1 rev 4: cartridge RO 17.5 (wall 1.5 at the lands), relief RO 17.0, lands 8, length = span + W = 77
       C211_CART_RO 17.5
@@ -194,6 +194,8 @@
       C211_PUL_TEETH 88  C211_MPUL_TEETH 16  C211_BELT_PITCH 2.0
       ;; v21.1 rev 4: pulley face 14 (12 mm Gates 2MGT belt + flanges), both pulleys
       C211_PUL_H 14.0
+      ;; mass cut 27 Nov: 88T pulley hub wall 3 -> 2 mm (PA-CF torsion about 1.6 MPa at 2.24 N·m; bond area unchanged)
+      C211_PUL_HUB_T 2.0
       ;; motor: T-Motor Velox V2812 KV925, official 2812 drawing: bell dia 32.9, body 24.55 high
       ;; (overall 38.55 incl. the 14 mm shaft), shaft dia 5 out of the bell 14 (5 plain + 9 M5)
       C211_MOTOR_R 16.45  C211_MOTOR_H 24.55  C211_MSHAFT_R 2.5  C211_MSHAFT_L 14.0
@@ -238,7 +240,8 @@
       ;; +-15 proposed, because the insert web/boss is 9 wide (21 deg half-angle at R 12.5)
       C211_TT_POCKETS 3  C211_TT_POCKET_RI 12.5  C211_TT_POCKET_RO 23.0  C211_TT_SPOKE_W 6.0  C211_TT_POCKET_SKIP 32.0
       ;; v20 cut L14: spigot bored hollow dia 5
-      C211_SPIGOT_RI 2.5
+      ;; mass cut 27 Nov: bore dia 5 -> 7 (wall 1.5; bending at the 120 N pin load about 11 MPa)
+      C211_SPIGOT_RI 3.5
       ;; gear m 0.8: 68T turntable rim (PA-CF) / 15T brass pinion = 4.53:1 (pitch radii derived)
       C211_GEAR_M 0.8  C211_TT_TEETH 68  C211_PINION_TEETH 15
       ;; v19 mass cut L3: pinion 7075-T6 hard-anodised instead of brass (Lewis SF 3.4)
@@ -275,10 +278,11 @@
       ;; reaches through the pinion (face to pinion top 9 mm). PA-CF cradle = sleeve bonded in the window
       ;; (also the sandwich edge close-out) + flange under the plate with two M2 slots along x (backlash).
       ;; Tab: link from the axis to GM_TAB_X, GM_TAB_W wide. Window x y; sleeve outer x y; body gap per side
-      C211_GM_TAB_W 26.0  C211_GM_TAB_X 41.2  C211_GM_WIN (list 15.2 13.2)  C211_GM_SLV (list 15.0 13.0)
+      C211_GM_TAB_W 20.0  C211_GM_TAB_X 41.2  C211_GM_WIN (list 15.2 13.2)  C211_GM_SLV (list 15.0 13.0)
       C211_GM_GAP 0.05
-      ;; flange x y t under the plate; sleeve length below the flange; M2 slot width, length, x offset
-      C211_GM_FL (list 32.0 16.0 2.0)  C211_GM_SLV_BELOW 8.0  C211_GM_SLOT (list 2.2 3.0 11.5)
+      ;; flange x y t under the plate (mass cut 27 Nov: t 2 -> 1.5, tab 26 -> 20 wide); sleeve length below the flange (0, the gearbox is held
+      ;; inside the plate window, as Pololu's brackets clamp only the gearbox); M2 slot width, length, x offset
+      C211_GM_FL (list 32.0 16.0 1.5)  C211_GM_SLV_BELOW 0.0  C211_GM_SLOT (list 2.2 3.0 11.5)
       ;; output shaft (part of the bought gearmotor: material SERVO, so it sits inside the 11.3 g)
       C211_GM_SHAFT_L 10.0  C211_GM_SHAFT_R 1.5
       ;; pinion hub below the gear (M2 set screw on the D flat), gap above the plate top
@@ -587,7 +591,7 @@
 (defun c211:pulley (z0 / s i a)
   ;; printed PA-CF GT2 pulley: toothed rim (as plain ring) + hub + 4 spokes
   (setq s (c211:ring 0.0 0.0 z0 C211_PUL_R (- C211_PUL_R 3.0) C211_PUL_H) i 0)
-  (c211:uni s (c211:ring 0.0 0.0 z0 (+ C211_SHAFT_RO 3.0) (+ C211_SHAFT_RO 0.05) C211_PUL_H))
+  (c211:uni s (c211:ring 0.0 0.0 z0 (+ C211_SHAFT_RO C211_PUL_HUB_T) (+ C211_SHAFT_RO 0.05) C211_PUL_H))
   (repeat 4
     (setq a (* i (/ pi 2.0)))
     (c211:uni s (c211:link (c211:pol (+ C211_SHAFT_RO 2.0) a) (c211:pol (- C211_PUL_R 2.0) a) 4.0
@@ -823,8 +827,12 @@
         (c211:uni o (c211:link (c211:pol (+ C211_CART_RO 0.5) (c211:rad a)) (c211:pol C211_COLLAR_LUG_R (c211:rad a))
                              C211_COLLAR_LUG_W zt C211_COLLAR_H)))
       (c211:sub o (c211:cyl 0.0 0.0 (- zt 1.0) (+ C211_CART_RO 0.05) (+ C211_COLLAR_H 2.0)))
-      ;; v21.3 item 4: lip over the cartridge top face and the upper 61804 outer ring (retains it upward)
-      (c211:uni o (c211:ring 0.0 0.0 ztop (+ C211_CART_RO C211_COLLAR_T) C211_AXL_LIP_RI C211_AXL_LIP_T))
+      ;; v21.3 item 4: lip over the cartridge top face and the upper 61804 outer ring (retains it upward);
+      ;; mass cut 27 Nov: three AXL_TAB_W tabs at the strut angles instead of a full ring
+      (foreach a (c211:strut-angs)
+        (c211:uni o (c211:xform (c211:box C211_AXL_LIP_RI (- (/ C211_AXL_TAB_W 2.0)) ztop
+                                          (- (+ C211_CART_RO C211_COLLAR_T) C211_AXL_LIP_RI) C211_AXL_TAB_W C211_AXL_LIP_T)
+                                0.0 0.0 (c211:rad a))))
       (c211:add o "StrutCollar" "AL" nil)
       (foreach a (c211:strut-angs)
         (setq p1 (c211:pol C211_STANDOFF_R (c211:rad a)))

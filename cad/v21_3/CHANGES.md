@@ -369,3 +369,38 @@ The insert hand checks (`tools/fea/rerun_2026_11_26/crank_pin_insert`) pass only
 - Sheet 04: the ring seats.
 - BOM rows for the two rings.
 - The pulley-to-shaft joint (bond plus pin or clamp) must be specified on sheet 04, because it now also carries the rotor weight.
+
+## Mass recovery after items 1-4 (27 Nov 2026)
+
+Items 1-4 added 6.8 g of CAD mass (524.2 → 531.0 g), which would put the expected build at about 540.8 g against the 536.1 g limit for low-edge T/W 2.5.
+
+**Screening rule:**
+- Nothing in the frame stiffness chain was touched (plates, cartridge, standoffs, struts), because the eccentric limit speed depends on it. The cartridge slots were already rejected by FEA on 22 Nov.
+- Nothing was touched on rotor parts whose structural checks are still open (spiders, hubs, crank, shaft).
+
+| Cut | Basis | Saving (AutoCAD) |
+|---|---|---|
+| Gearmotor cradle: no sleeve below the flange (`C211_GM_SLV_BELOW` 0); flange 2.0 → 1.5 mm | The 9 mm gearbox is held inside the 12.6 mm plate window. Pololu's brackets also clamp only the gearbox. The bonded sleeve carries the pinion loads | 2.71 → 1.78 g: **0.93 g** |
+| Gearmotor tab 26 → 20 mm wide | Still 2 mm each side of the 16 mm flange | 18.77 → 18.50 g: **0.27 g** |
+| Turntable spigot bore Ø5 → Ø7 (`C211_SPIGOT_RI` 3.5) | Wall 1.5 mm; bending at the 120 N pin load about 11 MPa | 3.44 → 2.34 g: **1.10 g** |
+| 88T pulley hub wall 3 → 2 mm (`C211_PUL_HUB_T`) | PA-CF torsion about 1.6 MPa at 2.24 N·m. The bond bore and the seat for `AxialRing_Upper` are unchanged. The 22 Nov modal note says pulley mass does not move the limiting modes | 12.45 → 11.17 g: **1.28 g** |
+| Strut-collar lip: three 8 mm tabs at the strut angles instead of a full ring (`C211_AXL_TAB_W`) | Three points retain the upper outer ring; the 2RS1 seals keep dirt out | 6.56 → 5.44 g: **1.12 g** |
+| **Total** | | **4.70 g** |
+
+**Result:** module **526.3 g**, rotating 227.8 g. That is net +2.1 g over the v21.3 start (524.2 g) after items 1-4.
+
+**Checks:**
+- Static all-pairs: only the 20 known item-16 overlaps.
+- Collision sweep: 0 at turntable angles 0, 90, 180 and 270° (36 rotor angles each, before the last two trims), and 0 at 0° after them.
+- Turntable parts against the gearmotor, mount and spigot: 0.
+- `param-check` and `table-check` return nil. Pitch is unchanged.
+
+**T/W, using the expected-build method of `fixes_2026_11_25.py`** (534.0 g expected build + the CAD change). Thrust is 13.14 N at the low edge and 14.58 N central, at 2485 rpm.
+
+| Expected build | Low-edge T/W | Central T/W |
+|---|---|---|
+| 534.0 g (before items 1-4) | 2.509 | 2.784 |
+| 536.1 g (534.0 + 2.1 g) | **2.499** | 2.773 |
+
+- The low edge sits on the 2.5 line. It goes back above 2.5 as soon as the gearmotor-cradle allowance inside the 14.5 g of estimated build items is removed, because the cradle is now in the CAD. Its size is not recorded: whoever owns the mass ledger should book it.
+- Items 5-7 (spar stops, inserts, motor model) will add mass again, so each must be weighed against this line.
