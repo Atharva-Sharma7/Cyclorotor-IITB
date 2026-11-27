@@ -19,7 +19,7 @@ Your laptop does two jobs: the CAD (AutoCAD with Claude) and **one OpenFOAM case
    | `fluent-wind-pritesh` | Pritesh |
    | `fluent-wind-jeet` | Jeet |
    | `openfoam-fea-v21_3` | Atharv |
-   | `cfd-xwind-v21_3` | you, and Atharv's OF-2 |
+   | `cfd-xwind-v21_3` | you (OF-1, OF-2 results) |
 
 5. **CAD (with Claude):** add the Ø1.5 crank-spar cross-pin. The FE showed the bond alone fails (0.56). Atharv then re-checks it.
 
