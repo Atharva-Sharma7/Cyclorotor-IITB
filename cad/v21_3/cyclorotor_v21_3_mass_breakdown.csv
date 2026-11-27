@@ -4,7 +4,7 @@ Blade,58.01,4,BLADE
 MainShaft,41.54,1,CFRP
 MainBearing_61804,36.00,2,BRG61804
 Spar,32.26,4,CFRP
-BearingCartridge,26.00,1,AL
+BearingCartridge,26.39,1,AL
 LowerSidePlate,18.77,1,SANDWICH_LO
 UpperSidePlate,16.86,1,SANDWICH
 Crank,14.01,4,AL7075
@@ -14,12 +14,12 @@ CrankPin,10.85,4,STEEL
 Rod,10.55,4,CFRP
 LowerSpider,9.53,1,SANDWICH_SP
 UpperSpider,9.53,1,SANDWICH_SP
+StrutCollar,6.56,1,AL
 BearingSpacer,6.36,1,AL
 TurntableInsert_6061,5.91,1,AL
 MotorStandoff,5.57,4,AL
 MotorPadRoot,5.50,1,SANDWICH_PADROOT
 PivotBushing,5.19,8,IGLIDUR_X
-StrutCollar,5.11,1,AL
 VectorTurntable_Gear_m08_68T,5.07,1,PACF
 TurntableBearing_6800,5.00,1,BRG6800
 Standoff_90,4.80,1,CFRP
@@ -45,14 +45,16 @@ CartridgeLowerLug,1.53,1,AL
 ServoPinion_m08_15T,1.50,1,AL7075
 BossDoubler,1.22,4,CFRP
 EccStop_SetScrew_M3x10,0.41,1,STAINLESS
+AxialRing_Upper,0.40,1,AL
 EccPinNut_DIN562_M3,0.33,1,STEEL
 EccStop_JamNut_M3,0.29,1,STAINLESS
+AxialRing_Lower,0.27,1,AL
 ServoOutputShaft,0.19,1,SERVO
 
-GEOMETRIC_g,492.8
+GEOMETRIC_g,495.3
 PURCHASED_g,35.7
-MODULE_TOTAL_g,528.5
-ROTATING_g,228.4
+MODULE_TOTAL_g,531.0
+ROTATING_g,229.1
 purchased:ESC_BLITZ_E55,5.7,1,-
 purchased:Wiring,6.0,1,-
 purchased:Fasteners_adhesive,11.5,1,-

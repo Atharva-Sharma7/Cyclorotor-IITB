@@ -322,3 +322,50 @@ The insert hand checks (`tools/fea/rerun_2026_11_26/crank_pin_insert`) pass only
 - Sheet 06: pin detail, channel, nut, the tightening torque and the spanner flats.
 - BOM: the custom pin (replacing the dowel) and the DIN 562 nut.
 - The FE (OpenFOAM friend's decks) must use the clamped pin seat.
+
+## Checklist item 4: rotor axial location (27 Nov 2026, audit H20)
+
+**Problem.** Nothing located the rotor axially except retaining compound on the CFRP tube:
+- No part bore on the outer faces of the two 61804 inner rings. The v21.2 stepped spacer only sits between them.
+- The cartridge bore was plain, so the outer rings were held by their fit alone.
+
+**Fix (parameters `C211_AXL_*`), using parts the shaft already relies on structurally rather than clamp collars.** Two split collars on a CFRP tube, with the internal plugs a tube needs under a clamp, would add about 10 g.
+- **Inner rings:**
+  - `AxialRing_Lower` (6061, 0.27 g, bore 20.1 / OD 21.6) fills the 2 mm between the upper spider top face (z 265) and the lower inner ring.
+  - `AxialRing_Upper` (0.40 g, same section) fills the 3 mm between the upper inner ring (z 344) and the pulley hub (z 347).
+  - So the inner-ring stack (ring, inner ring, stepped spacer, inner ring, ring) is trapped between the spider, which is bonded to the hub and carries the rotor, and the pulley, which carries the drive torque.
+  - Rotor weight hangs on the pulley; upward loads go into the spider.
+- **Outer rings:** the upper 61804 is the locating bearing.
+  - An integral 1 mm lip in the cartridge (r 14.5-16, z 336-337) sits under its outer ring.
+  - A 1 mm lip on the `StrutCollar` (z 344-345, from r 14.5) sits over the outer ring and the cartridge top face. It is fitted after the bearing.
+  - The lower 61804 floats axially in the bottom land, with a slip fit, to allow for thermal growth.
+  - Both lips bear on the outer ring only. The rotating rings and spacer stay inside r 11.
+- **Assembly order:**
+  1. Fit the cartridge into the plate (item 2).
+  2. Fit the upper 61804 from the top onto the lip.
+  3. Fit the strut collar with its lip.
+  4. Fit the stepped spacer and the lower 61804 from below.
+  5. Slide the shaft with the spider, hub and `AxialRing_Lower` up into the stack.
+  6. Fit `AxialRing_Upper` and the pulley, then bond and clamp.
+
+**Checks (AutoCAD):**
+- Static all-pairs: only the 20 known item-16 overlaps.
+- Collision sweep over 36 rotor angles: 0.
+- `param-check` and `table-check` return nil. Pitch is unchanged.
+- The rings sit exactly in the gaps: z 265-267 and 344-347.
+- The pulley clears the collar lip: 2 mm axially and 1.5 mm radially.
+
+| Quantity | Before | After |
+|---|---|---|
+| Solids | 87 | 89 (+ AxialRing_Lower, AxialRing_Upper) |
+| BearingCartridge | 26.00 g | 26.39 g (lip) |
+| StrutCollar | 5.11 g | 6.56 g (lip). Three 60° tabs instead of a full ring would save about 0.7 g, but the full ring also keeps dirt out of the bearing |
+| MODULE_TOTAL | 528.5 g | **531.0 g** (+2.5 g) |
+| ROTATING | 228.4 g | 229.1 g |
+| Envelope | 331.8 × 312.5 × 454.5 mm | unchanged |
+
+**Still to do for item 4:**
+- Sheet 08: the lip, the floating and locating fits (upper bearing outer ring located; lower outer ring as a slip fit, for example G6 against 32 h5), both rings, and the strut-collar lip.
+- Sheet 04: the ring seats.
+- BOM rows for the two rings.
+- The pulley-to-shaft joint (bond plus pin or clamp) must be specified on sheet 04, because it now also carries the rotor weight.

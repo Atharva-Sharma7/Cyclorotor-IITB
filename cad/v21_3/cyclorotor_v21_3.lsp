@@ -140,6 +140,12 @@
       C211_BRG_SPAN 70.0
       ;; v21.2: stepped inner-ring spacer, length = span - bearing width
       C211_SPC_RI 10.05  C211_SPC_RO 10.6  C211_SPC_AB_RO 11.0  C211_SPC_AB_H 2.0
+      ;; v21.3 item 4 (audit H20) rotor axial location. Inner rings: thin 6061 rings (bore SPC_RI, OD AXL_RO)
+      ;; spider top -> lower inner ring and upper inner ring -> pulley hub, so the inner-ring stack is held between
+      ;; the spider (carries the rotor) and the pulley (carries the torque). Outer rings: the upper 61804 locates:
+      ;; integral cartridge lip under it and a strut-collar lip over it (inner radius AXL_LIP_RI, thickness
+      ;; AXL_LIP_T, on the outer ring only); the lower 61804 floats axially (thermal growth)
+      C211_AXL_RO 10.8  C211_AXL_LIP_RI 14.5  C211_AXL_LIP_T 1.0
       ;; cartridge: wall 2 mm (RO 14.0), length = span + one bearing width (derived in c211:derive)
       ;; v21.1 rev 4: cartridge RO 17.5 (wall 1.5 at the lands), relief RO 17.0, lands 8, length = span + W = 77
       C211_CART_RO 17.5
@@ -530,6 +536,11 @@
            "MainShaft" "CFRP" T)
   ;; v21.2: stepped spacer between the inner rings (rotates with the shaft)
   (c211:add (c211:spacer) "BearingSpacer" "AL" T)
+  ;; v21.3 item 4: inner-ring location rings (rotate with the shaft)
+  (c211:add (c211:ring 0.0 0.0 (+ (c211:zv "spd_hi") C211_SPD_T) C211_AXL_RO C211_SPC_RI
+                       (- (c211:zcart) (c211:zv "spd_hi") C211_SPD_T)) "AxialRing_Lower" "AL" T)
+  (c211:add (c211:ring 0.0 0.0 (+ (c211:zcart) C211_CART_L) C211_AXL_RO C211_SPC_RI
+                       (- (c211:zbelt) (c211:zcart) C211_CART_L)) "AxialRing_Upper" "AL" T)
   (c211:add (c211:pulley (c211:zbelt)) (strcat "ShaftPulley_2MGT_" (itoa C211_PUL_TEETH) "T") "PACF" T))
 
 (defun c211:spacer (/ z0 l s)
@@ -613,6 +624,8 @@
            (setq p (c211:pol C211_CFL_R (c211:rad C211_MOTOR_ANG)))
            (c211:sub s (c211:cyl (car p) (cadr p) (- fz 1.0) C211_CFL_HOLE_R (+ C211_CFL_T 2.0)))))
   (c211:sub s (c211:cyl 0.0 0.0 (- cb 1.0) C211_BRG_RO (+ C211_CART_L 2.0)))
+  ;; v21.3 item 4: locating lip under the upper 61804 outer ring
+  (c211:uni s (c211:ring 0.0 0.0 (- (+ cb C211_BRG_SPAN) C211_AXL_LIP_T) C211_BRG_RO C211_AXL_LIP_RI C211_AXL_LIP_T))
   (foreach a C211_STANDOFF_ANGS
     (setq p (c211:pol C211_CFL_R (c211:rad a)))
     (c211:sub s (c211:cyl (car p) (cadr p) (- fz 1.0) C211_CFL_HOLE_R (+ C211_CFL_T 2.0))))
@@ -810,6 +823,8 @@
         (c211:uni o (c211:link (c211:pol (+ C211_CART_RO 0.5) (c211:rad a)) (c211:pol C211_COLLAR_LUG_R (c211:rad a))
                              C211_COLLAR_LUG_W zt C211_COLLAR_H)))
       (c211:sub o (c211:cyl 0.0 0.0 (- zt 1.0) (+ C211_CART_RO 0.05) (+ C211_COLLAR_H 2.0)))
+      ;; v21.3 item 4: lip over the cartridge top face and the upper 61804 outer ring (retains it upward)
+      (c211:uni o (c211:ring 0.0 0.0 ztop (+ C211_CART_RO C211_COLLAR_T) C211_AXL_LIP_RI C211_AXL_LIP_T))
       (c211:add o "StrutCollar" "AL" nil)
       (foreach a (c211:strut-angs)
         (setq p1 (c211:pol C211_STANDOFF_R (c211:rad a)))
