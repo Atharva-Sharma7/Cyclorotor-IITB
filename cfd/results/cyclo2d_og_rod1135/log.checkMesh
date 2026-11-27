@@ -1,0 +1,116 @@
+/*---------------------------------------------------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Website:  https://openfoam.org
+    \\  /    A nd           | Version:  14
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+Build  : 14-a4867fc914c1
+Exec   : checkMesh
+Date   : Nov 26 2026
+Time   : 14:25:54
+Host   : "AK-LAP"
+PID    : 2973
+I/O    : uncollated
+Case   : /home/atharv_kshatriya/OpenFOAM/atharv_kshatriya-14/run/cyclo2d_og_rod1135
+nProcs : 1
+sigFpe : Enabling floating point exception trapping (FOAM_SIGFPE).
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 10)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+Create mesh for time = 0
+
+Time = 0s
+
+Mesh stats
+    points:           279710
+    internal points:  0
+    faces:            884465
+    internal faces:   383033
+    cells:            248202
+    faces per cell:   5.1067195
+    boundary patches: 37
+    point zones:      0
+    face zones:       0
+    cell zones:       6
+
+Overall number of cells of each type:
+    hexahedra:     26488
+    prisms:        221714
+    wedges:        0
+    pyramids:      0
+    tet wedges:    0
+    tetrahedra:    0
+    polyhedra:     0
+
+Checking topology...
+    Boundary definition OK.
+    Cell to face addressing OK.
+    Point usage OK.
+    Upper triangular ordering OK.
+    Face vertices OK.
+   *Number of regions: 6
+    The mesh has multiple regions which are not connected by any face.
+
+Checking patch topology for multiply connected surfaces...
+    Patch               Faces    Points   Surface topology                  
+    frontAndBack        496404   279710   ok (non-closed singly connected)  
+    outer               116      232      ok (non-closed singly connected)  
+    farInterface        560      1120     ok (non-closed singly connected)  
+    rotorInterface      560      1120     ok (non-closed singly connected)  
+    shaft               60       120      ok (non-closed singly connected)  
+    rotorHole1          316      632      ok (non-closed singly connected)  
+    rotorHole2          316      632      ok (non-closed singly connected)  
+    rotorHole3          316      632      ok (non-closed singly connected)  
+    rotorHole4          316      632      ok (non-closed singly connected)  
+    blade1Wall          301      602      ok (non-closed singly connected)  
+    bladeDisc1          316      632      ok (non-closed singly connected)  
+    blade2Wall          301      602      ok (non-closed singly connected)  
+    bladeDisc2          316      632      ok (non-closed singly connected)  
+    blade3Wall          301      602      ok (non-closed singly connected)  
+    bladeDisc3          316      632      ok (non-closed singly connected)  
+    blade4Wall          301      602      ok (non-closed singly connected)  
+    bladeDisc4          316      632      ok (non-closed singly connected)  
+    rotorFar_on_rotorInterface0        0        ok (empty)                        
+    rotorFar_on_farInterface0        0        ok (empty)                        
+    blade1_on_bladeDisc10        0        ok (empty)                        
+    blade1_on_rotorHole10        0        ok (empty)                        
+    blade2_on_bladeDisc20        0        ok (empty)                        
+    blade2_on_rotorHole20        0        ok (empty)                        
+    blade3_on_bladeDisc30        0        ok (empty)                        
+    blade3_on_rotorHole30        0        ok (empty)                        
+    blade4_on_bladeDisc40        0        ok (empty)                        
+    blade4_on_rotorHole40        0        ok (empty)                        
+    nonConformalError_on_rotorInterface0        0        ok (empty)                        
+    nonConformalError_on_farInterface0        0        ok (empty)                        
+    nonConformalError_on_bladeDisc10        0        ok (empty)                        
+    nonConformalError_on_rotorHole10        0        ok (empty)                        
+    nonConformalError_on_bladeDisc20        0        ok (empty)                        
+    nonConformalError_on_rotorHole20        0        ok (empty)                        
+    nonConformalError_on_bladeDisc30        0        ok (empty)                        
+    nonConformalError_on_rotorHole30        0        ok (empty)                        
+    nonConformalError_on_bladeDisc40        0        ok (empty)                        
+    nonConformalError_on_rotorHole40        0        ok (empty)                        
+
+Checking geometry...
+    Overall domain bounding box (-2.2 -2.2 0) (2.2 2.2 0.001)
+    Mesh has 2 geometric (non-empty/wedge) directions (1 1 0)
+    Mesh has 2 solution (non-empty) directions (1 1 0)
+    All edges aligned with or perpendicular to non-empty directions.
+    Max cell openness = 1.0004835e-15 OK.
+    Max aspect ratio = 29.538384 OK.
+    Minimum face area = 1.1878625e-09. Maximum face area = 0.0078800271.  Face area magnitudes OK.
+    Min volume = 1.1878625e-12. Max volume = 7.8800271e-06.  Total volume = 0.015195684.  Cell volumes OK.
+    Mesh non-orthogonality Max: 59.844886 average: 16.034867
+    Non-orthogonality check OK.
+    Face pyramids OK.
+    Max skewness = 2.0204133 OK.
+    Coupled point location match (average 0) OK.
+
+Mesh OK.
+
+End
+

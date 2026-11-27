@@ -1,0 +1,60 @@
+    source patch bladeDisc3 with 316 faces and ...
+    target patch rotorHole3 with 316 faces
+    Source min/average/max coverage = 1/1/1
+    Target min/average/max coverage = 1/1/1
+    Source average openness/error/depth/angle = 1.2025717e-16/0.0012198005/4.6544755e-05/2.367531e-07
+    Source max openness/error/depth/angle = 3.6596098e-16/0.0014825267/5.6572906e-05/1.2074183e-06
+    1264 couplings calculated in 0.023952s
+patchToPatch: Calculating couplings between ...
+    source patch bladeDisc4 with 316 faces and ...
+    target patch rotorHole4 with 316 faces
+    Source min/average/max coverage = 1/1/1
+    Target min/average/max coverage = 1/1/1
+    Source average openness/error/depth/angle = 1.2599724e-16/0.001224492/4.6723858e-05/2.6712864e-07
+    Source max openness/error/depth/angle = 3.9696945e-16/0.0014825267/5.6572906e-05/1.2074183e-06
+    1264 couplings calculated in 0.02082s
+fvMeshStitcher: Connecting
+    Cell min/average/max openness = 8.0166019e-23/4.1899624e-17/1.6907677e-15
+    Cell min/average/max volume conservation error = -1.1270809e-14/3.6205206e-17/1.9232281e-14
+    Cell min/average/max old-time volume conservation error = -1.8750134e-14/1.6485523e-16/1.5523944e-14
+    rotorFar_on_rotorInterface min/average/max mesh flux error = 0/0/0
+    blade1_on_bladeDisc1 min/average/max mesh flux error = 0/0/0
+    blade2_on_bladeDisc2 min/average/max mesh flux error = 0/0/0
+    blade3_on_bladeDisc3 min/average/max mesh flux error = 0/0/0
+    blade4_on_bladeDisc4 min/average/max mesh flux error = 0/0/0
+    Cell min/average/max projected volume fraction = 0/1.5184663e-05/0.002331213
+DILUPBiCGStab:  Solving for Ux, Initial residual = 3.1347606e-05, Final residual = 7.540438e-08, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 5.8048619e-05, Final residual = 1.1973021e-07, No Iterations 1
+GAMG:  Solving for p, Initial residual = 0.027453326, Final residual = 0.00014224525, No Iterations 6
+GAMG:  Solving for p, Initial residual = 0.032476002, Final residual = 0.00029201827, No Iterations 3
+time step continuity errors : sum local = 9.070981e-10, global = 3.5596885e-13
+GAMG:  Solving for p, Initial residual = 0.02148581, Final residual = 0.00011010226, No Iterations 5
+GAMG:  Solving for p, Initial residual = 0.016616504, Final residual = 7.4242683e-08, No Iterations 13
+time step continuity errors : sum local = 2.3013951e-13, global = 7.1303745e-15
+PIMPLE: Iteration 2
+DILUPBiCGStab:  Solving for Ux, Initial residual = 3.7948744e-07, Final residual = 1.7641955e-09, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 6.7132218e-07, Final residual = 3.5490178e-09, No Iterations 1
+GAMG:  Solving for p, Initial residual = 0.022268132, Final residual = 0.00017599004, No Iterations 4
+GAMG:  Solving for p, Initial residual = 0.016168052, Final residual = 0.00010733138, No Iterations 3
+time step continuity errors : sum local = 3.3277606e-10, global = 1.0694258e-12
+GAMG:  Solving for p, Initial residual = 0.014229649, Final residual = 0.00010906044, No Iterations 3
+GAMG:  Solving for p, Initial residual = 0.010958382, Final residual = 6.4236277e-08, No Iterations 12
+time step continuity errors : sum local = 1.9912047e-13, global = 5.4308469e-15
+PIMPLE: Iteration 3
+DILUPBiCGStab:  Solving for Ux, Initial residual = 6.2844013e-08, Final residual = 4.7778837e-09, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 1.2443711e-07, Final residual = 8.8548396e-09, No Iterations 1
+GAMG:  Solving for p, Initial residual = 0.012695004, Final residual = 7.7690029e-05, No Iterations 3
+GAMG:  Solving for p, Initial residual = 0.0111256, Final residual = 9.2934572e-05, No Iterations 2
+time step continuity errors : sum local = 2.8836309e-10, global = -2.7654991e-13
+GAMG:  Solving for p, Initial residual = 0.010475527, Final residual = 7.2748369e-05, No Iterations 3
+GAMG:  Solving for p, Initial residual = 0.0092466974, Final residual = 7.0878119e-08, No Iterations 12
+time step continuity errors : sum local = 2.1982168e-13, global = -1.0411087e-14, cumulative = -1.3476389e-11
+
+Selecting patchDistMethod meshWave
+DILUPBiCGStab:  Solving for omega, Initial residual = 4.5740738e-07, Final residual = 1.3036294e-09, No Iterations 1
+DILUPBiCGStab:  Solving for k, Initial residual = 3.1522159e-05, Final residual = 1.0202921e-09, No Iterations 2
+ExecutionTime = 57950.27 s  ClockTime = 58170 s
+
+End
+
+Finalising parallel run

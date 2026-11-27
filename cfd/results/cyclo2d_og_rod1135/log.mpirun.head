@@ -1,0 +1,200 @@
+/*---------------------------------------------------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Website:  https://openfoam.org
+    \\  /    A nd           | Version:  14
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+Build  : 14-a4867fc914c1
+Exec   : foamRun -parallel -case /home/atharv_kshatriya/OpenFOAM/atharv_kshatriya-14/run/cyclo2d_og_rod1135
+Date   : Nov 26 2026
+Time   : 14:26:21
+Host   : "AK-LAP"
+PID    : 3589
+I/O    : uncollated
+Case   : /home/atharv_kshatriya/OpenFOAM/atharv_kshatriya-14/run/cyclo2d_og_rod1135
+nProcs : 6
+Slaves : 
+5
+(
+"AK-LAP.3590"
+"AK-LAP.3591"
+"AK-LAP.3592"
+"AK-LAP.3593"
+"AK-LAP.3594"
+)
+
+Pstream initialised with:
+    floatTransfer      : false
+    nProcsSimpleSum    : 0
+    commsType          : nonBlocking
+    polling iterations : 0
+sigFpe : Enabling floating point exception trapping (FOAM_SIGFPE).
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 10)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+Create mesh for time = 0
+
+patchToPatch: Calculating couplings between ...
+    source patch rotorInterface with 560 faces and ...
+    target patch farInterface with 560 faces
+    Source min/average/max coverage = 1/1/1
+    Target min/average/max coverage = 1/1/1
+    Source average openness/error/depth/angle = 1.4503377e-16/3.3521689e-10/1.7348889e-11/2.9585994e-07
+    Source max openness/error/depth/angle = 4.3812377e-16/1.2008333e-09/8.0383302e-11/1.4787793e-06
+    2240 couplings calculated in 0.091404s
+patchToPatch: Calculating couplings between ...
+    source patch bladeDisc1 with 316 faces and ...
+    target patch rotorHole1 with 316 faces
+    Source min/average/max coverage = 1/1/1
+    Target min/average/max coverage = 1/1/1
+    Source average openness/error/depth/angle = 1.2223891e-16/0.0012573328/4.7977289e-05/2.3900251e-07
+    Source max openness/error/depth/angle = 3.659544e-16/0.0014825267/5.6572907e-05/1.4787793e-06
+    1264 couplings calculated in 0.056754s
+patchToPatch: Calculating couplings between ...
+    source patch bladeDisc2 with 316 faces and ...
+    target patch rotorHole2 with 316 faces
+    Source min/average/max coverage = 1/1/1
+    Target min/average/max coverage = 1/1/1
+    Source average openness/error/depth/angle = 1.1656529e-16/0.0012432582/4.7440174e-05/2.0387891e-07
+    Source max openness/error/depth/angle = 3.9690837e-16/0.0014825267/5.6572905e-05/1.4787793e-06
+    1264 couplings calculated in 0.035933s
+patchToPatch: Calculating couplings between ...
+    source patch bladeDisc3 with 316 faces and ...
+    target patch rotorHole3 with 316 faces
+    Source min/average/max coverage = 1/1/1
+    Target min/average/max coverage = 1/1/1
+    Source average openness/error/depth/angle = 1.2844365e-16/0.0012385666/4.7260972e-05/2.5118929e-07
+    Source max openness/error/depth/angle = 3.6605251e-16/0.0014825267/5.6572907e-05/1.2074183e-06
+    1264 couplings calculated in 0.039485s
+patchToPatch: Calculating couplings between ...
+    source patch bladeDisc4 with 316 faces and ...
+    target patch rotorHole4 with 316 faces
+    Source min/average/max coverage = 1/1/1
+    Target min/average/max coverage = 1/1/1
+    Source average openness/error/depth/angle = 1.116872e-16/0.0012151089/4.6365622e-05/2.1811194e-07
+    Source max openness/error/depth/angle = 3.6595435e-16/0.0014825267/5.6572906e-05/1.2074183e-06
+    1264 couplings calculated in 0.087018s
+fvMeshStitcher: Connecting
+    Cell min/average/max openness = 5.7780404e-23/4.161378e-17/1.6907677e-15
+    Cell min/average/max projected volume fraction = 0/1.5195349e-05/0.0024577893
+
+Selecting fvMeshMover multiSolidBody
+
+Selecting pointMeshMover: multiSolidBody
+
+Selecting solid-body motion function sixDoFMotion
+
+Selecting solid-body motion function multiMotion
+
+Selecting solid-body motion function sixDoFMotion
+Constructed SBMF 0 : spin of type sixDoFMotion
+
+Selecting solid-body motion function sixDoFMotion
+Constructed SBMF 1 : pitch of type sixDoFMotion
+
+Selecting solid-body motion function multiMotion
+
+Selecting solid-body motion function sixDoFMotion
+Constructed SBMF 0 : spin of type sixDoFMotion
+
+Selecting solid-body motion function sixDoFMotion
+Constructed SBMF 1 : pitch of type sixDoFMotion
+
+Selecting solid-body motion function multiMotion
+
+Selecting solid-body motion function sixDoFMotion
+Constructed SBMF 0 : spin of type sixDoFMotion
+
+Selecting solid-body motion function sixDoFMotion
+Constructed SBMF 1 : pitch of type sixDoFMotion
+
+Selecting solid-body motion function multiMotion
+
+Selecting solid-body motion function sixDoFMotion
+Constructed SBMF 0 : spin of type sixDoFMotion
+
+Selecting solid-body motion function sixDoFMotion
+Constructed SBMF 1 : pitch of type sixDoFMotion
+Applying solid-body motion sixDoFMotion to cellZone rotor
+Applying solid-body motion multiMotion to cellZone blade1
+Applying solid-body motion multiMotion to cellZone blade2
+Applying solid-body motion multiMotion to cellZone blade3
+Applying solid-body motion multiMotion to cellZone blade4
+
+Selecting solver incompressibleFluid
+
+Selecting viscosity model constant
+
+Selecting momentum transport model type RAS
+    Selecting RAS turbulence model kOmegaSST
+
+Selecting patchDistMethod meshWave
+Courant Number mean: 0 max: 0
+
+PIMPLE: No convergence criteria found
+
+
+PIMPLE: No corrector convergence criteria found
+        Calculations will do 3 corrections
+
+
+PIMPLE: Operating solver in transient mode with 3 outer correctors
+
+
+
+Constructing functionObjects from system/functions
+    Selecting forces with name forces_blade1
+    Selecting forces with name forces_blade2
+    Selecting forces with name forces_blade3
+    Selecting forces with name forces_blade4
+    Selecting forces with name forces_total
+
+Starting time loop
+
+
+Constructing functionObjects from system/functions
+Constructing face momentum Uf
+Courant Number mean: 0 max: 0
+deltaT = 3.6485698e-05
+Time = 3.648569761e-05s
+
+PIMPLE: Iteration 1
+patchToPatch: Calculating couplings between ...
+    source patch rotorInterface with 560 faces and ...
+    target patch farInterface with 560 faces
+    Source min/average/max coverage = 1/1/1
+    Target min/average/max coverage = 1/1/1
+    Source average openness/error/depth/angle = 1.4368925e-16/3.5070871e-10/1.8072078e-11/2.9270758e-07
+    Source max openness/error/depth/angle = 4.2823237e-16/1.2026855e-09/6.7732669e-11/1.4787793e-06
+    2240 couplings calculated in 0.041589s
+patchToPatch: Calculating couplings between ...
+    source patch bladeDisc1 with 316 faces and ...
+    target patch rotorHole1 with 316 faces
+    Source min/average/max coverage = 1/1/1
+    Target min/average/max coverage = 1/1/1
+    Source average openness/error/depth/angle = 1.1754658e-16/0.0012104174/4.6186567e-05/2.4960661e-07
+    Source max openness/error/depth/angle = 3.6597461e-16/0.0014825267/5.6572907e-05/1.2074183e-06
+    1264 couplings calculated in 0.031858s
+patchToPatch: Calculating couplings between ...
+    source patch bladeDisc2 with 316 faces and ...
+    target patch rotorHole2 with 316 faces
+    Source min/average/max coverage = 1/1/1
+    Target min/average/max coverage = 1/1/1
+    Source average openness/error/depth/angle = 1.2936113e-16/0.0012198005/4.6544726e-05/2.3860733e-07
+    Source max openness/error/depth/angle = 3.6597514e-16/0.0014825267/5.657291e-05/1.2074183e-06
+    1264 couplings calculated in 0.018423s
+patchToPatch: Calculating couplings between ...
+    source patch bladeDisc3 with 316 faces and ...
+    target patch rotorHole3 with 316 faces
+    Source min/average/max coverage = 1/1/1
+    Target min/average/max coverage = 1/1/1
+    Source average openness/error/depth/angle = 1.1418754e-16/0.0012526413/4.7798195e-05/2.5316716e-07
+    Source max openness/error/depth/angle = 3.5777223e-16/0.0014825267/5.6572906e-05/1.4787793e-06
+    1264 couplings calculated in 0.020067s
+patchToPatch: Calculating couplings between ...
+    source patch bladeDisc4 with 316 faces and ...
+    target patch rotorHole4 with 316 faces

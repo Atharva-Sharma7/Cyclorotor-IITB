@@ -1,0 +1,16 @@
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      createNonConformalCouplesDict;
+}
+
+nonConformalCouples
+{
+    rotorFar { patches (rotorInterface farInterface); transform none; }
+    blade1 { patches (bladeDisc1 rotorHole1); transform none; }
+    blade2 { patches (bladeDisc2 rotorHole2); transform none; }
+    blade3 { patches (bladeDisc3 rotorHole3); transform none; }
+    blade4 { patches (bladeDisc4 rotorHole4); transform none; }
+}

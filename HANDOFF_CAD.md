@@ -12,7 +12,7 @@ Written 25 Nov 2026 for the teammate who has AutoCAD. The laptop this was prepar
 >   4. Re-plot the sheets.
 >   5. Send back what §6 asks for.
 > - Don't apply the §3 edits again: they are already in the v21.3 LISP. Use §3 to check them.
-> - The rod length (`C211_ROD` 115.08) may change to 113.5 mm if the CFD case started on 26 Nov confirms the thrust gain. That is one parameter, and it would come as a separate note.
+> - The rod length stays 115.08 mm (`C211_ROD`). On 27 Nov the 113.5 mm rod gave 6-8 % less thrust in CFD, so no rod change will come.
 > - **New, 26 Nov (from the load re-run): the eccentric stop on drawing 06 cannot reach the pre-set the rotor needs.**
 >   - The stop covers 12.0-12.9 mm, but the needed static pre-set is about 11.0-11.6 mm, and it must be able to go down to about 10.3 mm.
 >   - The drawn 12.4 mm would run e_eff to 16 mm or more at 2495 rpm.
