@@ -165,6 +165,14 @@
       C211_STRUT_N 3  C211_STRUT_RO 2.25  C211_STRUT_RI 1.25
       C211_COLLAR_H 5.0  C211_COLLAR_T 2.0  C211_COLLAR_LUG_R 25.5  C211_COLLAR_LUG_W 6.0
       C211_FOOT_R 5.0  C211_FOOT_H 6.0
+      ;; v21.3 item 6: vehicle interface = 6 M3 points at the standoff ends: a tapped blind hole (depth FOOT_TAP_D)
+      ;; in each strut-foot top and a tapped Al plug (length STANDOFF_PLUG_L) flush in each standoff bottom end.
+      ;; Plate holes: standoffs (tube bonded through), turntable spigot, cartridge M2.5 bolts, motor-riser M3 bolts,
+      ;; M2 potted inserts for the gearmotor cradle (hole radius M2_INSERT_R); holes potted at build (no solid)
+      ;; v21.3 item 16: strut tube ends stop IN0 / IN1 along the axis from the lug / foot reference points
+      ;; (clear of both parts); Al spigots STRUT_SPG_L long into the tube bore, bonded
+      C211_STRUT_IN0 7.0  C211_STRUT_IN1 2.6  C211_STRUT_SPG_L 6.0
+      C211_M3_TAP_R 1.25  C211_FOOT_TAP_D 5.0  C211_STANDOFF_PLUG_L 5.0  C211_M2_INSERT_R 1.75  C211_HOLE_GAP 0.05
       ;; v20 M1: foot spigot bonded into the standoff bore (bond gap 0.05 on radius), length
       C211_FOOT_SPIGOT_L 8.0
       ;; bond check inputs: strut-foot load (drivetrain-select frame FEA, v20) and the design
@@ -827,7 +835,7 @@
            (repeat C211_STRUT_N (setq out (cons (+ 90.0 (* i (/ 360.0 C211_STRUT_N))) out) i (1+ i)))
            (reverse out))))
 
-(defun c211:struts (zp / zt ztop zs p0 p1 d ll tilt o)
+(defun c211:struts (zp / zt ztop zs p0 p1 d ll tilt o col ft u)
   ;; cartridge-top collar with STRUT_N lugs, CFRP struts to Al feet on the standoff tops
   (if (> C211_STRUT_N 0)
     (progn
@@ -844,21 +852,39 @@
                                           (- (+ C211_CART_RO C211_COLLAR_T) C211_AXL_LIP_RI) C211_AXL_TAB_W C211_AXL_LIP_T)
                                 0.0 0.0 (c211:rad a))))
       (c211:add o "StrutCollar" "AL" nil)
+      (setq col o)
       (foreach a (c211:strut-angs)
         (setq p1 (c211:pol C211_STANDOFF_R (c211:rad a)))
-        (c211:add (c211:uni (c211:cyl (car p1) (cadr p1) zs C211_FOOT_R C211_FOOT_H)
-                          (c211:cyl (car p1) (cadr p1) (- zs C211_FOOT_SPIGOT_L) (- C211_STANDOFF_RI 0.05) C211_FOOT_SPIGOT_L))
-                 (strcat "StrutFoot_" (itoa (fix a))) "AL" nil)
+        (setq ft (c211:uni (c211:cyl (car p1) (cadr p1) zs C211_FOOT_R C211_FOOT_H)
+                          (c211:cyl (car p1) (cadr p1) (- zs C211_FOOT_SPIGOT_L) (- C211_STANDOFF_RI 0.05) C211_FOOT_SPIGOT_L)))
+        ;; v21.3 item 6: M3 tapped blind hole in the foot top (vehicle mounting point)
+        (c211:sub ft (c211:cyl (car p1) (cadr p1) (- (+ zs C211_FOOT_H) C211_FOOT_TAP_D) C211_M3_TAP_R (+ C211_FOOT_TAP_D 1.0)))
+        (c211:add ft (strcat "StrutFoot_" (itoa (fix a))) "AL" nil)
         ;; strut axis: lug (r = LUG_R - 3, collar mid-height) -> foot (r = STANDOFF_R - 4, foot mid-height)
         (setq p0 (append (c211:pol (- C211_COLLAR_LUG_R 3.0) (c211:rad a)) (list (+ zt (/ C211_COLLAR_H 2.0))))
               p1 (append (c211:pol (- C211_STANDOFF_R 4.0) (c211:rad a)) (list (+ zs (/ C211_FOOT_H 2.0))))
               d (mapcar '- p1 p0) ll (distance p0 p1)
               tilt (atan (sqrt (+ (* (car d) (car d)) (* (cadr d) (cadr d)))) (caddr d)))
-        (setq o (c211:ring 0.0 0.0 0.0 C211_STRUT_RO C211_STRUT_RI ll))
-        (vla-Rotate3D o (vlax-3d-point '(0.0 0.0 0.0)) (vlax-3d-point '(0.0 1.0 0.0)) tilt)
-        (vla-Rotate o (vlax-3d-point '(0.0 0.0 0.0)) (atan (cadr d) (car d)))
-        (vla-Move o (vlax-3d-point '(0.0 0.0 0.0)) (vlax-3d-point p0))
-        (c211:add o (strcat "Strut_" (itoa (fix a))) "CFRP" nil)))))
+        ;; v21.3 item 16: the tube stops outside the collar lug (STRUT_IN0 along the axis from p0) and the foot
+        ;; (STRUT_IN1 from p1); Al spigots from both parts go STRUT_SPG_L into the tube bore (bonded)
+        (setq u (mapcar '(lambda (x) (/ x ll)) d))
+        (setq o (c211:strut-cyl (mapcar '+ p0 (mapcar '(lambda (x) (* x C211_STRUT_IN0)) u)) tilt d
+                                C211_STRUT_RO (- ll C211_STRUT_IN0 C211_STRUT_IN1)))
+        (c211:sub o (c211:strut-cyl (mapcar '+ p0 (mapcar '(lambda (x) (* x (- C211_STRUT_IN0 1.0))) u)) tilt d
+                                    C211_STRUT_RI (+ ll 2.0)))
+        (c211:add o (strcat "Strut_" (itoa (fix a))) "CFRP" nil)
+        (c211:uni col (c211:strut-cyl (mapcar '+ p0 (mapcar '(lambda (x) (* x (- C211_STRUT_IN0 0.6))) u)) tilt d
+                                      (- C211_STRUT_RI 0.02) (+ C211_STRUT_SPG_L 0.6)))
+        (c211:uni ft (c211:strut-cyl (mapcar '- p1 (mapcar '(lambda (x) (* x (+ C211_STRUT_IN1 C211_STRUT_SPG_L))) u)) tilt d
+                                     (- C211_STRUT_RI 0.02) (+ C211_STRUT_SPG_L 0.6)))))))
+
+(defun c211:strut-cyl (base tilt d r l / o)
+  ;; solid cylinder of radius r and length l along the strut direction (tilt, plan angle of d), from base
+  (setq o (c211:cyl 0.0 0.0 0.0 r l))
+  (vla-Rotate3D o (vlax-3d-point '(0.0 0.0 0.0)) (vlax-3d-point '(0.0 1.0 0.0)) tilt)
+  (vla-Rotate o (vlax-3d-point '(0.0 0.0 0.0)) (atan (cadr d) (car d)))
+  (vla-Move o (vlax-3d-point '(0.0 0.0 0.0)) (vlax-3d-point base))
+  o)
 
 (defun c211:build-fixed (/ e zp zlo ttz sx mz cz ms s v ds rh ins zb a pad root cart k pp)
   (setq e (c211:E) zp (c211:zv "plate_hi")
@@ -962,7 +988,33 @@
   (foreach a C211_STANDOFF_ANGS
     (setq v (c211:pol C211_STANDOFF_R (c211:rad a)))
     (c211:add (c211:ring (car v) (cadr v) zlo C211_STANDOFF_RO C211_STANDOFF_RI (- (+ zp C211_PLATE_T) zlo))
-             (strcat "Standoff_" (itoa (fix a))) "CFRP" nil)))
+             (strcat "Standoff_" (itoa (fix a))) "CFRP" nil)
+    ;; v21.3 item 6: tapped M3 end plug, flush with the lower plate bottom (vehicle mounting point)
+    (c211:add (c211:ring (car v) (cadr v) zlo (- C211_STANDOFF_RI 0.02) C211_M3_TAP_R C211_STANDOFF_PLUG_L)
+             (strcat "StandoffPlug_" (itoa (fix a))) "AL" nil))
+  ;; v21.3 items 6 and 16: holes in the plates and pad
+  (c211:cut-holes zp zlo mz sx))
+
+(defun c211:cut-holes (zp zlo mz sx / up lo k a pp)
+  ;; holes as (radius x y); cut through every solid named in the group over the plate thickness
+  (foreach a C211_STANDOFF_ANGS
+    (setq pp (c211:pol C211_STANDOFF_R (c211:rad a)))
+    (setq up (cons (list (+ C211_STANDOFF_RO C211_HOLE_GAP) (car pp) (cadr pp)) up)
+          lo (cons (list (+ C211_STANDOFF_RO C211_HOLE_GAP) (car pp) (cadr pp)) lo)))
+  (foreach a (append C211_STANDOFF_ANGS (list C211_MOTOR_ANG))
+    (setq pp (c211:pol C211_CFL_R (c211:rad a)) up (cons (list C211_CFL_HOLE_R (car pp) (cadr pp)) up)))
+  (setq k 0)
+  (repeat 4
+    (setq pp (c211:v+ mz (c211:pol C211_RISER_BC_R (c211:rad (+ C211_MOTOR_ANG C211_RISER_POST_ANG0 (* k 90.0))))))
+    (setq up (cons (list C211_RISER_POST_RI (car pp) (cadr pp)) up) k (1+ k)))
+  (setq lo (cons (list (+ C211_TTB_RI C211_HOLE_GAP) 0.0 0.0) lo))
+  (foreach dx (list (- (caddr C211_GM_SLOT)) (caddr C211_GM_SLOT))
+    (setq lo (cons (list C211_M2_INSERT_R (+ sx dx) 0.0) lo)))
+  (foreach r *c211-objs*
+    (cond ((member (cadr r) '("UpperSidePlate" "MotorPad" "MotorPadRoot"))
+           (foreach h up (c211:sub (car r) (c211:cyl (cadr h) (caddr h) (- zp 1.0) (car h) (+ C211_PLATE_T 2.0)))))
+          ((= (cadr r) "LowerSidePlate")
+           (foreach h lo (c211:sub (car r) (c211:cyl (cadr h) (caddr h) (- zlo 1.0) (car h) (+ C211_PLATE_T_LO 2.0))))))))
 
 (defun c211:clear (pred / keep)
   (foreach r *c211-objs*

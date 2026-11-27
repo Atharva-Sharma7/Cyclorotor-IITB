@@ -436,3 +436,49 @@ The expected build is about 536.9 g, giving low-edge T/W 2.495 before the cradle
 - Sheet 05 or 02: the stop rings and their bond.
 - BOM row.
 - The assembly step: set mid-play in the jig before the bond cures.
+
+## Checklist items 6 and 16: mounting holes, vehicle interface, frame joints (27 Nov 2026)
+
+**Problem:**
+- Neither side plate had vehicle mounting points.
+- There were no holes for the motor-riser bolts, the cartridge-flange bolts or the gearmotor-cradle screws.
+- The standoffs had no end plugs.
+- 16 of the 20 static overlaps were frame joints with no hole or socket: standoffs and the turntable spigot in the plates, and struts in their feet and the collar.
+
+**Fix (`c211:cut-holes`, `c211:strut-cyl`, parameters under `C211_FOOT_*`):**
+- **Vehicle interface: six M3 points at the standoff ends (r 180 mm, at 90 / 210 / 330°).** These are the frame's stiffest nodes.
+  - **Upper plate:** a 5 mm-deep M3 tapped blind hole in the top of each strut foot.
+  - **Lower plate:** a tapped 6061 plug, `StandoffPlug_*` (0.20 g, 5 mm long), bonded flush in the bottom end of each standoff tube.
+  - A vehicle bracket clamps against the plate face and bolts into these.
+- **Plate holes**, all potted at build. The potting is not modelled; it falls under the "inserts" item in the 14.5 g of estimated build items.
+  - **Standoffs:** Ø6.1 through both plates. The tubes run through and are bonded, as intended.
+  - **Turntable spigot:** Ø10.1 in the lower plate.
+  - **Cartridge flange:** Ø2.7 at r 22.5 at the three standoff angles and at the motor-pad lug (30°). These are the clamp bolt for item 2 and the three flange bolts, through the upper plate and pad root, with nuts below. The spider runs 7.5 mm below the bolt tails.
+  - **Motor risers:** Ø3.2 through the pad under the four riser posts. M3 screws go from under the pad through the risers into the V2812 (Ø19 pattern).
+  - **Gearmotor cradle:** Ø3.5 in the lower-plate tab for the two M2 potted inserts under the flange slots (item 1).
+- **Strut joints: a real design gap, not just a missing socket.** The Ø4.5 strut meets a 5 mm-tall collar lug at 18°, so a socket would leave walls of about 0.1 mm. The strut also entered the foot by only about 1 mm. So the tube now stops outside both parts (`C211_STRUT_IN0` 7.0 / `IN1` 2.6 mm along its axis), and a Ø2.46 6061 spigot on the lug and on the foot goes 6 mm into the tube bore, bonded.
+  - Bond shear at the 252 N design strut load: π × 2.5 × 6 = 47 mm², giving about 5.3 MPa against the project's 8 MPa allowable, so a factor of 1.5.
+  - The strut-foot and strut FE row in Table 7.2 is still open.
+- **Overlaps:** 20 → **4**. Only the four crank pins in their cranks remain; item 12 cuts those holes.
+
+**Checks (AutoCAD):**
+- Static all-pairs: only the 4 crank-pin overlaps.
+- Collision sweep over 36 rotor angles: 0.
+- `param-check` and `table-check` return nil. Pitch is +45.70° / −27.13°.
+- Envelope unchanged at 331.8 × 312.5 × 454.5 mm.
+
+| Quantity | Before | After |
+|---|---|---|
+| Solids | 97 | 100 (+ 3 standoff plugs) |
+| Plates, pad, pad root | 16.86 / 18.50 / 3.86 / 5.50 g | 16.71 / 18.21 / 3.80 / 5.44 g (holes) |
+| Struts (each) | 2.75 g | 2.60 g (shorter tube) |
+| Collar / feet | 4.73 / 1.68 g | 5.69 / 1.70 g (spigots) |
+| MODULE_TOTAL | 527.1 g | **526.9 g** (−0.2 g) |
+| ROTATING | 228.5 g | 228.5 g |
+
+The expected build is about 536.7 g, giving low-edge T/W 2.497 before the cradle allowance is taken out.
+
+**Still to do for items 6 and 16:**
+- Sheets 07 and 08: hole tables, potting notes and the vehicle-interface pattern (6 × M3 at r 180).
+- BOM: plugs, M2 inserts, bolts and nuts.
+- Item 12: the crank-pin holes.
