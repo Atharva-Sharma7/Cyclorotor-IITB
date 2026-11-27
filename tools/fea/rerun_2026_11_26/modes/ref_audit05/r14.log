@@ -1,0 +1,153 @@
+A project inputs, 7.5                          1976 | F 106.16 B  98.89 torsion 126.54
+A project inputs, 7.5                          2100 | F 106.36 B  98.63 torsion 126.38
+A project inputs, 7.5                          2191 | F 106.51 B  98.44 torsion 126.26
+A project inputs, 7.5                          2455 | F 106.96 B  97.88 torsion 125.89
+A project inputs, 7.5                          2480 | F 107.00 B  97.83 torsion 125.86
+A project inputs, 7.5                          2505 | F 107.04 B  97.78 torsion 125.82
+A project inputs, 7.5                          2750 | F 107.46 B  97.27 torsion 125.46
+A project inputs, 15                           1976 | F 111.68 B 104.07 torsion 126.54
+A project inputs, 15                           2100 | F 111.89 B 103.80 torsion 126.38
+A project inputs, 15                           2191 | F 112.04 B 103.60 torsion 126.26
+A project inputs, 15                           2455 | F 112.50 B 103.01 torsion 125.89
+A project inputs, 15                           2480 | F 112.54 B 102.95 torsion 125.86
+A project inputs, 15                           2505 | F 112.58 B 102.90 torsion 125.82
+A project inputs, 15                           2750 | F 113.01 B 102.36 torsion 125.46
+A project inputs, 30                           1976 | F 114.78 B 106.97 torsion 126.54
+A project inputs, 30                           2100 | F 114.99 B 106.69 torsion 126.38
+A project inputs, 30                           2191 | F 115.15 B 106.48 torsion 126.26
+A project inputs, 30                           2455 | F 115.61 B 105.87 torsion 125.89
+A project inputs, 30                           2480 | F 115.66 B 105.82 torsion 125.86
+A project inputs, 30                           2505 | F 115.70 B 105.76 torsion 125.82
+A project inputs, 30                           2750 | F 116.14 B 105.19 torsion 125.46
+B project + O4 pins, 7.5                       1976 | F 100.53 B  93.62 torsion 121.39
+B project + O4 pins, 7.5                       2100 | F 100.74 B  93.33 torsion 121.31
+B project + O4 pins, 7.5                       2191 | F 100.88 B  93.13 torsion 121.23
+B project + O4 pins, 7.5                       2455 | F 101.32 B  92.58 torsion 120.98
+B project + O4 pins, 7.5                       2480 | F 101.36 B  92.53 torsion 120.96
+B project + O4 pins, 7.5                       2505 | F 101.40 B  92.47 torsion 120.93
+B project + O4 pins, 7.5                       2750 | F 101.81 B  91.98 torsion 120.67
+C CAD masses + geometry, 7.5                   1976 | F  95.02 B  87.25 torsion 108.43
+C CAD masses + geometry, 7.5                   2100 | F  95.24 B  86.96 torsion 108.38
+C CAD masses + geometry, 7.5                   2191 | F  95.40 B  86.76 torsion 108.35
+C CAD masses + geometry, 7.5                   2455 | F  95.86 B  86.15 torsion 108.25
+C CAD masses + geometry, 7.5                   2480 | F  95.90 B  86.10 torsion 108.24
+C CAD masses + geometry, 7.5                   2505 | F  95.95 B  86.04 torsion 108.23
+C CAD masses + geometry, 7.5                   2750 | F  96.38 B  85.49 torsion 108.13
+C CAD masses + geometry, 15                    1976 | F  99.86 B  91.72 torsion 108.44
+C CAD masses + geometry, 15                    2100 | F 100.09 B  91.42 torsion 108.39
+C CAD masses + geometry, 15                    2191 | F 100.25 B  91.20 torsion 108.36
+C CAD masses + geometry, 15                    2455 | F 100.73 B  90.56 torsion 108.25
+C CAD masses + geometry, 15                    2480 | F 100.77 B  90.50 torsion 108.24
+C CAD masses + geometry, 15                    2505 | F 100.82 B  90.44 torsion 108.23
+C CAD masses + geometry, 15                    2750 | F 101.27 B  89.85 torsion 108.13
+C CAD masses + geometry, 30                    1976 | F 102.58 B  94.21 torsion 108.45
+C CAD masses + geometry, 30                    2100 | F 102.81 B  93.90 torsion 108.40
+C CAD masses + geometry, 30                    2191 | F 102.98 B  93.67 torsion 108.36
+C CAD masses + geometry, 30                    2455 | F 103.46 B  93.01 torsion 108.26
+C CAD masses + geometry, 30                    2480 | F 103.51 B  92.95 torsion 108.25
+C CAD masses + geometry, 30                    2505 | F 103.55 B  92.89 torsion 108.24
+C CAD masses + geometry, 30                    2750 | F 104.01 B  92.27 torsion 108.13
+D + frame seat stiffness                       1976 | F  91.62 B  84.28 torsion 108.42
+D + frame seat stiffness                       2100 | F  91.83 B  84.01 torsion 108.38
+D + frame seat stiffness                       2191 | F  91.98 B  83.82 torsion 108.34
+D + frame seat stiffness                       2455 | F  92.42 B  83.25 torsion 108.24
+D + frame seat stiffness                       2480 | F  92.47 B  83.20 torsion 108.23
+D + frame seat stiffness                       2505 | F  92.51 B  83.15 torsion 108.22
+D + frame seat stiffness                       2750 | F  92.93 B  82.63 torsion 108.12
+D frame, plate skin E 60                       1976 | F  92.90 B  85.43 torsion 108.42
+D frame, plate skin E 60                       2100 | F  93.11 B  85.16 torsion 108.38
+D frame, plate skin E 60                       2191 | F  93.26 B  84.96 torsion 108.35
+D frame, plate skin E 60                       2455 | F  93.71 B  84.38 torsion 108.24
+D frame, plate skin E 60                       2480 | F  93.75 B  84.33 torsion 108.23
+D frame, plate skin E 60                       2505 | F  93.80 B  84.27 torsion 108.22
+D frame, plate skin E 60                       2750 | F  94.22 B  83.74 torsion 108.13
+D frame, strut E 80                            1976 | F  90.72 B  83.41 torsion 108.41
+D frame, strut E 80                            2100 | F  90.92 B  83.14 torsion 108.37
+D frame, strut E 80                            2191 | F  91.08 B  82.94 torsion 108.34
+D frame, strut E 80                            2455 | F  91.52 B  82.38 torsion 108.24
+D frame, strut E 80                            2480 | F  91.56 B  82.33 torsion 108.23
+D frame, strut E 80                            2505 | F  91.61 B  82.28 torsion 108.22
+D frame, strut E 80                            2750 | F  92.02 B  81.76 torsion 108.12
+D frame, pinned spar bushings                  1976 | F  91.33 B  79.51 torsion 104.12
+D frame, pinned spar bushings                  2100 | F  91.58 B  78.95 torsion 103.96
+D frame, pinned spar bushings                  2191 | F  91.76 B  78.53 torsion 103.84
+D frame, pinned spar bushings                  2455 | F  92.32 B  77.31 torsion 103.48
+D frame, pinned spar bushings                  2480 | F  92.37 B  77.19 torsion 103.44
+D frame, pinned spar bushings                  2505 | F  92.43 B  77.08 torsion 103.40
+D frame, pinned spar bushings                  2750 | F  92.99 B  75.94 torsion 103.04
+D frame, shaft E 90                            1976 | F  85.62 B  78.48 torsion 103.10
+D frame, shaft E 90                            2100 | F  85.83 B  78.22 torsion 103.07
+D frame, shaft E 90                            2191 | F  85.98 B  78.04 torsion 103.04
+D frame, shaft E 90                            2455 | F  86.43 B  77.50 torsion 102.94
+D frame, shaft E 90                            2480 | F  86.47 B  77.45 torsion 102.94
+D frame, shaft E 90                            2505 | F  86.51 B  77.40 torsion 102.93
+D frame, shaft E 90                            2750 | F  86.93 B  76.91 torsion 102.84
+D frame, shaft E 130                           1976 | F  96.75 B  89.23 torsion 112.70
+D frame, shaft E 130                           2100 | F  96.96 B  88.95 torsion 112.66
+D frame, shaft E 130                           2191 | F  97.11 B  88.75 torsion 112.63
+D frame, shaft E 130                           2455 | F  97.56 B  88.16 torsion 112.52
+D frame, shaft E 130                           2480 | F  97.60 B  88.10 torsion 112.51
+D frame, shaft E 130                           2505 | F  97.64 B  88.04 torsion 112.50
+D frame, shaft E 130                           2750 | F  98.06 B  87.50 torsion 112.39
+D frame, spar EI x3 (skin)                     1976 | F  92.00 B  84.98 torsion 111.27
+D frame, spar EI x3 (skin)                     2100 | F  92.21 B  84.73 torsion 111.27
+D frame, spar EI x3 (skin)                     2191 | F  92.36 B  84.54 torsion 111.27
+D frame, spar EI x3 (skin)                     2455 | F  92.81 B  84.02 torsion 111.26
+D frame, spar EI x3 (skin)                     2480 | F  92.85 B  83.97 torsion 111.25
+D frame, spar EI x3 (skin)                     2505 | F  92.89 B  83.92 torsion 111.25
+D frame, spar EI x3 (skin)                     2750 | F  93.31 B  83.45 torsion 111.23
+D frame, spider E x0.5                         1976 | F  90.51 B  81.58 torsion  90.08
+D frame, spider E x0.5                         2100 | F  90.74 B  81.23 torsion  90.05
+D frame, spider E x0.5                         2191 | F  90.91 B  80.98 torsion  90.04
+D frame, spider E x0.5                         2455 | F  91.40 B  80.24 torsion  89.99
+D frame, spider E x0.5                         2480 | F  91.44 B  80.17 torsion  89.99
+D frame, spider E x0.5                         2505 | F  91.49 B  80.10 torsion  89.99
+D frame, spider E x0.5                         2750 | F  91.95 B  79.42 torsion  89.96
+E project inputs 7.5 + project LOAD-1 linkage  1976 | F 106.16 B  98.89 torsion 126.54 | linked whirl 86.50(1.00) 62.75(1.00) torsion 124.85 growth -0.000
+E project inputs 7.5 + project LOAD-1 linkage  2100 | F 106.36 B  98.63 torsion 126.38 | linked whirl 86.90(0.99) 61.67(0.99) torsion 124.62 growth -0.000
+E project inputs 7.5 + project LOAD-1 linkage  2455 | F 106.96 B  97.88 torsion 125.89 | linked whirl 58.65(1.00) 87.99(0.98) torsion 123.90 growth -0.000
+E project inputs 7.5 + project LOAD-1 linkage  2480 | F 107.00 B  97.83 torsion 125.86 | linked whirl 58.42(1.00) 88.03(0.97) torsion 123.85 growth -0.000
+E project inputs 7.5 + project LOAD-1 linkage  2505 | F 107.04 B  97.78 torsion 125.82 | linked whirl 58.19(1.00) 88.04(0.96) torsion 123.79 growth -0.000
+E project inputs 7.5 + project LOAD-1 linkage  2750 | F 107.46 B  97.27 torsion 125.46 | linked whirl 55.88(1.00) 90.33(0.77) torsion 123.25 growth -0.000
+E project inputs 15 + project LOAD-1 linkage   1976 | F 111.68 B 104.07 torsion 126.54 | linked whirl 90.70(1.00) 66.73(0.98) torsion 124.89 growth -0.000
+E project inputs 15 + project LOAD-1 linkage   2100 | F 111.89 B 103.80 torsion 126.38 | linked whirl 91.14(1.00) 65.71(1.00) torsion 124.66 growth -0.000
+E project inputs 15 + project LOAD-1 linkage   2455 | F 112.50 B 103.01 torsion 125.89 | linked whirl 62.72(0.99) 92.40(0.98) torsion 123.94 growth -0.000
+E project inputs 15 + project LOAD-1 linkage   2480 | F 112.54 B 102.95 torsion 125.86 | linked whirl 62.49(0.99) 92.46(0.98) torsion 123.89 growth -0.000
+E project inputs 15 + project LOAD-1 linkage   2505 | F 112.58 B 102.90 torsion 125.82 | linked whirl 62.25(0.99) 92.51(0.98) torsion 123.83 growth -0.000
+E project inputs 15 + project LOAD-1 linkage   2750 | F 113.01 B 102.36 torsion 125.46 | linked whirl 91.67(0.50) 60.01(0.99) torsion 123.32 growth 6.853
+E CAD 7.5 + linkage CAD parts                  1976 | F  97.41 B  89.50 torsion 110.68 | linked whirl 83.39(0.99) 56.30(0.99) torsion 106.89 growth -0.000
+E CAD 7.5 + linkage CAD parts                  2100 | F  97.63 B  89.21 torsion 110.63 | linked whirl 84.37(0.51) 54.71(0.73) torsion 106.79 growth 3.555
+E CAD 7.5 + linkage CAD parts                  2455 | F  98.27 B  88.39 torsion 110.47 | linked whirl 51.58(1.00) 84.82(0.91) torsion 106.51 growth -0.000
+E CAD 7.5 + linkage CAD parts                  2480 | F  98.32 B  88.33 torsion 110.45 | linked whirl 51.28(1.00) 84.66(0.84) torsion 106.49 growth -0.000
+E CAD 7.5 + linkage CAD parts                  2505 | F  98.36 B  88.27 torsion 110.44 | linked whirl 51.11(1.00) 83.91(0.60) torsion 106.47 growth 0.000
+E CAD 7.5 + linkage CAD parts                  2750 | F  98.81 B  87.71 torsion 110.32 | linked whirl 48.60(1.00) 87.01(0.95) torsion 106.25 growth 0.000
+E CAD 15 + linkage CAD parts                   1976 | F 102.38 B  94.09 torsion 110.70 | linked whirl 87.36(1.00) 60.03(0.99) torsion 106.91 growth -0.000
+E CAD 15 + linkage CAD parts                   2100 | F 102.61 B  93.78 torsion 110.64 | linked whirl 87.83(0.97) 58.80(0.99) torsion 106.82 growth 0.000
+E CAD 15 + linkage CAD parts                   2455 | F 103.27 B  92.91 torsion 110.47 | linked whirl 89.21(0.98) 55.38(0.99) torsion 106.54 growth -0.000
+E CAD 15 + linkage CAD parts                   2480 | F 103.32 B  92.85 torsion 110.46 | linked whirl 89.26(0.97) 55.00(0.99) torsion 106.52 growth -0.000
+E CAD 15 + linkage CAD parts                   2505 | F 103.36 B  92.79 torsion 110.45 | linked whirl 89.31(0.97) 54.46(0.99) torsion 106.50 growth -0.000
+E CAD 15 + linkage CAD parts                   2750 | F 103.82 B  92.18 torsion 110.32 | linked whirl 52.37(1.00) 91.67(0.50) torsion 106.29 growth 12.748
+E frame + linkage CAD parts                    1976 | F  93.91 B  86.45 torsion 110.67 | linked whirl 80.55(0.94) 53.75(0.94) torsion 106.87 growth 0.000
+E frame + linkage CAD parts                    2100 | F  94.12 B  86.17 torsion 110.62 | linked whirl 81.25(0.98) 52.79(0.98) torsion 106.78 growth -0.000
+E frame + linkage CAD parts                    2455 | F  94.73 B  85.40 torsion 110.46 | linked whirl 49.15(1.00) 81.83(0.50) torsion 106.49 growth 11.789
+E frame + linkage CAD parts                    2480 | F  94.77 B  85.34 torsion 110.45 | linked whirl 48.86(1.00) 82.67(0.50) torsion 106.47 growth 12.971
+E frame + linkage CAD parts                    2505 | F  94.82 B  85.29 torsion 110.44 | linked whirl 48.62(1.00) 83.50(0.50) torsion 106.45 growth 12.383
+E frame + linkage CAD parts                    2750 | F  95.24 B  84.76 torsion 110.31 | linked whirl 83.92(0.98) 46.13(0.99) torsion 106.23 growth -0.000
+E frame + linkage real shell                   1976 | F  93.91 B  86.45 torsion 110.67 | linked whirl 77.31(0.98) 48.30(0.98) torsion 106.31 growth -0.000
+E frame + linkage real shell                   2100 | F  94.12 B  86.17 torsion 110.62 | linked whirl 77.68(0.98) 46.92(0.99) torsion 106.19 growth 0.000
+E frame + linkage real shell                   2455 | F  94.73 B  85.40 torsion 110.46 | linked whirl 42.90(0.99) 80.86(0.69) torsion 105.81 growth 0.000
+E frame + linkage real shell                   2480 | F  94.77 B  85.34 torsion 110.45 | linked whirl 42.60(0.99) 80.38(0.84) torsion 105.78 growth -0.000
+E frame + linkage real shell                   2505 | F  94.82 B  85.29 torsion 110.44 | linked whirl 42.30(0.99) 80.24(0.90) torsion 105.76 growth -0.000
+E frame + linkage real shell                   2750 | F  95.24 B  84.76 torsion 110.31 | linked whirl 80.48(0.99) 39.94(1.00) torsion 105.41 growth -0.000
+E frame pinned + linkage CAD parts             1976 | F  93.57 B  81.45 torsion 106.16 | linked whirl 80.02(0.78) 52.31(0.64) torsion 102.57 growth 0.038
+E frame pinned + linkage CAD parts             2100 | F  93.83 B  80.88 torsion 105.98 | linked whirl 80.94(0.98) 51.36(0.99) torsion 102.37 growth 0.000
+E frame pinned + linkage CAD parts             2455 | F  94.59 B  79.21 torsion 105.42 | linked whirl 48.32(1.00) 81.83(0.50) torsion 101.77 growth 12.635
+E frame pinned + linkage CAD parts             2480 | F  94.65 B  79.09 torsion 105.38 | linked whirl 47.90(1.00) 82.67(0.50) torsion 101.71 growth 13.315
+E frame pinned + linkage CAD parts             2505 | F  94.71 B  78.97 torsion 105.34 | linked whirl 47.53(1.00) 83.50(0.50) torsion 101.72 growth 12.383
+E frame pinned + linkage CAD parts             2750 | F  95.29 B  77.82 torsion 104.92 | linked whirl 83.86(0.98) 44.53(1.00) torsion 101.15 growth 0.000
+E frame shaft E 130 + linkage CAD parts        1976 | F  99.15 B  91.51 torsion 115.02 | linked whirl 84.95(0.99) 58.07(0.99) torsion 111.15 growth -0.000
+E frame shaft E 130 + linkage CAD parts        2100 | F  99.37 B  91.22 torsion 114.97 | linked whirl 56.72(0.90) 85.24(0.89) torsion 111.06 growth 0.379
+E frame shaft E 130 + linkage CAD parts        2455 | F  99.98 B  90.41 torsion 114.80 | linked whirl 86.57(0.96) 53.50(0.99) torsion 110.76 growth 0.000
+E frame shaft E 130 + linkage CAD parts        2480 | F 100.02 B  90.35 torsion 114.79 | linked whirl 86.57(0.94) 53.05(0.99) torsion 110.76 growth -0.000
+E frame shaft E 130 + linkage CAD parts        2505 | F 100.07 B  90.30 torsion 114.77 | linked whirl 52.85(1.00) 86.52(0.91) torsion 110.73 growth -0.000
+E frame shaft E 130 + linkage CAD parts        2750 | F 100.49 B  89.74 torsion 114.64 | linked whirl 50.45(1.00) 88.80(0.89) torsion 110.52 growth -0.000

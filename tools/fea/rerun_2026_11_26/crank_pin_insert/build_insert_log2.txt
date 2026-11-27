@@ -1,0 +1,36 @@
+insert_e124_L3 nodes 255331 elements {'EINS': 109418, 'EPIN': 60715} mesh 229.2 s tie faces 2115 wall faces 4632 bc {'seat': 2559, 'shoulder': 700, 'disc_od': 1801}
+   EINS  V 2197.646  min detJ 5.756e-04  mid-node offset 0.047 mass 5.934 g (CAD 5.93 g)
+   EPIN  V 358.134  min detJ 5.791e-04  mid-node offset 0.058 exact 358.142
+   R1X  {'z_resultant': -25.0, 'area': 37.699}
+   R1Y  {'z_resultant': -25.0, 'area': 37.699}
+   R2X  {'z_resultant': -30.0, 'area': 37.699}
+   R2Y  {'z_resultant': -30.0, 'area': 37.699}
+   R3X  {'z_resultant': -35.0, 'area': 37.699}
+   R3Y  {'z_resultant': -35.0, 'area': 37.699}
+   R4X  {'z_resultant': -40.0, 'area': 37.699}
+   R4Y  {'z_resultant': -40.0, 'area': 37.699}
+   SP   {'sum_F': [4.85722573273506e-16, 0.0, 0.0], 'area_bridge': 22.497, 'area_cup': 1.446}
+insert_e120_L2 nodes 112350 elements {'EINS': 47939, 'EPIN': 22903} mesh 47.7 s tie faces 900 wall faces 2302 bc {'seat': 1909, 'shoulder': 564, 'disc_od': 1423}
+   EINS  V 2197.646  min detJ 1.760e-03  mid-node offset 0.057 mass 5.934 g (CAD 5.93 g)
+   EPIN  V 358.133  min detJ 2.066e-03  mid-node offset 0.059 exact 358.142
+   R1X  {'z_resultant': -25.0, 'area': 37.699}
+   R1Y  {'z_resultant': -25.0, 'area': 37.699}
+   R2X  {'z_resultant': -30.0, 'area': 37.699}
+   R2Y  {'z_resultant': -30.0, 'area': 37.699}
+   R3X  {'z_resultant': -35.0, 'area': 37.699}
+   R3Y  {'z_resultant': -35.0, 'area': 37.699}
+   R4X  {'z_resultant': -40.0, 'area': 37.699}
+   R4Y  {'z_resultant': -40.0, 'area': 37.699}
+   SP   {'sum_F': [2.1510571102112408e-16, 0.0, 0.0], 'area_bridge': 22.497, 'area_cup': 1.252}
+insert_e129_L2 nodes 111901 elements {'EINS': 47871, 'EPIN': 22562} mesh 41.9 s tie faces 903 wall faces 2376 bc {'seat': 1909, 'shoulder': 564, 'disc_od': 1406}
+   EINS  V 2197.646  min detJ 1.957e-03  mid-node offset 0.057 mass 5.934 g (CAD 5.93 g)
+   EPIN  V 358.133  min detJ 1.943e-03  mid-node offset 0.065 exact 358.142
+   R1X  {'z_resultant': -25.0, 'area': 37.699}
+   R1Y  {'z_resultant': -25.0, 'area': 37.699}
+   R2X  {'z_resultant': -30.0, 'area': 37.699}
+   R2Y  {'z_resultant': -30.0, 'area': 37.699}
+   R3X  {'z_resultant': -35.0, 'area': 37.699}
+   R3Y  {'z_resultant': -35.0, 'area': 37.699}
+   R4X  {'z_resultant': -40.0, 'area': 37.699}
+   R4Y  {'z_resultant': -40.0, 'area': 37.699}
+   SP   {'sum_F': [-2.498001805406602e-16, 0.0, 0.0], 'area_bridge': 22.497, 'area_cup': 1.252}

@@ -1,5 +1,23 @@
 # Crank, crank pin and turntable insert: re-run of 26 Nov 2026 (task 3)
 
+## Update 27 Nov 2026: CalculiX runs
+
+CalculiX 2.21 is installed, and the runs of task A1 are in `../RESULTS_v21_3.md`.
+
+**New decks:**
+- `build_insert_v213.py` (`insert213_*`, `insert213p_*`): the insert and the clamped pin of CAD v21.3 as built in AutoCAD (checklist item 3), at pre-sets 11.0 / 11.6 / 10.3 mm.
+- `build_crank.py` variants `v213b20h10` and `v213b35h10`: crank boss and hub, checklist items 13-14.
+
+**Fixes to the 26 Nov decks:**
+- every crank step now has a temperature card (`patch_temperature.py`);
+- the old insert decks (12.0 / 12.4 / 12.9 mm, unclamped pin) are superseded.
+
+**Post-processing:** `post_v213.py`, with read-outs at 0.25 / 0.5 / 1.0 mm from every singular line, including the unfilleted re-entrant edges.
+
+**Solver check:** `compare_solvers.py`.
+
+The text below is the 26 Nov preparation record.
+
 ## Status (26 Nov 2026, evening)
 
 **Model preparation and hand checks are done. The FE results are pending.**

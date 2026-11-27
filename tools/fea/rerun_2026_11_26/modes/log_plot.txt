@@ -1,0 +1,5 @@
+wrote C:\CycloProp\Cyclorotor-IITB-main\tools\fea\rerun_2026_11_26\modes\campbell_A_G5.png
+wrote C:\CycloProp\Cyclorotor-IITB-main\tools\fea\rerun_2026_11_26\modes\campbell_A_G9.png
+wrote C:\CycloProp\Cyclorotor-IITB-main\tools\fea\rerun_2026_11_26\modes\campbell_B_G5.png
+wrote C:\CycloProp\Cyclorotor-IITB-main\tools\fea\rerun_2026_11_26\modes\campbell_B_G9.png
+plot exit 0

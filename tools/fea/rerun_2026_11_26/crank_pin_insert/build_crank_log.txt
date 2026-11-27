@@ -1,0 +1,42 @@
+crank_v213_L1 nodes 46657 elements {'ECRANK': 15048, 'EPIN': 7423, 'ESPAR': 6015} mesh 8.9 s
+   ECRANK V 1188.294 (exact 1188.294, +1.26e-08)  min detJ 5.850e-03  mid-node offset 0.035
+   EPIN   V 345.568 (exact 345.575, -2.21e-05)  min detJ 5.604e-03  mid-node offset 0.060
+   ESPAR  V 300.083 (exact 300.081, +5.86e-06)  min detJ 2.028e-02  mid-node offset 0.045
+   B1X  resultant z -25.500, seat area 50.26 mm2
+   B1Y  resultant z -25.500, seat area 50.26 mm2
+   B2X  resultant z -30.500, seat area 50.26 mm2
+   B2Y  resultant z -30.500, seat area 50.26 mm2
+   B3X  resultant z -35.500, seat area 50.26 mm2
+   B3Y  resultant z -35.500, seat area 50.26 mm2
+   B4X  resultant z -40.500, seat area 50.26 mm2
+   B4Y  resultant z -40.500, seat area 50.26 mm2
+crank_v213_L2 nodes 105767 elements {'ECRANK': 36219, 'EPIN': 20302, 'ESPAR': 12042} mesh 30.6 s
+   ECRANK V 1188.294 (exact 1188.294, -4.22e-08)  min detJ 5.862e-04  mid-node offset 0.025
+   EPIN   V 345.568 (exact 345.575, -2.18e-05)  min detJ 6.483e-04  mid-node offset 0.060
+   ESPAR  V 300.082 (exact 300.081, +2.64e-06)  min detJ 6.351e-03  mid-node offset 0.037
+   B1X  resultant z -25.500, seat area 50.26 mm2
+   B1Y  resultant z -25.500, seat area 50.26 mm2
+   B2X  resultant z -30.500, seat area 50.26 mm2
+   B2Y  resultant z -30.500, seat area 50.26 mm2
+   B3X  resultant z -35.500, seat area 50.26 mm2
+   B3Y  resultant z -35.500, seat area 50.26 mm2
+   B4X  resultant z -40.500, seat area 50.26 mm2
+   B4Y  resultant z -40.500, seat area 50.26 mm2
+crank_v212_L1 nodes 45916 elements {'ECRANK': 15004, 'EPIN': 7052, 'ESPAR': 6016} mesh 9.3 s
+   ECRANK V 1188.294 (exact 1188.294, +1.27e-08)  min detJ 5.850e-03  mid-node offset 0.035
+   EPIN   V 326.719 (exact 326.726, -2.14e-05)  min detJ 5.345e-03  mid-node offset 0.054
+   ESPAR  V 300.083 (exact 300.081, +5.86e-06)  min detJ 2.028e-02  mid-node offset 0.045
+   B4X  resultant z -40.167, seat area 31.42 mm2
+   B4Y  resultant z -40.167, seat area 31.42 mm2
+crank_v212_L2 nodes 104641 elements {'ECRANK': 36294, 'EPIN': 19469, 'ESPAR': 12066} mesh 30.6 s
+   ECRANK V 1188.294 (exact 1188.294, -4.22e-08)  min detJ 5.862e-04  mid-node offset 0.025
+   EPIN   V 326.719 (exact 326.726, -2.12e-05)  min detJ 6.483e-04  mid-node offset 0.054
+   ESPAR  V 300.082 (exact 300.081, +2.64e-06)  min detJ 6.351e-03  mid-node offset 0.037
+   B4X  resultant z -40.167, seat area 31.42 mm2
+   B4Y  resultant z -40.167, seat area 31.42 mm2
+crank_v212_L3 nodes 192949 elements {'ECRANK': 65923, 'EPIN': 49086, 'ESPAR': 15069} mesh 75.2 s
+   ECRANK V 1188.294 (exact 1188.294, -4.05e-08)  min detJ 1.177e-05  mid-node offset 0.059
+   EPIN   V 326.720 (exact 326.726, -1.86e-05)  min detJ 6.888e-05  mid-node offset 0.059
+   ESPAR  V 300.082 (exact 300.081, +1.95e-06)  min detJ 5.281e-03  mid-node offset 0.034
+   B4X  resultant z -40.167, seat area 31.42 mm2
+   B4Y  resultant z -40.167, seat area 31.42 mm2

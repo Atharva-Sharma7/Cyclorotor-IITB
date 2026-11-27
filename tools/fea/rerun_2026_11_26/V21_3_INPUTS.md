@@ -40,5 +40,9 @@ Source: the session that built `cad/v21_3` (script `cad/v21_3/checks/build_v21_3
 - The 2.02 g balance masses are only in the expected-build ledger, not in the CAD. Dropping them needs a balance check; the equal pitching masses support it but are not a balance check.
 
 ## Tools
-- CalculiX is not installed on this laptop (no `ccx` in WSL or on C:). The install needs the user's approval. Until then, prepare decks and run the Python parts only, and do not install anything.
+- *(26 Nov)* CalculiX is not installed on this laptop (no `ccx` in WSL or on C:). The install needs the user's approval. Until then, prepare decks and run the Python parts only, and do not install anything.
+- **27 Nov update:** the install was approved in `TASKS_OPENFOAM_FRIEND.md`. CalculiX 2.21 (Ubuntu package) is in `~/opt/calculix` in WSL.
+  - CAD v21.3 as built in AutoCAD on 27 Nov changes the eccentric-pin inputs above (checklist item 3): ttz −51.5, boss 4 mm, a clamped pin with collar, nut and channel, and pre-set 11.0-11.6 mm. Those are in `crank_pin_insert/build_insert_v213.py`.
+  - The crank inputs above still hold (the Ø4 hole of item 12 was already modelled).
+  - Results: `RESULTS_v21_3.md`.
 - A CFD run uses 6 of the 12 threads: set `OMP_NUM_THREADS=2` and `OPENBLAS_NUM_THREADS=2` for heavy numpy work.

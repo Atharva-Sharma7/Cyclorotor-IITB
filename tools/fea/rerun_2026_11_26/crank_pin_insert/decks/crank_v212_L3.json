@@ -1,0 +1,189 @@
+{
+ "job": "crank_v212_L3",
+ "variant": "v212",
+ "level": "L3",
+ "sizes": {
+  "h_glob": 0.75,
+  "h_loc": 0.06,
+  "h_bore": 0.16,
+  "h_ring": 0.24,
+  "d_notch": 1.2
+ },
+ "n_nodes": 192949,
+ "n_elem": {
+  "ECRANK": 65923,
+  "EPIN": 49086,
+  "ESPAR": 15069
+ },
+ "mesh_s": 75.2,
+ "checks": {
+  "ECRANK": {
+   "volume": 1188.2938808125268,
+   "min_detJ": 1.1768585785646318e-05,
+   "n_negative": 0,
+   "max_midnode_offset_rel": 0.05889456039161188,
+   "volume_exact": 1188.2939289912613,
+   "volume_err_rel": -4.054445901235937e-08
+  },
+  "EPIN": {
+   "volume": 326.719570950366,
+   "min_detJ": 6.888448755691945e-05,
+   "n_negative": 0,
+   "max_midnode_offset_rel": 0.05889456039161188,
+   "volume_exact": 326.7256359733385,
+   "volume_err_rel": -1.856304588543356e-05
+  },
+  "ESPAR": {
+   "volume": 300.0815890509796,
+   "min_detJ": 0.0052808813767982665,
+   "n_negative": 0,
+   "max_midnode_offset_rel": 0.0336311052233803,
+   "volume_exact": 300.08100328008,
+   "volume_err_rel": 1.9520425924568485e-06
+  }
+ },
+ "bands": {
+  "B4": [
+   -41.0,
+   -38.5,
+   -40.5
+  ]
+ },
+ "z_levels_pin": [
+  -41.0,
+  -38.5,
+  -21.0,
+  -19.5,
+  -19.0,
+  -15.0
+ ],
+ "unit_cases": [
+  {
+   "name": "B4X",
+   "desc": "1 N along +x (crank axis, outward) on the 684ZZ seat B4 (z -41.0..-38.5), resultant at z -40.167",
+   "kind": "cload",
+   "info": {
+    "z_resultant": -40.166666812282315,
+    "band": [
+     -41.0,
+     -38.5
+    ],
+    "area": 31.415576885176343
+   }
+  },
+  {
+   "name": "B4Y",
+   "desc": "1 N along +y (z x crank) on the 684ZZ seat B4 (z -41.0..-38.5), resultant at z -40.167",
+   "kind": "cload",
+   "info": {
+    "z_resultant": -40.166666812282315,
+    "band": [
+     -41.0,
+     -38.5
+    ],
+    "area": 31.415576885176343
+   }
+  },
+  {
+   "name": "GX",
+   "desc": "body acceleration 1 m/s^2 along +x on crank + pin (GRAV, body force rho*1000 +x)",
+   "kind": "dload",
+   "info": {}
+  },
+  {
+   "name": "GY",
+   "desc": "body acceleration 1 m/s^2 along +y on crank + pin",
+   "kind": "dload",
+   "info": {}
+  },
+  {
+   "name": "CF",
+   "desc": "centrifugal about the pivot axis, omega^2 = 1000 rad^2/s^2, crank + pin",
+   "kind": "dload",
+   "info": {}
+  },
+  {
+   "name": "AL",
+   "desc": "angular acceleration 1000 rad/s^2 about the pivot axis (body force -rho*alpha*(z x r)), crank + pin, consistent nodal forces",
+   "kind": "cload",
+   "info": {
+    "sum_F": [
+     9.407215817779247e-10,
+     -0.11195644494614938,
+     0.0
+    ],
+    "sum_Mz": -2.5605046861101823
+   }
+  },
+  {
+   "name": "PF",
+   "desc": "press fit: 10 um diametral interference, thermal analogue (pin alpha_xy 1e-05, dT 250)",
+   "kind": "temp",
+   "info": {}
+  }
+ ],
+ "unit_scale": {
+  "acc_mm_s2": 1000.0,
+  "omega2": 1000.0,
+  "alpha": 1000.0,
+  "delta_mm": 0.01
+ },
+ "masses_g": {
+  "crank": 3.339105940465444,
+  "pin": 2.564796242390708
+ },
+ "sections": [
+  "SPIN195",
+  "SPIN190",
+  "SPIN210"
+ ],
+ "n_fix": 231,
+ "echk": [
+  18892,
+  57167,
+  50237,
+  10160,
+  28785,
+  2500,
+  62723,
+  54658,
+  17829,
+  17332,
+  32050,
+  34661,
+  62583,
+  21457,
+  54359,
+  79688,
+  78798,
+  68968,
+  102754,
+  72502,
+  113865,
+  88178,
+  84735,
+  80802,
+  90575,
+  75909,
+  66896,
+  72029,
+  85707,
+  110285,
+  124401,
+  121350,
+  129613,
+  121872,
+  124245,
+  126653,
+  119421,
+  126709,
+  121449,
+  122780,
+  116754,
+  128831,
+  121404,
+  120476,
+  119866
+ ],
+ "frame": "crank local: spar axis at x=y=0, crank along +x, z = CAD z"
+}

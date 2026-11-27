@@ -1,0 +1,23 @@
+# CalculiX raw output and the mesh arrays stay out of git (TASKS_OPENFOAM_FRIEND.md Part B step 7).
+# They are in fe_raw_v21_3.zip; the link is in RESULTS_v21_3.md. The decks, scripts, logs, JSON summaries,
+# CSVs and plots are in git, so every result can be traced and re-run.
+*.frd
+*.dat
+*.sta
+*.cvg
+*.12d
+spooles.out
+**/meshes/*.npz
+# insert decks at the superseded pre-sets 12.0 / 12.4 / 12.9 mm with the unclamped pin (26 Nov, never run):
+# replaced by insert213_* (clamped pin, CAD v21.3 as built). Kept in the raw zip only.
+crank_pin_insert/decks/insert_e12*.inp
+# decks built but not run (27 Nov): v21.2 as-drawn crank comparison, and the thermal-preload insert meshes too large
+# for SPOOLES on this laptop (their L2 meshes ran as insert213p_*). build_crank.py / build_insert_v213.py rebuild them
+# (mesh-identical: checked on crank_v213_L1).
+crank_pin_insert/decks/crank_v212_*.inp
+crank_pin_insert/decks/insert213_e110_L2.inp
+crank_pin_insert/decks/insert213_e110_L3.inp
+crank_pin_insert/decks/insert213_e116_L2.inp
+crank_pin_insert/decks/insert213_e103_L2.inp
+# scratch copies made by the solver comparisons
+modes/ccx/*_s1.inp
