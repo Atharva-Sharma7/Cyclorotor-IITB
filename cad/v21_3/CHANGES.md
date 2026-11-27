@@ -482,3 +482,27 @@ The expected build is about 536.7 g, giving low-edge T/W 2.497 before the cradle
 - Sheets 07 and 08: hole tables, potting notes and the vehicle-interface pattern (6 × M3 at r 180).
 - BOM: plugs, M2 inserts, bolts and nuts.
 - Item 12: the crank-pin holes.
+
+## Checklist item 7: motor model and pulley (27 Nov 2026)
+
+**Claim checked.** The checklist says the CAD motor is "a different T-Motor 2812 with a 5 mm shaft" and asks for the V2812's "4 mm shaft". Retailer data for the V2812 925KV, read on 27 Nov:
+
+| Source | Shaft | Size | Mass | Current rating |
+|---|---|---|---|---|
+| RMRC (TM-V2812-925KV) | **Propeller shaft 5 mm, motor-bell shaft 4 mm** | stator 28 × 12 | 78 g with 3 cm of wire | 63.1 A for 5 s; 1520.6 W max continuous |
+| HobbyRC | "Shaft diameter 4 mm"; lock nut in the box | Φ41 × 33.4 mm | 78.6 g with cable | **41.4 A peak for 60 s**; 1013.3 W for 60 s |
+| Lumenier | 4 mm | — | 78.6 g | — |
+| T-Motor technical drawing (2812 KV900, the family drawing used in the CAD) | 5 mm | Φ32.9 × 38.55 | 73.4 g | — |
+
+- **Conclusion:** the "4 mm" is the internal shaft through the bell bearings. The pulley sits on the 5 mm / M5 propeller stub, which the CAD already models (Ø5 × 5 plain + M5 × 9, `C211_MSHAFT_R` 2.5). **The bore stays Ø5 / M5.** Measure the stub on receipt (BT-2).
+- **Envelope:** a test cylinder up to Φ44 × 38.6 mm at the motor position hits nothing (motor, risers and pulley excluded). So the Φ41 listing would also fit, and the model is kept.
+- **Mass:** stays 76.0 g, which is 78.6 g with the 250 mm leads trimmed to 60 mm (v20 cut L11).
+
+**Positive pulley lock.** The hubless 16T pulley is threaded on the M5 stub, so it is its own nut. With the motor turning in the rotor's direction, the belt load turns the pulley backwards on the shaft, which unscrews a right-hand thread. The new torque path does not depend on the thread hand:
+- The pulley's lower flange face is bonded to the bell hub face (Ø5.5-Ø10 annulus, about 55 mm² at a mean radius of 3.9 mm), and the M5 thread is set with Loctite 638 (9 mm engaged).
+- At a working shear of 10 MPa, the face gives about 2.1 N·m and the thread about 3.2 N·m, so about 5 N·m together. The motor torque is 0.30 N·m central and 0.43 N·m at the high-power edge, so the margin is more than 10×.
+- Removal needs heat (about 250 °C). No machining of the motor shaft or bell is needed. Add a witness mark across the pulley and bell, and check it at every inspection.
+
+**Geometry change: none.** Only spec comments were added to the LISP. A rebuild gives 100 solids, 526.9 g and the same checks.
+
+**Finding for report Section 8.** The reports call 41.4 A a 10 s rating. HobbyRC lists it as a 60 s peak. RMRC lists a different set (63.1 A for 5 s, 1520 W), which may be a later batch. The motor-current margins in Section 8 depend on which is right. Ask T-Motor or the seller for the datasheet. Until then keep the 10 s reading, which is the conservative one, and BT-11 as the gate.

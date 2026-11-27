@@ -209,6 +209,9 @@
       C211_PUL_HUB_T 2.0
       ;; motor: T-Motor Velox V2812 KV925, official 2812 drawing: bell dia 32.9, body 24.55 high
       ;; (overall 38.55 incl. the 14 mm shaft), shaft dia 5 out of the bell 14 (5 plain + 9 M5)
+      ;; v21.3 item 7 (27 Nov): kept. RMRC lists the V2812 925KV with a 5 mm PROPELLER shaft and a 4 mm motor-bell
+      ;; shaft: the "4 mm" in some listings is the internal shaft, the pulley sits on the 5 mm / M5 stub. The
+      ;; envelope was checked up to dia 44 x 38.6 (HobbyRC lists dia 41 x 33.4): no interference. Measure on receipt.
       C211_MOTOR_R 16.45  C211_MOTOR_H 24.55  C211_MSHAFT_R 2.5  C211_MSHAFT_L 14.0
       ;; 75.9 = 244 mm / 122T belt (slotted mount +-2 mm)
       ;; v21.1: 74.5 for the 130T belt (slotted motor mount)
@@ -601,6 +604,8 @@
 
 (defun c211:motor-pulley (x y zb / s)
   ;; HUBLESS 16T Al pulley from ZB: flange, tooth body, flange; bore dia 5 (M5 thread not modelled)
+  ;; v21.3 item 7: positive torque path independent of the thread hand: lower flange face bonded to the bell hub
+  ;; face and the M5 thread set with Loctite 638 (about 5 N·m capacity against 0.43 N·m at the high-power edge)
   (setq s (c211:cyl x y zb C211_MPUL_TIP_R C211_MPUL_H))
   (c211:uni s (c211:cyl x y zb C211_MPUL_FL_R C211_MPUL_FL_T))
   (c211:uni s (c211:cyl x y (- (+ zb C211_MPUL_H) C211_MPUL_FL_T) C211_MPUL_FL_R C211_MPUL_FL_T))
