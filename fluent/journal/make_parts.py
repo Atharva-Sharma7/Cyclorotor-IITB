@@ -83,18 +83,24 @@ if a.mesh:
     out_line = "/define/boundary-conditions/set/pressure-outlet outer () turb-intensity @TU@ turb-viscosity-ratio 10 q"
     assert bool(meta.get("wind_split")) == (a.wind > 0), "use a --wind mesh exactly when --wind > 0"
     if a.wind > 0:
+        # wind direction from the mesh (28-11-2026): the inlet half circle was cut for this angle (make_mesh_fluent.py
+        # --wind_angle); W3's older mesh has no wind_angle and was cut for +x (0 deg)
+        wa = meta.get("wind_angle")
+        wa = 0.0 if wa is None else float(wa)
+        dx, dy = math.cos(math.radians(wa)), math.sin(math.radians(wa))
         assert setup.count(out_line) == 1 and setup.count("/solve/initialize/initialize-flow") == 1
         setup = setup.replace(out_line, (
-            "; GUI: Boundary Conditions > inlet (velocity-inlet, x < 0 half): Magnitude and Direction, %g m/s, direction (1, 0)\n"
+            "; GUI: Boundary Conditions > inlet (velocity-inlet, upwind half): Magnitude and Direction, %g m/s, "
+            "direction (%.6f, %.6f) = %.2f deg from +x\n"
             "/define/boundary-conditions/set/velocity-inlet inlet () velocity-spec\n\n"
-            "vmag no %r direction-0 no 1 direction-1 no 0 turb-intensity @TU@ turb-viscosity-ratio 10 q\n"
-            "; GUI: Boundary Conditions > outlet (pressure-outlet, x > 0 half): 0 Pa gauge\n"
+            "vmag no %r direction-0 no %.9f direction-1 no %.9f turb-intensity @TU@ turb-viscosity-ratio 10 q\n"
+            "; GUI: Boundary Conditions > outlet (pressure-outlet, downwind half): 0 Pa gauge\n"
             "/define/boundary-conditions/set/pressure-outlet outlet () turb-intensity @TU@ turb-viscosity-ratio 10 q"
-        ) % (a.wind, float(a.wind)))
+        ) % (a.wind, dx, dy, wa, float(a.wind), dx, dy))
         setup = setup.replace("/solve/initialize/initialize-flow", (
-            "; GUI: Initialization > Standard: x-velocity %g m/s (the wind already blowing at t = 0)\n"
-            "/solve/initialize/set-defaults/x-velocity %r\n/solve/initialize/set-defaults/y-velocity 0\n"
-            "/solve/initialize/initialize-flow") % (a.wind, float(a.wind)))
+            "; GUI: Initialization > Standard: velocity = wind vector (the wind already blowing at t = 0)\n"
+            "/solve/initialize/set-defaults/x-velocity %.9f\n/solve/initialize/set-defaults/y-velocity %.9f\n"
+            "/solve/initialize/initialize-flow") % (a.wind * dx, a.wind * dy))
     for k, v in {"../mesh/@MESH@": mesh.name, '"@TAG@.trn"': '"part01.trn"', "cyclo_forces_@TAG@.out": "forces_part01.out",
                  "@TAG@": a.tag, "@RPM@": repr(float(a.rpm)), "@RAMP@": repr(float(a.ramp)), "@ECC@": repr(float(a.ecc)),
                  "@DT@": "%.6e" % (math.radians(a.deg) / om), "@K0@": "%.5f" % k0, "@OM0@": "%.1f" % om0,

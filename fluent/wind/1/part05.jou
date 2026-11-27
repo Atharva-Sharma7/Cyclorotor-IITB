@@ -1,0 +1,25 @@
+/file/set-batch-options no yes yes no
+/file/start-transcript "part05.trn"
+; GUI: File > Read > Case & Data, then Run Calculation > Calculate
+/file/read-case-data "part04.cas.h5"
+/solve/report-files/edit cyclo-forces file-name "forces_part05.out" q
+; fixed number of iterations per step: a restart rescales residuals, so do not stop on them
+/solve/monitors/residual/convergence-criteria 1e-12 1e-12 1e-12 1e-12 1e-12
+/file/auto-save/data-frequency 0
+/solve/dual-time-iterate 540 8
+/solve/dual-time-iterate 90 8
+; GUI: File > Write > Data (flow snapshot 1 of 4 in the last revolution, for the contour pictures)
+/file/write-data "snap1.dat.h5"
+/solve/dual-time-iterate 90 8
+; GUI: File > Write > Data (flow snapshot 2 of 4 in the last revolution, for the contour pictures)
+/file/write-data "snap2.dat.h5"
+/solve/dual-time-iterate 90 8
+; GUI: File > Write > Data (flow snapshot 3 of 4 in the last revolution, for the contour pictures)
+/file/write-data "snap3.dat.h5"
+/solve/dual-time-iterate 90 8
+; GUI: File > Write > Data (flow snapshot 4 of 4 in the last revolution, for the contour pictures)
+/file/write-data "snap4.dat.h5"
+/file/write-case-data "part05.cas.h5"
+(display (string-append "PART-05-" "COMPLETE"))
+/file/stop-transcript
+/exit yes

@@ -34,6 +34,10 @@ ap.add_argument("--wind", action="store_true",
 ap.add_argument("--wind_dir", choices=["+x", "-x", "+y", "-y"], default="+x",
                 help="direction the wind blows TOWARDS (27-11-2026); the inlet is the opposite half circle. "
                      "Thrust is close to +x, so +x = up through the rotor, -x = down from the top, +y/-y = sideways")
+ap.add_argument("--wind_angle", type=float, default=None,
+                help="any wind direction (28-11-2026 wind study): angle in degrees from +x, counter-clockwise, of the "
+                     "direction the wind blows TOWARDS. The outer circle is split at +/-90 deg from it, so the inlet is "
+                     "exactly the upwind half. Overrides --wind_dir. Only the 4 far-boundary points move.")
 args = ap.parse_args()
 
 # ---------------- geometry (identical to make_cyclo2d.py) ----------------
@@ -101,12 +105,15 @@ for _ in range(400):
 
 bcurves = {}            # boundary name -> curve tags
 zones = {}              # cell zone name -> surface tags
-outer = circle(0, 0, RD, P["lc_far"])
+WA = args.wind_angle is not None
+outer = circle(0, 0, RD, P["lc_far"], phase=math.radians(args.wind_angle + 90.0) if WA else 0.0)
 far_if = circle(0, 0, R_ROT, P["lc_rot"])
 zones["farfield"] = [geo.addPlaneSurface([geo.addCurveLoop(outer), geo.addCurveLoop(far_if)])]
 bcurves["if-far"] = far_if
-if args.wind:   # arcs 0..3 run 0-90, 90-180, 180-270, 270-360 deg: the inlet is the upwind half circle
-    ia = {"+x": [1, 2], "-x": [3, 0], "+y": [2, 3], "-y": [0, 1]}[args.wind_dir]
+if WA:
+    args.wind = True
+if args.wind:   # arcs 0..3 run 0-90, 90-180, 180-270, 270-360 deg (+ phase): the inlet is the upwind half circle
+    ia = [0, 1] if WA else {"+x": [1, 2], "-x": [3, 0], "+y": [2, 3], "-y": [0, 1]}[args.wind_dir]
     bcurves["inlet"] = [outer[i] for i in ia]
     bcurves["outlet"] = [outer[i] for i in range(4) if i not in ia]
 else:
@@ -312,7 +319,8 @@ with out.open("w", newline="\n") as f:
     for z, i in face_zone_ids.items():
         f.write("(45 (%d %s %s)())\n" % (i, ftype(z), z))
 
-meta = dict(level=args.level, orient=args.orient, wind_split=bool(args.wind), wind_dir=args.wind_dir if args.wind else None, nodes=nn_total, cells=nc_total, faces=nf_total,
+meta = dict(level=args.level, orient=args.orient, wind_split=bool(args.wind), wind_dir=args.wind_dir if args.wind else None,
+            wind_angle=(args.wind_angle if WA else {"+x": 0.0, "-x": 180.0, "+y": 90.0, "-y": 270.0}[args.wind_dir]) if args.wind else None, nodes=nn_total, cells=nc_total, faces=nf_total,
             cells_per_zone={z: sum(1 for c in cells if c[0] == z) for z in ZONE_ORDER},
             faces_per_zone={z: len(faces_by_zone[z]) for z in fzones},
             bl_growth=gr, flipped_cells=nflip, topology_errors=bad,

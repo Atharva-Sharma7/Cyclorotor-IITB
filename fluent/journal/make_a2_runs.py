@@ -17,23 +17,31 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-F2EXT = HERE.parent / "parts" / "F2ext"
-T_SWITCH = "0.314516124"          # flow time at the end of F2ext part03 (forces_part03.out, last row; rotor 4320.000 deg)
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--tag", required=True)
 ap.add_argument("--rpm", type=float, required=True)
 ap.add_argument("--steps", type=int, required=True)
 ap.add_argument("--parts", type=int, required=True)
+ap.add_argument("--src", default="F2ext", help="finished run to continue (28-11-2026: A_e14 for the 1 deg wind baseline)")
+ap.add_argument("--deg", type=float, default=0.5)
+ap.add_argument("--iters", type=int, default=12)
 a = ap.parse_args()
 
+SRC = HERE.parent / "parts" / a.src
+last = max(int(p.name[4:6]) for p in SRC.glob("part[0-9][0-9].cas.h5"))
+assert (SRC / ("part%02d.done" % last)).exists(), "%s part%02d is not finished" % (a.src, last)
+row = [l for l in (SRC / ("forces_part%02d.out" % last)).read_text().splitlines() if l[:1].isdigit()][-1]
+T_SWITCH = row.split()[1]         # flow time at the end of the source run (F2ext: 0.314516124, rotor 4320.000 deg)
+
 subprocess.run([sys.executable, "-I", "-B", str(HERE / "make_parts.py"), "--tag", a.tag,
-                "--restart", str(F2EXT / "part03"), "--libudf", str(F2EXT / "libudf"),
-                "--rpm", repr(a.rpm), "--deg", "0.5", "--iters", "12",
+                "--restart", str(SRC / ("part%02d" % last)), "--libudf", str(SRC / "libudf"),
+                "--rpm", repr(a.rpm), "--deg", repr(a.deg), "--iters", str(a.iters),
                 "--steps", str(a.steps), "--parts", str(a.parts)], check=True)
 out = HERE.parent / "parts" / a.tag
 shutil.copy2(HERE.parent / "udf" / "cyclo_motion_switch.c", out)
-dt = math.radians(0.5) / (a.rpm * 2 * math.pi / 60)
+dt = math.radians(a.deg) / (a.rpm * 2 * math.pi / 60)
+print("continuing", a.src, "part%02d" % last, "from t =", T_SWITCH)
 ins = ("; ---- A2 speed switch (see make_a2_runs.py) ----\n"
        '/define/user-defined/compiled-functions compile "libudf2" yes "cyclo_motion_switch.c" "" ""\n'
        '/define/user-defined/compiled-functions load "libudf2"\n'

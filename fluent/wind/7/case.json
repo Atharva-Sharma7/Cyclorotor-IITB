@@ -1,0 +1,19 @@
+{
+ "case": "7",
+ "name": "O+45",
+ "meaning": "oblique: V(-cos45 t + sin45 n)",
+ "wind_m_s": 4.0,
+ "wind_angle_deg_from_x": 146.47,
+ "wind_vector_m_s": [
+  -3.3344,
+  2.2095
+ ],
+ "along_t_m_s": -2.8284,
+ "along_n_m_s": 2.8284,
+ "rpm": 2495,
+ "deg_per_step": 1,
+ "iters": 8,
+ "steps": 4500,
+ "revs_averaged": "11-12",
+ "mesh": "cyclo2d_e14_wind_a146.47.msh"
+}

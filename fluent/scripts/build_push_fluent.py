@@ -46,6 +46,7 @@ tree("results")
 tree("parts", skip_msh=True)          # each run's mesh is a copy of one in mesh/
 tree("runs", skip_msh=True)
 tree("case", keep={".out", ".csv", ".c"})
+tree("wind", skip_msh=True)           # each wind case keeps its mesh as .msh.gz (made by make_wind_case.py)
 for p in SRC.glob("*.md"):
     put(p, DST / p.name)
 for name in ["make_report_figs.py", "make_report_figs2.py", "make_report_figs2_v21_3.py", "fill_stage2.py",

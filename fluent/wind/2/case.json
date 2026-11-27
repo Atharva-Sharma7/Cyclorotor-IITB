@@ -1,0 +1,19 @@
+{
+ "case": "2",
+ "name": "H4",
+ "meaning": "headwind: -V t",
+ "wind_m_s": 4.0,
+ "wind_angle_deg_from_x": 191.47,
+ "wind_vector_m_s": [
+  -3.9201,
+  -0.7954
+ ],
+ "along_t_m_s": -4.0,
+ "along_n_m_s": 0.0,
+ "rpm": 2495,
+ "deg_per_step": 1,
+ "iters": 8,
+ "steps": 4500,
+ "revs_averaged": "11-12",
+ "mesh": "cyclo2d_e14_wind_a191.47.msh"
+}
