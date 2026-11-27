@@ -340,7 +340,7 @@ Mesh levels (local size = mean tetrahedron edge within 1 mm of the governing poi
 ## 9. Files and raw data
 
 - **In git:** the decks that were run, the scripts, logs, `.time` files, the JSON summaries and the plots.
-- **Outside git** (Part B step 7): CalculiX `.frd` / `.dat` output, the mesh arrays `meshes/*.npz` and the plot arrays `post_v213_*_design.npz`, packed in `fe_raw_v21_3.zip` by `make_fe_raw_zip.ps1` on 27 Nov: 182 files, 3.45 GB raw, 1.19 GB zipped, every entry CRC-checked. It is on the OpenFOAM laptop at `D:\Atharv Documents\CycloProp\fe_raw_v21_3.zip`. **Link: (to be added after the upload).**
+- **Outside git** (Part B step 7): CalculiX `.frd` / `.dat` output, the mesh arrays `meshes/*.npz` and the plot arrays `post_v213_*_design.npz`, packed in `fe_raw_v21_3.zip` by `make_fe_raw_zip.ps1` on 27 Nov: 182 files, 3.45 GB raw, 1.19 GB zipped, every entry CRC-checked. It is on the OpenFOAM laptop at `D:\Atharv Documents\CycloProp\fe_raw_v21_3.zip`. **Link: (to be added after the upload).** On 28 Nov the same raw files were moved off C: (it was nearly full) to `D:\Atharv Documents\CycloProp\fe_raw_v21_3\rerun_2026_11_26\`, in the same layout: copy that folder back over `tools/fea/rerun_2026_11_26` (or unzip the ZIP there) before re-running a post-processing script.
 - **Built but not run, not in git:** the insert L3 deck, the pre-tension L2 decks and the v21.2 crank decks. `build_insert_v213.py` and `build_crank.py` rebuild them (mesh-identical: checked on `crank_v213_L1`).
 
 ## 10. Limitations
