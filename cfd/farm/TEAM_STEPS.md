@@ -27,7 +27,7 @@ The team lead tells you your case name.
 
 Give `og_2495` to the fastest laptop.
 
-> **27 Nov, lead's case list for the three free laptops:** `cyclo2d_og_2495`, `cyclo2d_og_2495_xw4p`, `cyclo2d_og_2495_xw4m`. The two crosswind cases are new and untested: after `run`, check the log after about 50 time steps (`status`) and tell the team if it stops with an error.
+> **27 Nov, case list for the three free laptops:** `cyclo2d_og_2495`, `cyclo2d_og_2495_xw4p`, `cyclo2d_og_2495_xw4m`. The two crosswind cases are new and untested: after `run`, check the log after about 50 time steps (`status`) and tell the team if it stops with an error.
 
 ## Step 1. Install Ubuntu (one time, about 10 minutes)
 
