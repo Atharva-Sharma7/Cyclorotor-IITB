@@ -67,7 +67,8 @@ Push `report_build/` (`facts.py`, `SOURCES.md`, the figure scripts), the 22 Nov 
 - **Drawings:** `cad/drawings/CycloDrone-M2_RevV21.3/` (PNG and PDF).
 - **BOM:** `docs/research/BOM_v21_3.csv`.
 - **Fluent evidence:** add the code comparison and the design studies from branch `fluent-results-v21_3` when your teammate pushes it.
-- Anything still open on 1 Dec is written as "not established, gated by test BT-x". Do not put in an old number.
+- Anything still open on 1 Dec is written as "not established (FE open)". Do not put in an old number.
+- **Team decision 27 Nov:** drop the team's own extra design rules (60 % / 80 % motor current, 50 % / 70 % ESC, 1.5 / 1.4 belt, 85 % throttle, 2× actuator). Check each part against its **maker's rating** instead; the table is in `docs/report/v21_3_report_updates.md` §8. Keep the test plan to a short next-phase note: Stage 2 is CAE only.
 
 ---
 

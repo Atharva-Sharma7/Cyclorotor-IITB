@@ -44,10 +44,10 @@ Every number below must come from the "Use (v21.3)" column. The files are in bra
 | Thrust (central / low edge) | 14.55 / 13.09 N | **14.58 / 13.14 N** at 2485 rpm (update with your A2 run) | `design_point_v21_3.json` |
 | T/W (central / low edge) | 2.937 / 2.642 | **2.775 / 2.501** | `design_point_v21_3.json` |
 | Spar fatigue | 5.05 | **2.52** (audit-corrected) | `docs/report/Stage2_two_reports_conflicts.md` |
-| Vibration margin | 10.2 % "meets" | **Not met in the 26 Nov model**; tap test BT-5b before any spin | `tools/fea/rerun_2026_11_26/modes/README.md` |
+| Vibration margin | 10.2 % "meets" | **Not met in the 26 Nov model** (CalculiX cross-check running) | `tools/fea/rerun_2026_11_26/modes/README.md` |
 | Crank pin-exit edge | 1.63 "meets" | **Not established** (FE re-run in progress) | `tools/fea/rerun_2026_11_26/crank_pin_insert/README.md` |
-| Actuator margin / 90° step | 2.1× / 0.93 s | mean **1.24×** (friction) / 2.41×, peak against the gearbox limit **1.56×**; **0.87 s** at 6 V | `docs/research/steering_sim/README.md` |
-| Motor current / ESC / belt | 28.9 A / 65 % / 1.40 | **30.3 A** central, **42.8 A** high edge / **78 %** / **1.16** | OpenFOAM report §8 |
+| Actuator margin / 90° step | 2.1× / 0.93 s | mean **1.24×** max-efficiency torque, peak **1.56×** below the gearbox limit; **0.87 s** at 6 V | `docs/research/steering_sim/README.md` |
+| Motor current / ESC / belt | 28.9 A / 65 % / 1.40 | **30.3 A** central, **42.8 A** high edge / **78 %** / **1.16**, each against the maker's rating (no team rules) | `docs/report/v21_3_report_updates.md` §8 |
 | Pivot bushings | iglidur J | **igus XFM-0810-08** (iglidur X) | `cad/v21_3/CHANGES.md` item 11 |
 | Eccentric pre-set | 12.4 mm | **11.0-11.6 mm** (nom. 11.3), trimmed on the rig | `CHANGES.md` items 8-9 |
 | Crank pins | threaded | plain, all **27.5 mm**, bonded retainers | `CHANGES.md` items 3, 10 |

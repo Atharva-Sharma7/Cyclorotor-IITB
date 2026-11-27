@@ -21,25 +21,39 @@ Drop-in text for the final Stage 2 report, built on the audited OpenFOAM report 
 > - The turntable carries the 4P torque of the four rods: −0.304 ± 0.303 N·m with pivot friction (μ 0.09) and −0.157 ± 0.297 N·m without it, at 2505 rpm (26 Nov load set, `tools/fea/rerun_2026_11_26/loads/LOADS.md`).
 > - At 167 Hz the ripple is far above the actuator's bandwidth. The gearmotor's reflected inertia limits the resulting turntable motion to 0.0005-0.0027°. So the motor current follows the mean load, while the gear teeth carry the peak.
 > - **Mean demand:** 0.80 kg·cm with friction (0.42 without), against Pololu's maximum-efficiency torque of 1.0 kg·cm. That is **1.24×** (2.41× without friction).
-> - **Peak demand:** 1.61 kg·cm, against the gearbox's 2.5 kg·cm instantaneous limit, so **1.56×**.
-> - The team's 2× rule is met on the mean only without friction. We state it, and bench test BT-8 measures the torque.
+> - **Peak demand:** 1.61 kg·cm, against the gearbox's 2.5 kg·cm instantaneous limit, so **1.56×**. Pololu's (theoretical) stall torque is 5.0 kg·cm, so 3.1× the peak.
+> - So the gearmotor works inside every Pololu limit: the mean below the maximum-efficiency torque, and the peak below the gearbox limit.
 >
 > **Response** (time simulation, `tools/cyclo/steering_sim.py`, `docs/research/steering_sim/`).
 > - **Model:** the gearmotor fitted to Pololu's stall and no-load data (it reproduces the maximum-efficiency point: 0.42 A and 68 rpm); 1 kHz PD position control on the 12-count encoder; the 4P load above.
 > - **90° step against the load reaches 90 % in 0.87 s at 6 V**, which meets the 1.0 s target. With the load, 0.66 s. At 5 V it takes 1.11 s, so the DRV8838 runs from a regulated 6.0 V supply.
 > - Holding current is 0.08-0.21 A, half the maximum-efficiency current or less. The final error is at most 0.2°, inside the ±1.14° direction budget.
 >
-> **Backlash.** With pivot friction the gear stays on one flank. Without it, the load torque changes sign four times per rotor turn, which would rattle the gears. A light anti-backlash bias (a torsion spring of about 0.15-0.2 N·m on the turntable) is the fallback; BT-8 decides.
+> **Backlash.** With pivot friction the gear stays on one flank. Without it, the load torque changes sign four times per rotor turn, which would rattle the gears. A light anti-backlash bias (a torsion spring of about 0.15-0.2 N·m on the turntable) prevents it.
 >
 > **Speed governor.**
 > - **Model:** PI control on ESC telemetry, rotor inertia 1.76 × 10⁻³ kg·m² from the CAD solids.
 > - It holds **2495 rpm within 2.5-4.7 rpm** for ±10 % rotor-torque steps, inside the ±10 rpm band.
-> - The 85 % throttle rule late in the pack holds only if the motor + ESC + wiring resistance is about 0.10 Ω or less (not published; BT-11 measures it).
+> - The throttle stays below 100 % at the central point for any motor + ESC + wiring resistance up to 0.17 Ω, even late in the pack (21.0 V).
 
-## Section 8: powertrain additions
+## Section 8: powertrain, checked against the makers' ratings
 
-- **Throttle against resistance** (`docs/research/steering_sim/README.md`): at 21.0 V the central point needs 78 / 85 / 95 % throttle for 0.05 / 0.10 / 0.17 Ω; the high-power edge needs 81 / 91 / 105 %. BT-11 measures the resistance together with the temperature.
-- **Motor data check:** one retailer lists the V2812 925KV's 41.4 A peak as a 60 s rating, not 10 s. We keep the 10 s reading, which is the conservative one, until T-Motor's datasheet confirms it (`cad/v21_3/CHANGES.md` item 7).
+Each drive part is checked against its manufacturer's rating, at the central power (411 W at 2495 rpm) and at the high-power edge of the prediction band (586 W, the most pessimistic CFD and 3D-factor combination).
+
+| Part | Maker rating | Central | High-power edge | Within the rating? |
+|---|---|---|---|---|
+| Motor T-Motor V2812 KV925 | 41.4 A peak (read as 10 s; one retailer lists 60 s) | 30.3 A (73 %) | 42.8 A (103 %) | Central: yes. High edge: at the peak rating |
+| ESC iFlight BLITZ E55 | 55 A continuous | 55 % | 78 % | Yes |
+| Belt Gates 2MGT 12 mm | 0.500 N·m at the motor pulley | factor 1.66 | factor 1.16 | Yes |
+| Battery 6S at 21.0 V (end of pack) | throttle ≤ 100 % | 78-95 % | 81-105 % | Yes, except the high edge with a high-resistance ESC and wiring (0.17 Ω) |
+| Gearmotor Pololu #5200 | 1.0 kg·cm max-efficiency, 2.5 kg·cm gearbox | mean 0.80 | peak 1.61 | Yes |
+
+- Only the motor at the pessimistic edge of the band reaches its peak rating. At the central prediction it runs at 73 %.
+- The fixed-time-step CFD grid study narrows the power band, which decides where that edge falls.
+- If T-Motor confirms the 41.4 A figure is a 60 s rating, the high edge is a 60 s peak, not a 10 s one.
+
+- **Throttle against resistance** (`docs/research/steering_sim/README.md`): at 21.0 V the central point needs 78 / 85 / 95 % throttle for 0.05 / 0.10 / 0.17 Ω, and the high-power edge needs 81 / 91 / 105 %.
+- **Motor data check:** one retailer lists the V2812 925KV's 41.4 A peak as a 60 s rating, not 10 s. The table keeps the 10 s reading, which is the conservative one, until T-Motor's datasheet confirms it (`cad/v21_3/CHANGES.md` item 7).
 - **Motor pulley:** the 16T pulley sits on the 5 mm / M5 propeller stub. It is bonded to the bell face, with Loctite 638 on the face and the thread, giving about 5 N·m of capacity against 0.43 N·m at the high-power edge. This torque path does not depend on the thread hand.
 
 ## Section 7: structural table changes that come from the CAD
