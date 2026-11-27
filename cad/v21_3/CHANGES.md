@@ -1,0 +1,185 @@
+# CAD v21.3: audit fixes (rods 2.0 mm, equal crank pins, iglidur X bushings)
+
+**Status, 26 Nov 2026:** derived by script from v21.2 (`checks/build_v21_3.py`). This is the same method that made v21.2, which has also never been run in AutoCAD.
+- Independent checks pass (`checks/verify_v21_3.py`, "ALL PASS").
+- **Not yet built in AutoCAD.** No AutoCAD is reachable from the laptop that made these files.
+- The v21.2 files are unchanged.
+
+## What changed
+
+| Item | v21.2 | v21.3 | Why |
+|---|---|---|---|
+| Rods (`C211_ROD_T`) | 1.5 mm | 2.0 mm QI CFRP | Buckling SF 1.32 → 3.13 at 47.6 N, pinned ends (`cad/v21_2/checks/fixes_2026_11_25.py` §2) |
+| `C211_TT_GAP` | 6.0 | 5.5 | Keeps the turntable underside at z −50.0 with the thicker rods |
+| Crank pins | 11 / 16 / 21 / 26 mm (to rod plane − 1) | all 27.5 mm, z −15.0 to −42.5 | Every pin now runs through the full width of its 684ZZ (was 2.5 of 4 mm). Equal masses, so no balance masses (audit A07-012, A07-015) |
+| Pivot bushings | material `POLY` 1400 kg/m³ (iglidur J) | `IGLIDUR_X` 1440 kg/m³ | p·v (`fixes_2026_11_25.py` §1). Density from the igus iglidur X data sheet (1.44 g/cm³) |
+
+**Geometry (STEP).**
+- The rod strip grows 0.5 mm downward, outside the two eye circles (crank end R 6.5, eccentric end R 6.0). Its top face stays at z −23.5 / −28.5 / −33.5 / −38.5 for layers 1-4.
+- The eye bosses keep their height, so every bearing stays at its v21.2 height.
+- The pins are replaced by Ø4 cylinders from z −42.5 to −15.0 on the same axes.
+- The other 76 solids are unchanged: each matches in volume and bounding box.
+
+## Masses (`cyclorotor_v21_3_mass_breakdown.csv`)
+
+| Part | v21.2 | v21.3 | Change |
+|---|---|---|---|
+| Rods (4) | 8.63 g | 10.55 g | +1.92 g |
+| Crank pins (4) | 7.30 g | 10.85 g (2.71 each) | +3.55 g |
+| Pivot bushings (8) | 5.04 g | 5.18 g | +0.14 g |
+| **CAD module** | **518.62 g** | **524.24 g** | **+5.62 g** |
+| Rotating | 222.79 g | 228.41 g | +5.62 g |
+
+**Expected build mass:** 531.1 g − 2.02 g balance masses + 1.92 g rods + 2.95 g pins over the booked extension + 0.14 g bushings ≈ **534.1 g**.
+- The 2.02 g of balance masses can go only after a balance check on this model confirms the rotor is balanced without them.
+- The report basis of 534.0 g did not include the +0.14 g bushing density change. It is 0.1 g, inside the rounding of the spare.
+
+## Checks done (`verify_v21_3.py`)
+
+- 84 solids. 76 are unchanged. The 4 rods and 4 pins changed exactly as intended, with volumes against hand formulas: rod 1392.7 → 1701.9 mm³, pin π·2²·27.5 = 345.58 mm³.
+- **Overlaps of the 8 changed solids with everything else, in the STEP's single rotor angle:** only the 4 known pin-in-crank overlaps (56.55 mm³ each). The crank has no Ø4 hole cut (audit A07-006).
+- **Swept band (separate check, 26 Nov):** the pin tips now reach 1.5 mm lower than the old longest pin (z −42.5 instead of −41.0). In that band, within the radii the crank pins can reach (83-137 mm), the only parts are the blade-4 rod, the blade-4 684ZZ and the pins themselves. All of them move with the blades, and no fixed part is there.
+- **z-stack from the LISP parameters:** strip top −23.5, `ttz` −50.0, pin bottom −42.5, lowest rod eye 8.5 above `ttz`. All are unchanged from v21.2 except the pin bottom.
+- CSV sums and LISP bracket balance pass.
+
+## Still open (needs AutoCAD or a decision)
+
+1. **Build in AutoCAD:** run `CY211`, `CY211MASS`, `(c211:check step)` (all angles), `(c211:param-check)` and `(c211:table-check)`. Re-plot sheets 05, 03, 09 and 01. Fix the hard-coded paths at the two `Techfest/cad/v21_3/...` lines first.
+2. **Bearing retainer on each crank pin:** e-clip or bonded collar, the same part on all four. Not modelled, so its mass is not booked.
+3. **Crank Ø4 H7 hole (A07-006):** optional, mass-neutral against the expected build.
+4. **Real iglidur X part number and length:** the BOM part JFM-0810-07 is OD 10 × 7 mm by igus naming. The length matters.
+   - Lower bushing, blade 4, design case (`tools/fea/rerun_2026_11_26/loads/derived_checks.json`, 26 Nov):
+
+     | Length | Mean p·v (MPa·m/s) | Peak p·v (MPa·m/s) |
+     |---|---|---|
+     | 8 mm | 1.17 | 1.98 |
+     | 7 mm | 1.34 | 2.26 |
+
+   - Dry iglidur X is rated 1.32, so a 7 mm bushing fails dry even on the mean, and both lengths fail dry on the peak.
+   - Greased (about 2.6), the margin on the peak is 1.31 at 8 mm and 1.15 at 7 mm (bound case at 7 mm: 1.03).
+   - So: keep 8 mm and grease it.
+5. **Balance check** before the 2.02 g balance masses are dropped from the mass budget.
+6. **Rod length:** v21.3 keeps 115.08 mm between pin centres. A 113.5 mm rod is being tested in CFD (`cfd/og_rod1135`, started 26 Nov).
+   - **LOM-1:** +8.4 / +12.3 % thrust, +3.4 % power, −13 % peak pin load and −18 % actuator torque.
+   - **Review-session linkage re-run** (`tools/fea/rerun_2026_11_26/loads/LOADS.md` and `limit_speed/README.md`, 26 Nov; kinematics and inertia only, aero to be added from the rod1135 CFD):
+     - eccentric-pin peak about −13 %;
+     - turntable torque −12 to −19 %;
+     - crank-pin and rod forces about +1 %;
+     - toggle limit 19.92 → 21.5 mm;
+     - limit speed 2784-2861 rpm at +25 % compliance, re-trimmed to the 14.4 mm top of the trim window. That passes the 2756 rpm target, which 115.08 mm fails (2621-2672 rpm).
+   - If the CFD confirms it, only `C211_ROD` and the linkage load set change. The crank, pin and insert geometry stay the same.
+7. **Eccentric pre-set and the adjustable stop (drawing 06), found by the review session on 26 Nov** (`tools/fea/rerun_2026_11_26/limit_speed/README.md`; Python, the CalculiX confirmation not yet run).
+   - **Required static pre-set:**
+     - 11.0-11.6 mm for e_eff 14.0-14.4 mm at 2495 rpm (nominal compliance);
+     - 10.3-11.0 mm if the compliance is 25 % higher than modelled.
+   - **The drawn 12.4 mm (`C211_ECC_STATIC`) is too large:**
+     - it gives e_eff 16.0-16.4 mm at 2495 rpm (15-30 N/µm);
+     - at 7.5 N/µm the eccentric has no equilibrium above 2436 rpm (runaway, risk R39).
+   - **The stop is out of range:** its set screw covers 12.0-12.9 mm (`C211_SS_L` and the lug window; `(c211:stop-geom)`). It must reach down to about **10.3 mm**. The slot (10-16 mm) already does.
+   - **To do:**
+     - change the stop so that its range reaches about 10.3 mm;
+     - change `C211_ECC_STATIC` and the drawing note to "trimmed on the rig, about 11.0-11.6 mm";
+     - re-run `(c211:stop-check)` at the new extreme.
+   - **Build procedure** (same file): measure the compliance with the static pull test before the first spin, then trim stepwise from a low pre-set.
+
+**Items 8-10: screening, FE to confirm.** These are hand checks by the review session on 26 Nov, on the v21.3 loads (`tools/fea/rerun_2026_11_26/crank_pin_insert/README.md` §4-5 and `hand_checks.md`). The figures are safety factors as design / bound, against a target of 1.5. The CalculiX decks are built but not run, because CalculiX is not installed. They are likely CAD changes.
+
+8. **Crank bore edge (7075) around the crank pin: fails screening as drawn.**
+
+   | Fit | Factor (design / bound) |
+   |---|---|
+   | No interference | 0.95 / 0.87 |
+   | H7/m6 | 0.76 / 0.70 |
+   | Drawn H7/p6 | 0.67 / 0.63 |
+
+   - **Fix:** a boss under the crank around the pin, with a slip fit and Loctite 648 instead of the press fit:
+     - 2 mm × Ø8 boss: 1.82 / 1.67, +0.85 g for 4 cranks;
+     - 3.5 mm × Ø8 boss: 2.92 / 2.66, +1.48 g.
+   - **Room:** at most 3.5 mm. The blade-1 rod eye top is at z −23.5, which leaves 0.5 mm.
+   - With H7/p6, no boss that fits reaches 1.5.
+   - A slip fit relies on the Loctite bond, so it needs a coupon test.
+   - The boss also shortens the pin's lever by 2-3.5 mm.
+9. **Crank-to-spar bond (Ø8 × 4.5 mm): fails screening.**
+   - Torsion only: 1.06 / 1.03 against the project's 5 MPa allowable.
+   - With the pin's out-of-plane moment (1.48 N·m): 0.78 / 0.75. The peel stress (about 36 MPa) has no allowable.
+   - **Fix:** a bonded OD 10 hub (collar) of the crank, extending up the spar.
+     - 10 mm bond length: 1.73 / 1.67, +1.67 g for 4 cranks.
+     - 7 mm bond length: only 1.21 / 1.17.
+   - **Clearance check needed in AutoCAD:** the 10 mm length uses the whole 5.5 mm of room above the crank, up to the pivot-bushing flange at z −9.
+   - The Ø1.5 cross-pin is not credited.
+10. **Insert slot wall (6061) under the eccentric pin: depends on the clamp (A07-011).**
+    - If the flat slot walls carry the pin's bending moment (line contact at the boss-top edge): 0.44 / 0.42 to first yield. It fails.
+    - If a clamp carries the moments: 1.92 / 1.81. It passes.
+    - So the clamp, still not designed, must hold up to **1.47 N·m** and **107 N along the slot**.
+    - The insert FE decks were built at the old 12.0 / 12.4 / 12.9 mm pre-sets. The review session will rebuild them at 11.0-11.6 mm (and 10.3 mm, item 7) before running.
+
+**Passes (screening):**
+- crank arm: 4.02 / 3.64;
+- crank pin: 3.57 / 3.35, if the press-fit fretting notch factor Kf is at most 2.2 (not established; needs FE and a coupon);
+- eccentric pin: 3.39 / 3.02, if Kf is at most 2.0;
+- insert stop thread and shear-out.
+
+**Mass of items 8-9:** the cheapest passing fixes add about 2.5 g (0.85 + 1.67) against a low-edge spare of about 2.1 g. With 115.08 mm rods the low-edge T/W would be about 13.144 N / (536.5 g × g) = 2.498, just under 2.5. The 113.5 mm rod (item 6) would cover this if the CFD confirms its gain.
+
+**Item 11: Python model, CalculiX cross-check pending.** This is the review session's rotor modal check of 26 Nov (`tools/fea/rerun_2026_11_26/modes/README.md` and `results/summary.md`).
+
+11. **Rotor modes: the 10 % separation target is not met in any case checked.**
+    - **Model:** v21.3, 16.13 g blades, sandwich spiders, at 2495 rpm.
+    - **Cases:** seats 4.1 / 7.5 / 15 / 30 N/µm and the audit frame seats; CFRP shaft-tube shear modulus G 5 and 9 GPa.
+    - **Exclusion bands** (10 % either side of each order): 37.3-45.9, 74.5-91.9, 111.8-137.8 and 149.1-183.7 Hz.
+
+    | Mode | Frequency at 2495 rpm | Nearest order | Margin |
+    |---|---|---|---|
+    | First forward whirl | 80-96 Hz | 2P = 83.2 Hz | 0.3-8.7 %. Passes only at 15-30 N/µm with G 9 GPa. In soft cases it crosses 2P at 2404 / 2481 / 2513 rpm, inside the band |
+    | Cage whirl and torsion | about 112-120 Hz; torsion 118 Hz at G 5, 130 Hz at G 9 | 3P = 124.8 Hz | 3-9 % |
+    | Cage whirl | 178-181 Hz | 4P = 166.3 Hz | 6-8 % |
+    | Frame (audit) | 183.7 Hz | 4P | exactly 10.0 %. A coupled cage-frame mode near 4P is likely; not modelled |
+    | Drive torsion | 38.7-46.9 Hz | 1P = 41.6 Hz | motor inertia and belt stiffness still to be added |
+    | Backward whirl, blade pitch held by the rods (screening model) | 34-47 Hz | 1P | — |
+
+    - **Moving the speed band does not help:** clearing 2P needs at most 2326 or at least 2815 rpm. The low-edge T/W needs at least 2467 rpm, and the watchdog trips at 2515 rpm.
+    - **Checks on the model** (all pass):
+      - the audit lower bound in all 20 runs;
+      - an exact overhung-rotor solution to 1e-13;
+      - 10 mm and 2.5 mm elements agree within 0.08 Hz;
+      - the Dunkerley and Rayleigh estimates bracket the first whirl;
+      - the old inputs reproduce the audit replica within about 2 %.
+    - **Implications for the CAD, BOM and test plan:**
+      1. **Shaft tube (20 × 17.5 CFRP): specify the lay-up.**
+         - With ±45° plies for G ≥ 15 GPa (E kept at 110 GPa in the model), the forward whirl rises to at least 91.9 Hz. That clears 2P at 7.5 N/µm and also clears the 3P cage torsion (141.9 Hz).
+         - Alternative: G 9 GPa with bearing seats of at least 12 N/µm.
+         - The ±45° plies that raise G lower E, so specify E and G together and re-run the model with both.
+         - Today's roll-wrapped tube has unknown E and G (probably mostly 0°), so measure them.
+      2. **The 3P and 4P cage modes can't be placed by analysis.** No seat stiffness or tube G clears them, and the spider core's ±30 % shear uncertainty alone moves them across those orders.
+         - A modal tap test of the assembled rotor (BT-5b) must come before any spin, as a prerequisite for BT-6 (run-up with order tracking).
+         - Tune the spider if needed.
+      3. **Hold the planned 2750 rpm proof run until the tap test.** It would add crossings. Treat 2485-2505 rpm as unverified until BT-6.
+
+## Step 0: built and checked in AutoCAD (27 Nov 2026)
+
+AutoCAD Mechanical 2027 (ACADVER 26.0s), driven through the AutoCAD MCP. The hard-coded paths at lines 950 and 1125 already point at this checkout, so no edit was needed.
+
+- **v21.2 baseline first** (hand-over §2.2): `cyclorotor_v21_2.lsp` builds 84 solids, MODULE_TOTAL 518.6 g, rotating 222.8 g, matching its CSV.
+- **v21.3 build:** 84 solids, no errors.
+
+| Check | Result |
+|---|---|
+| Mass (`CY211MASS`) | MODULE_TOTAL **524.2 g** (geometric 488.5 + purchased 35.69), ROTATING **228.4 g**. Rod 10.55 g, CrankPin 10.85 g (2.71 g each), PivotBushing 5.19 g. Matches the script CSV apart from row order and 0.01 g rounding |
+| Pitching mass per blade (blade + spar + root plug + crank + crank pin) | **29.39 / 29.39 / 29.39 / 29.39 g** (v21.2: 27.76 / 28.25 / 28.75 / 29.24 g) |
+| `(c211:param-check)` | nil: every C211_* parameter is set |
+| `(c211:table-check)` | nil: every material has a density and a colour |
+| Pitch range | +45.70° / −27.13°, unchanged (rod 115.08, e 14.0, crank 25.0) |
+| Collision sweep `(c211:check 10)` | **0 collisions** at turntable angles 0, 45, 90, 135, 180, 225, 270 and 315°, each over 36 rotor angles (288 positions) |
+| `(c211:stop-check)` | 0 interferences at all 8 turntable angles |
+| All moving pairs, including same-blade pairs (pin, rod, bearings, crank), 36 rotor angles | 0 interferences (crank pin in crank excluded: no hole yet, item 12) |
+| All pairs, static (INTERFERE equivalent) | 20 overlaps, all modelling gaps with no hole or socket (checklist item 16): CrankPin_1-4 in Crank_1-4; Standoff_90/210/330 in both side plates; TurntableSpigot in LowerSidePlate; Strut_90/210/330 in StrutFoot and StrutCollar; StrutFoot_90/210/330 in UpperSidePlate |
+| Envelope at rotor angle 0 | 331.8 × 312.5 × 465.6 mm |
+| `c211:stop-geom` | full-nut range e 10.35-16.0 mm; lowest rod eye 8.5 mm above the turntable underside (unchanged) |
+
+Exports, written by AutoCAD into this folder; the script-made STEP and CSV of 26 Nov are replaced:
+- `cyclorotor_v21_3.dwg`
+- `cyclorotor_v21_3.stp` (84 solids)
+- `cyclorotor_v21_3.SAT`
+- `cyclorotor_v21_3_mass_breakdown.csv`
+
+Not done in Step 0: the retainer choice and the igus part number (checklist items 10 and 11), the two-plane balance check, and the drawing re-plots.
