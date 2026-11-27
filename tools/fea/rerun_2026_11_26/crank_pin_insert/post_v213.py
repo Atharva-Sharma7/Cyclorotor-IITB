@@ -172,7 +172,9 @@ def post_crank(jobs):
                                       z_crank_top=C.Z_CRANK_TOP, pin="v213"))
         zbe, zbt, zcb, zct = g["z_bore_exit"], g["z_bond_top"], g["z_crank_bot"], g["z_crank_top"]
         variant = meta["variant"]
-        fits = (0.0, 1.2, 2.0) if variant in ("v213", "v212") else (0.0,)
+        # press-fit superposition only where the press-fit case is reliable: SPOOLES runs (the iterative solver stops
+        # the thermal press-fit step far too early, compare_solvers_crank_v213_L1.json)
+        fits = (0.0, 1.2, 2.0) if variant in ("v213", "v212") and not job.endswith("_it") else (0.0,)
         blades = sorted(int(u["name"][1]) for u in meta["unit_cases"] if u["name"][0] == "B" and u["name"].endswith("X"))
         xp = C.CRANK_L
         rp = np.hypot(X[:, 0] - xp, X[:, 1])
@@ -227,6 +229,16 @@ def post_crank(jobs):
                              txz * nr[:, 0] + tyz * nr[:, 1]], 1)
         Tb = {k: traction(v[bond]) for k, v in Sb.items()}
         d_end = np.minimum(np.abs(X[bond, 2] - zcb), np.abs(X[bond, 2] - zbt))
+        # tributary area of each bond node, from the spar's element faces on the bonded surface (corner nodes)
+        sp_conn = pos[m["c_ESPAR"]][:, :4]
+        in_bond = np.zeros(len(X), bool); in_bond[bond] = True
+        tri = sp_conn[:, FACES].reshape(-1, 3)
+        tri = tri[in_bond[tri].all(1)]
+        tri = np.unique(np.sort(tri, axis=1), axis=0)
+        a_ = 0.5 * np.linalg.norm(np.cross(X[tri[:, 1]] - X[tri[:, 0]], X[tri[:, 2]] - X[tri[:, 0]]), axis=1)
+        w_node = np.zeros(len(X)); np.add.at(w_node, tri.ravel(), np.repeat(a_ / 3.0, 3))
+        w = w_node[bond]
+        out_area = float(w.sum())                    # check against 2 pi r L
         bond_rows = []
         for case in CASES:
             for b in (blades if case == DESIGN else [max(blades)]):
@@ -240,12 +252,19 @@ def post_crank(jobs):
                     if msk.any():
                         r["%.2f" % d] = dict(shear_max=float(shear[:, msk].max()), peel_max=float(peel[:, msk].max()),
                                              factor_shear=float(BOND_ALLOW / shear[:, msk].max()))
-                r["mean_shear_max_over_rev"] = float(shear.mean(1).max())
+                r["mean_shear_max_over_rev"] = float(shear.mean(1).max())          # plain node mean (end-biased)
+                r["area_mean_shear_max_over_rev"] = float((shear * w[None]).sum(1).max() / w.sum())
+                r["area_mean_peel_max_over_rev"] = float((np.maximum(peel, 0) * w[None]).sum(1).max() / w.sum())
+                r["factor_area_mean_shear"] = BOND_ALLOW / r["area_mean_shear_max_over_rev"]
                 bond_rows.append(dict(case=case, blade=b, readout=r))
-        out["bond"] = dict(n_nodes=int(len(bond)), length=zbt - zcb, rows=bond_rows)
+        out["bond"] = dict(n_nodes=int(len(bond)), length=zbt - zcb, area_fe=out_area,
+                           area_exact=2 * math.pi * C.SPAR_BORE_R * (zbt - zcb), rows=bond_rows)
         res[job] = out
     tag = res[jobs[0]]["variant"]
-    C.write_json(C.HERE / ("post_v213_crank_%s.json" % tag), res)
+    path = C.HERE / ("post_v213_crank_%s.json" % tag)
+    merged = json.loads(path.read_text()) if path.exists() else {}   # keep the other mesh levels' entries
+    merged.update(res)
+    C.write_json(path, merged)
     summarise_crank(res)
     return res
 
@@ -267,6 +286,13 @@ def summarise_crank(res):
         for d in ("0.25", "0.50", "1.00"):
             dz = [r["readout"][d] for r in out["bond"]["rows"] if r["case"] == DESIGN and d in r["readout"]]
             bd = [r["readout"][d] for r in out["bond"]["rows"] if d in r["readout"]]
+            if d == "0.25":
+                am = [r["readout"]["area_mean_shear_max_over_rev"] for r in out["bond"]["rows"]]
+                amd = [r["readout"]["area_mean_shear_max_over_rev"] for r in out["bond"]["rows"] if r["case"] == DESIGN]
+                print("  bond area-weighted mean shear (max over the revolution) %.2f / %.2f MPa, factor %.2f / %.2f on %g MPa"
+                      " (bond area FE %.1f, exact %.1f mm2)" % (max(amd), max(am), BOND_ALLOW / max(amd),
+                                                                 BOND_ALLOW / max(am), BOND_ALLOW, out["bond"]["area_fe"],
+                                                                 out["bond"]["area_exact"]))
             print("  bond d>=%s: shear max %.2f / %.2f MPa, factor %.2f / %.2f, peel max %.1f / %.1f MPa" % (
                 d, max(x["shear_max"] for x in dz), max(x["shear_max"] for x in bd),
                 min(x["factor_shear"] for x in dz), min(x["factor_shear"] for x in bd),
@@ -425,7 +451,7 @@ def post_insert(jobs, rods_only=False):
                 out["rows"].append(dict(part=label, case=case, via_stop=True,
                                         readout=readout(n, sa, sm, X, nodes_, dfun(nodes_))))
         res[job] = out
-    C.write_json(C.HERE / ("post_v213_insert_e%s%s.json" % (str(res[jobs[0]]["e"]).replace(".", ""), "_rodsonly" if rods_only else "")), res)
+    C.write_json(C.HERE / ("post_v213_insert_%s%s.json" % (jobs[0], "_rodsonly" if rods_only else "")), res)
     summarise_insert(res)
     return res
 
@@ -451,6 +477,62 @@ def summarise_insert(res):
                 k, v["preload_only"]["min"], v["preload_only"]["mean"], v["max_szz_anywhere_any_case"]))
 
 
+def contact_check(jobs):
+    """Clamp contact (insert side) under the collar and the nut: area-weighted share of the contact in tension at the
+    worst instant (preload + every case, along-slot force through the stop or not), and the least compressive normal
+    stress at >= 0.25 / 0.5 / 1.0 mm from BOTH edges of the contact (the outer rim and the slot edge it runs over)."""
+    out = {}
+    for job in jobs:
+        m, meta, pos, U = load(job)
+        X = m["X"]; z = meta["z"]; e = meta["e_set"]; h = meta["nut_s"] / 2
+        names = [u["name"] for u in meta["unit_cases"]]
+        secs = dat_section_forces(C.DECKS / (job + ".dat"), "SSHANK")
+        s_pl = meta["preload_N"] / secs[names.index("PL")][1]
+        connI = pos[m["c_EINS"]][:, :4]
+        re_ = np.hypot(X[:, 0] - e, X[:, 1])
+        # distance to the slot outline (stadium x 10..16, half-width 2) in plan
+        xc = np.clip(X[:, 0], C.ECC_SLOT[0], C.ECC_SLOT[1])
+        d_slot = np.abs(np.hypot(X[:, 0] - xc, X[:, 1]) - C.EPIN_R)
+        res = {}
+        for nm_, zz, inside, d_rim in (
+                ("collar", z["boss_top"], lambda P: np.hypot(P[:, 0] - e, P[:, 1]) <= meta["collar_r"] + 1e-6,
+                 np.abs(re_ - meta["collar_r"])),
+                ("nut", z["ceiling"], lambda P: (np.abs(P[:, 0] - e) <= h + 1e-6) & (np.abs(P[:, 1]) <= h + 1e-6),
+                 np.minimum(np.abs(np.abs(X[:, 0] - e) - h), np.abs(np.abs(X[:, 1]) - h)))):
+            tri = connI[:, FACES].reshape(-1, 3)
+            on = (np.abs(X[tri, 2] - zz) < 1e-6).all(1)
+            tri = tri[on]
+            cen = X[tri].mean(1)
+            tri = tri[inside(cen) & (np.hypot(np.clip(cen[:, 0], C.ECC_SLOT[0], C.ECC_SLOT[1]) - cen[:, 0], cen[:, 1]) >= C.EPIN_R)]
+            tri = np.unique(np.sort(tri, axis=1), axis=0)
+            area = 0.5 * np.linalg.norm(np.cross(X[tri[:, 1]] - X[tri[:, 0]], X[tri[:, 2]] - X[tri[:, 0]]), axis=1)
+            nodes = np.unique(tri)
+            w = np.zeros(len(X)); np.add.at(w, tri.ravel(), np.repeat(area / 3, 3)); w = w[nodes]
+            Sn, ok = node_stresses(m, pos, U, "EINS", "AL6061", nodes=nodes)
+            szz = {k: v[nodes, 2] for k, v in Sn.items()}
+            worst_frac, worst_min = 0.0, {}
+            dd = np.minimum(d_rim[nodes], d_slot[nodes])
+            for case in CASES:
+                for via in (False, True):
+                    ang, co = P.insert_coeffs(case, via)
+                    h_ = s_pl * szz["PL"][None] + sum(np.asarray(c)[:, None] * szz[k][None] for k, c in co.items())
+                    frac = ((h_ > 0) * w[None]).sum(1) / w.sum()
+                    worst_frac = max(worst_frac, float(frac.max()))
+                    for d in (0.25, 0.5, 1.0):
+                        msk = dd >= d
+                        if msk.any():
+                            worst_min[d] = max(worst_min.get(d, -1e9), float(h_[:, msk].max()))
+            res[nm_] = dict(contact_area_mm2=float(w.sum()), preload_mean_MPa=float((s_pl * szz["PL"] * w).sum() / w.sum()),
+                            worst_tension_area_share=worst_frac,
+                            least_compressive_MPa={"%.2f" % d: v for d, v in worst_min.items()})
+            print("%s %s: contact %.1f mm2, preload mean %.0f MPa, largest share in tension %.1f %%, least compressive"
+                  " at >= 0.25/0.5/1.0 mm from both edges %s MPa" % (job, nm_, w.sum(), res[nm_]["preload_mean_MPa"],
+                                                                    100 * worst_frac, [round(v, 1) for v in worst_min.values()]))
+        out[job] = res
+    C.write_json(C.HERE / "post_v213_contact.json", out)
+    return out
+
+
 def plot(job, title, out_png, dmin=0.5):
     """Stress plot of the design case: critical-plane Goodman factor at the nodes (design load history, blade 4 /
     slip fit for the crank; preload + rod loads for the insert), on section views; the star marks the lowest factor
@@ -464,10 +546,14 @@ def plot(job, title, out_png, dmin=0.5):
     fig, axes = plt.subplots(1, 2, figsize=(11, 4.6))
     vmax = 6.0
     if "EINS" in data:
-        d = data["EINS"]; X = d["X"]; zt = X[:, 2].max()
-        boss_top = float(np.round(np.percentile(X[:, 2], 99.9) * 2) / 2)
-        views = [("plan at the boss top (z %.1f)" % -43.5, np.abs(X[:, 2] + 43.5) < 0.3, 0, 1, "x (mm, slot axis)", "y (mm)"),
-                 ("section y = -2.4 (wall beside the slot)", np.abs(X[:, 1] + 2.4) < 0.3, 0, 2, "x (mm)", "z (mm)")]
+        # both views pass through the read-out point (lowest factor at least dmin from every singular line)
+        d = data["EINS"]; X = d["X"]
+        k0 = int(np.argmin(np.where(d["d"] >= dmin, d["n"], np.inf)))
+        x0, y0, z0 = X[k0]
+        views = [("plan at z %.1f (0.5 mm slab through the star)" % z0, np.abs(X[:, 2] - z0) < 0.25, 0, 1,
+                  "x (mm, slot axis)", "y (mm)"),
+                 ("section at y %.1f (0.5 mm slab through the star)" % y0, np.abs(X[:, 1] - y0) < 0.25, 0, 2,
+                  "x (mm)", "z (mm)")]
         sets = [("EINS", d)]
     else:
         views = [("section y = 0 through crank and pin", None, 0, 2, "x (mm, along the crank)", "z (mm)"),
@@ -481,17 +567,23 @@ def plot(job, title, out_png, dmin=0.5):
                 msk = (np.abs(X[:, 1]) < 0.3) if ax is axes[0] else (X[:, 2] < X[:, 2].min() + 1.0 + 6.0) & (np.abs(X[:, 0] - C.CRANK_L) < 6)
             else:
                 msk = msk_fn
-            sc = ax.scatter(X[msk, i], X[msk, j], c=np.minimum(d["n"][msk], vmax), s=3, cmap="viridis", vmin=0, vmax=vmax)
             ok = d["d"] >= dmin
+            near, far = msk & ~ok, msk & ok      # grey: nearer than dmin to a singular line, not read
+            ax.scatter(X[near, i], X[near, j], c="0.82", s=4)
+            sc = ax.scatter(X[far, i], X[far, j], c=np.minimum(d["n"][far], vmax), s=6, cmap="viridis", vmin=0, vmax=vmax)
             if ok.any():
                 kmin = np.argmin(np.where(ok, d["n"], np.inf))
                 ax.plot(X[kmin, i], X[kmin, j], "r*", ms=12)
                 ax.annotate("%s n = %.2f" % (k, d["n"][kmin]), (X[kmin, i], X[kmin, j]), xytext=(6, 6),
                             textcoords="offset points", color="red", fontsize=8)
         ax.set_title(ttl, fontsize=10); ax.set_xlabel(xl); ax.set_ylabel(yl); ax.set_aspect("equal", "datalim")
+        if "EINS" not in data and ax is axes[0]:            # crank: zoom on the pin bore and the free pin span
+            ax.set_xlim(19.0, 31.0); ax.set_ylim(-26.0, -13.0)
     cb = fig.colorbar(sc, ax=axes, shrink=0.85)
     cb.set_label("Goodman factor, critical plane (clipped at %g)" % vmax)
     fig.suptitle(title, fontsize=11)
+    fig.text(0.01, -0.03, "Grey: nodes within %g mm of a singular line (bonded or tied edges, unfilleted concave "
+             "edges, supports), not read. Star: lowest factor at least %g mm from them." % (dmin, dmin), fontsize=8)
     fig.savefig(out_png, dpi=150, bbox_inches="tight")
     print("wrote", out_png)
 
@@ -502,6 +594,8 @@ if __name__ == "__main__":
         post_crank(sys.argv[2:])
     elif cmd == "insert":
         post_insert(sys.argv[2:])
+    elif cmd == "contact":
+        contact_check(sys.argv[2:])
     elif cmd == "insert-rods":
         post_insert(sys.argv[2:], rods_only=True)
     elif cmd == "plot":

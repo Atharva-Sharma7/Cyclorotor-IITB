@@ -64,6 +64,11 @@ LEVELS = {
     "L1": dict(h_glob=1.00, h_loc=0.26, h_wall=0.50),
     "L2": dict(h_glob=0.85, h_loc=0.18, h_wall=0.34),
     "L3": dict(h_glob=0.75, h_loc=0.12, h_wall=0.24),
+    # L2 plus a fine band along the boss-base arc (the boss wall standing on the disc top at z -47.5, unfilleted).
+    # The insert's governing point sits 0.6 mm from that edge, where L1-L3 all have elements of about 1 mm
+    # (27 Nov check), so these two levels are the convergence study for that read-out.
+    "L2e": dict(h_glob=0.85, h_loc=0.18, h_wall=0.34, h_edge=0.24),
+    "L3e": dict(h_glob=0.85, h_loc=0.18, h_wall=0.34, h_edge=0.12),
 }
 SHOULDER_R = (8.2, 9.5)         # 6800 outer-ring land on the disc underside [ASSUMPTION, as build_insert.py]
 
@@ -149,7 +154,16 @@ def build(pos_key, level, mode=None):
     f.add("Distance", 3); f.setNumbers(3, "SurfacesList", walls); f.setNumber(3, "Sampling", 40)
     f.add("Threshold", 4); f.setNumber(4, "InField", 3); f.setNumber(4, "SizeMin", lv["h_wall"])
     f.setNumber(4, "SizeMax", lv["h_glob"]); f.setNumber(4, "DistMin", 0.2); f.setNumber(4, "DistMax", 1.0)
-    f.add("Min", 5); f.setNumbers(5, "FieldsList", [2, 4])
+    flist = [2, 4]
+    if "h_edge" in lv:          # boss-base arc on the disc top (x 5.5-10), see LEVELS
+        arc = curves_at(tz + C.TT_T, C.ECC_SLOT[0] - C.INS_BOSS_R, C.ECC_SLOT[0], -C.INS_BOSS_R, C.INS_BOSS_R)
+        assert arc, "boss-base arc not found"
+        f.add("Distance", 6); f.setNumbers(6, "CurvesList", arc); f.setNumber(6, "Sampling", 200)
+        f.add("Threshold", 7); f.setNumber(7, "InField", 6); f.setNumber(7, "SizeMin", lv["h_edge"])
+        f.setNumber(7, "SizeMax", lv["h_glob"]); f.setNumber(7, "DistMin", 0.7); f.setNumber(7, "DistMax", 1.8)
+        flist.append(7)
+        print("edge band on curves", arc, flush=True)
+    f.add("Min", 5); f.setNumbers(5, "FieldsList", flist)
     f.setAsBackgroundMesh(5)
     for k, v in (("Mesh.MeshSizeFromPoints", 0), ("Mesh.MeshSizeExtendFromBoundary", 0),
                  ("Mesh.MeshSizeFromCurvature", 16), ("Mesh.MeshSizeMax", lv["h_glob"]),
@@ -322,7 +336,7 @@ def build(pos_key, level, mode=None):
         elif kind != "pret":
             L += ["*BOUNDARY", "%d,1,1,0." % ref]           # section locked: the shank is continuous
         L += ["*NODE FILE", "U"]
-        if level != "L3":
+        if not level.startswith("L3"):      # stresses are recomputed from U in post; skip them on the big meshes
             L += ["*EL FILE", "S"]
         L += ["*NODE PRINT,NSET=NBC,TOTALS=ONLY,GLOBAL=YES", "RF", "*EL PRINT,ELSET=ECHK", "S"]
         for s in secs:
