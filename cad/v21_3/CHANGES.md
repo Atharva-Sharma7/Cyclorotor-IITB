@@ -472,7 +472,7 @@ The expected build is about 536.9 g, giving low-edge T/W 2.495 before the cradle
 | Solids | 97 | 100 (+ 3 standoff plugs) |
 | Plates, pad, pad root | 16.86 / 18.50 / 3.86 / 5.50 g | 16.71 / 18.21 / 3.80 / 5.44 g (holes) |
 | Struts (each) | 2.75 g | 2.60 g (shorter tube) |
-| Collar / feet | 4.73 / 1.68 g | 5.69 / 1.70 g (spigots) |
+| Collar / feet | 5.44 / 1.68 g | 5.69 / 1.70 g (spigots) |
 | MODULE_TOTAL | 527.1 g | **526.9 g** (−0.2 g) |
 | ROTATING | 228.5 g | 228.5 g |
 
