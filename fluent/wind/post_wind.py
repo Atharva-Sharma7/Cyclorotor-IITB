@@ -31,7 +31,8 @@ tag, rpm = ri["tag"], a.rpm or ri["rpm"]
 
 # 1. merge the parts and run the standard post-processor (writes results/<tag>_summary.json and _cyclo_forces.csv)
 subprocess.run([sys.executable, "-I", "-B", str(RES / "merge_parts.py"), str(C)], check=True, stdout=subprocess.DEVNULL)
-subprocess.run([sys.executable, "-I", "-B", str(RES / "post_cyclo.py"), str(C / ("cyclo_forces_%s.out" % tag)),
+merged = C / ("cyclo_forces_%s.out" % C.name)     # merge_parts.py names the file after the FOLDER (fix 28-11-2026)
+subprocess.run([sys.executable, "-I", "-B", str(RES / "post_cyclo.py"), str(merged),
                 "--rpm", str(rpm), "--ramp", str(ri["ramp"]), "--tag", tag], check=True, stdout=subprocess.DEVNULL)
 S = json.loads((RES / ("%s_summary.json" % tag)).read_text())
 D = np.genfromtxt(RES / ("%s_cyclo_forces.csv" % tag), delimiter=",", names=True)
@@ -55,6 +56,14 @@ res = dict(case=info.get("case"), name=info.get("name"), wind=info.get("wind_vec
            torque_Nm=S["torque_Nm"], P_aero_W=S["P_aero_W"], P_pitch_W=S["P_pitch_W"],
            shaft_power_W=S["P_aero_W"] * 1.35 / 0.9, thrust3D_N=0.95 * A, thrust3D_band_N=[0.90 * A, 1.00 * A],
            last_rev_change_pct=S["last_rev_change_pct"], per_rev=S["per_rev"], revs_averaged=[nrev - 1, nrev])
+# per-blade mean force over the LAST revolution (crosswind cases: how the load moves between blades)
+m1 = (D["revs"] > nrev - 1) & (D["revs"] <= nrev)
+w1 = dt[m1] / dt[m1].sum()
+res["blades_last_rev"] = {}
+for j in range(1, 5):
+    bx, by = float(np.sum(D["Fx_b%d" % j][m1] * w1)), float(np.sum(D["Fy_b%d" % j][m1] * w1))
+    res["blades_last_rev"][j] = dict(Fx_N=bx, Fy_N=by, along_t_N=bx * t_[0] + by * t_[1], along_n_N=bx * n_[0] + by * n_[1],
+                                     magnitude_N=math.hypot(bx, by))
 hov = Path(a.hover)
 if hov.exists() and hov.resolve() != (RES / ("%s_summary.json" % tag)).resolve():
     H = json.loads(hov.read_text())
@@ -120,6 +129,10 @@ L_ = ["# Wind case %s: %s" % (info.get("case", "?"), info.get("name", tag)), "",
 if "hover" in res:
     L_ += ["| Against hover (%s, %g rpm): axial / aero power | %+.1f %% / %+.1f %% |" % (
         res["hover"]["file"], res["hover"]["rpm"], res["hover"]["d_axial_pct"], res["hover"]["d_power_pct"])]
+L_ += ["", "Mean force per blade over the last revolution (revolution %d; 2D × 0.25 m):" % nrev, "",
+       "| Blade | Fx (N) | Fy (N) | Along t (N) | Along n (N) | Magnitude (N) |", "|---|---|---|---|---|---|"]
+L_ += ["| %d | %.3f | %.3f | %.3f | %+.3f | %.3f |" % (j, b["Fx_N"], b["Fy_N"], b["along_t_N"], b["along_n_N"], b["magnitude_N"])
+       for j, b in res["blades_last_rev"].items()]
 L_ += ["", "![thrust per revolution](thrust_per_rev.png)", "", "![residuals](residuals.png)", "",
        "Contours: `contours/` (pressure and velocity magnitude at 90/180/270/360° of the last revolution) from "
        "`snap1-4.dat.h5`. Case/data files are not in git: link _to be added_.", ""]
