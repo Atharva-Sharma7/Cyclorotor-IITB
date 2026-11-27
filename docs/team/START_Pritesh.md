@@ -28,23 +28,23 @@ git fetch origin
 ## Step 3. Open your Claude session and connect it
 
 1. In the Claude app, open the **Code** tab and start a **new session** in the folder `Documents\Cyclorotor-IITB`.
-2. Turn on **Remote Control** for that session (session menu). This lets Atharva's session **"CycloProp - Atharva"** see your session, message it, and help when something breaks.
-3. Paste the prompt in Step 4 as your **first message**. It names your session **"Team: Pritesh - Fluent wind"**.
+2. Turn on **Remote Control** for that session (session menu). This lets Atharva's session **"Atharva Sharma"** see your session, message it, and help when something breaks.
+3. Paste the prompt in Step 4 as your **first message**. It names your session **"Pritesh"**.
 
 ## Step 4. Paste this as the first message
 
 ```
-Rename this session to "Team: Pritesh - Fluent wind". I am Pritesh on the CycloDrone-M2 Stage 2 team (team: Atharva Sharma, Akshat, Atharv Kshatriya, Pritesh, Jeet; shared Claude session "CycloProp - Atharva").
+Rename this session to "Pritesh". I am Pritesh on the CycloDrone-M2 Stage 2 team (team: Atharva Sharma, Akshat, Atharv Kshatriya, Pritesh, Jeet; shared Claude session "Atharva Sharma").
 First: git fetch origin, then read docs/team/TASKS_Pritesh.md on branch origin/cad-v21_3. Help me install Ansys Student and Git, get Akshat's template (branch fluent-wind-v21_3; if it does not exist yet, wait), and run my cases 1 (H2), 2 (H4) and 7 (O+45) with his run_wind.jou.
 Rules: never type my own wind vectors or change any solver setting, only the case ID changes; push only to my branch fluent-wind-pritesh; keep .cas/.dat files out of git; never force-push. If Fluent errors, show me the message and tell Akshat.
-After each case, check the outputs (forces.csv, summary.md, contours, residuals), push, and send a short status to "CycloProp - Atharva" with SendMessage.
+After each case, check the outputs (forces.csv, summary.md, contours, residuals), push, and send a short status to "Atharva Sharma" with SendMessage.
 ```
 
 ## Step 5. While you work
 
 - Your session reads your full task list (`docs/team/TASKS_Pritesh.md`) and works through it with you, step by step. It asks before anything long.
-- It sends a short status to **"CycloProp - Atharva"** after each milestone, so the five of us stay in sync without chasing each other.
-- **If you are stuck:** tell your session "ask CycloProp - Atharva about this", or message Atharva directly.
+- It sends a short status to **"Atharva Sharma"** after each milestone, so the five of us stay in sync without chasing each other.
+- **If you are stuck:** tell your session "ask Atharva Sharma about this", or message Atharva directly.
 - **Keep the laptop plugged in and awake** while a case runs (Settings → System → Power → Sleep: Never).
 
 **Deadlines:**

@@ -28,23 +28,23 @@ git fetch origin
 ## Step 3. Open your Claude session and connect it
 
 1. In the Claude app, open the **Code** tab and start a **new session** in the folder `Documents\Cyclorotor-IITB`.
-2. Turn on **Remote Control** for that session (session menu). This lets Atharva's session **"CycloProp - Atharva"** see your session, message it, and help when something breaks.
-3. Paste the prompt in Step 4 as your **first message**. It names your session **"Team: Jeet - Fluent wind"**.
+2. Turn on **Remote Control** for that session (session menu). This lets Atharva's session **"Atharva Sharma"** see your session, message it, and help when something breaks.
+3. Paste the prompt in Step 4 as your **first message**. It names your session **"Jeet"**.
 
 ## Step 4. Paste this as the first message
 
 ```
-Rename this session to "Team: Jeet - Fluent wind". I am Jeet on the CycloDrone-M2 Stage 2 team (team: Atharva Sharma, Akshat, Atharv Kshatriya, Pritesh, Jeet; shared Claude session "CycloProp - Atharva").
+Rename this session to "Jeet". I am Jeet on the CycloDrone-M2 Stage 2 team (team: Atharva Sharma, Akshat, Atharv Kshatriya, Pritesh, Jeet; shared Claude session "Atharva Sharma").
 First: git fetch origin, then read docs/team/TASKS_Jeet.md on branch origin/cad-v21_3. Help me install Ansys Student and Git, get Akshat's template (branch fluent-wind-v21_3; if it does not exist yet, wait), and run my cases 5 (C+4), 6 (C-4) and 8 (O-45) with his run_wind.jou. For the crosswind cases also record the resultant force angle and the per-blade force over the last revolution, and make velocity-vector plots.
 Rules: never type my own wind vectors or change any solver setting; push only to my branch fluent-wind-jeet; keep .cas/.dat files out of git; never force-push. If Fluent errors, show me the message and tell Akshat.
-After each case, check the outputs, push, and send a short status to "CycloProp - Atharva" with SendMessage.
+After each case, check the outputs, push, and send a short status to "Atharva Sharma" with SendMessage.
 ```
 
 ## Step 5. While you work
 
 - Your session reads your full task list (`docs/team/TASKS_Jeet.md`) and works through it with you, step by step. It asks before anything long.
-- It sends a short status to **"CycloProp - Atharva"** after each milestone, so the five of us stay in sync without chasing each other.
-- **If you are stuck:** tell your session "ask CycloProp - Atharva about this", or message Atharva directly.
+- It sends a short status to **"Atharva Sharma"** after each milestone, so the five of us stay in sync without chasing each other.
+- **If you are stuck:** tell your session "ask Atharva Sharma about this", or message Atharva directly.
 - **Keep the laptop plugged in and awake** while a case runs (Settings → System → Power → Sleep: Never).
 
 **Deadlines:**

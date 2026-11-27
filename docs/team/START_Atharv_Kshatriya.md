@@ -28,23 +28,23 @@ git fetch origin
 ## Step 3. Open your Claude session and connect it
 
 1. In the Claude app, open the **Code** tab and start a **new session** in the folder `C:\CycloProp\Cyclorotor-IITB`.
-2. Turn on **Remote Control** for that session (session menu). This lets Atharva's session **"CycloProp - Atharva"** see your session, message it, and help when something breaks.
-3. Paste the prompt in Step 4 as your **first message**. It names your session **"Team: Atharv - OpenFOAM/FE/report"**.
+2. Turn on **Remote Control** for that session (session menu). This lets Atharva's session **"Atharva Sharma"** see your session, message it, and help when something breaks.
+3. Paste the prompt in Step 4 as your **first message**. It names your session **"Atharv Kshatriya"**.
 
 ## Step 4. Paste this as the first message
 
 ```
-Rename this session to "Team: Atharv - OpenFOAM/FE/report". I am Atharv Kshatriya, OpenFOAM/FE and final-report person on the CycloDrone-M2 Stage 2 team (team: Atharva Sharma, Akshat, Atharv Kshatriya, Pritesh, Jeet; shared Claude session "CycloProp - Atharva").
+Rename this session to "Atharv Kshatriya". I am Atharv Kshatriya, OpenFOAM/FE and final-report person on the CycloDrone-M2 Stage 2 team (team: Atharva Sharma, Akshat, Atharv Kshatriya, Pritesh, Jeet; shared Claude session "Atharva Sharma").
 First: git fetch origin, then read docs/team/TASKS_Atharv_Kshatriya.md and TASKS_OPENFOAM_FRIEND.md on origin/cad-v21_3. Keep the grid study and prod20 running. Tonight: switch to branch cfd-xwind-v21_3, test 20 steps of cyclo2d_og_2495_xw4p on 2 ranks, then build the farm packages for xw4p, xw4m and og_2495 and tell Atharva. Then the FE items open in RESULTS_v21_3.md (insert edge refinement; crank-spar bond with the cross-pin once Atharva adds it to the CAD).
 Rules: push to openfoam-fea-v21_3 (FE, report) and cfd-xwind-v21_3 (wind CFD, git add -f for cfd/); never edit cad/v21_3; never force-push. Report: maker ratings only, no team design rules, no bench-test gates, only computed results.
-Send a status to "CycloProp - Atharva" with SendMessage when the packages are built, when each run finishes, and before changing anything in the report base.
+Send a status to "Atharva Sharma" with SendMessage when the packages are built, when each run finishes, and before changing anything in the report base.
 ```
 
 ## Step 5. While you work
 
 - Your session reads your full task list (`docs/team/TASKS_Atharv_Kshatriya.md`) and works through it with you, step by step. It asks before anything long.
-- It sends a short status to **"CycloProp - Atharva"** after each milestone, so the five of us stay in sync without chasing each other.
-- **If you are stuck:** tell your session "ask CycloProp - Atharva about this", or message Atharva directly.
+- It sends a short status to **"Atharva Sharma"** after each milestone, so the five of us stay in sync without chasing each other.
+- **If you are stuck:** tell your session "ask Atharva Sharma about this", or message Atharva directly.
 - **Keep the laptop plugged in and awake** while a case runs (Settings → System → Power → Sleep: Never).
 
 **Deadlines:**
