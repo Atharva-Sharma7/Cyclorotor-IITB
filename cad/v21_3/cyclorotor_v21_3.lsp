@@ -252,6 +252,19 @@
       ;; publishes no mass; the 11.0 g basis is kept (weigh on receipt). Envelope (10 x 12 x 34), pinion on the
       ;; 3 mm D-shaft, driven by a DRV8838 #2990 carrier; 11.0 + 0.3 g
       C211_SERVO (list 12.0 10.0 34.0)
+      ;; v21.3 checklist item 1 (audit A07-013): gearmotor mount. The gearbox passes up through a window
+      ;; in a tab of the lower plate, face flush with the plate top, so the 10 mm D-shaft (Pololu 0J949)
+      ;; reaches through the pinion (face to pinion top 9 mm). PA-CF cradle = sleeve bonded in the window
+      ;; (also the sandwich edge close-out) + flange under the plate with two M2 slots along x (backlash).
+      ;; Tab: link from the axis to GM_TAB_X, GM_TAB_W wide. Window x y; sleeve outer x y; body gap per side
+      C211_GM_TAB_W 26.0  C211_GM_TAB_X 41.2  C211_GM_WIN (list 15.2 13.2)  C211_GM_SLV (list 15.0 13.0)
+      C211_GM_GAP 0.05
+      ;; flange x y t under the plate; sleeve length below the flange; M2 slot width, length, x offset
+      C211_GM_FL (list 32.0 16.0 2.0)  C211_GM_SLV_BELOW 8.0  C211_GM_SLOT (list 2.2 3.0 11.5)
+      ;; output shaft (part of the bought gearmotor: material SERVO, so it sits inside the 11.3 g)
+      C211_GM_SHAFT_L 10.0  C211_GM_SHAFT_R 1.5
+      ;; pinion hub below the gear (M2 set screw on the D flat), gap above the plate top
+      C211_PIN_HUB_R 3.5  C211_PIN_HUB_GAP 0.5
       ;; frame
       ;; v20 cut M1: standoffs 6 x 5 pultruded (was 6 x 4); stiffness role taken by the struts
       C211_STANDOFF_R 180.0  C211_STANDOFF_RO 3.0  C211_STANDOFF_RI 2.5
@@ -804,6 +817,11 @@
   (c211:add (c211:motor-pulley (car mz) (cadr mz) (c211:mpul-z)) (strcat "MotorPulley_2MGT_" (itoa C211_MPUL_TEETH) "T_hubless") "AL" nil)
   ;; lower side plate, turntable spigot, turntable bearing, gear turntable + Al insert + pin
   (setq s (c211:side-plate zlo nil C211_PLATE_T_LO))
+  ;; v21.3 item 1: gearmotor tab and gearbox window
+  (setq sx (+ C211_TT_PR C211_PINION_R))
+  (c211:uni s (c211:link '(0.0 0.0) (list C211_GM_TAB_X 0.0) C211_GM_TAB_W zlo C211_PLATE_T_LO))
+  (c211:sub s (c211:box (- sx (/ (car C211_GM_WIN) 2.0)) (- (/ (cadr C211_GM_WIN) 2.0)) (- zlo 1.0)
+                        (car C211_GM_WIN) (cadr C211_GM_WIN) (+ C211_PLATE_T_LO 2.0)))
   (c211:add s "LowerSidePlate" "SANDWICH_LO" nil)
   (c211:add (c211:ring 0.0 0.0 zlo C211_TTB_RI C211_SPIGOT_RI (+ C211_PLATE_T_LO C211_TTB_W C211_TT_T)) "TurntableSpigot" "AL" nil)
   (c211:add (c211:ring 0.0 0.0 (+ zlo C211_PLATE_T_LO) C211_TTB_RO C211_TTB_RI C211_TTB_W) "TurntableBearing_6800" "BRG6800" nil)
@@ -827,11 +845,29 @@
   ;; rev 5: adjustable eccentric stop (set screw + jam nut)
   (if C211_STOP_ON (c211:stop-parts ttz))
   ;; XL330 below the lower plate, 15T brass pinion meshing on the pitch circles
-  (setq sx (+ C211_TT_PR C211_PINION_R) v C211_SERVO)
-  (c211:add (c211:box (- sx (/ (car v) 2.0)) (- (/ (cadr v) 2.0)) (- zlo (caddr v)) (car v) (cadr v) (caddr v))
+  ;; v21.3 item 1: gearbox face flush with the lower-plate top (zf), body hanging below
+  (setq sx (+ C211_TT_PR C211_PINION_R) v C211_SERVO zf (+ zlo C211_PLATE_T_LO))
+  (c211:add (c211:box (- sx (/ (car v) 2.0)) (- (/ (cadr v) 2.0)) (- zf (caddr v)) (car v) (cadr v) (caddr v))
            "VectorServo_Pololu5200" "SERVO" nil)
-  (c211:add (c211:cyl sx 0.0 ttz C211_PINION_R C211_TT_T) (strcat "ServoPinion_m08_" (itoa C211_PINION_TEETH) "T") C211_PINION_MAT nil)
-  (c211:add (c211:cyl sx 0.0 zlo 1.5 (- ttz zlo)) "ServoOutputShaft" "STEEL" nil)
+  ;; 15T pinion with a hub down to GAP above the plate, bored for the 3 mm shaft
+  (setq s (c211:cyl sx 0.0 ttz C211_PINION_R C211_TT_T))
+  (c211:uni s (c211:cyl sx 0.0 (+ zf C211_PIN_HUB_GAP) C211_PIN_HUB_R (- ttz zf C211_PIN_HUB_GAP)))
+  (c211:sub s (c211:cyl sx 0.0 (- zf 1.0) C211_GM_SHAFT_R (+ (- ttz zf) C211_TT_T 2.0)))
+  (c211:add s (strcat "ServoPinion_m08_" (itoa C211_PINION_TEETH) "T") C211_PINION_MAT nil)
+  (c211:add (c211:cyl sx 0.0 zf C211_GM_SHAFT_R C211_GM_SHAFT_L) "ServoOutputShaft" "SERVO" nil)
+  ;; PA-CF cradle: sleeve through the window and below the flange, flange under the plate, M2 slots
+  (setq s (c211:box (- sx (/ (car C211_GM_SLV) 2.0)) (- (/ (cadr C211_GM_SLV) 2.0))
+                    (- zlo (caddr C211_GM_FL) C211_GM_SLV_BELOW)
+                    (car C211_GM_SLV) (cadr C211_GM_SLV) (+ C211_PLATE_T_LO (caddr C211_GM_FL) C211_GM_SLV_BELOW)))
+  (c211:uni s (c211:box (- sx (/ (car C211_GM_FL) 2.0)) (- (/ (cadr C211_GM_FL) 2.0)) (- zlo (caddr C211_GM_FL))
+                        (car C211_GM_FL) (cadr C211_GM_FL) (caddr C211_GM_FL)))
+  (c211:sub s (c211:box (- sx (/ (car v) 2.0) C211_GM_GAP) (- (+ (/ (cadr v) 2.0) C211_GM_GAP)) (- zf (caddr v))
+                        (+ (car v) (* 2.0 C211_GM_GAP)) (+ (cadr v) (* 2.0 C211_GM_GAP)) (+ (caddr v) 1.0)))
+  (foreach dx (list (- (caddr C211_GM_SLOT)) (caddr C211_GM_SLOT))
+    (c211:sub s (c211:link (list (- (+ sx dx) (/ (- (cadr C211_GM_SLOT) (car C211_GM_SLOT)) 2.0)) 0.0)
+                           (list (+ sx dx (/ (- (cadr C211_GM_SLOT) (car C211_GM_SLOT)) 2.0)) 0.0)
+                           (car C211_GM_SLOT) (- zlo (caddr C211_GM_FL) 1.0) (+ (caddr C211_GM_FL) 2.0))))
+  (c211:add s "GearmotorCradle" "PACF" nil)
   ;; standoffs
   (foreach a C211_STANDOFF_ANGS
     (setq v (c211:pol C211_STANDOFF_R (c211:rad a)))

@@ -183,3 +183,47 @@ Exports, written by AutoCAD into this folder; the script-made STEP and CSV of 26
 - `cyclorotor_v21_3_mass_breakdown.csv`
 
 Not done in Step 0: the retainer choice and the igus part number (checklist items 10 and 11), the two-plane balance check, and the drawing re-plots.
+
+## Checklist item 1: gearmotor mount and drive reach (27 Nov 2026, audit A07-013)
+
+**Problem.** The #5200 gearmotor hung under the lower plate with nothing holding it. It also sat where the plate has no material: x 27-39 mm, between the plate's arms. Its face was at the plate bottom (z −67.6), so its 10 mm D-shaft could not reach the 15T pinion at z −50.0 to −46.0. A steel "ServoOutputShaft" of 17.6 mm filled the gap; it does not exist on the real part, and its 0.98 g was counted on top of the 11.3 g gearmotor.
+
+**Fix (parameters `C211_GM_*` and `C211_PIN_HUB_*`, lines 256-268; geometry in the lower-plate and gearmotor blocks of the fixed build):**
+- **Plate tab:** the lower side plate gets a tab out to x 41.2 mm, 26 mm wide, with a 15.2 × 13.2 mm window for the gearbox.
+- **Gearbox position:** the gearbox passes up through the window with its face flush with the plate top (z −55.0). The shaft now runs z −55.0 to −45.0, through the whole pinion. Gear centre distance is unchanged at 33.2 mm.
+- **Cradle, `GearmotorCradle` (PA-CF, 2.71 g):**
+  - sleeve 15 × 13 mm with 0.05 mm clearance on the gearbox, bonded into the window; it also closes out the sandwich edge;
+  - 2 mm flange, 32 × 16 mm, under the plate;
+  - two M2 slots, 2.2 × 3.0 mm at x ±11.5, so the gearmotor slides along x to set the gear backlash (DFMA: 33.2 +0.05/+0.10);
+  - the sleeve continues 8 mm below the flange to grip the motor can;
+  - torque is reacted by the rectangular sleeve itself.
+- **Pinion:** gets a Ø7 hub from 0.5 mm above the plate up to the gear, with a Ø3 bore. The shaft engages 8.5 mm (hub and gear), with an M2 set screw on the D flat (not modelled).
+- **Shaft:** the output shaft is now Ø3 × 10 mm in material SERVO, inside the 11.3 g of the bought gearmotor. The separate steel shaft is gone.
+
+| Quantity | Before | After |
+|---|---|---|
+| Solids | 84 | 85 (+ GearmotorCradle) |
+| GearmotorCradle | — | 2.71 g |
+| LowerSidePlate | 18.11 g | 18.77 g (tab minus window) |
+| ServoPinion | 1.27 g | 1.59 g (hub) |
+| Steel output shaft | 0.98 g | 0 (now part of the 11.3 g gearmotor) |
+| MODULE_TOTAL | 524.2 g | **527.0 g** (+2.8 g) |
+| ROTATING | 228.4 g | 228.4 g |
+| Envelope height | 465.6 mm | **453.0 mm** (gearmotor bottom z −101.6 → −89.0) |
+
+**Mass budget note.** The 14.5 g of estimated build items behind the 531.1 g / 534.0 g expected build already include a "gearmotor cradle" allowance, but no split is recorded. The cradle is now in the CAD at 2.71 g, so take its allowance out of the estimate to avoid counting it twice. The net change to the expected build is +2.8 g of CAD minus that allowance.
+
+**Checks after the change (AutoCAD):**
+- `param-check` and `table-check` return nil.
+- Pitch is +45.70° / −27.13°.
+- Collision sweep: 0 collisions over 8 turntable angles × 36 rotor angles.
+- `stop-check`: 0.
+- Turntable, insert, stop and eccentric pin against the plate, cradle, pinion, shaft and gearmotor at all 8 turntable angles: 0 interferences.
+- Static all-pairs: still only the 20 known item-16 overlaps, none new.
+
+**Still to do for item 1:**
+- Two M2 potted inserts in the plate tab.
+- Drawing sheet 07 (side plate: tab, window, insert holes).
+- A cradle detail on sheet 06 or a new sheet.
+- BOM rows: cradle, inserts and M2 screws.
+- Sheet 01 envelope: 453.0 mm high.
