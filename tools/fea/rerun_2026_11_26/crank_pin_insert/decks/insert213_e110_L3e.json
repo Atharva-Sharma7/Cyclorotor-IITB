@@ -1,0 +1,222 @@
+{
+ "job": "insert213_e110_L3e",
+ "model": "v213_clamped",
+ "preload_mode": "thermal",
+ "pretension_ref_node": null,
+ "e_set": 11.0,
+ "level": "L3e",
+ "sizes": {
+  "h_glob": 0.85,
+  "h_loc": 0.18,
+  "h_wall": 0.34,
+  "h_edge": 0.12
+ },
+ "n_nodes": 265348,
+ "n_elem": {
+  "EINS": 138322,
+  "EPIN": 15175,
+  "EPINPL": 7281,
+  "ENUT": 9184
+ },
+ "mesh_s": 298.9,
+ "checks": {
+  "EINS": {
+   "volume": 2190.239148094391,
+   "min_detJ": 0.0002728053850157676,
+   "n_negative": 0,
+   "max_midnode_offset_rel": 0.04227255195591843,
+   "mass_g": 5.9136456998548566,
+   "mass_cad_g": 5.91
+  },
+  "EPIN": {
+   "volume": 328.0529388283046,
+   "min_detJ": 0.0017064570973672664,
+   "n_negative": 0,
+   "max_midnode_offset_rel": 0.05924809197932859,
+   "volume_pin_total": 403.4507336939379,
+   "volume_pin_exact": 403.4590365372692,
+   "volume_err_rel": -2.057914826392171e-05,
+   "mass_g": 3.1670882594974126,
+   "mass_cad_g": 3.17
+  },
+  "EPINPL": {
+   "volume": 75.39779486563327,
+   "min_detJ": 0.0021961724899337573,
+   "n_negative": 0,
+   "max_midnode_offset_rel": 0.051209654640408074
+  },
+  "ENUT": {
+   "volume": 41.72670776864747,
+   "min_detJ": 0.0019235343316312496,
+   "n_negative": 0,
+   "max_midnode_offset_rel": 0.05550792085322845,
+   "mass_g": 0.3275546559838827,
+   "mass_cad_g": 0.33
+  }
+ },
+ "z": {
+  "ttz": -51.5,
+  "boss_top": -43.5,
+  "collar_top": -42.0,
+  "ceiling": -49.5,
+  "nut_bottom": -51.3,
+  "shank_mid": -46.5
+ },
+ "collar_r": 3.5,
+ "nut_s": 5.5,
+ "channel_w": 5.7,
+ "preload_N": 1200.0,
+ "dT_PL": -100.0,
+ "alpha_PL": 1e-05,
+ "n_tie": {
+  "collar_slave": 1599,
+  "boss_master": 1750,
+  "nut_slave": 1671,
+  "ceiling_master": 1156
+ },
+ "n_bc": {
+  "seat": 2109,
+  "shoulder": 522,
+  "disc_od": 1959
+ },
+ "unit_cases": [
+  {
+   "name": "R1X",
+   "desc": "1 N along +x (slot axis, outward) on the MR84ZZ seat of rod 1, resultant at z -25.000",
+   "kind": "cload",
+   "info": {
+    "z_resultant": -25.000000684646157,
+    "area": 37.69858491830427
+   }
+  },
+  {
+   "name": "R1Y",
+   "desc": "1 N along +y (across the slot) on the MR84ZZ seat of rod 1, resultant at z -25.000",
+   "kind": "cload",
+   "info": {
+    "z_resultant": -25.000000684646157,
+    "area": 37.69858491830427
+   }
+  },
+  {
+   "name": "R2X",
+   "desc": "1 N along +x (slot axis, outward) on the MR84ZZ seat of rod 2, resultant at z -30.000",
+   "kind": "cload",
+   "info": {
+    "z_resultant": -30.000000789220852,
+    "area": 37.698599815063204
+   }
+  },
+  {
+   "name": "R2Y",
+   "desc": "1 N along +y (across the slot) on the MR84ZZ seat of rod 2, resultant at z -30.000",
+   "kind": "cload",
+   "info": {
+    "z_resultant": -30.000000789220852,
+    "area": 37.698599815063204
+   }
+  },
+  {
+   "name": "R3X",
+   "desc": "1 N along +x (slot axis, outward) on the MR84ZZ seat of rod 3, resultant at z -35.000",
+   "kind": "cload",
+   "info": {
+    "z_resultant": -35.000000246721825,
+    "area": 37.69856598721326
+   }
+  },
+  {
+   "name": "R3Y",
+   "desc": "1 N along +y (across the slot) on the MR84ZZ seat of rod 3, resultant at z -35.000",
+   "kind": "cload",
+   "info": {
+    "z_resultant": -35.000000246721825,
+    "area": 37.69856598721326
+   }
+  },
+  {
+   "name": "R4X",
+   "desc": "1 N along +x (slot axis, outward) on the MR84ZZ seat of rod 4, resultant at z -40.000",
+   "kind": "cload",
+   "info": {
+    "z_resultant": -40.00000006882283,
+    "area": 37.69857138373912
+   }
+  },
+  {
+   "name": "R4Y",
+   "desc": "1 N along +y (across the slot) on the MR84ZZ seat of rod 4, resultant at z -40.000",
+   "kind": "cload",
+   "info": {
+    "z_resultant": -40.00000006882283,
+    "area": 37.69857138373912
+   }
+  },
+  {
+   "name": "SP",
+   "desc": "set-screw pair: +1 N +x on the M3 bore of the bridge (22.50 mm2) and -1 N -x on the pin at the cup point (z -46.0, 2.62 mm2)",
+   "kind": "cload",
+   "info": {
+    "sum_F": [
+     -5.551115123125783e-17,
+     0.0,
+     0.0
+    ],
+    "area_bridge": 22.497376416755294,
+    "area_cup": 2.621516722235109
+   }
+  },
+  {
+   "name": "PL",
+   "desc": "preload analogue: shank z -49.5..-43.5 at dT -100 with axial alpha 1e-05 only (scale to 1200 N from the SHANK section force)",
+   "kind": "temp",
+   "info": {}
+  }
+ ],
+ "sections": [
+  "SCOLTOP",
+  "SSHANK",
+  "SBOSSPIN"
+ ],
+ "echk": [
+  73063,
+  160459,
+  74941,
+  83343,
+  88228,
+  182568,
+  166184,
+  58938,
+  157393,
+  123044,
+  85140,
+  53253,
+  93171,
+  128488,
+  136157,
+  145721,
+  61488,
+  103756,
+  157269,
+  108887,
+  189995,
+  194972,
+  191915,
+  211426,
+  185532,
+  207719,
+  207427,
+  189677,
+  187400,
+  212968
+ ],
+ "frame": "module: turntable axis x=y=0, slot along +x, z = CAD z",
+ "assumptions": [
+  "collar and nut tied to the insert (preloaded joint, no gapping, no slip; hand margins 2.0x / 3.4x, CHANGES.md item 3)",
+  "pin body not in contact with the slot walls",
+  "preload by an axial thermal analogue on the shank, scaled to 1200 N",
+  "6800 outer-ring land r 8.2-9.5",
+  "gear torque reacted tangentially on the disc OD R11 (PA-CF pocket)",
+  "threads not modelled (M3 bore smooth R1.35; tail/nut bonded)"
+ ]
+}

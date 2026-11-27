@@ -1,6 +1,6 @@
 # CalculiX results for CAD v21.3 (task A1), 27 Nov 2026
 
-**Status: in progress.** Sections marked *pending* fill in as the runs finish; every number here names its file.
+**Status: the A1 runs are done (27 Nov 2026, 22:30 IST).** Still open: the link to the raw data (§9), and the items marked "not established (FE open)" in §2. Every number here names its file.
 
 Geometry is CAD v21.3 as built in AutoCAD on 27 Nov 2026 (branch `cad-v21_3`, `cad/v21_3/CHANGES.md`, items 1-12 and 16). Loads are the 26 Nov v21.3 load set (`loads/LOADS.md`): 115.08 mm rods, 16.13 g blade, 2505 rpm.
 - **Design case:** `SF16_e14_n2505_mu0.09_a1`.
@@ -39,6 +39,7 @@ So the iterative solver is used only where it was checked:
 | `crank_v213b20h10_L1_it` / `_L2_it` | 52k / 121k | iterative | 0.27 / 0.63 GB | 27 / 49 min |
 | `insert213_e110_L1` (and e116, e103) | 87k | SPOOLES | 2.8-2.9 GB | 8-9 min |
 | `insert213_e110_L2_it` (and e116, e103) | 180-184k | iterative | 0.89-0.92 GB | 46-55 min |
+| `insert213_e110_L2e_it` / `_L3e_it` (edge-refined) | 197k / 265k | iterative | 0.98 / 1.51 GB | 17 / 28 min (CFD paused) |
 
 On the same L1 decks the iterative solver used a sixth to a seventh of the SPOOLES memory, at about 4 times the run time.
 
@@ -52,10 +53,11 @@ FOS is the critical-plane Goodman factor at the read-out point (at least 0.5 mm 
 | Crank pin, hardened steel Ø4 | As above | At the bore exit: σa 124, σm 187 MPa (p6) | as above | 2.88 / 2.74 with Kf = 1 (1.5) | **Not established (FE open)**: meets only if the fretting factor at the press-fit exit is at most 1.9 (2.4 with a slip fit); no handbook value found |
 | Crank-spar bond, CFRP spar in the Ø8.1 bore, 4.5 mm | Worst instant of the revolution | Area-weighted mean shear 9.00 / 9.96 MPa | | 0.56 / 0.50 on the 5 MPa epoxy allowable (1.0) | **Not established (FE open)**. The boss + 10 mm hub variant gives 0.84 / 0.77, still short. A credited cross-pin or a joint-qualified allowable is needed |
 | Eccentric pin, clamped (Ø7 × 1.5 collar, M3 tail, 1.2 kN) | Preload + design case, pre-set 11.0 mm, along-slot force through the stop | Above the collar: σa 127, σm 124 MPa. Shank: σa 31, σm 164 MPa | 0.16 mm, pin top | Above the collar 3.25 / 2.88; shank 5.86 / 5.54; thread tail 17 without a thread Kf (1.5) | **Meets**, converged L1-L2 (3 %) |
-| Insert, 6061 (4 mm boss, web, disc) | Preload + design case, pre-set 11.0 mm | Disc top, 0.6 mm from the unfilleted boss-base edge: σa 30.5, σm 50.6 MPa (L2) | (0.16 mm, as above) | 2.07 / 1.85 on L2 (1.5) | *Pending*: the L2 mesh has 1 mm elements at that point; edge-refined runs in §4 |
+| Insert, 6061 (4 mm boss, web, disc) | Preload + design case, pre-set 11.0 mm (the lowest of the three) | Inside the disc, 0.5 mm from the unfilleted edge where the boss stands on it: σa 27.7, σm 43.4 MPa (edge-refined mesh L3e) | 0.16 mm at the pin top (assembly) | 2.32 / 2.07 (1.5) | **Meets.** With the edge resolved the factor rises with each refinement (2.07 → 2.19 → 2.32 as the local element shrinks 1.0 → 0.36 → 0.18 mm), so 2.32 / 2.07 is a lower estimate; +6 % at the last step, not yet within 3 %. Drawing 06: add an internal radius (R0.5) there |
 | Eccentric limit speed (CalculiX confirmation) | +25 % compliance, pre-set re-trimmed to e_eff 14.0-14.4 mm at 2495 rpm | | | 2618-2718 rpm, against 2756 rpm needed | **Not met** at +25 % compliance. At nominal compliance it is met at 15 and 30 N/µm; at 7.5 N/µm it is missed by 30 rpm with the 14.4 trim. The CalculiX cage compliance confirms the Python value within 0.07 %. The FE pin and insert compliance lowers every limit by 3-5 rpm. The pre-set is trimmed on the rig (drawing 06) |
 | Strut spigot joints (6061 spigot Ø2.46 bonded 6 mm into the Ø4.5/2.5 CFRP strut) | 252 N axial strut load | Bond shear: average 5.39 MPa; peak 20.0 MPa at 0.1 mm from the bond end. Peel 19.0 MPa | | 1.48 on the project's 8 MPa average-shear allowable | Meets the project's average-shear rule. The end peaks are 3.7× the average, so the joint depends on the adhesive and the gap, which are not yet specified |
 | Rotor modes (CalculiX cross-check) | 0 and 2505 rpm | | | | Not established (FE open): the prepared CalculiX decks do not run correctly (§6). The Python modal model stands, with its own checks |
+| Blade spar at the lower pivot bushing (bare tube) | | | | Audit estimate 1.68 (2.0) | Not run (the task file's "if time allows"; machine time went to the insert and the CFD). Not established (FE open); the 2.27 at mid-span does not cover this section |
 
 ## 3. Crank, crank pin and crank-spar bond (L1-L3 done; the variant L1-L2)
 
@@ -132,6 +134,10 @@ Both are compared with the project's 5 MPa epoxy allowable, which is an average-
 
 On L2 the boss raises the bore-edge factor by 20 % at 0.5 mm (2.49 against 2.07). The variant's 0.5 mm read-out still drops 9 % from L1 to L2, so it is not converged. Its L3, and the 3.5 mm boss (`crank_v213b35h10_L2.inp`, built), were not run, to give the CFD the machine back. The as-drawn crank is the reference.
 
+**Items 13-14 (the report draws them "only if FE confirms them"):** the FE does not confirm them as a fix on their own.
+- The crank meets 1.5 without the boss (1.85 / 1.80 as drawn), so item 13 is not needed for the crank.
+- The hub (item 14) lowers the bond's mean shear by a third, but the bond stays at 0.84 / 0.77 of the allowable. The bond needs the cross-pin or a qualified allowable either way; the hub is worth drawing only together with that.
+
 ## 4. Clamped eccentric pin and insert (L1 and L2 done)
 
 **Model** (`crank_pin_insert/build_insert_v213.py`, CAD v21.3 as built in AutoCAD, checklist item 3).
@@ -146,6 +152,7 @@ On L2 the boss raises the bore-edge factor by 20 % at 0.5 mm (2.49 against 2.07)
 - the collar underside is tied to the boss top, and the nut top to the channel ceiling;
 - the pin body is free in the slot;
 - the 1.2 kN preload is an axial thermal analogue on the shank, scaled by the shank's section force (`SSHANK` section print, step PL).
+- **Tie check.** CalculiX lists the collar and nut nodes it could not tie (`decks/<job>_WarnNodeMissTiedContact.nam`). On `insert213_e110_L1` and `_L2_it` every one of them (739 + 1063 and 1439 + 2090 nodes) lies over the slot, within 0.02 mm of its outline, where there is no material to tie to. So every node on the lands is tied.
 
 *Unit cases and supports:*
 - Rod loads at the four MR84ZZ seats.
@@ -202,7 +209,22 @@ The along-slot force through the stop (set-screw variant) changes the insert fac
 - **Insert body at d ≥ 0.5 mm:** drops 9-21 % from L1 to L2, so it is not converged.
   - On L2 the governing point is on the disc top, 0.6 mm outside the unfilleted edge where the boss's left arc (R4.5 about the slot end) stands on it: x 5.9-6.9, y 3.0-3.3, z −47.5 / −46.9 (`post_v213_insert_insert213_*_L2_it.json`; plot `crank_pin_insert/insert213_e110_L2_goodman.png`).
   - **The levels L1-L3 do not refine there.** Their local refinement follows the clamp rims and the slot walls. The tetrahedra within 1 mm of the point have edges of 1.2 / 1.0 / 0.87 mm on L1 / L2 / L3 (read from the decks, 27 Nov), so the point lies inside the first element from the edge on every level. The L1 → L2 drop is the mesh, not a trend, and the built L3 deck (413k nodes) would not settle it, so it was not run.
-  - **Edge-refined levels** (`build_insert_v213.py` levels `L2e`, `L3e`): the L2 mesh plus a band along the boss-base arc, with 0.24 mm and 0.12 mm elements within 0.7 mm of the edge. Results: *pending*.
+  - **Edge-refined levels** (`build_insert_v213.py` levels `L2e`, `L3e`; 197k and 265k nodes): the L2 mesh plus a band along the boss-base arc, gmsh size 0.24 / 0.12 mm within 0.7 mm of the edge. Within 1 mm of the governing point the mean tetrahedron edge is 0.36 / 0.18 mm, against 1.0 mm on L2.
+  - **Results, pre-set 11.0 mm** (design / bound; `post_v213_insert_insert213_e110_L2e_it.json`, `_L3e_it.json`; plot `crank_pin_insert/insert213_e110_L3e_goodman.png`):
+
+    | Read-out | L2 (1.0 mm at the point) | L2e (0.36 mm) | L3e (0.18 mm) |
+    |---|---|---|---|
+    | Insert body, d ≥ 0.25 mm (not used) | 2.07 / 1.85 | 1.77 / 1.58 | 1.59 / 1.42 |
+    | **Insert body, d ≥ 0.5 mm** | 2.07 / 1.85 | 2.19 / 1.96 | **2.32 / 2.07** |
+    | Insert body, d ≥ 1.0 mm | 3.46 / 3.10 | 3.58 / 3.20 | 3.67 / 3.28 |
+    | Pin above the collar, d ≥ 0.5 mm | 3.25 / 2.88 | 3.30 / 2.93 | 3.29 / 2.92 |
+    | Shank, d ≥ 0.5 mm | 5.86 / 5.54 | 5.85 / 5.53 | 5.85 / 5.54 |
+    | Shank force per unit case | 594.0 N | 593.9 N | 593.7 N |
+    | Largest deflection (pin top) | 0.161 mm | 0.162 mm | 0.163 mm |
+
+  - **Reading.** On L2 the read-out node sat inside an element that touches the singular edge, and that element's stress is too high. As the edge is resolved, the factor at 0.5 mm rises: +6 % from L2 to L2e, and +6 % again from L2e to L3e (element size halved). So the L3e value is a lower estimate, and the insert meets 1.5 at 2.07 (bound). The d ≥ 0.25 mm value keeps falling, as it must so close to an unfilleted edge, and is not read. On L3e the governing point is inside the disc, 0.4 mm below its top and 0.3 mm out from the boss wall (x 6.16, y 2.83, z −47.94), at σa 27.7, σm 43.4 MPa.
+  - **The other pre-sets** were not re-run on the refined meshes. On L2 they govern at the same edge with higher factors (11.6 mm: 2.27 / 2.03; 10.3 mm: 2.24 / 1.99), and the same refinement raised the 11.0 mm value by 12 %. So their L2 values are kept as lower estimates, and 11.0 mm stays the lowest.
+  - The pin, shank, deflection and preload do not change with the band (within 2 %): the band only refines the insert body.
   - **Drawing 06 should give an internal radius** (for example R0.5) at the boss-base edge and at the web-to-disc junctions. That removes the sharp edge the factor depends on.
 - **Largest deflection** (preload plus the design history, along-slot force through the stop): 0.16 mm at the top of the pin (L2).
 
@@ -220,7 +242,7 @@ The hand estimates were collar land about 14 mm² at 85 MPa, nut land about 8 mm
 - The margin is smallest at the 10.3 mm pre-set, where the middle of the collar land just reaches zero contact pressure.
 - The linear tied model cannot follow the local opening itself. The load path near the edges would shift slightly onto the compressed part of the land.
 
-**What this settles against the 26 Nov screening** (`hand_checks.md`): the line contact that gave 0.44 / 0.42 is gone. With the clamp carrying the moments, every fatigue check meets 1.5 at 0.5 mm on L2, at all three pre-sets: the 6061 insert, the pin, the shank and the thread tail. Bearing under the collar and the nut, preload means of 64-125 MPa, is 2.2-4.3 times below the 276 MPa yield of 6061 (hand estimate under the nut: 1.9×). The lowest is the insert body, at 1.85 bound (11.0 mm pre-set), which is not yet converged at the unfilleted boss-to-web edge.
+**What this settles against the 26 Nov screening** (`hand_checks.md`): the line contact that gave 0.44 / 0.42 is gone. With the clamp carrying the moments, every fatigue check meets 1.5 at 0.5 mm on L2, at all three pre-sets: the 6061 insert, the pin, the shank and the thread tail. Bearing under the collar and the nut, preload means of 64-125 MPa, is 2.2-4.3 times below the 276 MPa yield of 6061 (hand estimate under the nut: 1.9×). The lowest is the insert body at the unfilleted boss-base edge: 2.32 / 2.07 on the edge-refined L3e mesh (11.0 mm pre-set). The factor rises with refinement, so that is a lower estimate.
 
 ## 5. Eccentric limit speed: CalculiX confirmation
 
@@ -303,20 +325,23 @@ Factors are design / bound at the stated read-out distance; "change" is the last
 | Variant b20h10 bond mean shear | 6.01 / 6.58 MPa | 5.94 / 6.51 MPa | | −1 % | converged |
 | Eccentric pin above the collar, d ≥ 0.5 mm | 3.34 / 2.97 | 3.25 / 2.88 | | −3 % | converged |
 | Eccentric pin shank, d ≥ 0.5 mm | 6.02 / 5.70 | 5.86 / 5.54 | | −3 % | converged |
-| Insert body, pre-set 11.0, d ≥ 1.0 mm | 3.45 / 3.09 | 3.46 / 3.10 | | 0 % | stable, but see the next row |
-| Insert body, pre-set 11.0, d ≥ 0.5 mm | 2.62 / 2.34 | 2.07 / 1.85 | | −21 % | not resolved: elements of 1.2 / 1.0 mm at the point; edge-refined levels in §4 |
-| Insert preload, shank force per unit case | 597.3 N | 594.0 N | | −0.6 % | converged |
+| Insert body, pre-set 11.0, d ≥ 1.0 mm | 3.45 / 3.09 | 3.46 / 3.10 | | 0 % | stable, but see the next rows |
+| Insert body, pre-set 11.0, d ≥ 0.5 mm | 2.62 / 2.34 | 2.07 / 1.85 | | −21 % | not resolved: elements of 1.2 / 1.0 mm at the point |
+| Insert body, pre-set 11.0, d ≥ 0.5 mm, **edge-refined**: columns are L2 / L2e / L3e (1.0 / 0.36 / 0.18 mm at the point) | 2.07 / 1.85 | 2.19 / 1.96 | 2.32 / 2.07 | +6 / +6 % | rises with refinement: L3e is a lower estimate (§4) |
+| Insert body, d ≥ 1.0 mm, edge-refined (L2 / L2e / L3e) | 3.46 / 3.10 | 3.58 / 3.20 | 3.67 / 3.28 | +2.5 % | converged |
+| Insert preload, shank force per unit case (L1 / L2 / L3e) | 597.3 N | 594.0 N | 593.7 N | −0.05 % | converged |
 | Strut bond shear at 0.1 mm from the end | 19.7 MPa | 20.0 MPa | 20.0 MPa | 0 % | converged (§7) |
 
-Mesh levels:
-- crank: 47k / 106k / 194k nodes, notch size 0.24 / 0.12 / 0.06 mm (`decks/crank_v213_L*.json`);
-- insert: 87k / 183k nodes (`decks/insert213_e110_L*.json`), plus the edge-refined `L2e` / `L3e` (§4);
+Mesh levels (local size = mean tetrahedron edge within 1 mm of the governing point, read from the decks):
+- crank: 47k / 106k / 194k nodes, notch size 0.24 / 0.12 / 0.06 mm (`decks/crank_v213_L*.json`); local size 0.44 / 0.28 / 0.19 mm;
+- insert: 87k / 183k / 413k nodes (L3 built, not run), local size 1.2 / 1.0 / 0.87 mm; edge-refined `L2e` / `L3e` 197k / 265k nodes, local size 0.36 / 0.18 mm (`decks/insert213_e110_L*.json`, §4);
 - strut: smallest element at the bond ends 0.010 / 0.005 / 0.0025 mm.
 
 ## 9. Files and raw data
 
-- **In git:** decks, scripts, logs, `.time`, the JSON summaries and the plots.
-- **Outside git** (Part B step 7): CalculiX `.frd` / `.dat` output and the mesh arrays `meshes/*.npz`, packed in `fe_raw_v21_3.zip`. **Link: (to be added after the upload).**
+- **In git:** the decks that were run, the scripts, logs, `.time` files, the JSON summaries and the plots.
+- **Outside git** (Part B step 7): CalculiX `.frd` / `.dat` output, the mesh arrays `meshes/*.npz` and the plot arrays `post_v213_*_design.npz`, packed in `fe_raw_v21_3.zip`. **Link: (to be added after the upload).**
+- **Built but not run, not in git:** the insert L3 deck, the pre-tension L2 decks and the v21.2 crank decks. `build_insert_v213.py` and `build_crank.py` rebuild them (mesh-identical: checked on `crank_v213_L1`).
 
 ## 10. Limitations
 

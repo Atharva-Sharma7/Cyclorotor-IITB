@@ -5,8 +5,14 @@
 CalculiX 2.21 is installed, and the runs of task A1 are in `../RESULTS_v21_3.md`.
 
 **New decks:**
-- `build_insert_v213.py` (`insert213_*`, `insert213p_*`): the insert and the clamped pin of CAD v21.3 as built in AutoCAD (checklist item 3), at pre-sets 11.0 / 11.6 / 10.3 mm.
+- `build_insert_v213.py` (`insert213_*`, `insert213p_*`): the insert and the clamped pin of CAD v21.3 as built in AutoCAD (checklist item 3), at pre-sets 11.0 / 11.6 / 10.3 mm. The preload is a thermal analogue on the shank (`insert213_*`); the pre-tension version (`insert213p_*`) was dropped (RESULTS §1).
+- Levels `L2e` / `L3e` of `build_insert_v213.py`: the L2 mesh plus a fine band along the boss-base arc, where the insert's governing point sits in 1 mm elements on L1-L3 (RESULTS §4).
 - `build_crank.py` variants `v213b20h10` and `v213b35h10`: crank boss and hub, checklist items 13-14.
+
+**Commands** (Windows Python for building and post-processing, WSL for CalculiX):
+- build: `python build_insert_v213.py e110 L2e L3e`, `python build_crank.py v213b20h10 L1 L2` (variant, then levels);
+- run: `SOLVER=iterative bash ../run_fe_v21_3.sh <repo> crank_pin_insert/decks/<job>` (and `bash ../../../../cfd/rerun_v21_3/pause_cfd_for_fe.sh` next to it while the CFD runs);
+- post: `python post_v213.py crank <job> ...`, `python post_v213.py insert <job> ...`, `python post_v213.py contact <job> ...`, `python post_v213.py plot <job> "<title>" <png>`.
 
 **Fixes to the 26 Nov decks:**
 - every crank step now has a temperature card (`patch_temperature.py`);
