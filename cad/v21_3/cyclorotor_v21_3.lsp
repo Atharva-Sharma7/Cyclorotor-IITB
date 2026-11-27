@@ -28,6 +28,8 @@
 ;;;    slot, locked by an M3 thin jam nut (A2) in a window of the lug; sets the static pre-set over
 ;;;    12.0-12.9 (nominal 12.4) for the build trim (e_eff 13.9-14.5 at 2490 rpm). Parts
 ;;;    EccStop_SetScrew_M3x10 / EccStop_JamNut_M3; (c211:stop-geom), (c211:stop-check)
+;;;    v21.3 items 8-9 (27 Nov): pre-set 11.0-11.6 (nominal 11.3) trimmed on the rig; set screw M3 x 12 so the
+;;;    stop follows the pin with full nut engagement from the slot end e 10.0 up to 15.95
 ;;;  * rev 6 (13 Nov, FEA_template_tables.md "Final-geometry checks at 2490 rpm"): SPAR ROOT CF PLUG,
 ;;;    pultruded CFRP tube dia 6.35 h9 / 4.0 x 20 (modelled line-on-line at 6.4), DP490 / EA 9466,
 ;;;    bonded inside each 8 x 6.4 spar flush with the BLADE-ROOT face (z blade0 .. +20, inside the blade,
@@ -105,7 +107,10 @@
       C211_ECC_SLOT '(10.0 16.0)
       ;; v21: static (unloaded) slot setting for e_eff 14 at the rated 2400 rpm (margin study S)
       ;; v21.1 rev 4: 12.4 mm (12.41 calculated at 2490 rpm, c_total 0.043 mm/N incl. struts; 9.4)
-      C211_ECC_STATIC 12.4
+      ;; v21.3 item 8 (27 Nov): the 26 Nov load re-run (tools/fea/rerun_2026_11_26/limit_speed) needs about
+      ;; 11.0-11.6 mm for e_eff 14.0-14.4 at 2495 rpm, and down to about 10.3 at +25 % compliance. Nominal 11.3,
+      ;; TRIMMED ON THE RIG (drawing 06 note). Documentation value: the CAD pin sits at the loaded C211_ECC
+      C211_ECC_STATIC 11.3
       ;; v21.3 audit C11: pivot bushings iglidur X (was J), same size ID 8 / OD 11 / flange 14 x 1 / L 8.
       ;; Lower-bushing p*v up to 1.17 MPa m/s at 2505 rpm; X 1.32 dry / about 2.6 greased (fixes_2026_11_25.py)
       ;; v21 cut M3: spar 8 x 6.4 (RI 3.2), spar FOS 2.24 at 2400 rpm; crank joint bonded + pinned
@@ -277,7 +282,7 @@
       ;; Thread modelled at the pitch diameter 2.675 (ISO 724), bore 2.70. Window for the jam nut
       ;; (ISO 4035 M3: s 5.5, m 1.8) from r 20.4, 2.0 long, 6.6 wide (nut corners 6.35), open at the top.
       C211_STOP_ON T  C211_STOP_LUG_RO 23.0  C211_STOP_LUG_H 8.0  C211_STOP_Z 5.5
-      C211_SS_L 10.0  C211_SS_RP 1.3375  C211_SS_HOLE_R 1.35  C211_SS_PITCH 0.5  C211_SS_HEX 1.5  C211_SS_HEX_D 2.0
+      C211_SS_L 12.0  C211_SS_RP 1.3375  C211_SS_HOLE_R 1.35  C211_SS_PITCH 0.5  C211_SS_HEX 1.5  C211_SS_HEX_D 2.0
       C211_SS_GAP 0.05  C211_JN_AF 5.5  C211_JN_T 1.8
       C211_STOP_WIN_R0 20.4  C211_STOP_WIN_W 2.0  C211_STOP_WIN_Y 6.6  C211_STOP_WIN_Z0 2.6
       ;; Dynamixel XL330-M288-T envelope x y z = 26 x 20 x 34 [M nominal 20 x 34 x 26, check]
@@ -691,7 +696,8 @@
 ;;; design_margin_study.md 9.7 / kinematics_template_tables.md 6.4: an M3 set screw (0.5 pitch,
 ;;; cup point, A2) in a 6061 lug at the outer end of the insert slot bears on the eccentric pin
 ;;; along the slot and is locked by an M3 thin jam nut in a window of the lug (nut tightened
-;;; against the inner face of the window). It sets the static pre-set 12.0-12.9 mm (nominal 12.4);
+;;; against the inner face of the window). v21.3: it sets the static pre-set 11.0-11.6 mm (nominal 11.3,
+;;; trimmed on the rig) and reaches the slot end e 10.0 with the M3 x 12 screw (was 12.0-12.9 / M3 x 10);
 ;;; 1/8 turn = 0.06 mm. The screw follows the pin (tip 0.05 off the pin); below e = 11.55 it stays
 ;;; at its innermost position with full nut engagement (e = 10: 0.35 mm off the pin).
 ;;; Local frame: x radial along the eccentric direction, y lateral, z = WCS z; rotated to ECC_ANG.
@@ -718,11 +724,11 @@
   (c211:box C211_STOP_WIN_R0 (- (/ C211_STOP_WIN_Y 2.0)) z0 C211_STOP_WIN_W C211_STOP_WIN_Y h))
 (defun c211:stop-parts (ttz / a zc rt s n)
   (setq a (c211:rad C211_ECC_ANG) zc (+ ttz C211_STOP_Z) rt (c211:stop-tip))
-  ;; set screw ISO 4029 M3 x 10 A2, modelled at the pitch diameter, hex socket AF 1.5 x 2 deep
+  ;; set screw ISO 4029 M3 x 12 A2 (v21.3 item 9; was x 10), modelled at the pitch diameter, hex socket AF 1.5 x 2 deep
   (setq s (c211:xrod rt (+ rt C211_SS_L) zc C211_SS_RP))
   (c211:sub s (c211:xhex (- (+ rt C211_SS_L) C211_SS_HEX_D) (+ rt C211_SS_L 1.0) zc C211_SS_HEX))
   (c211:xform s 0.0 0.0 a)
-  (c211:add s "EccStop_SetScrew_M3x10" "STAINLESS" nil)
+  (c211:add s "EccStop_SetScrew_M3x12" "STAINLESS" nil)
   ;; jam nut ISO 4035 M3 A2 (s 5.5, m 1.8), seated 0.05 off the inner face of the window
   (setq n (c211:xhex (+ C211_STOP_WIN_R0 C211_SS_GAP) (+ C211_STOP_WIN_R0 C211_SS_GAP C211_JN_T) zc C211_JN_AF))
   (c211:sub n (c211:xrod (- C211_STOP_WIN_R0 1.0) (+ C211_STOP_WIN_R0 C211_JN_T 1.0) zc C211_SS_HOLE_R))

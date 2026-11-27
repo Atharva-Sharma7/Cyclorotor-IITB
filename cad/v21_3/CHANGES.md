@@ -506,3 +506,29 @@ The expected build is about 536.7 g, giving low-edge T/W 2.497 before the cradle
 **Geometry change: none.** Only spec comments were added to the LISP. A rebuild gives 100 solids, 526.9 g and the same checks.
 
 **Finding for report Section 8.** The reports call 41.4 A a 10 s rating. HobbyRC lists it as a 60 s peak. RMRC lists a different set (63.1 A for 5 s, 1520 W), which may be a later batch. The motor-current margins in Section 8 depend on which is right. Ask T-Motor or the seller for the datasheet. Until then keep the 10 s reading, which is the conservative one, and BT-11 as the gate.
+
+## Checklist items 8-9: eccentric pre-set and stop range (27 Nov 2026)
+
+**Where "12.0-12.9 mm" came from.** It was the trim range the 13 Nov design needed (`design_margin_study.md` §9.7, ±25 % compliance at the old loads). It was never a geometric limit of the stop. With the M3 × 10 screw, the screw tip could not come in past r 12.4 (window outer face 22.4 − 10), so the stop reached down to e 10.35. The 26 Nov load re-run needs a static pre-set of about 11.0-11.6 mm, and about 10.3 mm at +25 % compliance.
+
+**Item 8: `C211_ECC_STATIC` 12.4 → 11.3** (the middle of 11.0-11.6).
+- It is now marked "trimmed on the rig". It is a documentation value: the CAD pin sits at the loaded eccentricity `C211_ECC` 14.0, and no geometry reads the static value.
+- **Drawing 06 note:** "Eccentric pre-set trimmed on the rig to e_eff 14.0-14.4 mm at 2495 rpm; expected static setting about 11.0-11.6 mm, range 10.0-16.0 mm."
+
+**Item 9: set screw M3 × 10 → M3 × 12** (`C211_SS_L` 12.0; ISO 4029 A2, cup point).
+- The tip can now reach r 10.4, so the slot end (e 10.0) is the limit. The full-nut range is e 8.35-16.0, limited to 10.0-16.0 by the slot.
+- The lug, window, jam nut, thread engagement (2.4 mm, 4.8 threads, inner strip capacity 2.1 kN) and 1/8 turn = 0.06 mm are unchanged.
+- The screw's back end reaches r 24.0-30.0. It passes 0.16 mm above the gear and pinion top, and stays 1.65 mm short of the gearmotor shaft (x 31.7) at e 16.
+
+**AutoCAD checks:**
+- The stop parts against every solid, with the pin and stop at e 10.0, 10.3, 11.0, 11.3, 11.6, 12.9, 14.0 and 15.9 mm (turntable at 0°, the pinion side): 0 interferences. The tip follows the pin at 0.05 mm everywhere.
+- The stop parts against every solid at 8 turntable angles: 0. Rotor sweep (24 rotor angles at each of 8 turntable angles): 0.
+- Static all-pairs: only the 4 crank-pin overlaps (item 12).
+- `param-check` and `table-check` return nil. Pitch is unchanged.
+
+**Mass:** set screw 0.41 → 0.50 g. Module **527.0 g** (+0.1 g), rotating 228.5 g.
+
+**Still to do for items 8-9:**
+- Sheet 06: the pre-set note above, the M3 × 12 screw, and the range 10.0-16.0.
+- BOM: set screw size.
+- The insert FE decks must be rebuilt at 11.0-11.6 mm and 10.3 mm (already planned in item 10's note).
