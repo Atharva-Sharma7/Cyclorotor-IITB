@@ -224,7 +224,9 @@
       ;; v20: lower-spider boss doubler, 2 plies CFRP (0.5 mm) dia 25 on the inboard face
       C211_DBL_R 12.5  C211_DBL_T 0.5
       ;; v21.3: TT_GAP 6.0 -> 5.5 so that the turntable stack keeps its v21.2 height with the 2.0 mm rods
-      C211_TT_T 4.0  C211_TT_R 24.0  C211_TT_GAP 5.5
+      ;; v21.3 item 3: 5.5 -> 7.0 (lower stack 1.5 mm down) for the eccentric-pin collar above the boss:
+      ;; boss top + collar 1.5 + 0.5 clear of the lowest eccentric-end MR84 (checked in AutoCAD, 27 Nov)
+      C211_TT_T 4.0  C211_TT_R 24.0  C211_TT_GAP 7.0
       ;; v20 cut L9: 3 web windows R 12.5..23 in the PA-CF turntable, spokes 6 wide; the
       ;; insert web/pin-boss sector (eccentric direction +-SKIP deg) stays solid. SKIP 32 > the
       ;; +-15 proposed, because the insert web/boss is 9 wide (21 deg half-angle at R 12.5)
@@ -237,7 +239,15 @@
       C211_PINION_MAT "AL7075"
       ;; turntable Al insert (DFM item 1, R10): hub R 11.5 around the 6800, pin boss R 4.5
       ;; standing BOSS_H above the turntable (pin embedment TT_T + BOSS_H in 6061), web 9 wide
-      C211_INS_RO 11.0  C211_INS_BOSS_R 4.5  C211_INS_BOSS_H 3.0  C211_INS_WEB 9.0
+      ;; v21.3 item 3: BOSS_H 3 -> 4, flush with the stop-lug top (TT_T + 4 = STOP_LUG_H), so the pin collar
+      ;; can sit over the lug at any slot position
+      C211_INS_RO 11.0  C211_INS_BOSS_R 4.5  C211_INS_BOSS_H 4.0  C211_INS_WEB 9.0
+      ;; v21.3 item 3 (A07-011) eccentric-pin clamp: turned hardened pin, collar R x T on the boss top, M3 thread
+      ;; tail (major R) into a DIN 562 M3 square nut (S x M) captive in a channel (W x H) cut into the underside
+      ;; of the insert web, above the turntable plane (clear of the 6800 and the skirt). Turning the pin clamps
+      ;; collar and nut onto the 6 mm boss + web; the stop set screw stays the positive +x restraint.
+      C211_EPIN_COLLAR (list 3.5 1.5)  C211_EPIN_THREAD_R 1.5  C211_EPIN_NUT (list 5.5 1.8)
+      C211_EPIN_CH (list 5.7 2.0)
       ;; rev 5 adjustable eccentric stop (heights above the turntable underside ttz). Lug: slot end r 16 ->
       ;; r 23 (inside the PA-CF window radius), web width, 8 high (rod-eye underside at e = 16 is 8.5).
       ;; M3 axis 5.5 up: screw underside 0.16 above the turntable top (key access over the rim).
@@ -266,7 +276,8 @@
       ;; output shaft (part of the bought gearmotor: material SERVO, so it sits inside the 11.3 g)
       C211_GM_SHAFT_L 10.0  C211_GM_SHAFT_R 1.5
       ;; pinion hub below the gear (M2 set screw on the D flat), gap above the plate top
-      C211_PIN_HUB_R 3.5  C211_PIN_HUB_GAP 0.5
+      ;; gap 1.5 (was 0.5): Pololu lists a 9 mm shaft that adds 10 mm, so allow for a face boss of about 1 mm
+      C211_PIN_HUB_R 3.5  C211_PIN_HUB_GAP 1.5
       ;; frame
       ;; v20 cut M1: standoffs 6 x 5 pultruded (was 6 x 4); stiffness role taken by the struts
       C211_STANDOFF_R 180.0  C211_STANDOFF_RO 3.0  C211_STANDOFF_RI 2.5
@@ -725,7 +736,31 @@
       (c211:sub s (c211:xform (c211:xrod (- (cadr C211_ECC_SLOT) 1.0) (+ C211_STOP_LUG_RO 1.0) (+ ttz C211_STOP_Z) C211_SS_HOLE_R) 0.0 0.0 a))
       (c211:sub s (c211:xform (c211:stop-window (+ ttz C211_STOP_WIN_Z0) (+ C211_STOP_LUG_H 1.0)) 0.0 0.0 a))))
   (c211:sub s (c211:link e1 e2 (* 2.0 C211_EPIN_R) (- ttz 1.0) (+ C211_TT_T C211_INS_BOSS_H 2.0)))
+  ;; v21.3 item 3: nut channel under the web, open at the bottom face, square ends past the slot ends
+  (c211:sub s (c211:epin-channel ttz a))
   s)
+
+(defun c211:epin-channel (ttz a / w h)
+  ;; channel for the captive square nut: x from slot min - S/2 - 0.1 to slot max + S/2 + 0.1, W wide,
+  ;; from 1 mm below ttz to ttz + H
+  (setq w (car C211_EPIN_CH) h (cadr C211_EPIN_CH))
+  (c211:xform (c211:box (- (car C211_ECC_SLOT) (/ (car C211_EPIN_NUT) 2.0) 0.1) (- (/ w 2.0)) (- ttz 1.0)
+                        (+ (- (cadr C211_ECC_SLOT) (car C211_ECC_SLOT)) (car C211_EPIN_NUT) 0.2) w (+ h 1.0))
+              0.0 0.0 a))
+
+(defun c211:epin-parts (ttz e / s zb zt n hs)
+  ;; turned pin: M3 thread tail in the nut, Ø4 body from the channel ceiling to the top, collar on the boss
+  (setq zb (+ ttz (- (cadr C211_EPIN_CH) (cadr C211_EPIN_NUT))) zt (+ (c211:zv "rod0") C211_ROD_T 2.0))
+  (setq s (c211:cyl (car e) (cadr e) zb C211_EPIN_THREAD_R (- (+ ttz (cadr C211_EPIN_CH)) zb)))
+  (c211:uni s (c211:cyl (car e) (cadr e) (+ ttz (cadr C211_EPIN_CH)) C211_EPIN_R (- zt ttz (cadr C211_EPIN_CH))))
+  (c211:uni s (c211:cyl (car e) (cadr e) (+ ttz C211_TT_T C211_INS_BOSS_H) (car C211_EPIN_COLLAR) (cadr C211_EPIN_COLLAR)))
+  (c211:add s "EccentricPin" "STEEL" nil)
+  ;; DIN 562 M3 square nut, sides along the slot, bore = thread major (line-on-line)
+  (setq hs (/ (car C211_EPIN_NUT) 2.0))
+  (setq n (c211:box (- hs) (- hs) zb (car C211_EPIN_NUT) (car C211_EPIN_NUT) (cadr C211_EPIN_NUT)))
+  (c211:sub n (c211:cyl 0.0 0.0 (- zb 1.0) C211_EPIN_THREAD_R (+ (cadr C211_EPIN_NUT) 2.0)))
+  (c211:xform n (car e) (cadr e) (c211:rad C211_ECC_ANG))
+  (c211:add n "EccPinNut_DIN562_M3" "STEEL" nil))
 
 (defun c211:arm-rect (x0 x1 w zp h / a c sn)
   ;; prism along the motor arm: axial x0..x1, half-width w, from zp, height h
@@ -857,11 +892,13 @@
                        (- ttz 1.0) (+ C211_TT_T 2.0)))
   ;; rev 5: the jam-nut window is a void in the insert copy, cut it from the PA-CF too (no island)
   (if C211_STOP_ON (c211:sub s (c211:xform (c211:stop-window (- ttz 1.0) (+ C211_TT_T 2.0)) 0.0 0.0 a)))
+  ;; v21.3 item 3: the nut channel is a void in the insert copy too
+  (c211:sub s (c211:epin-channel ttz a))
   (c211:tt-windows s ttz)
   (c211:add s (strcat "VectorTurntable_Gear_m08_" (itoa C211_TT_TEETH) "T") "PACF" nil)
   (c211:add ins "TurntableInsert_6061" "AL" nil)
-  (c211:add (c211:cyl (car e) (cadr e) ttz C211_EPIN_R (- (+ (c211:zv "rod0") C211_ROD_T 2.0) ttz))
-           "EccentricPin" "STEEL" nil)
+  ;; v21.3 item 3: clamped eccentric pin (collar + M3 tail) and its captive square nut
+  (c211:epin-parts ttz e)
   ;; rev 5: adjustable eccentric stop (set screw + jam nut)
   (if C211_STOP_ON (c211:stop-parts ttz))
   ;; XL330 below the lower plate, 15T brass pinion meshing on the pitch circles

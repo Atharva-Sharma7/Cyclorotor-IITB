@@ -270,3 +270,55 @@ Once bonded the cartridge cannot be taken out of the plate without heat. Leave o
 - The M2.5 hole through the pad root (item 6).
 - Drawing sheet 08: show the ring as its own part, with the bond and the bolt.
 - BOM rows: ring, M2.5 bolt and nut.
+
+## Checklist item 3: eccentric-pin clamp (27 Nov 2026, audit A07-011)
+
+**Problem.** The eccentric pin was a plain Ø4 dowel with no thread. The drawn M4 nut could not be fitted anywhere:
+- **Under the web:** at the small pre-sets now needed (10.3-12.9 mm) it hits the 6800 bearing and the insert skirt.
+- **Above the boss:** only 1.5 mm of room was left under the lowest eccentric-end MR84 bearing.
+
+The insert hand checks (`tools/fea/rerun_2026_11_26/crank_pin_insert`) pass only if a clamp, rather than line contact in the slot walls, carries the pin's moment. The clamp must hold 1.47-1.76 N·m and 107 N along the slot.
+
+**Fix (parameters `C211_EPIN_*`; functions `c211:epin-channel` and `c211:epin-parts`):**
+- **Pin:** the dowel becomes a turned, hardened pin:
+  - M3 thread tail;
+  - Ø4 body through the slot;
+  - Ø7 × 1.5 mm collar on the boss top, with spanner flats to be added on sheet 06;
+  - plain Ø4 above for the four MR84 bearings.
+- **Nut:** a DIN 562 M3 thin square nut (5.5 × 1.8) sits captive in a 5.7 × 2.0 mm channel cut into the underside of the insert web. The channel is above the turntable plane, so it is clear of the bearing and the skirt. Its walls stop the nut turning, and it runs past both slot ends.
+- **Clamping:** turning the pin clamps the collar down and the nut up on 6 mm of 6061 (the 2 mm channel ceiling plus the 4 mm boss). The clamp carries the moment as a couple.
+- **Slot force:** the existing stop set screw stays the positive restraint. The load set's slot force is +39 to +107 N, always outward onto the stop, so friction only has to keep the pin seated.
+- **Boss height:** `C211_INS_BOSS_H` 3 → 4, flush with the stop-lug top, so the collar can pass over the lug at any slot position.
+- **Lower stack:** `C211_TT_GAP` 5.5 → 7.0 lowers the whole lower stack by 1.5 mm (turntable, insert, lower plate, gearmotor) to make room for the collar. The rods and the pitch schedule do not move.
+- **Pinion hub gap 0.5 → 1.5 mm** (`C211_PIN_HUB_GAP`). Pololu describes the #5200 shaft as 9 mm long but adding 10 mm, so allow for a face boss of about 1 mm. The shaft still reaches the pinion top.
+
+**Hand estimates (to be confirmed by the crank / pin / insert FE).** Preload 1.2 kN, which is about 0.6 N·m on an M3 at μ 0.14:
+
+| Check | Value | Against |
+|---|---|---|
+| Slip resistance along the slot (2 faces, μ 0.15) | about 360 N | 107 N peak: 3.4×; the stop also restrains +x |
+| Collar separation moment (preload × about 3 mm) | about 3.6 N·m | 1.76 N·m bound: 2.0× |
+| Bearing pressure under the collar (about 14 mm² of land) | about 85 MPa | 6061-T6 yield 276 MPa: 3.2× |
+| Bearing pressure under the nut (about 8 mm² of land each side of the slot) | about 145 MPa | 276 MPa: 1.9×. Lowest margin. A hardened 0.5 mm washer plate in the channel would spread it |
+| M3 tail tension (minor area 5.03 mm²) | about 240 MPa | hardened pin: OK |
+
+**AutoCAD checks:**
+- The collar clears every rod and MR84 over 36 rotor angles. With the collar raised 0.6 mm the same check hits `RodBrgMR84_4`, so the clearance is 0.5 mm and the check is live.
+- Pin and nut against every solid with the pin at e 10.3, 11.3, 12.9 and 16.0 mm: 0 interferences.
+- Collision sweep, 8 turntable angles × 36 rotor angles: 0. `stop-check`: 0.
+- Static all-pairs: only the 20 known item-16 overlaps.
+- `param-check` and `table-check` return nil. Pitch is +45.70° / −27.13°.
+
+| Quantity | Before | After |
+|---|---|---|
+| Solids | 86 | 87 (+ EccPinNut_DIN562_M3) |
+| EccentricPin | 2.81 g | 3.17 g (collar, longer body) |
+| MODULE_TOTAL | 527.9 g | **528.5 g** (+0.6 g) |
+| ROTATING | 228.4 g | 228.4 g |
+| Envelope height | 453.0 mm | **454.5 mm** |
+| Turntable underside `ttz` | −50.0 | −51.5 |
+
+**Still to do for item 3:**
+- Sheet 06: pin detail, channel, nut, the tightening torque and the spanner flats.
+- BOM: the custom pin (replacing the dowel) and the DIN 562 nut.
+- The FE (OpenFOAM friend's decks) must use the clamped pin seat.
