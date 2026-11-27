@@ -7,19 +7,18 @@ Spar,32.26,4,CFRP
 BearingCartridge,26.39,1,AL
 LowerSidePlate,18.21,1,SANDWICH_LO
 UpperSidePlate,16.71,1,SANDWICH
-Crank,14.01,4,AL7075
+Crank,13.38,4,AL7075
 ShaftPulley_2MGT_88T,11.17,1,PACF
 VectorServo_Pololu5200,11.11,1,SERVO
 CrankPin,10.85,4,STEEL
 Rod,10.55,4,CFRP
-LowerSpider,9.53,1,SANDWICH_SP
-UpperSpider,9.53,1,SANDWICH_SP
+LowerSpider,9.66,1,SANDWICH_SP
+UpperSpider,9.66,1,SANDWICH_SP
 BearingSpacer,6.36,1,AL
 TurntableInsert_6061,5.91,1,AL
 StrutCollar,5.69,1,AL
 MotorStandoff,5.57,4,AL
 MotorPadRoot,5.44,1,SANDWICH_PADROOT
-PivotBushing,5.19,8,IGLIDUR_X
 VectorTurntable_Gear_m08_68T,5.07,1,PACF
 TurntableBearing_6800,5.00,1,BRG6800
 Standoff_90,4.80,1,CFRP
@@ -28,6 +27,7 @@ Standoff_330,4.80,1,CFRP
 LowerHub,4.13,1,AL
 UpperHub,4.13,1,AL
 RodBrg684,4.00,4,BRG_684
+PivotBushing,3.93,8,IGLIDUR_X
 MotorPad,3.80,1,SANDWICH_PAD
 EccentricPin,3.17,1,STEEL
 Strut_90,2.58,1,CFRP
@@ -43,7 +43,7 @@ StrutFoot_330,1.70,1,AL
 StrutFoot_210,1.70,1,AL
 CartridgeLowerLug,1.53,1,AL
 ServoPinion_m08_15T,1.50,1,AL7075
-BossDoubler,1.22,4,CFRP
+BossDoubler,1.27,4,CFRP
 EccStop_SetScrew_M3x12,0.50,1,STAINLESS
 AxialRing_Upper,0.40,1,AL
 SparStop_Up,0.36,4,AL
@@ -55,11 +55,13 @@ StandoffPlug_210,0.19,1,AL
 StandoffPlug_330,0.19,1,AL
 StandoffPlug_90,0.19,1,AL
 ServoOutputShaft,0.19,1,SERVO
+PinRetainer_Lo,0.13,4,AL
+PinRetainer_Up,0.13,4,AL
 
-GEOMETRIC_g,491.3
+GEOMETRIC_g,490.0
 PURCHASED_g,35.7
-MODULE_TOTAL_g,527.0
-ROTATING_g,228.5
+MODULE_TOTAL_g,525.6
+ROTATING_g,227.2
 purchased:ESC_BLITZ_E55,5.7,1,-
 purchased:Wiring,6.0,1,-
 purchased:Fasteners_adhesive,11.5,1,-

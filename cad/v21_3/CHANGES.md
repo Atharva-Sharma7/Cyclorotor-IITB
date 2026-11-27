@@ -532,3 +532,48 @@ The expected build is about 536.7 g, giving low-edge T/W 2.497 before the cradle
 - Sheet 06: the pre-set note above, the M3 × 12 screw, and the range 10.0-16.0.
 - BOM: set screw size.
 - The insert FE decks must be rebuilt at 11.0-11.6 mm and 10.3 mm (already planned in item 10's note).
+
+## Checklist items 10-12: crank-pin retainer, real bushing, crank-pin hole (27 Nov 2026)
+
+**Item 10: 684ZZ retainers.**
+- Nothing held the crank-end 684ZZ axially on its pin. Each bearing sits at a different height on the equal 27.5 mm pins (z −25.5 / −30.5 / −35.5 / −40.5).
+- **Fix:** two bonded 6061 collars per pin (`PinRetainer_Lo_j`, `PinRetainer_Up_j`; Ø4.04 / Ø5.6 × 1.0 mm, 0.033 g each, Loctite 638), one each side of the inner ring with 0.1 mm play.
+  - They bear on the inner ring only (r ≤ 2.8), clear of the ZZ shields.
+  - The same part is used on all four pins, 8 in all, 0.26 g.
+- **Why collars rather than an e-clip:**
+  - A DIN 6799-3.2 e-clip (OD 7.3) would rub the shields unless a washer were added.
+  - Its groove above the bearing would sit in the loaded span of the pin.
+  - A bonded collar needs no groove. Axial capacity is about 120 N each (12.6 mm² at 10 MPa), and the axial loads are only the small tilt components.
+- **Balance:** the per-blade pitching mass (blade, spar, plug, crank, pin, retainers, stop rings) is **29.474 g on all four blades**.
+
+**Item 11: real pivot bushing.**
+- The CAD bushing (OD 11, flange 14 × 1) is not an igus part. The BOM's JFM-0810-07 is iglidur J and 7 mm long, and 7 mm fails the p·v check.
+- **Chosen: igus XFM-0810-08** (iglidur X flange bearing; igus.eu lists it at 714.54 INR each, ready to ship in 24 h, read 27 Nov).
+  - Bore 8, OD 10, length 8, flange Ø15 × 1. The FM-0810 series dimensions are confirmed by RS for GFM-0810-08 (bore 8 / OD 10 / width 8). The igus product page itself returned an error, so check the flange against the igus drawing on order.
+- **CAD:** `C211_BUSH_RO` 5.5 → 5.0 and `C211_BUSH_FL` 7.0 → 7.5. The spider bores follow (Ø10.1). Length 8 is kept, greased, as before.
+- The spar stop rings (OD 10, item 5) still bear on the flange and on the bushing end.
+- p·v depends only on the bore and length, so it is unchanged.
+- **Mass:** 8 bushings 5.19 → 3.93 g.
+
+**Item 12: crank-pin hole (A07-006).** A Ø4 H7 hole is cut in each crank, modelled line-on-line. The four crank-pin-in-crank overlaps are gone. Cranks 14.01 → 13.38 g for 4.
+
+**Result: static all-pairs = 0.** The model has no overlaps at all (20 at Step 0, then 4, now 0).
+
+**Checks (AutoCAD):**
+- All moving pairs at 12 rotor angles: 0.
+- Collision sweep over 36 rotor angles: 0.
+- **Retainer live control:** `PinRetainer_Lo_1` moved +0.2 mm hits `RodBrg684_1`, and `PinRetainer_Up_4` moved −0.2 mm hits `RodBrg684_4`. As built they touch nothing.
+- `param-check` and `table-check` return nil. Pitch is +45.70° / −27.13°.
+
+| Quantity | Before | After |
+|---|---|---|
+| Solids | 100 | 108 (+ 8 retainers) |
+| MODULE_TOTAL | 527.0 g | **525.6 g** (−1.4 g) |
+| ROTATING | 228.5 g | 227.2 g |
+
+The expected build is about 535.4 g, giving **low-edge T/W 2.503** and central 2.777. That is back above 2.5 with no other change, even before the cradle allowance comes out of the estimate.
+
+**Still to do for items 10-12:**
+- Sheet 05: the retainer collars, the hole and its fit.
+- Sheet 03: XFM-0810-08 and the Ø10.1 bore.
+- BOM rows: bushing part number, retainers.

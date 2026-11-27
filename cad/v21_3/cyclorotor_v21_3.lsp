@@ -114,7 +114,13 @@
       ;; v21.3 audit C11: pivot bushings iglidur X (was J), same size ID 8 / OD 11 / flange 14 x 1 / L 8.
       ;; Lower-bushing p*v up to 1.17 MPa m/s at 2505 rpm; X 1.32 dry / about 2.6 greased (fixes_2026_11_25.py)
       ;; v21 cut M3: spar 8 x 6.4 (RI 3.2), spar FOS 2.24 at 2400 rpm; crank joint bonded + pinned
-      C211_SPAR_RO 4.0  C211_SPAR_RI 3.2  C211_BUSH_RO 5.5  C211_BUSH_FL 7.0  C211_BUSH_H 8.0
+      ;; v21.3 item 11 (27 Nov): real part igus XFM-0810-08 (iglidur X flange bearing, in stock at igus.eu):
+      ;; bore 8, OD 10, length 8, flange dia 15 x 1 (igus FM-0810 series; RS GFM-0810-08: bore 8 / OD 10 / L 8).
+      ;; Was OD 11 / flange 14 (no such part). Keep L 8 and grease it (L 7 fails p.v, CHANGES.md item 4)
+      C211_SPAR_RO 4.0  C211_SPAR_RI 3.2  C211_BUSH_RO 5.0  C211_BUSH_FL 7.5  C211_BUSH_H 8.0
+      ;; v21.3 item 10: 684ZZ retainers on the crank pins: two bonded 6061 collars per pin (Loctite 638), one each
+      ;; side of the inner ring, on the inner ring only (outer radius, length, axial play each side)
+      C211_PIN_RET (list 2.8 1.0 0.1)
       ;; v21.3 item 5: spar axial stops, 6061 rings bonded on each spar: one under the lower bushing flange,
       ;; one above the upper bushing end (both iglidur thrust faces). Outer radius, length, axial gap each
       C211_SPAR_STOP (list 5.0 1.2 0.1)
@@ -534,14 +540,24 @@
                          (car C211_SPAR_STOP) (+ C211_SPAR_RO 0.02) (cadr C211_SPAR_STOP))
               (strcat "SparStop_Up_" (itoa (1+ j))) "AL" T)
     ;; crank (7075) clamped on spar, tip carries a pin down to this blade's rod layer
-    (c211:add (c211:sub (c211:link p q C211_CRANK_W zc C211_CRANK_T)
-                      (c211:cyl (car p) (cadr p) (- zc 1.0) (+ C211_SPAR_RO 0.05) (+ C211_CRANK_T 2.0)))
-             (strcat "Crank_" (itoa (1+ j))) "AL7075" T)
+    (setq s (c211:sub (c211:link p q C211_CRANK_W zc C211_CRANK_T)
+                      (c211:cyl (car p) (cadr p) (- zc 1.0) (+ C211_SPAR_RO 0.05) (+ C211_CRANK_T 2.0))))
+    ;; v21.3 item 12 (A07-006): dia 4 H7 crank-pin hole, modelled line-on-line
+    (c211:sub s (c211:cyl (car q) (cadr q) (- zc 1.0) C211_PIN_R (+ C211_CRANK_T 2.0)))
+    (c211:add s (strcat "Crank_" (itoa (1+ j))) "AL7075" T)
     ;; v21.3 audit C02 / A07-012 / A07-015: all four crank pins the same length, down to the bottom of the
     ;; LOWEST crank-end bearing, so every pin carries its bearing over the full width and the rotor is balanced
     (setq zpin (- (c211:zv "rod0") (* (1- C211_N) C211_ROD_PITCH) (- C211_ROD_BOSS C211_ROD_T)))
     (c211:add (c211:cyl (car q) (cadr q) zpin C211_PIN_R (- (+ zc C211_CRANK_T) zpin))
              (strcat "CrankPin_" (itoa (1+ j))) "STEEL" T)
+    ;; v21.3 item 10: retainer collars either side of this blade's 684ZZ (bearing from zr to zr + width)
+    (setq zr (- rodz (- C211_ROD_BOSS C211_ROD_T)))
+    (c211:add (c211:ring (car q) (cadr q) (- zr (caddr C211_PIN_RET) (cadr C211_PIN_RET)) (car C211_PIN_RET)
+                         (+ C211_PIN_R 0.02) (cadr C211_PIN_RET))
+              (strcat "PinRetainer_Lo_" (itoa (1+ j))) "AL" T)
+    (c211:add (c211:ring (car q) (cadr q) (+ zr (caddr C211_RBC) (caddr C211_PIN_RET)) (car C211_PIN_RET)
+                         (+ C211_PIN_R 0.02) (cadr C211_PIN_RET))
+              (strcat "PinRetainer_Up_" (itoa (1+ j))) "AL" T)
     ;; rod (CFRP strip) from crank pin to eccentric pin. v19: eye R6 at both ends, a
     ;; ROD_BOSS-thick boss at the crank end (extends below the strip), 8 mm bearing bores
     (setq z0 rodz zb (- z0 (- C211_ROD_BOSS C211_ROD_T)))
