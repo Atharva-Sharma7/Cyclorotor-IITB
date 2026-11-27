@@ -69,8 +69,9 @@ def build(cid):
     new = "/solve/dual-time-iterate %d %d\n" % (n_last - 360, ITERS)
     for k in range(1, 5):
         new += ("/solve/dual-time-iterate 90 %d\n"
-                "; GUI: File > Write > Data (flow snapshot %d of 4 in the last revolution, for the contour pictures)\n"
-                '/file/write-data "snap%d.dat.h5"\n' % (ITERS, k, k))
+                "; GUI: File > Write > Case & Data (flow snapshot %d of 4 in the last revolution, for the contour pictures;\n"
+                ";      the case is saved too so the sliding blades are at the snapshot's position)\n"
+                '/file/write-case-data "snap%d.cas.h5"\n' % (ITERS, k, k))
     lastj.write_text(jt.replace(old, new), encoding="ascii")
     cmd = (out / "RUN.cmd").read_text().splitlines()
     i = cmd.index('cd /d "%~dp0"') + 1

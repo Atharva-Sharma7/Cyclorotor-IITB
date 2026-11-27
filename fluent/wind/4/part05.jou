@@ -8,17 +8,21 @@
 /file/auto-save/data-frequency 0
 /solve/dual-time-iterate 540 8
 /solve/dual-time-iterate 90 8
-; GUI: File > Write > Data (flow snapshot 1 of 4 in the last revolution, for the contour pictures)
-/file/write-data "snap1.dat.h5"
+; GUI: File > Write > Case & Data (flow snapshot 1 of 4 in the last revolution, for the contour pictures;
+;      the case is saved too so the sliding blades are at the snapshot's position)
+/file/write-case-data "snap1.cas.h5"
 /solve/dual-time-iterate 90 8
-; GUI: File > Write > Data (flow snapshot 2 of 4 in the last revolution, for the contour pictures)
-/file/write-data "snap2.dat.h5"
+; GUI: File > Write > Case & Data (flow snapshot 2 of 4 in the last revolution, for the contour pictures;
+;      the case is saved too so the sliding blades are at the snapshot's position)
+/file/write-case-data "snap2.cas.h5"
 /solve/dual-time-iterate 90 8
-; GUI: File > Write > Data (flow snapshot 3 of 4 in the last revolution, for the contour pictures)
-/file/write-data "snap3.dat.h5"
+; GUI: File > Write > Case & Data (flow snapshot 3 of 4 in the last revolution, for the contour pictures;
+;      the case is saved too so the sliding blades are at the snapshot's position)
+/file/write-case-data "snap3.cas.h5"
 /solve/dual-time-iterate 90 8
-; GUI: File > Write > Data (flow snapshot 4 of 4 in the last revolution, for the contour pictures)
-/file/write-data "snap4.dat.h5"
+; GUI: File > Write > Case & Data (flow snapshot 4 of 4 in the last revolution, for the contour pictures;
+;      the case is saved too so the sliding blades are at the snapshot's position)
+/file/write-case-data "snap4.cas.h5"
 /file/write-case-data "part05.cas.h5"
 (display (string-append "PART-05-" "COMPLETE"))
 /file/stop-transcript

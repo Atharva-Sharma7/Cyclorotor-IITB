@@ -26,7 +26,10 @@ j = ['/file/set-batch-options no yes yes no',
      '/views/camera/field 0.9 0.675']
 for s in snaps:
     k = s.name[4]
-    j += ['/file/read-data "%s"' % s.name,
+    sc = s.with_name("snap%s.cas.h5" % k)
+    # case + data written together (folders built from 9222c0a+1 on): blades are at the snapshot's position.
+    # Older folders have data only: read into the last case; check that snap1-3 vectors line up with the blades.
+    j += ['/file/read-case-data "%s"' % sc.name if sc.exists() else '/file/read-data "%s"' % s.name,
           '/display/contour pressure , ,',
           '/display/save-picture "contours/snap%s_pressure.png"' % k,
           '/display/contour velocity-magnitude , ,',

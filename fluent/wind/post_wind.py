@@ -134,8 +134,8 @@ L_ += ["", "Mean force per blade over the last revolution (revolution %d; 2D × 
 L_ += ["| %d | %.3f | %.3f | %.3f | %+.3f | %.3f |" % (j, b["Fx_N"], b["Fy_N"], b["along_t_N"], b["along_n_N"], b["magnitude_N"])
        for j, b in res["blades_last_rev"].items()]
 L_ += ["", "![thrust per revolution](thrust_per_rev.png)", "", "![residuals](residuals.png)", "",
-       "Contours: `contours/` (pressure and velocity magnitude at 90/180/270/360° of the last revolution) from "
-       "`snap1-4.dat.h5`. Case/data files are not in git: link _to be added_.", ""]
+       "Contours: `contours/` (pressure, velocity magnitude and velocity vectors at 90/180/270/360° of the last "
+       "revolution) from `snap1-4`, made by `make_contours.py`. Case/data files are not in git: link _to be added_.", ""]
 (C / "summary.md").write_text("\n".join(L_), encoding="utf-8")
 print("%s: axial %.3f N (3D %.2f), lateral %+.3f N, P_aero %.1f W%s" % (
     tag, A, 0.95 * A, L, S["P_aero_W"],
