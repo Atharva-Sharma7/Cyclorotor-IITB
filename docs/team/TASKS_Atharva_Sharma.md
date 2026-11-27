@@ -1,4 +1,4 @@
-# Atharva Sharma: team lead + OpenFOAM crosswind case OF-1
+# Atharva Sharma: coordination + OpenFOAM crosswind case OF-1
 
 **Written:** 27 Nov 2026 · **Stage 2 report is final on 2 Dec. CFD results due 29 Nov, 20:00; report freeze 1 Dec, 20:00.**
 
@@ -6,11 +6,11 @@ Your laptop does two jobs: the CAD (AutoCAD with Claude) and **one OpenFOAM case
 
 ---
 
-## 1. Lead jobs (today and tomorrow)
+## 1. Coordination jobs (today and tomorrow)
 
 1. **Add Pritesh and Jeet as collaborators** (GitHub → the repository → Settings → Collaborators → Add people), and Akshat and Atharv if they are not in yet.
-2. **Approve the wind case matrix** (speeds 2 and 4 m/s; cases 0-11). Tell Akshat, so that he builds the template tonight.
-3. **Decide the report base:** Atharv's OpenFOAM report, updated to v21.3 (`docs/report/v21_3_report_updates.md`), plus Akshat's Fluent evidence. Tell both of them.
+2. **Agree the wind case matrix with everyone** (speeds 2 and 4 m/s; cases 0-11), so that Akshat can build the template tonight.
+3. **Agree the report base together:** Atharv's OpenFOAM report, updated to v21.3 (`docs/report/v21_3_report_updates.md`), plus Akshat's Fluent evidence.
 4. **Collect the branches:**
 
    | Branch | Who |

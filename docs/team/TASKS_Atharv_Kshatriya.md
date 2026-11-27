@@ -1,6 +1,6 @@
 # Atharv Kshatriya: OpenFOAM, FE and the final report
 
-**Team lead:** Atharva Sharma · **Written:** 27 Nov 2026 · **Stage 2 report is final on 2 Dec. CFD/FE due 29 Nov, 20:00; report freeze 1 Dec, 20:00.**
+**Written:** 27 Nov 2026 · **Stage 2 report is final on 2 Dec. CFD/FE due 29 Nov, 20:00; report freeze 1 Dec, 20:00.**
 
 Thank you for today's push (`openfoam-fea-v21_3`: FE converged for the crank and the clamped pin, rod 113.5 closed, report build and audit evidence). Your earlier list (`TASKS_OPENFOAM_FRIEND.md`) still applies. This file adds the farm, the crosswind cases and the report.
 

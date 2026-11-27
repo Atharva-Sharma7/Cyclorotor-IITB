@@ -1,6 +1,6 @@
 # Jeet: Fluent wind cases (crosswind + oblique)
 
-**Team lead:** Atharva Sharma · **Written:** 27 Nov 2026 · **Stage 2 report is final on 2 Dec. Your results are due 29 Nov, 20:00.**
+**Written:** 27 Nov 2026 · **Stage 2 report is final on 2 Dec. Your results are due 29 Nov, 20:00.**
 
 Your laptop runs **Ansys Fluent** (free Student licence) with Akshat's wind template. Your crosswind cases are also run in OpenFOAM on Atharva's and Atharv's laptops, so they become a **two-code check**. Run them exactly as the template says.
 

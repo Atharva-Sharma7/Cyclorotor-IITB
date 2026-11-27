@@ -1,6 +1,6 @@
 # Pritesh: Fluent wind cases (headwind + oblique)
 
-**Team lead:** Atharva Sharma · **Written:** 27 Nov 2026 · **Stage 2 report is final on 2 Dec. Your results are due 29 Nov, 20:00.**
+**Written:** 27 Nov 2026 · **Stage 2 report is final on 2 Dec. Your results are due 29 Nov, 20:00.**
 
 Your laptop runs **Ansys Fluent** (free Student licence). Akshat builds the Fluent wind template and tests it on your laptop tonight. You then run three cases with it.
 

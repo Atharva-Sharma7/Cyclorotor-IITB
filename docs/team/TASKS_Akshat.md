@@ -1,6 +1,6 @@
 # Akshat: Fluent wind study (template + hover baseline + tailwind)
 
-**Team lead:** Atharva Sharma · **Written:** 27 Nov 2026 · **Stage 2 report is final on 2 Dec. All CFD results due 29 Nov, 20:00.**
+**Written:** 27 Nov 2026 · **Stage 2 report is final on 2 Dec. All CFD results due 29 Nov, 20:00.**
 
 You own the Fluent side. Pritesh and Jeet can only start once **your template** is on GitHub, so step 1 is tonight's priority.
 
