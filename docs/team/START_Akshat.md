@@ -98,7 +98,7 @@ Start from your hover case (same mesh, UDF, solver, time step). Build **one temp
 | 0 | Hover baseline at 2495 rpm | 0 | The reference for every comparison. Also the 2485 rpm run from your earlier list |
 | 3 | Tailwind T2 | 2 m/s along +**t** | Check for reverse flow through the rotor |
 | 4 | Tailwind T4 | 4 m/s along +**t** | Same |
-| 8 | Oblique O−45 (from Jeet, 28 Nov) | 4 m/s at −45° | After case 4. Folder `C:windWIND8_Om45`; record the resultant force angle and per-blade forces |
+| 8 | Oblique O−45 (from Jeet, 28 Nov) | 4 m/s at −45° | After case 4. Folder `C:\wind\WIND8_Om45`; record the resultant force angle and per-blade forces |
 | (9-11) | Vectoring / turbulence | | Only if you are the first laptop free on 28 Nov |
 
 All cases: 2495 rpm, e 14, the same mesh, time step (0.5° or your production step), iterations and 12 revolutions as hover. Averages over revolutions 11-12.
