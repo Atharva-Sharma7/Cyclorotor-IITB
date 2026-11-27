@@ -24,14 +24,14 @@ git fetch origin
 git switch cfd-xwind-v21_3
 bash cfd/farm/build_packages.sh cyclo2d_og_2495_xw4p cyclo2d_og_2495_xw4m cyclo2d_og_2495
 ```
-- Send `cyclo2d_og_2495_xw4p.tar.gz` (with `farm.sh` and `TEAM_STEPS.md`) to Atharva (OF-1).
-- Keep `cyclo2d_og_2495_xw4m` for your own laptop (OF-2), after the grid study.
+- Send `cyclo2d_og_2495_xw4p.tar.gz` **and** `cyclo2d_og_2495_xw4m.tar.gz` (with `farm.sh` and `TEAM_STEPS.md`) to Atharva: both run on his laptop (OF-1, OF-2). Decided 27 Nov.
+- Your queue stays **gridcheck → prod20 only**. The last rod1135 revolution is dropped (the rod decision is closed).
 - **The crosswind cases have never run.** If you can, run 20 time steps of `xw4p` on 2 ranks first to check the boundary types, before Atharva starts the full run.
 - `cyclo2d_og_2495` (hover at the design speed) goes to whichever laptop frees up first. It is the still-air reference for the OpenFOAM crosswind cases.
 
 ## 3. Post-processing the wind cases (29 Nov)
 
-For OF-1 and OF-2:
+For OF-1 and OF-2 (packs from Atharva's laptop):
 - run `tools/cfd/post_forces.py`;
 - report the axial and lateral force (against the hover thrust axis of `og_2495`), the resultant angle, power, and Δ % against `og_2495`.
 

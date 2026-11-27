@@ -1,4 +1,4 @@
-# Atharva Sharma: coordination + OpenFOAM crosswind case OF-1
+# Atharva Sharma: coordination + OpenFOAM crosswind cases OF-1 and OF-2
 
 **Written:** 27 Nov 2026 · **Stage 2 report is final on 2 Dec. CFD results due 29 Nov, 20:00; report freeze 1 Dec, 20:00.**
 
@@ -23,13 +23,16 @@ Your laptop does two jobs: the CAD (AutoCAD with Claude) and **one OpenFOAM case
 
 5. **CAD (with Claude):** add the Ø1.5 crank-spar cross-pin. The FE showed the bond alone fails (0.56). Atharv then re-checks it.
 
-## 2. Your CFD case: OF-1
+## 2. Your CFD cases: OF-1 and OF-2 (both on this laptop, at the same time)
 
 | Case | What | Time |
 |---|---|---|
-| `cyclo2d_og_2495_xw4p` | 2495 rpm, 4 m/s crosswind along +x, OpenFOAM v14 | about 1-1½ days on 6 cores |
+| `cyclo2d_og_2495_xw4p` | 2495 rpm, 4 m/s crosswind along +x, OpenFOAM v14 | about 1½-2 days, 6 ranks |
+| `cyclo2d_og_2495_xw4m` | the same, wind along -x | runs next to xw4p, 6 ranks |
 
-Atharv builds the package (`cyclo_farm\cases\cyclo2d_og_2495_xw4p.tar.gz`) and sends it to you.
+Decided 27 Nov: OF-2 moved here from Atharv's laptop, so that his grid study and prod20 finish by 30 Nov. WSL here has 16 threads: 2 × 6 ranks fit. Start both together.
+
+Atharv builds both packages (`cyclo_farm\cases\cyclo2d_og_2495_xw4p.tar.gz` and `..._xw4m.tar.gz`) and sends them to you.
 
 **Steps** (from `cfd/farm/TEAM_STEPS.md`, tested by Atharv):
 
@@ -45,6 +48,7 @@ Atharv builds the package (`cyclo_farm\cases\cyclo2d_og_2495_xw4p.tar.gz`) and s
 4. **Start the case:**
    ```bash
    bash /mnt/c/cyclo_farm/farm.sh run cyclo2d_og_2495_xw4p
+   bash /mnt/c/cyclo_farm/farm.sh run cyclo2d_og_2495_xw4m
    ```
 5. **This case has never been run.** After about 10 minutes, check that it is stepping and has no error:
    ```bash
@@ -82,9 +86,9 @@ git show origin/fluent-wind-pritesh:fluent/wind/H2/summary.md
 git switch cfd-xwind-v21_3
 git pull
 mkdir cfd\farm\results -ErrorAction SilentlyContinue
-copy C:\cyclo_farm\results\cyclo2d_og_2495_xw4p__*.tar.gz cfd\farm\results\
+copy C:\cyclo_farm\results\cyclo2d_og_2495_xw4*__*.tar.gz cfd\farm\results\
 git add -f cfd/farm/results
-git commit -m "OF-1 crosswind +4 m/s: results pack"
+git commit -m "OF-1 / OF-2 crosswind +-4 m/s: results packs"
 git push
 git switch cad-v21_3
 ```
