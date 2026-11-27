@@ -10,7 +10,7 @@
 #   bash /mnt/c/cyclo_farm/farm.sh status         progress, time left, health
 #   bash /mnt/c/cyclo_farm/farm.sh stop           save now and stop (continue later with run)
 #   bash /mnt/c/cyclo_farm/farm.sh pack           results file -> C:\cyclo_farm\results (send that file back)
-# Ranks: 6 by default (the split of all earlier runs, so results compare like-for-like). Change only if the team lead
+# Ranks: 6 by default (the split of all earlier runs, so results compare like-for-like). Change only if Atharva
 # asks: NP=4 bash .../farm.sh run <case>. The number is fixed once a case has started.
 set -u
 KIT=$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)

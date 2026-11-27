@@ -10,7 +10,7 @@ results come in about the time one case takes (about 1 to 1½ days), not six tim
 
 ## Which case is yours
 
-The team lead tells you your case name.
+Atharva tells you your case name.
 
 > **27 Nov: do not run the three cases marked "Do not run".** The 113.5 mm rod gave less thrust in CFD, so they no longer answer anything. A new case list is coming.
 
@@ -89,11 +89,11 @@ Later, run the same `run` command again. It continues where it stopped.
 
 ## Step 5. Send the results
 
-When `status` shows `finished    yes`, or when the team lead asks for a part result, type:
+When `status` shows `finished    yes`, or when Atharva asks for a part result, type:
 ```
 bash /mnt/c/cyclo_farm/farm.sh pack
 ```
-Then send the file it names, in `C:\cyclo_farm\results\` (about 10 to 30 MB), to the team lead by Google Drive or WhatsApp.
+Then send the file it names, in `C:\cyclo_farm\results\` (about 10 to 30 MB), to Atharva by Google Drive or WhatsApp.
 
 ## Please don't
 
@@ -103,6 +103,6 @@ Then send the file it names, in `C:\cyclo_farm\results\` (about 10 to 30 MB), to
 
 ## If something goes wrong
 
-- Send a screenshot of the Ubuntu window to the team lead.
+- Send a screenshot of the Ubuntu window to Atharva.
 - Every case runs in 6 parallel parts, the same as all our earlier runs, so the results compare like-for-like.
-  Don't change this unless the team lead asks.
+  Don't change this unless Atharva asks.
