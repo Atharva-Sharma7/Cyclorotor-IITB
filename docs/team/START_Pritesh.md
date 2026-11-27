@@ -35,7 +35,7 @@ git fetch origin
 
 ```
 Rename this session to "Pritesh". I am Pritesh on the CycloDrone-M2 Stage 2 team (team: Atharva Sharma, Akshat, Atharv Kshatriya, Pritesh, Jeet; shared Claude session "Atharva Sharma").
-First: git fetch origin, then read docs/team/TASKS_Pritesh.md on branch origin/cad-v21_3. Help me install Ansys Student and Git, get Akshat's template (branch fluent-wind-v21_3; if it does not exist yet, wait), and run my cases 1 (H2), 2 (H4) and 7 (O+45) with his run_wind.jou.
+First: git fetch origin, then read docs/team/TASKS_Pritesh.md on branch origin/cad-v21_3. Help me install Ansys Student and Git, get Akshat's template (branch fluent-wind-v21_3; if it does not exist yet, wait), and run my cases 1 (H2), 2 (H4) and 7 (O+45) with his per-case folders (fluent/wind/<number>/RUN.cmd).
 Rules: never type my own wind vectors or change any solver setting, only the case ID changes; push only to my branch fluent-wind-pritesh; keep .cas/.dat files out of git; never force-push. If Fluent errors, show me the message and tell Akshat.
 After each case, check the outputs (forces.csv, summary.md, contours, residuals), push, and send a short status to "Atharva Sharma" with SendMessage.
 ```
@@ -83,17 +83,18 @@ Your laptop runs **Ansys Fluent** (free Student licence). Akshat builds the Flue
 | 7 | Oblique O+45 | 4 m/s at +45° (half head, half cross) |
 | (9-11) | Vectoring / turbulence | Only if Atharva asks; whichever laptop is free first on 28 Nov |
 
-The wind directions are fixed in Akshat's template (`fluent/wind/AXES.md`). **Do not type your own vectors**: run the journal with the case ID.
+The wind directions are fixed in Akshat's template (`fluent/wind/AXES.md`). **Do not type your own vectors**: run the case folder Akshat built for it.
 
-**How to run one case** (Akshat's template says the exact command):
-1. Open Fluent (2D, double precision, 4 processes).
-2. File → Read → Journal → `fluent\wind\run_wind.jou`, and enter the case ID, for example `H2`.
-3. Each case runs 12 revolutions, about 4-8 h. Keep the laptop plugged in, and set it to never sleep (Settings → System → Power → Sleep: Never).
-4. When it finishes, the outputs are in `fluent\wind\<ID>\`.
+**How to run one case** (Akshat's template, `fluent/wind/AXES.md`):
+1. Each case is a ready folder: `fluent\wind\<number>\` (yours: 1, 2, 7). It holds the mesh, UDF, journals and `RUN.cmd`.
+2. Copy the folder to a short local path (for example `C:\wind\1`), and double-click `RUN.cmd`. Fluent 2026 R1 Student starts and runs it: 2495 rpm, 12 revolutions, about 4-5 h.
+3. Keep the laptop plugged in, and set it to never sleep (Settings → System → Power → Sleep: Never). Run one case at a time.
+4. When it finishes, run `python fluent\wind\post_wind.py` on the folder (see `AXES.md`); it writes `forces.csv`, `summary.md` and the plots.
+5. Run your first case (1) first and send Atharva and Akshat a screenshot after the first revolution: no wind case had run before 28 Nov.
 
 **Check while it runs:** the residuals should drop and stay flat, and the thrust per revolution should settle. If Fluent stops with an error, or the residuals blow up, take a screenshot and send it to Akshat. Don't change settings yourself.
 
-### 3. What each case must produce (`fluent\wind\<ID>\`)
+### 3. What each case must produce (`fluent\wind\<number>\`)
 
 - `forces.csv`, `summary.md`, `contours\` (PNG), `residuals.png`, `thrust_per_rev.png`.
 - The big `.cas.h5` / `.dat.h5` files: zip them to Google Drive and put the link in `summary.md`. **Not in git.**

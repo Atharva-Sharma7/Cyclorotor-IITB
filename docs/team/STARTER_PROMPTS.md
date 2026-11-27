@@ -26,7 +26,7 @@ When the template is pushed, and when each case finishes, send a one-paragraph s
 
 ```
 Rename this session to "Pritesh". I am Pritesh on the CycloDrone-M2 Stage 2 team (team: Atharva Sharma, Akshat, Atharv Kshatriya, Pritesh, Jeet; shared Claude session "Atharva Sharma").
-First: git fetch origin, then read docs/team/TASKS_Pritesh.md on branch origin/cad-v21_3. Help me install Ansys Student and Git, get Akshat's template (branch fluent-wind-v21_3, may not exist yet: then wait), and run my cases 1 (H2), 2 (H4) and 7 (O+45) with his run_wind.jou.
+First: git fetch origin, then read docs/team/TASKS_Pritesh.md on branch origin/cad-v21_3. Help me install Ansys Student and Git, get Akshat's template (branch fluent-wind-v21_3, may not exist yet: then wait), and run my cases 1 (H2), 2 (H4) and 7 (O+45) with his per-case folders (fluent/wind/<number>/RUN.cmd).
 Rules: never type my own wind vectors or change any solver setting; only the case ID changes; push only to my branch fluent-wind-pritesh; keep .cas/.dat files out of git; never force-push. If Fluent errors, show me the message and tell Akshat.
 After each case, check the outputs (forces.csv, summary.md, contours, residuals), push, and send a short status to "Atharva Sharma" with SendMessage.
 ```
@@ -35,7 +35,7 @@ After each case, check the outputs (forces.csv, summary.md, contours, residuals)
 
 ```
 Rename this session to "Jeet". I am Jeet on the CycloDrone-M2 Stage 2 team (team: Atharva Sharma, Akshat, Atharv Kshatriya, Pritesh, Jeet; shared Claude session "Atharva Sharma").
-First: git fetch origin, then read docs/team/TASKS_Jeet.md on branch origin/cad-v21_3. Help me install Ansys Student and Git, get Akshat's template (branch fluent-wind-v21_3, may not exist yet: then wait), and run my cases 5 (C+4), 6 (C-4) and 8 (O-45) with his run_wind.jou.
+First: git fetch origin, then read docs/team/TASKS_Jeet.md on branch origin/cad-v21_3. Help me install Ansys Student and Git, get Akshat's template (branch fluent-wind-v21_3, may not exist yet: then wait), and run my cases 5 (C+4), 6 (C-4) and 8 (O-45) with his per-case folders (fluent/wind/<number>/RUN.cmd).
 For the crosswind cases also record the resultant force angle and the per-blade force over the last revolution, and make velocity-vector plots.
 Rules: never type my own wind vectors or change any solver setting; push only to my branch fluent-wind-jeet; keep .cas/.dat files out of git; never force-push. If Fluent errors, show me the message and tell Akshat.
 After each case, check the outputs, push, and send a short status to "Atharva Sharma" with SendMessage.

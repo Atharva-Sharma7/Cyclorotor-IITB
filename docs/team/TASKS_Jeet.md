@@ -22,13 +22,14 @@ Your laptop runs **Ansys Fluent** (free Student licence) with Akshat's wind temp
 | 8 | Oblique O−45 | 4 m/s at −45° (half head, half cross, other side) |
 | (9-11) | Vectoring / turbulence | Only if Atharva asks; whichever laptop is free first on 28 Nov |
 
-The wind directions are fixed in Akshat's template (`fluent/wind/AXES.md`). **Do not type your own vectors**: run the journal with the case ID.
+The wind directions are fixed in Akshat's template (`fluent/wind/AXES.md`). **Do not type your own vectors**: run the case folder Akshat built for it.
 
-**How to run one case** (Akshat's template says the exact command):
-1. Open Fluent (2D, double precision, 4 processes).
-2. File → Read → Journal → `fluent\wind\run_wind.jou`, and enter the case ID, for example `C+4`.
-3. Each case runs 12 revolutions, about 4-8 h. Keep the laptop plugged in, and set it to never sleep (Settings → System → Power → Sleep: Never).
-4. The outputs land in `fluent\wind\<ID>\`.
+**How to run one case** (Akshat's template, `fluent/wind/AXES.md`):
+1. Each case is a ready folder: `fluent\wind\<number>\` (yours: 5, 6, 8). It holds the mesh, UDF, journals and `RUN.cmd`.
+2. Copy the folder to a short local path (for example `C:\wind\5`), and double-click `RUN.cmd`. Fluent 2026 R1 Student starts and runs it: 2495 rpm, 12 revolutions, about 4-5 h.
+3. Keep the laptop plugged in, and set it to never sleep (Settings → System → Power → Sleep: Never). Run one case at a time.
+4. When it finishes, run `python fluent\wind\post_wind.py` on the folder (see `AXES.md`); it writes `forces.csv`, `summary.md` and the plots.
+5. Run your first case (5) first and send Atharva and Akshat a screenshot after the first revolution: no wind case had run before 28 Nov.
 
 **Extra for the crosswind cases:**
 - Note the **resultant force angle**: how far the thrust turns away from the hover direction.
@@ -37,7 +38,7 @@ The wind directions are fixed in Akshat's template (`fluent/wind/AXES.md`). **Do
 
 **Check while it runs:** the residuals should drop and stay flat, and the thrust per revolution should settle. On an error, screenshot it and send it to Akshat. Don't change settings yourself.
 
-## 3. What each case must produce (`fluent\wind\<ID>\`)
+## 3. What each case must produce (`fluent\wind\<number>\`)
 
 - `forces.csv` (per blade and the total), `summary.md`, `contours\` (pressure, velocity, and velocity vectors: PNG), `residuals.png`, `thrust_per_rev.png`.
 - The big `.cas.h5` / `.dat.h5` files: zip them to Google Drive and put the link in `summary.md`. **Not in git.**
