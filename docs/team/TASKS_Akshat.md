@@ -59,7 +59,7 @@ All cases: 2495 rpm, e 14, the same mesh, time step (0.5° or your production st
 
 ## 5. GitHub: get the code
 
-Repository: https://github.com/Atharva-Sharma7/Cyclorotor-IITB (private). If you get a 404, send Atharva your GitHub username.
+Repository: https://github.com/Atharva-Sharma7/Cyclorotor-IITB (private). Log in with the **team GitHub account** (ask Atharva).
 
 First time:
 ```powershell
@@ -69,7 +69,7 @@ cd Cyclorotor-IITB
 git config --global user.name "Akshat"
 git config --global user.email "your-github-email@example.com"
 ```
-The first clone opens a browser: log in and click **Authorize**.
+The first clone opens a browser: log in with the **team GitHub account** and click **Authorize**.
 
 Already cloned: just pull the latest.
 ```powershell

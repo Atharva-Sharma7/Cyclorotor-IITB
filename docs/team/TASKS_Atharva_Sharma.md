@@ -8,7 +8,7 @@ Your laptop does two jobs: the CAD (AutoCAD with Claude) and **one OpenFOAM case
 
 ## 1. Coordination jobs (today and tomorrow)
 
-1. **Add Pritesh and Jeet as collaborators** (GitHub → the repository → Settings → Collaborators → Add people), and Akshat and Atharv if they are not in yet.
+1. **Share the team GitHub and Claude account logins** with Pritesh and Jeet (privately, not in any file).
 2. **Agree the wind case matrix with everyone** (speeds 2 and 4 m/s; cases 0-11), so that Akshat can build the template tonight.
 3. **Agree the report base together:** Atharv's OpenFOAM report, updated to v21.3 (`docs/report/v21_3_report_updates.md`), plus Akshat's Fluent evidence.
 4. **Collect the branches:**

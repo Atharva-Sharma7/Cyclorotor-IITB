@@ -21,8 +21,7 @@ git config --global user.name "Atharv Kshatriya"
 git config --global user.email "your-github-email@example.com"
 git fetch origin
 ```
-- The first clone opens a browser: log in to GitHub and click **Authorize**.
-- If GitHub says **404 / not found**, send Atharva your GitHub username. He adds you as a collaborator, and you accept the e-mail invitation.
+- The first clone opens a browser: log in with the **team GitHub account** (ask Atharva for it) and click **Authorize**.
 
 **You already have the clone** `C:\CycloProp\Cyclorotor-IITB`. Skip the `clone` line and just run `git fetch origin` there. Your existing session "OpenFOAM tasks" can keep running; open the new session alongside it, or paste the prompt into the existing one.
 

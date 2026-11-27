@@ -46,7 +46,7 @@ The wind directions are fixed in Akshat's template (`fluent/wind/AXES.md`). **Do
 
 ## 4. GitHub: get the template (first time)
 
-Repository: https://github.com/Atharva-Sharma7/Cyclorotor-IITB (private). If you get a 404, send Atharva your GitHub username; he adds you, and you accept the e-mail invitation.
+Repository: https://github.com/Atharva-Sharma7/Cyclorotor-IITB (private). Log in with the **team GitHub account** (ask Atharva).
 
 ```powershell
 cd $HOME\Documents
@@ -57,7 +57,7 @@ git config --global user.email "your-github-email@example.com"
 git switch fluent-wind-v21_3
 git switch -c fluent-wind-jeet
 ```
-- The first clone opens a browser: log in and click **Authorize**.
+- The first clone opens a browser: log in with the **team GitHub account** and click **Authorize**.
 - If `fluent-wind-v21_3` does not exist yet, Akshat has not pushed the template: wait for his message.
 
 ## 5. GitHub: push your results (after each case)

@@ -21,8 +21,7 @@ git config --global user.name "Akshat"
 git config --global user.email "your-github-email@example.com"
 git fetch origin
 ```
-- The first clone opens a browser: log in to GitHub and click **Authorize**.
-- If GitHub says **404 / not found**, send Atharva your GitHub username. He adds you as a collaborator, and you accept the e-mail invitation.
+- The first clone opens a browser: log in with the **team GitHub account** (ask Atharva for it) and click **Authorize**.
 
 If you already have a clone, skip the `git clone` line and just run `git fetch origin` inside it.
 

@@ -80,7 +80,7 @@ Repository: **https://github.com/Atharva-Sharma7/Cyclorotor-IITB** (private)
 
 ### 1. One-time setup
 
-1. **Access:** if the link above shows "404", tell Atharva your GitHub username. He adds you under **Settings → Collaborators**, and you accept the e-mail invitation.
+1. **Access:** log in with the **team GitHub account** (ask Atharva).
 2. **Install Git for Windows** from https://git-scm.com/download/win, with the default options (it includes the login helper).
 3. **Tell git who you are** (once):
    ```powershell
@@ -98,7 +98,7 @@ git switch cad-v21_3
 git branch --show-current
 ```
 
-- The first clone opens a browser: log in to GitHub and click **Authorize**.
+- The first clone opens a browser: log in with the **team GitHub account** (ask Atharva) and click **Authorize**.
 - The last command must print `cad-v21_3`.
 - **From WSL** the same folder is `/mnt/c/CycloProp/Cyclorotor-IITB`, so you can run CalculiX and OpenFOAM there and use git from PowerShell.
 

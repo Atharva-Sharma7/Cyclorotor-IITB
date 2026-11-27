@@ -21,8 +21,7 @@ git config --global user.name "Pritesh"
 git config --global user.email "your-github-email@example.com"
 git fetch origin
 ```
-- The first clone opens a browser: log in to GitHub and click **Authorize**.
-- If GitHub says **404 / not found**, send Atharva your GitHub username. He adds you as a collaborator, and you accept the e-mail invitation.
+- The first clone opens a browser: log in with the **team GitHub account** (ask Atharva for it) and click **Authorize**.
 
 **Also tonight:** install **Ansys Student 2026 R1** (free, https://www.ansys.com/academic/students, about 40 GB free disk). Your Claude session helps with it.
 
