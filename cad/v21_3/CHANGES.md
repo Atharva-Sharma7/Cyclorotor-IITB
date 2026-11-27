@@ -299,7 +299,7 @@ The insert hand checks (`tools/fea/rerun_2026_11_26/crank_pin_insert`) pass only
 | Slip resistance along the slot (2 faces, μ 0.15) | about 360 N | 107 N peak: 3.4×; the stop also restrains +x |
 | Collar separation moment (preload × about 3 mm) | about 3.6 N·m | 1.76 N·m bound: 2.0× |
 | Bearing pressure under the collar (about 14 mm² of land) | about 85 MPa | 6061-T6 yield 276 MPa: 3.2× |
-| Bearing pressure under the nut (about 8 mm² of land each side of the slot) | about 145 MPa | 276 MPa: 1.9×. Lowest margin. A hardened 0.5 mm washer plate in the channel would spread it |
+| Bearing pressure under the nut (about 8 mm² of land in total: two 0.75 mm strips beside the slot) | about 145 MPa | 276 MPa: 1.9×. Lowest margin. A hardened 0.5 mm washer plate in the channel would spread it |
 | M3 tail tension (minor area 5.03 mm²) | about 240 MPa | hardened pin: OK |
 
 **AutoCAD checks:**
