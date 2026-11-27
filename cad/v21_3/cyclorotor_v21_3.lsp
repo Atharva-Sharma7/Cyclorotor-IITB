@@ -110,6 +110,9 @@
       ;; Lower-bushing p*v up to 1.17 MPa m/s at 2505 rpm; X 1.32 dry / about 2.6 greased (fixes_2026_11_25.py)
       ;; v21 cut M3: spar 8 x 6.4 (RI 3.2), spar FOS 2.24 at 2400 rpm; crank joint bonded + pinned
       C211_SPAR_RO 4.0  C211_SPAR_RI 3.2  C211_BUSH_RO 5.5  C211_BUSH_FL 7.0  C211_BUSH_H 8.0
+      ;; v21.3 item 5: spar axial stops, 6061 rings bonded on each spar: one under the lower bushing flange,
+      ;; one above the upper bushing end (both iglidur thrust faces). Outer radius, length, axial gap each
+      C211_SPAR_STOP (list 5.0 1.2 0.1)
       ;; rev 6 spar root plug (FEA final-geometry section): pultruded CF dia 6.4 / 4, 20 long, bonded in
       ;; the spar bore from the blade-root face (z blade0) up 20 mm (modelled line-on-line at the spar ID)
       C211_PLUG_ON T  C211_PLUG_L 20.0  C211_PLUG_RI 2.0
@@ -507,6 +510,13 @@
                                  (c211:cyl (car p) (cadr p) (- zb 1.0) C211_BUSH_FL 1.0))
                         (c211:cyl (car p) (cadr p) (- zb 3.0) (+ C211_SPAR_RO 0.05) (+ C211_BUSH_H 5.0)))
                (strcat "PivotBushing_" (itoa (1+ j))) "IGLIDUR_X" T))
+    ;; v21.3 item 5: spar stops (end play 2 x gap)
+    (c211:add (c211:ring (car p) (cadr p) (- zl 2.0 (caddr C211_SPAR_STOP) (cadr C211_SPAR_STOP))
+                         (car C211_SPAR_STOP) (+ C211_SPAR_RO 0.02) (cadr C211_SPAR_STOP))
+              (strcat "SparStop_Lo_" (itoa (1+ j))) "AL" T)
+    (c211:add (c211:ring (car p) (cadr p) (+ zh C211_SPD_T (caddr C211_SPAR_STOP))
+                         (car C211_SPAR_STOP) (+ C211_SPAR_RO 0.02) (cadr C211_SPAR_STOP))
+              (strcat "SparStop_Up_" (itoa (1+ j))) "AL" T)
     ;; crank (7075) clamped on spar, tip carries a pin down to this blade's rod layer
     (c211:add (c211:sub (c211:link p q C211_CRANK_W zc C211_CRANK_T)
                       (c211:cyl (car p) (cadr p) (- zc 1.0) (+ C211_SPAR_RO 0.05) (+ C211_CRANK_T 2.0)))

@@ -404,3 +404,35 @@ Items 1-4 added 6.8 g of CAD mass (524.2 → 531.0 g), which would put the expec
 
 - The low edge sits on the 2.5 line. It goes back above 2.5 as soon as the gearmotor-cradle allowance inside the 14.5 g of estimated build items is removed, because the cradle is now in the CAD. Its size is not recorded: whoever owns the mass ledger should book it.
 - Items 5-7 (spar stops, inserts, motor model) will add mass again, so each must be weighed against this line.
+
+## Checklist item 5: blade spar axial stops (27 Nov 2026)
+
+**Problem.** Each spar, with its blade and crank, could slide 5.5 mm along its axis: up 2.0 mm until the blade top met the upper bushing flange, and down 3.5 mm until the blade root met the lower boss doubler. That shift tilts the rod by up to 1.7°.
+
+**Fix (`C211_SPAR_STOP` = OD 10, length 1.2, gap 0.1).** Two 6061 stop rings are bonded on each spar, 8 in all at 0.09 g each:
+- `SparStop_Lo_j` (z −10.3 to −9.1) sits under the lower bushing flange, so the spar cannot rise.
+- `SparStop_Up_j` (z 265.1 to 266.3) sits on the upper bushing end, flush with the spider top, so the spar cannot drop.
+
+Both faces are iglidur X, so the bushings act as the thrust washers for the ±36° pitch oscillation. The end play is 0.2 mm in total, which allows a rod tilt of about 0.06°. Bond the rings with the blade set in a jig at mid-play.
+
+**Link to items 13-14.** The lower ring sits in the 5.5 mm between the crank top (−15.0) and the flange. If FE confirms the item-14 crank hub (an OD 10 collar up to the flange), the hub takes over the lower stop and this ring is removed.
+
+**AutoCAD checks:**
+- The rings sit 0.1 mm off the bushing faces. Moving `SparStop_Lo_1` 0.2 mm up makes it hit `PivotBushing_1`, which shows the check is live.
+- Stop rings against every solid at 12 rotor angles: 0.
+- Collision sweep over 36 rotor angles: 0.
+- Static all-pairs: only the 20 known item-16 overlaps.
+- `param-check` and `table-check` return nil. Pitch is +45.70° / −27.13°.
+
+| Quantity | Before | After |
+|---|---|---|
+| Solids | 89 | 97 (+ 8 stop rings) |
+| MODULE_TOTAL | 526.3 g | **527.1 g** (+0.8 g; 0.72 g of rings plus rounding) |
+| ROTATING | 227.8 g | 228.5 g |
+
+The expected build is about 536.9 g, giving low-edge T/W 2.495 before the cradle allowance is taken out of the 14.5 g estimate.
+
+**Still to do for item 5:**
+- Sheet 05 or 02: the stop rings and their bond.
+- BOM row.
+- The assembly step: set mid-play in the jig before the bond cures.
