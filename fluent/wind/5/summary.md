@@ -28,11 +28,11 @@ Mean force per blade over the last revolution (revolution 12; 2D × 0.25 m):
 
 ![residuals](residuals.png)
 
-Contours: `contours/` (pressure, velocity magnitude and velocity vectors at 90/180/270/360° of the last revolution) from `snap1-4`, made by `make_contours.py`. Case/data files are not in git: link _to be added_.
+Contours: `contours/` (pressure, velocity magnitude and velocity vectors at 90/180/270/360° of the last revolution) from `snap1-4`, made by `make_contours.py`. Case/data files are not in git: kept on Jeet’s laptop (E:windWIND*), Drive link _to be added_.
 
 ## Settling check (Jeet, 29 Nov 2026; replaces the 28 Nov |F|-based flag)
 
-**Status: computed; size of the crosswind effect under check (C−4 running).** No motor or rpm conclusion yet (Akshat, 28 Nov): +113 % thrust and +148 % power against hover are checked against case 6 (C−4).
+**Status: computed. Set-up clean; the large change is a rotation-direction (advancing/retreating side) asymmetry (Akshat, 29 Nov).** C−4 (case 6) gives axial −13.1 % and aero power −62.1 % against hover, while this case gives +113.5 % / +148.0 %. Folders 5 and 6 differ only in the wind sign. Pritesh's case 7 (O+45) is the next check. See `../6/summary.md` for the side-by-side table.
 
 **Settled on the axial value: thrust along t changed +2.0 % from revolution 11 to 12 (≤ 3 %).** Lateral force +1.6 %, |F| +2.05 %. Restart files are kept on E:\wind\WIND5_Cp4 in case an extension is wanted.
 
@@ -51,3 +51,8 @@ Earlier revolutions (axial N): 13.10, 14.97, 20.63, 23.39, 24.66, 27.59, 30.31 f
 Run checks: no NaN or divergence; pitch_check error 0.000000° on all 4500 steps; TE-to-pivot distance 0.05250 m (max deviation about 1e-7 m); outlet reversed flow 1 face (1.7 %) on most iterations, 2 faces (3.4 %) on 352 and 3 faces (5.2 %) on 3; below Akshat's 10 % note level. The "translational and rotational mesh motion" warning is printed every step; Akshat confirmed it is harmless.
 
 Run: Jeet's laptop, Fluent 2026 R1 Student, 2D double precision, 4 processes; 28 Nov 11:07 → 19:13 (about 5.6–8.7 s/step). Final case/data (`part05.cas.h5`/`.dat.h5`, `snap1-4`) kept on E:\wind\WIND5_Cp4 for a possible extension.
+
+
+## Wake extent (wide velocity pictures, snap4 = 360° of the last revolution)
+
+`contours/snap4_velocity_wide_domain.png` (whole domain, far boundary r = 2.2 m) and `contours/snap4_velocity_wide_2m.png`: the rotor jet leaves towards the lower left, skewed by the crosswind. A weaker plume (about 20–25 m/s) **reaches the far boundary on the upper left, at about 155° from +x**. That is on the outlet (downwind) half, which fits the 1–3 outlet faces with reversed flow during the run. Two large slow recirculation cells sit above and below the jet. The wake touching the boundary may affect the C+4 result somewhat; a larger domain would show how much.
