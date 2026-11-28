@@ -11,46 +11,46 @@
   "d_notch": 1.6,
   "h_x": 0.12
  },
- "n_nodes": 159893,
+ "n_nodes": 165377,
  "n_elem": {
-  "ECRANK": 35606,
-  "EPIN": 11097,
-  "ESPAR": 20769,
-  "EXPIN": 35099
+  "ECRANK": 35819,
+  "EPIN": 11096,
+  "ESPAR": 23930,
+  "EXPIN": 35309
  },
- "mesh_s": 51.2,
+ "mesh_s": 52.6,
  "checks": {
   "ECRANK": {
-   "volume": 1184.899580737518,
-   "min_detJ": 0.0004835009668060308,
+   "volume": 1184.899576056416,
+   "min_detJ": 0.0005474485004041893,
    "n_negative": 0,
-   "max_midnode_offset_rel": 0.029583627829778237,
-   "volume_occ": 1184.9014711497068,
-   "volume_err_rel": -1.5954172013499246e-06
+   "max_midnode_offset_rel": 0.02509141578170696,
+   "volume_occ": 1184.9008510288702,
+   "volume_err_rel": -1.076016151957404e-06
   },
   "EPIN": {
-   "volume": 345.5675769899774,
-   "min_detJ": 0.00813415955882353,
+   "volume": 345.56758102667783,
+   "min_detJ": 0.00813415924320723,
    "n_negative": 0,
    "max_midnode_offset_rel": 0.059769152341185836,
    "volume_occ": 345.57519189487715,
-   "volume_err_rel": -2.203545010859287e-05
+   "volume_err_rel": -2.2023769002621485e-05
   },
   "ESPAR": {
-   "volume": 297.06097306660973,
-   "min_detJ": 0.0005907452429432095,
+   "volume": 355.1412278949518,
+   "min_detJ": 0.0005117200195194982,
    "n_negative": 0,
-   "max_midnode_offset_rel": 0.03612021382374051,
-   "volume_occ": 297.0597299672325,
-   "volume_err_rel": 4.184678203955627e-06
+   "max_midnode_offset_rel": 0.03730749129960637,
+   "volume_occ": 355.13973288337826,
+   "volume_err_rel": 4.209643233554772e-06
   },
   "EXPIN": {
-   "volume": 17.64652396060979,
-   "min_detJ": 0.00039304677827664694,
+   "volume": 17.646524041304417,
+   "min_detJ": 0.0005412981201603187,
    "n_negative": 0,
-   "max_midnode_offset_rel": 0.02664989965667959,
-   "volume_occ": 17.646403045545462,
-   "volume_err_rel": 6.852108274779667e-06
+   "max_midnode_offset_rel": 0.02389162215356544,
+   "volume_occ": 17.646334731544563,
+   "volume_err_rel": 1.0727993248194068e-05
   }
  },
  "geometry": {
@@ -67,6 +67,8 @@
   "xpin_l": 10.0,
   "xpin_z": -17.25,
   "xpin_axis": "y",
+  "spar_bot": -22.5,
+  "spar_end_distance": 5.25,
   "spar_wall_model": 0.8499999999999996,
   "spar_wall_real": 0.7999999999999998,
   "ring_wall": 0.9500000000000002
@@ -139,7 +141,7 @@
    "desc": "1 N along +x (crank axis, outward) on the 684ZZ seat B2 (z -32.5..-28.5), resultant at z -30.500",
    "kind": "cload",
    "info": {
-    "z_resultant": -30.50000050312838,
+    "z_resultant": -30.50000050312839,
     "band": [
      -32.5,
      -28.5
@@ -152,7 +154,7 @@
    "desc": "1 N along +y (z x crank) on the 684ZZ seat B2 (z -32.5..-28.5), resultant at z -30.500",
    "kind": "cload",
    "info": {
-    "z_resultant": -30.50000050312838,
+    "z_resultant": -30.50000050312839,
     "band": [
      -32.5,
      -28.5
@@ -236,11 +238,11 @@
    "kind": "cload",
    "info": {
     "sum_F": [
-     4.2283910704144143e-10,
-     -0.11565533338117019,
+     4.763953632389627e-10,
+     -0.11565533420379054,
      0.0
     ],
-    "sum_Mz": -2.653077412847331
+    "sum_Mz": -2.653077431666266
    }
   }
  ],
@@ -256,16 +258,16 @@
   "SPIN210": 58,
   "SXPP": 310,
   "SXQP": 308,
-  "SXPM": 310,
-  "SXQM": 312
+  "SXPM": 306,
+  "SXQM": 308
  },
  "contact": {
-  "SBOREC": 2440,
-  "SBORES": 2440
+  "SBOREC": 2464,
+  "SBORES": 2464
  },
  "k_contact": 1000000.0,
  "duplicated": {
-  "n_duplicated": 4994,
+  "n_duplicated": 5042,
   "z_range": [
    -19.5,
    -15.0

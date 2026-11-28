@@ -24,6 +24,7 @@ from pathlib import Path
 
 import numpy as np
 
+import build_crank_xpin as BX
 import common as C
 import post_ccx as P
 import xpin_statics as XS
@@ -31,7 +32,7 @@ import xpin_statics as XS
 D_PIN = 1.5
 T_RING = C.CRANK_W / 2 - C.SPAR_BORE_R          # 0.95 mm
 T_SPAR = C.SPAR_RO - C.SPAR_RI                  # 0.80 mm real wall (the model's 0.85 includes the bond line)
-E_END = 0.5 * (C.Z_CRANK_TOP - C.Z_CRANK_BOT)   # 2.25 mm, hole centre to the spar end (spar starts at the crank face)
+E_END = BX.Z0 - BX.Z_SPAR_BOT                    # 5.25 mm, hole centre to the spar end (CAD item 17b; 2.25 mm before)
 TARGET = 1.5
 # Capacities. Each value names its source; None = not yet sourced (the factor is then not printed).
 CAPACITY = dict(

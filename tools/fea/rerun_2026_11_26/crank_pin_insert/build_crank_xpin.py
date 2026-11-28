@@ -16,7 +16,8 @@ Geometry: build_crank.py variant v213 (crank as drawn, crank pin bonded in its b
     outline lies up to 0.06 mm lower, where the CAD pin stands proud by that much;
   - holes line-on-line in the crank ring (wall 0.95 mm) and both spar walls (0.85 mm in the model, because the
     0.05 mm bond line is modelled as spar as in build_crank.py; 0.8 mm real).
-The spar starts at the crank's lower face (lsp c211:ring from zc), so the pin centre is 2.25 mm from the spar end.
+The spar runs 3 mm past the crank's lower face (CAD v21.3 item 17b, 29 Nov 2026: lsp C211_SPAR_EXT 3.0, ring from
+zc - 3), so it starts at z -22.5 and the pin centre is 5.25 mm from the spar end (2.25 mm before item 17b).
 Section surfaces (post_xpin.py): SXPP / SXPM are the pin cross-sections on the bore surface r = 4.05 (its two shear
 planes, y > 0 / y < 0), taken on the ring-side pin elements; SXQP / SXQM are the cross-sections on the spar inner
 surface r = 3.2, where the pin enters the spar's hollow. The spar wall's bearing load is the difference.
@@ -38,6 +39,8 @@ import xpin_statics as XS
 XPIN_R = 0.75
 XPIN_L = 10.0
 Z0 = 0.5 * (C.Z_CRANK_BOT + C.Z_CRANK_TOP)          # -17.25
+SPAR_EXT = 3.0                                      # CAD v21.3 item 17b: spar past the crank's lower face
+Z_SPAR_BOT = C.Z_CRANK_BOT - SPAR_EXT               # -22.5
 LEVELS = {
     "L1": dict(h_glob=1.00, h_loc=0.40, h_bore=0.40, h_ring=0.36, d_notch=2.0, h_x=0.20),
     "L2": dict(h_glob=0.80, h_loc=0.30, h_bore=0.30, h_ring=0.26, d_notch=1.6, h_x=0.12),
@@ -97,8 +100,8 @@ def build(model, level):
     ch = occ.addCone(xp, 0, zbb - 0.2, 0, 0, C.CHAMFER + 0.2, C.PIN_R + C.CHAMFER + 0.2, C.PIN_R)
     crank, _ = occ.cut(crank, [(3, sb), (3, pb), (3, ch)])
     pins = [(3, occ.addCylinder(xp, 0, a, 0, 0, b - a, C.PIN_R)) for a, b in zip(zl[:-1], zl[1:]) if a >= zpb - 1e-9]
-    so = occ.addCylinder(0, 0, zb, 0, 0, C.Z_SPAR_END - zb, C.SPAR_BORE_R)
-    si = occ.addCylinder(0, 0, zb - 1, 0, 0, C.Z_SPAR_END - zb + 2, C.SPAR_RI)
+    so = occ.addCylinder(0, 0, Z_SPAR_BOT, 0, 0, C.Z_SPAR_END - Z_SPAR_BOT, C.SPAR_BORE_R)
+    si = occ.addCylinder(0, 0, Z_SPAR_BOT - 1, 0, 0, C.Z_SPAR_END - Z_SPAR_BOT + 2, C.SPAR_RI)
     spar, _ = occ.cut([(3, so)], [(3, si)])
     # the fragment splits the cross-pin where it overlaps the crank ring and the spar walls: the overlaps become
     # the pin's ring and wall pieces (the holes, line-on-line), the rest is the piece across the spar's hollow
@@ -348,7 +351,8 @@ def build(model, level):
                 n_elem={k: int(len(e)) for k, (e, c) in els.items()}, mesh_s=round(t_mesh, 1), checks=chk,
                 geometry=dict(pin="v213", boss_h=0.0, boss_r=0.0, hub_top=None, z_bore_exit=zbb, z_bond_top=zbond,
                               z_crank_bot=zb, z_crank_top=zt, hub_r=BC.HUB_R, xpin_r=XPIN_R, xpin_l=XPIN_L,
-                              xpin_z=Z0, xpin_axis="y", spar_wall_model=C.SPAR_BORE_R - C.SPAR_RI,
+                              xpin_z=Z0, xpin_axis="y", spar_bot=Z_SPAR_BOT, spar_end_distance=Z0 - Z_SPAR_BOT,
+                              spar_wall_model=C.SPAR_BORE_R - C.SPAR_RI,
                               spar_wall_real=C.SPAR_RO - C.SPAR_RI, ring_wall=C.CRANK_W / 2 - C.SPAR_BORE_R),
                 bands={k: v for k, v in B.items()}, z_levels_pin=zl,
                 unit_cases=[dict(name=n, desc=d, kind=k, info=i) for n, d, k, p, i in unit],
