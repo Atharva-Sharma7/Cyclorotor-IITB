@@ -1,6 +1,6 @@
 # Wind case 1: H2
 
-headwind: air moves against the thrust, -V t. Wind vector [-1.9601, -0.3977] m/s (191.47° from +x); 2495 rpm, 1°/step × 8 iterations, revolutions 11–12 averaged. Files: `forces.csv` (per step), `summary.json`, `../../results/WIND1_H2_summary.json`.
+headwind: air moves against the thrust, -V t. Wind vector [-1.9601, -0.3977] m/s (191.47° from +x); 2495 rpm, 1°/step × 8 iterations, revolutions 11–12 averaged. Files: `forces.csv` (per step), `summary.json`.
 
 | Quantity | Value |
 |---|---|
@@ -12,8 +12,18 @@ headwind: air moves against the thrust, -V t. Wind vector [-1.9601, -0.3977] m/s
 | Torque about the rotor axis | 0.7780 N·m |
 | Aero power / blade pitching power | 203.3 W / 42.3 W (2D) |
 | Shaft power, 3D ((aero + pitching) × 1.35 ÷ 0.9) | 368 W |
-| Last-revolution thrust change | -1.24 % |
+| Last-revolution change of the resultant \|F\| | -1.24 % |
 | Against hover (WIND0_HOVER_summary.json, 2495 rpm): axial / aero power | -11.1 % / -10.6 % |
+
+Axial force per revolution, last 5 revolutions (along t at 11.47°, 2D × 0.25 m; same revolution windows as post_cyclo.py, time-weighted; from `forces.csv`). Axial last-revolution change: **-1.22 %**. `thrust_per_rev.png` plots the resultant |F| per revolution, not the axial force.
+
+| Revolution | Axial force along t (N) | Resultant \|F\| (N) |
+|---|---|---|
+| 8 | 13.816 | 13.862 |
+| 9 | 14.011 | 14.066 |
+| 10 | 13.898 | 13.938 |
+| 11 | 14.031 | 14.079 |
+| 12 | 13.860 | 13.904 |
 
 Mean force per blade over the last revolution (revolution 12; 2D × 0.25 m):
 
