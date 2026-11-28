@@ -1,8 +1,8 @@
 # og_2495: still-air hover reference at 2495 rpm (OpenFOAM, Atharva's laptop)
 
-Run 28 Nov 19:21 – 29 Nov 04:5x IST, 12 revolutions, 24219 steps, 8 MPI ranks (OF-1/OF-2 used 6; OpenMPI here allows 8 physical cores). Same mesh (md5 0e2c49064d969ee91ce2a8e1dd552eb8) and case files as `cfd/og_2495`. No errors in the log; max Courant about 11.9 (adaptive step, maxCo 12).
+Run 28 Nov 19:21 – 29 Nov 04:14 IST, 12 revolutions, 24219 steps, 8 MPI ranks (OF-1/OF-2 used 6; OpenMPI here allows 8 physical cores). Same mesh (md5 0e2c49064d969ee91ce2a8e1dd552eb8) and case files as `cfd/og_2495`. No errors in the log; max Courant about 11.9 (adaptive step, maxCo 12).
 
-Pack: `cyclo2d_og_2495__Atharva-Windows__20261128T2346Z.tar.gz` (the timestamp is the UTC pack time of day 28, written by farm.sh).
+Pack: `cyclo2d_og_2495__Atharva-Windows__20261128T2346Z.tar.gz` (the timestamp is the UTC pack time, written by farm.sh; 23:46 UTC = 05:16 IST).
 
 Per-revolution means from `revmeans.py` (unit span 0.001 m; ×250 gives the 0.25 m 2D force), axial = along the hover thrust axis at 11.47° from +x:
 
