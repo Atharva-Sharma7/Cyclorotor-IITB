@@ -30,29 +30,24 @@ Mean force per blade over the last revolution (revolution 12; 2D × 0.25 m):
 
 Contours: `contours/` (pressure, velocity magnitude and velocity vectors at 90/180/270/360° of the last revolution) from `snap1-4`, made by `make_contours.py`. Case/data files are not in git: link _to be added_.
 
-## Settling check (Jeet, 28 Nov 2026)
+## Settling check (Jeet, 29 Nov 2026; replaces the 28 Nov |F|-based flag)
 
 **Status: computed; size of the crosswind effect under check (C−4 running).** No motor or rpm conclusion yet (Akshat, 28 Nov): +113 % thrust and +148 % power against hover are checked against case 6 (C−4).
 
-**Flag: axial settled (+2.1 %/rev), lateral still rising (|F| +4.8 %/rev, rev 11 → 12).** No extension for now; restart files kept on E:. Under Akshat's rule (≤3 % settled, 3–5 % use with flag, >5 % extend), |F| is in the 3–5 % band; the time-weighted axial thrust changed +2.05 % over the last revolution.
+**Settled on the axial value: thrust along t changed +2.0 % from revolution 11 to 12 (≤ 3 %).** Lateral force +1.6 %, |F| +2.05 %. Restart files are kept on E:\wind\WIND5_Cp4 in case an extension is wanted.
 
-Mean force per revolution (4-blade total, 2D per unit span, mesh axes; ×0.25 m for the module section):
+Per revolution, time-weighted, 2D × 0.25 m. Revolutions are counted by rotor angle as in post_cyclo.py (revolution 1 includes the 1-revolution spin-up), so the 11–12 means match `summary.json` (axial 33.470 N):
 
-| Rev | Fx (N/m) | Fy (N/m) | \|F\| (N/m) | Change |
+| Rev | Axial, along t (N) | Lateral, along n (N) | \|F\| (N) | Axial change |
 |---|---|---|---|---|
-| 1 | 27.3 | 48.8 | 56.0 | (spin-up) |
-| 2 | 67.9 | 21.7 | 71.3 | |
-| 3 | 64.1 | 41.6 | 76.4 | |
-| 4 | 78.2 | 57.5 | 97.1 | +27.1 % |
-| 5 | 84.6 | 66.7 | 107.7 | +10.9 % |
-| 6 | 93.0 | 75.2 | 119.6 | +11.0 % |
-| 7 | 101.2 | 78.4 | 128.0 | +7.1 % |
-| 8 | 107.9 | 85.7 | 137.8 | +7.7 % |
-| 9 | 112.1 | 91.5 | 144.7 | +5.0 % |
-| 10 | 107.4 | 98.0 | 145.4 | +0.4 % |
-| 11 | 113.7 | 99.1 | 150.8 | +3.7 % |
-| 12 | 119.2 | 103.8 | 158.0 | +4.8 % |
+| 8 | 30.833 | +16.381 | 34.914 | +1.7 % |
+| 9 | 32.391 | +17.430 | 36.783 | +5.1 % |
+| 10 | 32.137 | +18.299 | 36.952 | −0.8 % |
+| 11 | 33.138 | +19.629 | 38.501 | +3.1 % |
+| 12 | 33.804 | +19.951 | 39.291 | **+2.0 %** |
 
-Run checks: no NaN or divergence; pitch_check error 0.000000° on all 4500 steps; TE-to-pivot distance 0.05250 m (max deviation about 1e-7 m); outlet reversed flow 1 face (1.7 %) on most iterations, 2 faces (3.4 %) on 352 and 3 faces (5.2 %) on 3; below Akshat’s 10 % note level. The "translational and rotational mesh motion" warning is printed every step; Akshat confirmed it is harmless.
+Earlier revolutions (axial N): 13.10, 14.97, 20.63, 23.39, 24.66, 27.59, 30.31 for revolutions 1–7. Note: the 28 Nov run-time log counted revolutions as 360-step blocks from step 1. That count is offset by half a revolution by the spin-up and gave +4.8 % for its last block; it is superseded by this table.
+
+Run checks: no NaN or divergence; pitch_check error 0.000000° on all 4500 steps; TE-to-pivot distance 0.05250 m (max deviation about 1e-7 m); outlet reversed flow 1 face (1.7 %) on most iterations, 2 faces (3.4 %) on 352 and 3 faces (5.2 %) on 3; below Akshat's 10 % note level. The "translational and rotational mesh motion" warning is printed every step; Akshat confirmed it is harmless.
 
 Run: Jeet's laptop, Fluent 2026 R1 Student, 2D double precision, 4 processes; 28 Nov 11:07 → 19:13 (about 5.6–8.7 s/step). Final case/data (`part05.cas.h5`/`.dat.h5`, `snap1-4`) kept on E:\wind\WIND5_Cp4 for a possible extension.
