@@ -12,7 +12,14 @@ tailwind: air moves along the thrust, into the wake, +V t. Wind vector [1.9601, 
 | Torque about the rotor axis | 0.8446 N·m |
 | Aero power / blade pitching power | 220.7 W / 35.6 W (2D) |
 | Shaft power, 3D ((aero + pitching) × 1.35 ÷ 0.9) | 384 W |
-| Last-revolution thrust change | -1.30 % |
+| Last-revolution change: axial (thrust) / resultant abs(F) | **-1.06 %** / -1.30 % |
+
+Per-revolution means, last 5 revolutions (2D × 0.25 m):
+
+| Revolution | 8 | 9 | 10 | 11 | 12 |
+|---|---|---|---|---|---|
+| Axial (thrust), N | 16.18 | 16.18 | 16.25 | 16.11 | 15.94 |
+| Lateral, N | -2.21 | -1.66 | -1.96 | -1.99 | -1.40 |
 | Against hover (WIND0_HOVER_summary.json, 2495 rpm): axial / aero power | +2.2 % / -3.0 % |
 
 Mean force per blade over the last revolution (revolution 12; 2D × 0.25 m):

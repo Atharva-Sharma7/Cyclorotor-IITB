@@ -56,6 +56,15 @@ res = dict(case=info.get("case"), name=info.get("name"), wind=info.get("wind_vec
            torque_Nm=S["torque_Nm"], P_aero_W=S["P_aero_W"], P_pitch_W=S["P_pitch_W"],
            shaft_power_W=(S["P_aero_W"] + S["P_pitch_W"]) * 1.35 / 0.9, thrust3D_N=0.95 * A, thrust3D_band_N=[0.90 * A, 1.00 * A],
            last_rev_change_pct=S["last_rev_change_pct"], per_rev=S["per_rev"], revs_averaged=[nrev - 1, nrev])
+# per-revolution AXIAL (along t) and lateral means (29-11-2026): 'settled' is judged on the axial force (the thrust);
+# last_rev_change_pct above comes from post_cyclo.py and is the resultant |F|.
+res["axial_per_rev_N"], res["lateral_per_rev_N"] = {}, {}
+for k in range(1, nrev + 1):
+    mk = (D["revs"] > k - 1) & (D["revs"] <= k)
+    wk = dt[mk] / dt[mk].sum()
+    res["axial_per_rev_N"][k] = float(np.sum(ax_[mk] * wk))
+    res["lateral_per_rev_N"][k] = float(np.sum(lat[mk] * wk))
+res["axial_last_rev_change_pct"] = 100 * (res["axial_per_rev_N"][nrev] / res["axial_per_rev_N"][nrev - 1] - 1)
 # per-blade mean force over the LAST revolution (crosswind cases: how the load moves between blades)
 m1 = (D["revs"] > nrev - 1) & (D["revs"] <= nrev)
 w1 = dt[m1] / dt[m1].sum()
@@ -81,7 +90,9 @@ np.savetxt(C / "forces.csv", np.column_stack([D[c] for c in cols] + [ax_, lat]),
 # 3. plots
 pr = S["per_rev"]
 fig, axp = plt.subplots(figsize=(6.4, 3.4))
-axp.plot([r["rev"] for r in pr], [r["T"] for r in pr], "o-", color="#0072B2", label="thrust per revolution (2D x 0.25 m)")
+axp.plot(list(res["axial_per_rev_N"]), list(res["axial_per_rev_N"].values()), "o-", color="#0072B2",
+         label="thrust = force along t, per revolution (2D x 0.25 m)")
+axp.plot([r["rev"] for r in pr], [r["T"] for r in pr], ".:", color="#888888", lw=1, label="resultant abs(F), for reference")
 axp.axvspan(nrev - 1.5, nrev + 0.5, color="#888888", alpha=0.15, lw=0, label="averaged")
 if "hover" in res:
     axp.axhline(res["hover"]["axial_N"], color="#D55E00", ls="--", lw=1.2, label="hover, along t")
@@ -125,7 +136,13 @@ L_ = ["# Wind case %s: %s" % (info.get("case", "?"), info.get("name", tag)), "",
       "| Torque about the rotor axis | %.4f N·m |" % S["torque_Nm"],
       "| Aero power / blade pitching power | %.1f W / %.1f W (2D) |" % (S["P_aero_W"], S["P_pitch_W"]),
       "| Shaft power, 3D ((aero + pitching) × 1.35 ÷ 0.9) | %.0f W |" % res["shaft_power_W"],
-      "| Last-revolution thrust change | %+.2f %% |" % S["last_rev_change_pct"]]
+      "| Last-revolution change: axial (thrust) / resultant abs(F) | **%+.2f %%** / %+.2f %% |" % (
+          res["axial_last_rev_change_pct"], S["last_rev_change_pct"])]
+L_ += ["", "Per-revolution means, last 5 revolutions (2D × 0.25 m):", "",
+       "| Revolution | " + " | ".join(str(k) for k in range(max(1, nrev - 4), nrev + 1)) + " |",
+       "|---" * (min(5, nrev) + 1) + "|",
+       "| Axial (thrust), N | " + " | ".join("%.2f" % res["axial_per_rev_N"][k] for k in range(max(1, nrev - 4), nrev + 1)) + " |",
+       "| Lateral, N | " + " | ".join("%+.2f" % res["lateral_per_rev_N"][k] for k in range(max(1, nrev - 4), nrev + 1)) + " |"]
 if "hover" in res:
     L_ += ["| Against hover (%s, %g rpm): axial / aero power | %+.1f %% / %+.1f %% |" % (
         res["hover"]["file"], res["hover"]["rpm"], res["hover"]["d_axial_pct"], res["hover"]["d_power_pct"])]

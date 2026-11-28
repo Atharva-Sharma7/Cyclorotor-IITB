@@ -12,7 +12,14 @@ oblique: V(-cos45 t - sin45 n). Wind vector [-2.2095, -3.3344] m/s (236.47° fro
 | Torque about the rotor axis | 0.5404 N·m |
 | Aero power / blade pitching power | 141.2 W / 15.5 W (2D) |
 | Shaft power, 3D ((aero + pitching) × 1.35 ÷ 0.9) | 235 W |
-| Last-revolution thrust change | +0.65 % |
+| Last-revolution change: axial (thrust) / resultant abs(F) | **+0.66 %** / +0.65 % |
+
+Per-revolution means, last 5 revolutions (2D × 0.25 m):
+
+| Revolution | 8 | 9 | 10 | 11 | 12 |
+|---|---|---|---|---|---|
+| Axial (thrust), N | 12.36 | 11.93 | 12.22 | 13.01 | 13.10 |
+| Lateral, N | -10.42 | -10.03 | -9.85 | -11.80 | -11.86 |
 | Against hover (WIND0_HOVER_summary.json, 2495 rpm): axial / aero power | -16.7 % / -37.9 % |
 
 Mean force per blade over the last revolution (revolution 12; 2D × 0.25 m):
