@@ -3,11 +3,11 @@ Motor_V2812_KV925,76.00,1,MOTOR
 Blade,58.01,4,BLADE
 MainShaft,41.54,1,CFRP
 MainBearing_61804,36.00,2,BRG61804
-Spar,32.26,4,CFRP
+Spar,32.24,4,CFRP
 BearingCartridge,26.39,1,AL
 LowerSidePlate,18.21,1,SANDWICH_LO
 UpperSidePlate,16.71,1,SANDWICH
-Crank,13.38,4,AL7075
+Crank,13.34,4,AL7075
 ShaftPulley_2MGT_88T,11.17,1,PACF
 VectorServo_Pololu5200,11.11,1,SERVO
 CrankPin,10.85,4,STEEL
@@ -44,6 +44,7 @@ StrutFoot_210,1.70,1,AL
 CartridgeLowerLug,1.53,1,AL
 ServoPinion_m08_15T,1.50,1,AL7075
 BossDoubler,1.27,4,CFRP
+CrossPin,0.55,4,STEEL
 EccStop_SetScrew_M3x12,0.50,1,STAINLESS
 AxialRing_Upper,0.40,1,AL
 SparStop_Up,0.36,4,AL
@@ -58,10 +59,10 @@ ServoOutputShaft,0.19,1,SERVO
 PinRetainer_Lo,0.13,4,AL
 PinRetainer_Up,0.13,4,AL
 
-GEOMETRIC_g,490.0
+GEOMETRIC_g,490.4
 PURCHASED_g,35.7
-MODULE_TOTAL_g,525.6
-ROTATING_g,227.2
+MODULE_TOTAL_g,526.1
+ROTATING_g,227.7
 purchased:ESC_BLITZ_E55,5.7,1,-
 purchased:Wiring,6.0,1,-
 purchased:Fasteners_adhesive,11.5,1,-

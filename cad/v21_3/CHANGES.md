@@ -633,3 +633,33 @@ The expected build is about 535.4 g, giving **low-edge T/W 2.503** and central 2
 - **A design couple remains from the rod stack.** It needs about **0.14 g per spider plane at r 110** (0.27 g in total). It is booked as **+0.3 g** in `design_point_v21_3.json`: expected build 535.7 g, T/W 2.775 / 2.501. Sheets 01 and 09 were re-plotted with these values.
 - **Option to halve it:** give opposite blades rod layers 5 mm apart (layer order 0 / 10 / 5 / 15 instead of 0 / 5 / 10 / 15). That changes the crank-pin bearing heights, so it is next-phase work.
 - **The assembled rotor is still shop-balanced to G6.3** (BT-5). Blade matching to ±0.02 g at r 110 alone gives up to 2.2 g·mm per blade.
+
+## Checklist item 17: crank-spar cross-pin (28 Nov 2026)
+
+**Problem.** The FE bond check on `openfoam-fea-v21_3` (`tools/fea/rerun_2026_11_26/RESULTS_v21_3.md` §3) gives the bond alone **0.56 / 0.50** on the 5 MPa allowable, and 0.84 / 0.77 with the boss + 10 mm hub. The Ø1.5 cross-pin of the assembly plan was in neither the CAD nor the FE model, so it could not be credited.
+
+**Fix (parameters `C211_XPIN_R 0.75`, `C211_XPIN_L 10.0`; helper `c211:hcyl`; parts `CrossPin_1..4`):**
+- Hardened steel dowel, ISO 8734, Ø1.5 × 10 (m6), drilled and fitted after the bond cures (manufacturing plan, assembly step 2).
+- Radial through the crank ring and both spar walls, square to the crank arm, at crank mid-thickness (z −17.25; crank z −19.5 to −15.0).
+- Length = crank width (10 mm), so both ends are flush with the ring and stay inside the crank's own swept envelope. No new part can meet it.
+- Holes cut line-on-line in `Crank_1..4` and `Spar_1..4`.
+
+**AutoCAD checks (rebuilt from the script, 112 solids):**
+- Cross-pins against every solid, static: 0.
+- Liveness: a Ø1.6 copy of `CrossPin_1` hits only `Spar_1`, `Crank_1` and `CrossPin_1`, so the pin sits in the joint and the check is live.
+- Collision sweep `(c211:check 10)`, with `CrossPin_*` added to the moving-pair list: 0.
+- `(c211:stop-check)`, `(c211:param-check)` and `(c211:table-check)`: nil.
+- STEP: 115 solid bodies (111 before, + 4 pins).
+
+| Quantity | Before | After |
+|---|---|---|
+| Solids | 108 | 112 (+ 4 cross-pins) |
+| CrossPin (4) | — | 0.55 g |
+| Crank (4) | 13.38 g | 13.34 g (holes) |
+| Spar (4) | 32.26 g | 32.24 g (holes) |
+| MODULE_TOTAL | 525.6 g | **526.1 g** (+0.5 g) |
+| ROTATING | 227.2 g | 227.7 g |
+
+**Still to do for item 17:**
+- Atharv re-runs the crank-spar bond FE with the pin (pin shear, bearing on the 0.8 mm CFRP spar wall and on the 0.95 mm crank ring wall). Until then the pin is in the CAD but **not credited**.
+- Drawing sheet 05 (crank) needs the Ø1.5 H7 cross hole added at the next re-plot.

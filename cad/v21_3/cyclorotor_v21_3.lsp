@@ -124,6 +124,12 @@
       ;; v21.3 item 5: spar axial stops, 6061 rings bonded on each spar: one under the lower bushing flange,
       ;; one above the upper bushing end (both iglidur thrust faces). Outer radius, length, axial gap each
       C211_SPAR_STOP (list 5.0 1.2 0.1)
+      ;; v21.3 item 17 (28 Nov): crank-spar cross-pin, hardened steel dowel ISO 8734 dia 1.5 x 10 (m6),
+      ;; drilled and pinned after the bond cures (manufacturing_assembly_plan.md). Radial through the crank
+      ;; ring and both spar walls, square to the crank arm, at crank mid-thickness. Length = crank width,
+      ;; so the ends are flush with the 10 mm ring and stay inside the crank's swept envelope.
+      ;; The FE bond check without it gives 0.56 / 0.50 (openfoam-fea-v21_3, RESULTS_v21_3.md section 3).
+      C211_XPIN_R 0.75  C211_XPIN_L 10.0
       ;; rev 6 spar root plug (FEA final-geometry section): pultruded CF dia 6.4 / 4, 20 long, bonded in
       ;; the spar bore from the blade-root face (z blade0) up 20 mm (modelled line-on-line at the spar ID)
       C211_PLUG_ON T  C211_PLUG_L 20.0  C211_PLUG_RI 2.0
@@ -440,6 +446,13 @@
   (setq reg (car (vlax-safearray->list (vlax-variant-value (vla-AddRegion *c211-ms* oa)))))
   (setq sol (vla-AddExtrudedSolid *c211-ms* reg (float h) 0.0))
   (vla-Delete pl) (vla-Delete reg) sol)
+(defun c211:hcyl (x y z r l ang / o c s)
+  ;; v21.3 item 17: horizontal cylinder, centre (x y z), length l along the direction ang in the XY plane
+  (setq o (c211:cyl 0.0 0.0 (- (/ l 2.0)) r l))
+  (vla-Rotate3D o (vlax-3d-point '(0.0 0.0 0.0)) (vlax-3d-point '(0.0 1.0 0.0)) (/ pi 2.0))
+  (setq c (cos ang) s (sin ang))
+  (vla-TransformBy o (vlax-tmatrix (list (list c (- s) 0.0 (float x)) (list s c 0.0 (float y))
+                                         (list 0.0 0.0 1.0 (float z)) (list 0.0 0.0 0.0 1.0)))) o)
 (defun c211:link (p1 p2 w z0 tk / ll ang s)
   ;; flat link with rounded ends, p1 -> p2 (2D points)
   (setq ll (distance p1 p2) ang (angle p1 p2))
@@ -507,7 +520,7 @@
   (foreach p pv (c211:sub s (c211:cyl (car p) (cadr p) (- z0 1.0) (+ C211_BUSH_RO 0.05) (+ C211_SPD_T 2.0))))
   s)
 
-(defun c211:build-moving (theta / j st p q zc zr e rodz z0 zl zh zb s zpin)
+(defun c211:build-moving (theta / j st p q zc zr e rodz z0 zl zh zb s zpin sp xa)
   (setq e (c211:E) zl (c211:zv "spd_lo") zh (c211:zv "spd_hi") zc (c211:zv "crank"))
   ;; spiders + hubs + shaft (rotate rigidly; rebuilt per angle for simplicity)
   (c211:add (c211:spider zl theta) "LowerSpider" "SANDWICH_SP" T)
@@ -520,8 +533,8 @@
           rodz (- (c211:zv "rod0") (* j C211_ROD_PITCH)))
     (c211:add (c211:blade-solid st) (strcat "Blade_" (itoa (1+ j))) "BLADE" T)
     ;; spar: from crank plane to above upper spider
-    (c211:add (c211:ring (car p) (cadr p) zc C211_SPAR_RO C211_SPAR_RI (- (+ zh C211_SPD_T 3.0) zc))
-             (strcat "Spar_" (itoa (1+ j))) "CFRP" T)
+    (setq sp (c211:add (c211:ring (car p) (cadr p) zc C211_SPAR_RO C211_SPAR_RI (- (+ zh C211_SPD_T 3.0) zc))
+                       (strcat "Spar_" (itoa (1+ j))) "CFRP" T))
     ;; rev 6: CF root plug inside the spar, from the blade-root face up into the blade
     (if C211_PLUG_ON
       (c211:add (c211:ring (car p) (cadr p) (c211:zv "blade0") C211_SPAR_RI C211_PLUG_RI C211_PLUG_L)
@@ -544,7 +557,13 @@
                       (c211:cyl (car p) (cadr p) (- zc 1.0) (+ C211_SPAR_RO 0.05) (+ C211_CRANK_T 2.0))))
     ;; v21.3 item 12 (A07-006): dia 4 H7 crank-pin hole, modelled line-on-line
     (c211:sub s (c211:cyl (car q) (cadr q) (- zc 1.0) C211_PIN_R (+ C211_CRANK_T 2.0)))
+    ;; v21.3 item 17: dia 1.5 cross-pin hole through the crank ring and both spar walls (line-on-line)
+    (setq xa (+ (angle p q) (/ pi 2.0)))
+    (c211:sub s (c211:hcyl (car p) (cadr p) (+ zc (/ C211_CRANK_T 2.0)) C211_XPIN_R (+ C211_XPIN_L 2.0) xa))
+    (c211:sub sp (c211:hcyl (car p) (cadr p) (+ zc (/ C211_CRANK_T 2.0)) C211_XPIN_R (+ C211_XPIN_L 2.0) xa))
     (c211:add s (strcat "Crank_" (itoa (1+ j))) "AL7075" T)
+    (c211:add (c211:hcyl (car p) (cadr p) (+ zc (/ C211_CRANK_T 2.0)) C211_XPIN_R C211_XPIN_L xa)
+             (strcat "CrossPin_" (itoa (1+ j))) "STEEL" T)
     ;; v21.3 audit C02 / A07-012 / A07-015: all four crank pins the same length, down to the bottom of the
     ;; LOWEST crank-end bearing, so every pin carries its bearing over the full width and the rotor is balanced
     (setq zpin (- (c211:zv "rod0") (* (1- C211_N) C211_ROD_PITCH) (- C211_ROD_BOSS C211_ROD_T)))
@@ -1115,8 +1134,8 @@
       (while (< j (length mv))
         (setq a (nth i mv) b (nth j mv))
         (if (and (not (= (substr (cadr a) (strlen (cadr a))) (substr (cadr b) (strlen (cadr b)))))
-                 (wcmatch (cadr a) "Blade_*,Rod_*,Crank_*,CrankPin_*,Spar_*,RodBrg*,BossDoubler_*")
-                 (wcmatch (cadr b) "Blade_*,Rod_*,Crank_*,CrankPin_*,Spar_*,RodBrg*,BossDoubler_*")
+                 (wcmatch (cadr a) "Blade_*,Rod_*,Crank_*,CrankPin_*,CrossPin_*,Spar_*,RodBrg*,BossDoubler_*")
+                 (wcmatch (cadr b) "Blade_*,Rod_*,Crank_*,CrankPin_*,CrossPin_*,Spar_*,RodBrg*,BossDoubler_*")
                  (c211:hit (car a) (car b)))
           (setq hits (cons (list ang (cadr a) (cadr b)) hits)))
         (setq j (1+ j)))
