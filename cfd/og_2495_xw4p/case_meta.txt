@@ -15,5 +15,5 @@ span = 0.001
 cells_gmsh = 248194
 pitch0_deg = [45.14017953511598, 10.586840127043505, -26.408826605801142, -3.91954909840721]
 purpose = direct 2D CFD at the governed set-point 2495 rpm; production settings (maxCo 12, nOuter 3, 12 revs with a 2-rev spin-up, e 14 mm); mesh = tools/cfd/make_cyclo2d.py --ogrid --rpm 2495 --revs 12 --dtheta 0.5 --maxco 12 --ramp_revs 2 --y1 2e-5 --nbl_layers 22 --nsurf 150 --nte 4, byte-identical to the production cyclo2d.msh. Added 2026-11-26 after the external review.
-crosswind_ms = 4.0  (freestream along x, square to the hover thrust axis at about 80 deg; about 14 % of the 28.6 m/s tip speed)
+wind_ms = 4.0  (freestream (+4, 0, 0) m/s along +x, about 14 % of the 28.6 m/s tip speed. Near-axial, not a crosswind: in this frame the hover thrust points about 11.4 deg from +x (cfd/results/cyclo2d_og_dtcheck/history_dtcheck.csv, second-half mean Fx 13.18 N, Fy 2.67 N), so this wind is about 11.5 deg off the thrust axis and blows against the wake (descent-like). Corrected 28 Nov 2026: the 27 Nov note "square to the hover thrust axis at about 80 deg" had read the direction printed by tools/cfd/post_forces.py, atan2(Fx, Fy), which is measured from +y, as an angle from +x.)
 made_from = cfd/og_2495 (27 Nov 2026); only 0/U (outer BC, internal field) and 0/p (outer BC) differ
