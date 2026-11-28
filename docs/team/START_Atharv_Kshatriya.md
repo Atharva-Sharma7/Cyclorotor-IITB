@@ -77,7 +77,7 @@ Thank you for today's push (`openfoam-fea-v21_3`: FE converged for the crank and
 
 ### 2. Tonight: build the farm packages (about 15 min)
 
-Atharva added two crosswind cases on branch **`cfd-xwind-v21_3`**, on top of your branch. Each is a copy of `og_2495` with only the outer boundary changed to `freestreamVelocity` / `freestreamPressure`, at ±4 m/s along x.
+Atharva added two 4 m/s wind cases on branch **`cfd-xwind-v21_3`**, on top of your branch. Each is a copy of `og_2495` with only the outer boundary changed to `freestreamVelocity` / `freestreamPressure`, at ±4 m/s along x. **Correction 28 Nov:** along x is only about 11.5° off the thrust axis (11.47° from +x), so these are **near-axial** cases (xw4p descent-like, xw4m climb-like), not crosswind. See 1d9a184.
 
 ```bash
 cd /mnt/c/CycloProp/Cyclorotor-IITB
@@ -87,8 +87,8 @@ bash cfd/farm/build_packages.sh cyclo2d_og_2495_xw4p cyclo2d_og_2495_xw4m cyclo2
 ```
 - Send `cyclo2d_og_2495_xw4p.tar.gz` **and** `cyclo2d_og_2495_xw4m.tar.gz` (with `farm.sh` and `TEAM_STEPS.md`) to Atharva: both run on his laptop (OF-1, OF-2). Decided 27 Nov.
 - Your queue stays **gridcheck → prod20 only**. The last rod1135 revolution is dropped (the rod decision is closed).
-- **The crosswind cases have never run.** If you can, run 20 time steps of `xw4p` on 2 ranks first to check the boundary types, before Atharva starts the full run.
-- `cyclo2d_og_2495` (hover at the design speed) goes to whichever laptop frees up first. It is the still-air reference for the OpenFOAM crosswind cases.
+- **The wind cases have never run.** If you can, run 20 time steps of `xw4p` on 2 ranks first to check the boundary types, before Atharva starts the full run.
+- `cyclo2d_og_2495` (hover at the design speed) goes to whichever laptop frees up first. It is the still-air reference for the OpenFOAM wind cases.
 
 ### 3. Post-processing the wind cases (29 Nov)
 
@@ -96,7 +96,7 @@ For OF-1 and OF-2 (packs from Atharva's laptop):
 - run `tools/cfd/post_forces.py`;
 - report the axial and lateral force (against the hover thrust axis of `og_2495`), the resultant angle, power, and Δ % against `og_2495`.
 
-Akshat, Pritesh and Jeet produce the Fluent twins: C+4 and C−4. Compare OF-1 / OF-2 with them, which gives a two-code check in crosswind.
+OF-1 / OF-2 are near-axial, so they are **not** twins of the Fluent crosswind cases C+4 / C−4. OF-2 (xw4m, wind along −x) pairs roughly with Fluent WIND2_H4 (191.47°, about 11° apart): report it as a rough two-code check in wind, not an exact match.
 
 ### 4. The final report (30 Nov - 1 Dec)
 

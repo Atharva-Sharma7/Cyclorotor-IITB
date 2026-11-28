@@ -1,6 +1,6 @@
 # Jeet: start here (Fluent wind cases 5, 6)
 
-Your laptop runs **Ansys Fluent** with Akshat's wind template: crosswind ±4 m/s and oblique −45°. Your crosswind cases are also run in OpenFOAM, so they become a two-code check.
+Your laptop runs **Ansys Fluent** with Akshat's wind template: crosswind ±4 m/s and oblique −45°. (Correction 28 Nov: the OpenFOAM wind runs turned out to be near-axial, so your crosswind cases are Fluent-only for now.)
 
 This file gets you started. Your full task list is `docs/team/TASKS_Jeet.md`; your Claude session reads it for you.
 
@@ -63,7 +63,7 @@ Your Claude session follows this list with you. Everything below is also in `doc
 
 **Written:** 27 Nov 2026 · **Stage 2 report is final on 2 Dec. Your results are due 29 Nov, 20:00.**
 
-Your laptop runs **Ansys Fluent** (free Student licence) with Akshat's wind template. Your crosswind cases are also run in OpenFOAM on Atharva's and Atharv's laptops, so they become a **two-code check**. Run them exactly as the template says.
+Your laptop runs **Ansys Fluent** (free Student licence) with Akshat's wind template. Your crosswind cases are Fluent-only for now: the OpenFOAM wind runs turned out to be near-axial (28 Nov). Run them exactly as the template says.
 
 ---
 
