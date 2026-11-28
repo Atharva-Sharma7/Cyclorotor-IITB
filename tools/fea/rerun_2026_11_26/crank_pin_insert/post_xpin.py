@@ -38,10 +38,17 @@ CAPACITY = dict(
     pin_per_plane_N=dict(value=0.5 * 400 * 4.4482216, src="ISO 8734 / DIN 6325 m6 dia 1.5, HRC 58: minimum double-shear "
                          "breaking strength 400 lbf (McMaster-Carr dowel-pin listing; 700 lbf for some lengths, the lower "
                          "value used), half per shear plane"),
-    ring_bearing_MPa=dict(value=None, src="7075-T6 bearing yield F_bry at e/D = 1.5, MMPDS (to be cited)"),
-    spar_bearing_MPa=dict(value=None, src="carbon/epoxy laminate bearing strength, typical, to confirm by coupon"),
-    spar_shearout_MPa=dict(value=None, src="carbon/epoxy in-plane shear strength along the shear-out planes, typical, "
-                           "to confirm by coupon"),
+    ring_bearing_MPa=dict(value=C.MAT["AL7075"]["Sy"], src="7075-T6 tensile yield 503 MPa (ASM typical, common.py), used "
+                          "as a lower bound of the bearing yield F_bry, which is higher at e/D >= 1.5 (MMPDS value not "
+                          "obtained)"),
+    spar_bearing_MPa=dict(value=98.08 * 6.894757, src="TYPICAL, TO CONFIRM BY COUPON: quasi-isotropic carbon/epoxy, "
+                          "single-shear bearing 2 % offset strength, RTD, B-basis 98.08 ksi (mean 109.89 ksi); NCAMP "
+                          "NCP-RP-2009-028 Rev B (Hexcel 8552 IM7 unidirectional), Table 5-26, SSB1. The spar is a custom "
+                          "roll-wrap of unknown layup, pinned without clamp-up, so its strength may be lower"),
+    spar_shearout_MPa=dict(value=12.76 * 6.894757, src="TYPICAL, TO CONFIRM BY COUPON: lamina in-plane shear strength, "
+                           "RTD, B-estimate 12.76 ksi (mean 13.22 ksi); NCAMP NCP-RP-2009-028 Rev B, Table 4-10 (IPS). "
+                           "Matrix-dominated shear along the fibres: a lower bound for a +-45-rich wall, realistic for a "
+                           "0-deg-rich roll-wrap"),
 )
 SECS = ("SXPP", "SXPM", "SXQP", "SXQM")
 
