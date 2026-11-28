@@ -1,0 +1,9 @@
+28-11-2026  0:55:12.05 started part01 of 3
+28-11-2026  1:56:34.50 finished part01 of 3
+28-11-2026  1:56:34.50 started part02 of 3
+28-11-2026  2:12:10.78 FAILED - see the newest log
+28-11-2026 10:52:51.18 started part02 of 3
+28-11-2026 11:49:12.47 finished part02 of 3
+28-11-2026 11:49:12.47 started part03 of 3
+28-11-2026 12:47:15.77 finished part03 of 3
+28-11-2026 12:47:15.77 RUN COMPLETE

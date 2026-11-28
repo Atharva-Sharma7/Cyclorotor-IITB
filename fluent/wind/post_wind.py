@@ -1,7 +1,7 @@
 """Post-process one Fluent wind case (28-11-2026): python post_wind.py <case folder> [--hover <summary.json>]
 Writes into the case folder: forces.csv, summary.md, summary.json, thrust_per_rev.png, residuals.png.
 Conventions (AXES.md): t = thrust axis of the hover run, n = t turned +90 deg; forces x 0.25 m span (2D -> module
-section); 3D thrust = axial force x 0.95 (band x 0.90 / x 1.00); shaft power = P_aero x k_P 1.35 / 0.9 (as the report).
+section); 3D thrust = axial force x 0.95 (band x 0.90 / x 1.00); shaft power = (P_aero + P_pitch) x k_P 1.35 / 0.9 (as the report; pitch added 28-11-2026).
 Means are time-weighted over revolutions 11-12 after the 1-revolution spin-up (post_cyclo.py)."""
 import argparse
 import json
@@ -54,7 +54,7 @@ res = dict(case=info.get("case"), name=info.get("name"), wind=info.get("wind_vec
            axial_inst_mean_N=float(np.sum(ax_[m] * w)), axial_min_N=float(ax_[m].min()), axial_max_N=float(ax_[m].max()),
            axial_rms_N=float(math.sqrt(np.sum((ax_[m] - np.sum(ax_[m] * w)) ** 2 * w))),
            torque_Nm=S["torque_Nm"], P_aero_W=S["P_aero_W"], P_pitch_W=S["P_pitch_W"],
-           shaft_power_W=S["P_aero_W"] * 1.35 / 0.9, thrust3D_N=0.95 * A, thrust3D_band_N=[0.90 * A, 1.00 * A],
+           shaft_power_W=(S["P_aero_W"] + S["P_pitch_W"]) * 1.35 / 0.9, thrust3D_N=0.95 * A, thrust3D_band_N=[0.90 * A, 1.00 * A],
            last_rev_change_pct=S["last_rev_change_pct"], per_rev=S["per_rev"], revs_averaged=[nrev - 1, nrev])
 # per-blade mean force over the LAST revolution (crosswind cases: how the load moves between blades)
 m1 = (D["revs"] > nrev - 1) & (D["revs"] <= nrev)
@@ -124,7 +124,7 @@ L_ = ["# Wind case %s: %s" % (info.get("case", "?"), info.get("name", tag)), "",
           0.95 * A, 0.90 * A, A, "above" if 0.90 * A > 10 else ("central above" if 0.95 * A > 10 else "BELOW")),
       "| Torque about the rotor axis | %.4f N·m |" % S["torque_Nm"],
       "| Aero power / blade pitching power | %.1f W / %.1f W (2D) |" % (S["P_aero_W"], S["P_pitch_W"]),
-      "| Shaft power, 3D (× 1.35 ÷ 0.9) | %.0f W |" % res["shaft_power_W"],
+      "| Shaft power, 3D ((aero + pitching) × 1.35 ÷ 0.9) | %.0f W |" % res["shaft_power_W"],
       "| Last-revolution thrust change | %+.2f %% |" % S["last_rev_change_pct"]]
 if "hover" in res:
     L_ += ["| Against hover (%s, %g rpm): axial / aero power | %+.1f %% / %+.1f %% |" % (
