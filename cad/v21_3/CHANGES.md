@@ -663,3 +663,24 @@ The expected build is about 535.4 g, giving **low-edge T/W 2.503** and central 2
 **Still to do for item 17:**
 - Atharv re-runs the crank-spar bond FE with the pin (pin shear, bearing on the 0.8 mm CFRP spar wall and on the 0.95 mm crank ring wall). Until then the pin is in the CAD but **not credited**.
 - Drawing sheet 05 (crank) needs the Ø1.5 H7 cross hole added at the next re-plot.
+
+## Checklist item 17b: spar runs 3 mm past the crank (29 Nov 2026)
+
+**Problem.** Atharv's hand check of the cross-pin joint (`openfoam-fea-v21_3`, eefc740) gives shear-out of the spar wall at the spar end **1.1–1.6** against the 1.5 target. The spar ended flush with the crank's lower face (z −19.5), so the material beyond the pin hole was only the 2.25 mm from the pin axis (z −17.25) to that face.
+
+**Fix (parameter `C211_SPAR_EXT 3.0`):** the spar ring starts 3 mm below the crank face, at z −22.5, and keeps its upper end. Spar material beyond the pin axis goes from 2.25 mm to 5.25 mm. Nothing else changes.
+
+**AutoCAD checks (rebuilt from the script, 112 solids):**
+- Clearance of the extension checked earlier with a 3 mm test ring over the full revolution: 0 hits with anything outside the spar–crank–pin joint.
+- Spar and cross-pins against every solid, static: 0.
+- Collision sweep `(c211:check 10)`: 0.
+- `(c211:stop-check)`, `(c211:param-check)` and `(c211:table-check)`: nil.
+- STEP: 115 solid bodies (unchanged).
+
+| Quantity | Before (item 17) | After |
+|---|---|---|
+| Spar (4) | 32.24 g | 32.57 g |
+| MODULE_TOTAL | 526.1 g | **526.5 g** (+0.33 g) |
+| ROTATING | 227.7 g | 228.0 g |
+
+**Still to do:** Atharv's cross-pin FE uses the extended spar (5.25 mm end distance from the pin axis). Drawing sheet 05/spar detail shows the 3 mm extension at the next re-plot.

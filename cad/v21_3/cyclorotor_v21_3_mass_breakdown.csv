@@ -3,7 +3,7 @@ Motor_V2812_KV925,76.00,1,MOTOR
 Blade,58.01,4,BLADE
 MainShaft,41.54,1,CFRP
 MainBearing_61804,36.00,2,BRG61804
-Spar,32.24,4,CFRP
+Spar,32.57,4,CFRP
 BearingCartridge,26.39,1,AL
 LowerSidePlate,18.21,1,SANDWICH_LO
 UpperSidePlate,16.71,1,SANDWICH
@@ -59,10 +59,10 @@ ServoOutputShaft,0.19,1,SERVO
 PinRetainer_Lo,0.13,4,AL
 PinRetainer_Up,0.13,4,AL
 
-GEOMETRIC_g,490.4
+GEOMETRIC_g,490.8
 PURCHASED_g,35.7
-MODULE_TOTAL_g,526.1
-ROTATING_g,227.7
+MODULE_TOTAL_g,526.5
+ROTATING_g,228.0
 purchased:ESC_BLITZ_E55,5.7,1,-
 purchased:Wiring,6.0,1,-
 purchased:Fasteners_adhesive,11.5,1,-

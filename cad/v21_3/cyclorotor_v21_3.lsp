@@ -130,6 +130,10 @@
       ;; so the ends are flush with the 10 mm ring and stay inside the crank's swept envelope.
       ;; The FE bond check without it gives 0.56 / 0.50 (openfoam-fea-v21_3, RESULTS_v21_3.md section 3).
       C211_XPIN_R 0.75  C211_XPIN_L 10.0
+      ;; v21.3 item 17b (28 Nov): spar runs 3 mm past the crank face, so the cross-pin hole has more
+      ;; spar wall beyond it (shear-out at the spar end: hand check 1.1-1.6 against 1.5, eefc740).
+      ;; Clearance below the crank checked over the full revolution before adding it.
+      C211_SPAR_EXT 3.0
       ;; rev 6 spar root plug (FEA final-geometry section): pultruded CF dia 6.4 / 4, 20 long, bonded in
       ;; the spar bore from the blade-root face (z blade0) up 20 mm (modelled line-on-line at the spar ID)
       C211_PLUG_ON T  C211_PLUG_L 20.0  C211_PLUG_RI 2.0
@@ -533,7 +537,8 @@
           rodz (- (c211:zv "rod0") (* j C211_ROD_PITCH)))
     (c211:add (c211:blade-solid st) (strcat "Blade_" (itoa (1+ j))) "BLADE" T)
     ;; spar: from crank plane to above upper spider
-    (setq sp (c211:add (c211:ring (car p) (cadr p) zc C211_SPAR_RO C211_SPAR_RI (- (+ zh C211_SPD_T 3.0) zc))
+    (setq sp (c211:add (c211:ring (car p) (cadr p) (- zc C211_SPAR_EXT) C211_SPAR_RO C211_SPAR_RI
+                                  (+ (- (+ zh C211_SPD_T 3.0) zc) C211_SPAR_EXT))
                        (strcat "Spar_" (itoa (1+ j))) "CFRP" T))
     ;; rev 6: CF root plug inside the spar, from the blade-root face up into the blade
     (if C211_PLUG_ON
