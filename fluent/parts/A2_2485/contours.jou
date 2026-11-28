@@ -1,0 +1,22 @@
+/file/set-batch-options no yes yes no
+/file/start-transcript "contours.trn"
+/file/read-case-data "snap1.cas.h5"
+/display/set/picture/driver png
+/display/set/picture/use-window-resolution? no
+/display/set/picture/x-resolution 1600
+/display/set/picture/y-resolution 1200
+/display/set/contours/filled-contours? yes
+/display/set/contours/node-values? yes
+/views/camera/target 0 0 0
+/views/camera/position 0 0 2
+/views/camera/up-vector 0 1 0
+/views/camera/field 0.9 0.675
+/display/contour pressure , ,
+/display/save-picture "contours/snap1_pressure.png"
+/display/contour velocity-magnitude , ,
+/display/save-picture "contours/snap1_velocity.png"
+/display/vector velocity velocity-magnitude , , 2 2
+/display/save-picture "contours/snap1_vectors.png"
+(display "CONTOURS-COMPLETE")
+/file/stop-transcript
+/exit yes
