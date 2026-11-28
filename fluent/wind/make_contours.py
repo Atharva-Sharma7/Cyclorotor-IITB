@@ -42,7 +42,8 @@ j += ['(display "CONTOURS-COMPLETE")', '/file/stop-transcript', '/exit yes', '']
 (C / "CONTOURS.cmd").write_text(
     '@echo off\ncd /d "%~dp0"\nif not exist contours mkdir contours\n'
     'set "FL=%AWP_ROOT261%\\fluent\\ntbin\\win64\\fluent.exe"\n'
-    '"%FL%" 2ddp -g -t1 -wait -i contours.jou >contours.log 2>&1\n'
+    # -hidden (Windows): full graphics, no window. -g has no graphics, so save-picture fails (test 28-11-2026 12:47)
+    '"%FL%" 2ddp -hidden -t1 -wait -i contours.jou >contours.log 2>&1\n'
     'findstr /c:"CONTOURS-COMPLETE" contours.trn >nul 2>&1 && echo Pictures are in the contours folder. || echo FAILED: see contours.log\n'
     'if /i not "%~1"=="auto" pause\n', encoding="ascii")
 print("wrote", C / "contours.jou", "for", len(snaps), "snapshots, case", cas)
