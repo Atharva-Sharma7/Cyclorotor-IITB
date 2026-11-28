@@ -41,11 +41,11 @@ CAPACITY = dict(
     ring_bearing_MPa=dict(value=C.MAT["AL7075"]["Sy"], src="7075-T6 tensile yield 503 MPa (ASM typical, common.py), used "
                           "as a lower bound of the bearing yield F_bry, which is higher at e/D >= 1.5 (MMPDS value not "
                           "obtained)"),
-    spar_bearing_MPa=dict(value=98.08 * 6.894757, src="TYPICAL, TO CONFIRM BY COUPON: quasi-isotropic carbon/epoxy, "
+    spar_bearing_MPa=dict(value=98.08 * 6.894757, src="Typical published value (not a property of our tube): quasi-isotropic carbon/epoxy, "
                           "single-shear bearing 2 % offset strength, RTD, B-basis 98.08 ksi (mean 109.89 ksi); NCAMP "
                           "NCP-RP-2009-028 Rev B (Hexcel 8552 IM7 unidirectional), Table 5-26, SSB1. The spar is a custom "
                           "roll-wrap of unknown layup, pinned without clamp-up, so its strength may be lower"),
-    spar_shearout_MPa=dict(value=12.76 * 6.894757, src="TYPICAL, TO CONFIRM BY COUPON: lamina in-plane shear strength, "
+    spar_shearout_MPa=dict(value=12.76 * 6.894757, src="Typical published value (not a property of our tube): lamina in-plane shear strength, "
                            "RTD, B-estimate 12.76 ksi (mean 13.22 ksi); NCAMP NCP-RP-2009-028 Rev B, Table 4-10 (IPS). "
                            "Matrix-dominated shear along the fibres: a lower bound for a +-45-rich wall, realistic for a "
                            "0-deg-rich roll-wrap"),
