@@ -32,7 +32,9 @@ Contours: `contours/` (pressure, velocity magnitude and velocity vectors at 90/1
 
 ## Settling check (Jeet, 28 Nov 2026)
 
-**Flag: not fully settled (+4.8 %/rev in the mean resultant |F|, rev 11 → 12).** Under Akshat's rule (≤3 % settled, 3–5 % use with flag, >5 % extend), this is in the 3–5 % band, so the result is used as is. The time-weighted axial thrust above changed +2.05 % over the last revolution.
+**Status: computed; size of the crosswind effect under check (C−4 running).** No motor or rpm conclusion yet (Akshat, 28 Nov): +113 % thrust and +148 % power against hover are checked against case 6 (C−4).
+
+**Flag: axial settled (+2.1 %/rev), lateral still rising (|F| +4.8 %/rev, rev 11 → 12).** No extension for now; restart files kept on E:. Under Akshat's rule (≤3 % settled, 3–5 % use with flag, >5 % extend), |F| is in the 3–5 % band; the time-weighted axial thrust changed +2.05 % over the last revolution.
 
 Mean force per revolution (4-blade total, 2D per unit span, mesh axes; ×0.25 m for the module section):
 
