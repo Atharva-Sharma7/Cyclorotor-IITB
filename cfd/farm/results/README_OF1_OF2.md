@@ -1,5 +1,7 @@
 # OF-1 / OF-2: near-axial 4 m/s wind at 2495 rpm (OpenFOAM 14, Atharva's laptop, 27-28 Nov 2026)
 
+> **29 Nov: quote the time-weighted values in `post_OF1_OF2.txt` (c19eab0), not the numbers below.** The tables here are quick sample means from `revmeans.py`, which read about 1-2 % high with the adaptive time step. Final against og_2495: OF-2 14.96 N axial, -4.2 % thrust / +6.9 % power; OF-1 8.98 N, -42.4 % / -11.6 % (unsteady, range 7.4-11.5 N).
+
 Packs (from `farm.sh pack`): `cyclo2d_og_2495_xw4p__...tar.gz` (OF-1, wind +4 m/s along +x) and
 `cyclo2d_og_2495_xw4m__...tar.gz` (OF-2, wind -4 m/s along -x). Both ran 12 revolutions on 6 ranks with no errors
 (one laptop restart at rev 9.76 / 9.25, continued from the last saved time). The wind is about 11.5 deg off the
