@@ -76,7 +76,7 @@ docs/
   research/              research notes, BOM, manufacturing and assembly plan, CFD and FE records
   competition/           the official Stage 2 template and the Stage 1 submission
   media/                 homepage animation
-autocad_mcp/, openfoam_mcp/   MCP servers that drive AutoCAD (COM) and OpenFOAM (WSL) from Claude Code
+autocad_mcp/, openfoam_mcp/   automation servers that drive AutoCAD (COM) and OpenFOAM (WSL) from scripts
 archive/                 earlier CAD generations (v13-v21) and team working notes, kept for history
 ```
 
@@ -118,6 +118,6 @@ Software: Windows 10/11, AutoCAD Mechanical 2027, Python 3.13, WSL2 Ubuntu 24.04
 
 ## License
 
-- **Code** (Python, AutoLISP, scripts, case set-ups, MCP servers): [MIT License](LICENSE).
+- **Code** (Python, AutoLISP, scripts, case set-ups, automation servers): [MIT License](LICENSE).
 - **Design and documentation** (CAD, drawings, CFD/FE results, docs, animations): [CC BY 4.0](LICENSE-DESIGN.md). Reuse is welcome with credit to *CycloDrone-M2, Team VAYU CRAFT*.
 - The competition's official report template and cited third-party material stay with their owners (see [LICENSE-DESIGN.md](LICENSE-DESIGN.md)).

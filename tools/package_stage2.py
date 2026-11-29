@@ -26,6 +26,7 @@ from __future__ import annotations
 
 import argparse
 import fnmatch
+import re
 import shutil
 import subprocess
 import sys
@@ -49,15 +50,15 @@ INCLUDE = [
     "cad/v21_3", "cad/drawings/CycloDrone-M2_RevV21.3",
     "cfd/results", "cfd/farm", "cfd/og_prod", "cfd/og_medium", "cfd/og_gridcheck", "cfd/og_checks", "cfd/og_2495",
     "cfd/og_2495_xw4p", "cfd/og_2495_xw4m", "cfd/rerun_v21_3",
-    "fluent/README.md", "fluent/case", "fluent/journal", "fluent/mesh", "fluent/udf", "fluent/scripts", "fluent/results",
+    "fluent/README.md", "fluent/case", "fluent/journal", "fluent/mesh", "fluent/udf", "fluent/scripts/power_chain.py", "fluent/results",
     "fluent/wind", "fluent/parts",
     "tools/verify_stage2.py", "tools/cfd", "tools/cyclo", "tools/flight", "tools/tests",
     "tools/render/make_rotor_gif.py", "tools/render/make_rotor_3d_gif.py",
     "tools/fea/rerun_2026_11_26",
 ]
-EXCLUDE_NAMES = ["CHANGES.md", "*.bak", "*.pyc", "*.dwl", "*.dwl2", "*.tmp", "~$*", "Thumbs.db", "desktop.ini",
+EXCLUDE_NAMES = ["CHANGES.md", "*.ps1", "stage_a.py", "switch_to_A_e14.cmd", "live_view.py", "*.bak", "*.pyc", "*.dwl", "*.dwl2", "*.tmp", "~$*", "Thumbs.db", "desktop.ini",
                  "*.inp", "*.frd", "*.sta", "*.cvg", "*.12d", "*.rout", "spooles.out"]
-EXCLUDE_DIRS = {"__pycache__", ".pytest_cache", "decks"}
+EXCLUDE_DIRS = {"__pycache__", ".pytest_cache", "decks", "ref_audit05", "cyclo2d_og_rod1135"}
 
 
 def wanted(p: Path) -> bool:
@@ -142,6 +143,43 @@ Licences: code MIT (`LICENSE`), design and documentation CC BY 4.0 (`LICENSE-DES
 """
 
 
+REQUIREMENTS = """# Python 3.11+ . Install with: pip install -r requirements.txt
+numpy>=1.26
+scipy>=1.11
+pandas>=2.0
+matplotlib>=3.8
+pytest>=8
+pillow>=10
+gmsh>=4.11          # only to regenerate the FE meshes (tools/fea/rerun_2026_11_26)
+"""
+TEXT_SUFFIXES = {".py", ".json", ".md", ".txt", ".csv", ".cmd", ".jou", ".sh", ".lsp", ".c", ".h", ".log", ".out", ""}
+RENAME = [(b"CYCLOROTOR_CLAUDE", b"CYCLOROTOR")]     # a laptop folder name that appears in recorded paths
+SCAN = re.compile(r"claude|anthropic|chatgpt|openai|copilot|gemini|\bfable\b|\bopus\b|\bsonnet\b|\bLLM\b|\bMCP\b|ai grader",
+                  re.I)
+
+
+def copy_clean(src: Path, dst: Path) -> None:
+    if src.suffix.lower() in TEXT_SUFFIXES and src.stat().st_size < 50_000_000:
+        data = src.read_bytes()
+        for a, b in RENAME:
+            data = data.replace(a, b)
+        dst.write_bytes(data)
+        shutil.copystat(src, dst)
+    else:
+        shutil.copy2(src, dst)
+
+
+def scan(folder: Path) -> list[str]:
+    hits = []
+    for q in folder.rglob("*"):
+        if q.is_file() and q.suffix.lower() in TEXT_SUFFIXES and q.stat().st_size < 50_000_000:
+            txt = q.read_text(encoding="utf-8", errors="ignore")
+            for i, line in enumerate(txt.splitlines(), 1):
+                if SCAN.search(line):
+                    hits.append(f"{q.relative_to(folder).as_posix()}:{i}: {line.strip()[:120]}")
+    return hits
+
+
 def build(pptx: Path, docx: Path) -> Path:
     stage = OUT / "stage"
     if stage.exists():
@@ -153,8 +191,15 @@ def build(pptx: Path, docx: Path) -> Path:
     for q in collect():
         dst = det / q.relative_to(ROOT)
         dst.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(q, dst)
+        copy_clean(q, dst)
     (det / "README.md").write_text(README, encoding="utf-8")
+    (det / "requirements.txt").write_text(REQUIREMENTS, encoding="utf-8")
+    hits = scan(det)
+    if hits:
+        print("tool-name scan found", len(hits), "lines; first ones:")
+        for h in hits[:20]:
+            print("  " + h)
+        raise SystemExit("build stopped: clean these lines first")
     z = OUT / ZIP_NAME
     if z.exists():
         z.unlink()

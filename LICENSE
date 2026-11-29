@@ -23,6 +23,6 @@ SOFTWARE.
 ---
 
 Scope: this MIT License covers the source code in this repository (Python, AutoLISP,
-shell and batch scripts, Fluent journals and UDFs, OpenFOAM case set-ups and the MCP
+shell and batch scripts, Fluent journals and UDFs, OpenFOAM case set-ups and the automation
 servers). Design files and documentation are licensed separately under CC BY 4.0;
 see LICENSE-DESIGN.md. Third-party material listed in LICENSE-DESIGN.md is excluded.
