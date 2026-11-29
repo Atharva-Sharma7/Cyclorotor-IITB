@@ -17,6 +17,8 @@ Maker ratings: motor T-Motor V2812 KV925, 41.4 A peak (read as 10 s); ESC iFligh
 | 7 O+45 (4 m/s oblique), revs 11-12, not settled, rising | 667 | 49.2 | **119 %** | 89 % |
 | 8 O−45 (4 m/s oblique) | 235 | 17.3 | 42 % | 31 % |
 
+**Hover rows on the prod20 anchor.** The design point now uses the settled prod20 mean (2D power 215.16 W, +2.46 % on 210.0 W; `cad/v21_3/design_point_v21_3.json`). On that basis the hover central is about 421 W, 31.0 A (75 % of the motor peak, 56 % of the ESC), and the section 8 high-power edge about 600 W, 44.2 A (107 % of the motor peak, 80 % of the ESC). The wind rows are direct 2495 rpm Fluent results and do not change.
+
 **What it shows**
 - Six of the eight wind cases sit inside both ratings, below the hover current.
 - The two cases with the wind on the +n side (5 and 7) need more shaft power than the drive is rated for at the full 2495 rpm setting: case 5 is above the motor peak and the ESC continuous rating; case 7 is above the motor peak and its power is still rising with the thrust.
