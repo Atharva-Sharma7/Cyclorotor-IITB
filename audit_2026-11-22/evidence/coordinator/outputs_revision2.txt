@@ -1,0 +1,94 @@
+Stress test of the first-audit verdicts, 2026-11-22T15:44:33Z
+=== A. motor / ESC / belt over every assumption (k_P method, no-load current, band)
+A 1.0 P 316 I 23.5 (56.9%) ESC 43% SF2.15 | P 403 I 29.8 (71.9%) ESC 54% SF1.68 | P 500 I 36.7 (88.7%) ESC 67% SF1.36
+A 1.16 P 316 I 23.7 (57.2%) ESC 43% SF2.15 | P 403 I 29.9 (72.3%) ESC 54% SF1.68 | P 500 I 36.9 (89.0%) ESC 67% SF1.36
+B 1.0 P 310 I 23.1 (55.8%) ESC 42% SF2.19 | P 388 I 28.7 (69.3%) ESC 52% SF1.75 | P 474 I 34.8 (84.1%) ESC 63% SF1.43
+B 1.16 P 310 I 23.3 (56.2%) ESC 42% SF2.19 | P 388 I 28.8 (69.6%) ESC 52% SF1.75 | P 474 I 35.0 (84.5%) ESC 64% SF1.43
+=== B. throttle: anchored on the maker's 80 % row (T7546: 24.9 V, 20.6 A, 14861 rpm)
+report power  report model R .06                V=16.29 | throttle: end of pack 82 %, nominal 22.2 V 77 %, full 25.2 V 68 %
+report power  lower bound: dR .06 from the row  V=18.60 | throttle: end of pack 93 %, nominal 22.2 V 88 %, full 25.2 V 78 %
+report power  R_eff from row                    V=18.59 | throttle: end of pack 93 %, nominal 22.2 V 88 %, full 25.2 V 78 %
+corrected A   report model R .06                V=16.54 | throttle: end of pack 83 %, nominal 22.2 V 78 %, full 25.2 V 69 %
+corrected A   lower bound: dR .06 from the row  V=18.85 | throttle: end of pack 94 %, nominal 22.2 V 89 %, full 25.2 V 79 %
+corrected A   R_eff from row                    V=19.23 | throttle: end of pack 96 %, nominal 22.2 V 91 %, full 25.2 V 80 %
+corrected B   report model R .06                V=16.48 | throttle: end of pack 83 %, nominal 22.2 V 78 %, full 25.2 V 69 %
+corrected B   lower bound: dR .06 from the row  V=18.79 | throttle: end of pack 94 %, nominal 22.2 V 89 %, full 25.2 V 78 %
+corrected B   R_eff from row                    V=19.06 | throttle: end of pack 96 %, nominal 22.2 V 90 %, full 25.2 V 80 %
+=== C. actuator against each kind of limit (kg cm)
+report                 drive 0.43 hold 0.31 | max-eff x2.32 (hold x3.21) | gearbox 2.5 x5.80 | stall 5.0 x11.59 | 0.27 A vs 0.375
++aero, report masses   drive 0.92 hold 0.66 | max-eff x1.09 (hold x1.51) | gearbox 2.5 x2.73 | stall 5.0 x5.46 | 0.40 A vs 0.375
+as drawn               drive 1.51 hold 1.09 | max-eff x0.66 (hold x0.92) | gearbox 2.5 x1.65 | stall 5.0 x3.31 | 0.56 A vs 0.375
+as drawn + friction    drive 1.89 hold 1.37 | max-eff x0.53 (hold x0.73) | gearbox 2.5 x1.32 | stall 5.0 x2.65 | 0.66 A vs 0.375
+mean, no friction      drive 0.40 hold 0.29 | max-eff x2.50 (hold x3.46) | gearbox 2.5 x6.26 | stall 5.0 x12.51 | 0.26 A vs 0.375
+mean + friction        drive 0.76 hold 0.55 | max-eff x1.32 (hold x1.83) | gearbox 2.5 x3.30 | stall 5.0 x6.61 | 0.35 A vs 0.375
+=== D. ballast: blade alone (as written) vs whole pitching assembly; T/W
+uniform    blade alone  arm 17.5 mm: ballast  42.4 g | base 505.1 -> 547.5 g T/W 2.710 / 2.438
+uniform    blade alone  arm 17.5 mm: ballast  42.4 g | base 519.9 -> 562.3 g T/W 2.639 / 2.374
+uniform    blade alone  arm 15.5 mm: ballast  47.9 g | base 505.1 -> 553.0 g T/W 2.683 / 2.414
+uniform    blade alone  arm 15.5 mm: ballast  47.9 g | base 519.9 -> 567.8 g T/W 2.613 / 2.351
+uniform    assembly     arm 17.5 mm: ballast  10.1 g | base 505.1 -> 515.2 g T/W 2.880 / 2.591
+uniform    assembly     arm 17.5 mm: ballast  10.1 g | base 519.9 -> 530.0 g T/W 2.800 / 2.519
+uniform    assembly     arm 15.5 mm: ballast  11.4 g | base 505.1 -> 516.5 g T/W 2.873 / 2.584
+uniform    assembly     arm 15.5 mm: ballast  11.4 g | base 519.9 -> 531.3 g T/W 2.793 / 2.512
+skin+foam  blade alone  arm 17.5 mm: ballast  51.3 g | base 505.1 -> 556.4 g T/W 2.666 / 2.399
+skin+foam  blade alone  arm 17.5 mm: ballast  51.3 g | base 519.9 -> 571.2 g T/W 2.597 / 2.337
+skin+foam  blade alone  arm 15.5 mm: ballast  58.0 g | base 505.1 -> 563.1 g T/W 2.635 / 2.371
+skin+foam  blade alone  arm 15.5 mm: ballast  58.0 g | base 519.9 -> 577.9 g T/W 2.568 / 2.310
+skin+foam  assembly     arm 17.5 mm: ballast  19.0 g | base 505.1 -> 524.1 g T/W 2.831 / 2.547
+skin+foam  assembly     arm 17.5 mm: ballast  19.0 g | base 519.9 -> 538.9 g T/W 2.753 / 2.477
+skin+foam  assembly     arm 15.5 mm: ballast  21.5 g | base 505.1 -> 526.6 g T/W 2.818 / 2.535
+skin+foam  assembly     arm 15.5 mm: ballast  21.5 g | base 519.9 -> 541.4 g T/W 2.741 / 2.466
+=== E. pre-set, limit speed, untrimmed offset (own pin-force curve; project's c and method)
+project v19      aero x1.000 F2480=37.1 N preset 12.42
+    left at 12.42: e_eff -25/0/+25% = 13.53 / 14.00 / 14.55 | limit nominal 3341, +25% 2989
+    re-set at nominal: limit +25% 2988 | trimmed at actual +25% (set 12.03): limit 3112 | -25% untrimmed e=13.53
+v21.1 uniform    aero x1.000 F2480=45.3 N preset 12.07
+    left at 12.42: e_eff -25/0/+25% = 13.84 / 14.48 / 15.33 | limit nominal 3022, +25% 2703
+    re-set at nominal: limit +25% 2802 | trimmed at actual +25% (set 11.59): limit 2938 | -25% untrimmed e=13.41
+v21.1 uniform    aero x0.969 F2480=43.9 N preset 12.13
+    left at 12.42: e_eff -25/0/+25% = 13.78 / 14.39 / 15.17 | limit nominal 3070, +25% 2746
+    re-set at nominal: limit +25% 2829 | trimmed at actual +25% (set 11.66): limit 2963 | -25% untrimmed e=13.43
+v21.1 skin+foam  aero x1.000 F2480=58.2 N preset 11.52
+    left at 12.42: e_eff -25/0/+25% = 14.38 / 15.47 / 19.60 | limit nominal 2668, +25% 2386
+    re-set at nominal: limit +25% 2609 | trimmed at actual +25% (set 10.90): limit 2762 | -25% untrimmed e=13.19
+v21.1 skin+foam  aero x0.969 F2480=56.4 N preset 11.60
+    left at 12.42: e_eff -25/0/+25% = 14.29 / 15.30 / 19.60 | limit nominal 2710, +25% 2424
+    re-set at nominal: limit +25% 2631 | trimmed at actual +25% (set 11.00): limit 2782 | -25% untrimmed e=13.23
+=== F. rods, bushings (per-azimuth statics, CFD forces and moments)
+uniform    no aero  rod compression [32.6 29.7 26.7 23.8] N | p.v lower [1.04 1.05 1.05 1.06] upper [0.51 0.51 0.5  0.5 ] (dry .34, greased .68)
+uniform    CFD      rod compression [25.4 22.4 19.4 16.5] N | p.v lower [0.96 0.96 0.97 0.97] upper [0.47 0.47 0.47 0.46] (dry .34, greased .68)
+skin+foam  no aero  rod compression [47.4 44.5 41.5 38.6] N | p.v lower [1.12 1.13 1.13 1.14] upper [0.5  0.5  0.49 0.49] (dry .34, greased .68)
+skin+foam  CFD      rod compression [40.2 37.2 34.2 31.3] N | p.v lower [1.04 1.04 1.05 1.05] upper [0.47 0.46 0.46 0.45] (dry .34, greased .68)
+rod QI 50 GPa   K=1.0 Pcr 62.9 N | SF at 46.7 N 1.35 | at 25 N 2.52 | at 40 N 1.57 | at 50 N 1.26
+rod QI 50 GPa   K=0.7 Pcr 128.3 N | SF at 46.7 N 2.75 | at 25 N 5.13 | at 40 N 3.21 | at 50 N 2.57
+rod woven 60    K=1.0 Pcr 75.5 N | SF at 46.7 N 1.62 | at 25 N 3.02 | at 40 N 1.89 | at 50 N 1.51
+rod woven 60    K=0.7 Pcr 154.0 N | SF at 46.7 N 3.30 | at 25 N 6.16 | at 40 N 3.85 | at 50 N 3.08
+rod report 110  K=1.0 Pcr 138.3 N | SF at 46.7 N 2.96 | at 25 N 5.53 | at 40 N 3.46 | at 50 N 2.77
+rod report 110  K=0.7 Pcr 282.3 N | SF at 46.7 N 6.05 | at 25 N 11.29 | at 40 N 7.06 | at 50 N 5.65
+=== G. speeds: what each thrust need and each drive rule allows
+T/W 2.5 needs central, 505.1   2288 rpm
+T/W 2.5 needs central, 519.9   2321 rpm
+T/W 2.5 needs low, 505.1       2412 rpm
+T/W 2.5 needs low, 519.9       2447 rpm
+motor 60 %             allows up to 2249 rpm
+motor 80 % high edge   allows up to 2346 rpm
+ESC 50 %               allows up to 2372 rpm
+bbox [100.97 -15.88   0.  ] [133.15  47.12 250.  ]
+NSET NLO 84 {'ESPAR': 52, 'ECORE+ESPAR': 32}
+NSET NHI 84 {'ECORE+ESPAR': 32, 'ESPAR': 52}
+CLOAD 12896 nodes by part {'ESKIN': 3133, 'ECORE+ESKIN': 2132, 'ECORE': 7267, 'ECORE+ESPAR': 208, 'ESPAR': 156} z [0.0, 20.8, 41.7, 62.5, 83.3, 104.2, 125.0, 145.8]
+over 17 touch pinned NLO 13 touch NHI (equation) 0
+distinct z planes of core nodes [0.0, 10.42, 20.83, 31.25, 41.67] ... total 25
+element layers 12 first [10.42, 31.25, 52.08]
+over-limit by layer Counter({10.4: 17})
+max index in core elements not touching a constraint 1.34 -> FOS 0.75
+--- trim: low-order model k(e), run on a copy
+e 13.19  k 0.9455  low-edge T/W at 505.1 g 2.499, at 519.9 g 2.427
+e 13.23  k 0.9494  low-edge T/W at 505.1 g 2.509, at 519.9 g 2.438
+e 13.41  k 0.9659  low-edge T/W at 505.1 g 2.553, at 519.9 g 2.480
+e 13.43  k 0.9676  low-edge T/W at 505.1 g 2.557, at 519.9 g 2.484
+e 13.51  k 0.9742  low-edge T/W at 505.1 g 2.574, at 519.9 g 2.501
+e 13.78  k 0.9918  low-edge T/W at 505.1 g 2.621, at 519.9 g 2.546
+e 13.84  k 0.9946  low-edge T/W at 505.1 g 2.628, at 519.9 g 2.554
+e 14.29  k 0.9986  low-edge T/W at 505.1 g 2.639, at 519.9 g 2.564
+e 14.38  k 0.9984  low-edge T/W at 505.1 g 2.639, at 519.9 g 2.563

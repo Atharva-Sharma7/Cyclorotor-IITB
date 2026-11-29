@@ -1,0 +1,799 @@
+page,location,quantity,report_value,recomputed_value,status,source_or_method
+1,header,title and introduction,Stage 2 -- Detailed CAE-Supported Design Report Template,identical to the template (word 'Template' left in),OK,template.txt lines 1-3
+1,team table,team ID,TM-68617291604,"same on pages 44, 46, 48 and the drawings",OK,cross-page comparison
+1,team table,team name,VAYU CRAFT,"same on page 44, drawings and Appendix A",OK,cross-page comparison
+1,team table,date of submission,date of submission (team leader),unfilled placeholder,WRONG,A09-024; png/p01
+1,team table,design version,"CycloDrone-M2, CAD revision v21.1",v21.1 (rev 6 in the body and drawings),OK,"CAD, drawings"
+1,weightage table,"weights, sections 1-3","5, 8, 7","5, 8, 7",OK,template.txt lines 14-19
+1,footer,page number,Page 1 of 54,54 pages,OK,PDF page count
+1,header,template word in the title,Report Template,template leftover,INCONSISTENT,A09-066
+2,weightage table,"weights, sections 4-11","8, 18, 12, 14, 8, 8, 7, 5",same as template,OK,template.txt lines 20-35
+2,weightage table,total,100,5+8+7+8+18+12+14+8+8+7+5 = 100,OK,hand sum
+2,submission note,wording,Keep the main report concise and evidence-driven,unchanged template text,OK,template.txt line 38
+2,contents,page numbers of 10 entries,"1, 1, 4, 7, 10, 11, 12, 13, 15, 16",each heading is on the listed page,OK,template_check.py (28 of 28 entries)
+2,footer,page number,Page 2 of 54,2,OK,PDF
+2,contents,section numbers,2.1; 2.2; 5.1,match the headings,OK,template_check.py
+3,contents,page numbers of 18 entries,"16, 17, 20, 22, 26, 26, 27, 31, 33, 37, 43, 45, 45, 46, 47, 48, 48, 48",each heading is on the listed page,OK,template_check.py
+3,contents,section numbering,"5.2 to 11.2, appendices A-C",matches the headings,OK,template_check.py
+3,footer,page number,Page 3 of 54,3,OK,PDF
+3,contents,section numbers,5.3; 6.1; 7.1; 7.2; 10; 11; 11.1; 11.2; 12 marks; 14 marks,match headings and template marks,OK,template_check.py
+4,executive summary,blade count and pitch range,four blades; +45.7 / -27.1,+45.705 / -27.127,OK,kin_check.py
+4,executive summary,vectoring range,360,continuous turntable,OK,CAD and kinematics
+4,executive summary,drive,6S; 5.5 : 1,88/16 = 5.5,OK,"BOM, drawing 01"
+4,executive summary,thrust,14.6 N,14.55 N,WRONG,design_point.json; A09-008
+4,executive summary,mass,505.1 g,505.05 g sum of CAD rows and allowances; 507.7 g with maker motor; ballast absent,INCONSISTENT,"CSV sum; A09-009, A09-003"
+4,executive summary,T/W central,2.937,14.55/(0.5051 g0) = 2.937,OK,recompute.py (arithmetic only)
+4,executive summary,T/W lower edge,2.642,2.642 arithmetic; 2.465 untrimmed at -25 % compliance,UNSUPPORTED,coupled_thrust.json; A09-002
+4,evidence paragraph,identity residual,10^-12,phi - eps 0.000; mathematical identity of the ideal model,OK,kinematics report; evidence K6
+4,evidence paragraph,automated tests,44,44 module tests pass; 54 collected,INCONSISTENT,pytest in a copy; A09-064
+4,evidence paragraph,direction budget,+-1.14 RSS,sqrt of the table's squares = 1.134,OK,kinematics_template_tables.md 6.9 (arithmetic only)
+4,evidence paragraph,every load-carrying part passes,every load-carrying part,several parts not analysed,UNSUPPORTED,A09-020
+4,evidence paragraph,final FEA speed,"2490 rpm, 10 rpm above rated",rpm 2490 in the JSON,OK,fea_json.py
+4,evidence paragraph,scaled-FEA speeds,2290-2400 rpm,method runs S1-S10 and S3b; upper boss ran at 2445,INCONSISTENT,FEA tables; design_margin_study.md:348
+4,evidence paragraph,vibration margin,10.2 %,10.18 % at 2505 rpm (92.0 Hz against 83.5),OK,"recompute.py, excitation-referenced"
+4,evidence paragraph,model disagreement,9-21 % less thrust; 38-78 % more power,LOM-1 settings and frame error,WRONG,auditors 01/02; A09-004
+4,summary table,rotor diameter,220,2 x 110,OK,CAD parameters
+4,summary table,blade sweep,304,283.9,WRONG,kin_check.py; A09-030
+4,summary table,rotor width and envelope,250; 331.8 x 312.5 x 465.6,same on drawing 01,OK,Figure 22 (bounding box not re-measured)
+4,summary table,blade count,4,4,OK,CSV count column
+4,summary table,chord and chord/radius,70; 0.64,70/110 = 0.636,OK,hand calculation
+4,summary table,profile,"NACA 0015, 10.5 mm, pivot 25 %",0.15 x 70 = 10.5,OK,"CAD, CFD case"
+4,summary table,operating range,0-2480 (speed limit); rated 2480,governor band reaches 2505 and 2455,INCONSISTENT,A09-068
+4,summary table,speed for 10 N,1976-2191,1976.1-2190.5,OK,coupled_thrust.json
+4,executive summary,official limit and revision,2.5; v21.1,template; CAD revision,OK,template.txt line 125
+4,executive summary,what Stage 1 left out,air drawn through the rotor,"Stage 1 used inflow for power, not for blade incidence",UNSUPPORTED,A02-022; stage1.txt line 306
+4,summary table,chord citation,chord/radius 0.64 [FT],no reference number,INCONSISTENT,A09-061
+4,evidence paragraph,wording,independent; verified,model-to-model and predicted,UNSUPPORTED,A09-048
+4,evidence paragraph,test name,BT tap test,no test has this ID,INCONSISTENT,A09-062
+5,summary table,pitch amplitude,+45.7 / -27.1 (first harmonic 35.5),45.705 / -27.127; 35.527,OK,kin_check.py
+5,summary table,maximum vectoring angle,360 (continuous),continuous turntable,OK,CAD
+5,summary table,thrust and band,14.6; 13.1-16.1,14.55; 13.09-16.10,WRONG,recompute.py; A09-008
+5,summary table,shaft power,343.4 (band 268-426),reproduces from its inputs; pitching work omitted,WRONG,auditors 01/02; arithmetic by recompute.py; omits pitching work: A01-001 / A02-001 / A06-001 (re-verified)
+5,summary table,electrical power,451.8,343.34/0.95/0.80 = 451.8,WRONG,recompute.py (arithmetic only); omits pitching work: A01-001 / A02-001 / A06-001 (re-verified)
+5,summary table,mass split,0.5051 kg; 476.6 + 28.5,476.55 + 28.5 = 505.05,OK,"CSV sum (completeness: A09-003, A09-009)"
+5,summary table,rotating mass,216.4 g,CSV ROTATING_g 216.4,OK,CSV
+5,summary table,solids,83,83 in the STEP and CSV,OK,entity count
+5,summary table,T/W basis,14.6 N / (0.5051 x 9.80665),"gives 2.947, not 2.937",WRONG,recompute.py; A09-008
+5,summary table,T/W margins,+17.4 % and +5.6 %,"+17.48 and +5.68, floored",OK,recompute.py
+5,summary table,manufacturing method,"CFRP, CNC aluminium, PA-CF",agrees with BOM,OK,BOM
+5,margins header,cited source,design_margin_study.md 9.3,"9.3 is the superseded 2490 rpm, 501.4 g point",INCONSISTENT,A09-069
+5,margins header,convention,values rounded against the design,several rows rounded in favour,WRONG,"recompute.py; A09-026, A09-027"
+5,margins row 1,thrust margin (value/limit - 1),+45.5 / +30.8,+45.5 / +30.9,WRONG,recompute.py; A09-060
+5,margins row 2,T/W margin (value/limit - 1),+17.4 / +5.6,+17.4 / +5.6,OK,recompute.py
+5,margins row 3,mass ceiling at 2.625 (difference),508.5; 3.4 g,508.4; 3.3 g,WRONG,recompute.py; A09-029
+5,margins row 4,mass ceiling at 2.5 (difference),533.9; 28.8 g,533.9; 28.8,OK,recompute.py
+5,margins row 5,high-edge current (1 - value/limit),33.1; 31.4; +5.2,33.12; 31.41; +5.1,WRONG,recompute.py; A09-027; input also changes with A01-001
+5,margins row 6,central current (1 - value/limit),24.8; 25.5; -2.7,24.84; 25.6 shown (25.51); -2.7,INCONSISTENT,A09-028
+5,margins row 7,"throttle (limit/value - 1, mixed convention)",81.6; +4.1,+4.0 by the table's other convention; value contradicts maker data,UNSUPPORTED,"A09-027, A09-011"
+5,margins row 8,"ESC (limit/value - 1, mixed convention)",47 / 57; +7.8 / +22.5,47 / 58; +7.2 / +18.4,WRONG,recompute.py; A09-027
+5,margins row 9,belt SF (value/limit - 1),1.97 / 1.59; +31.3 / +13.5,1.976 / 1.593; +31.3 / +13.5,WRONG,recompute.py (arithmetic only); margins arithmetic OK; torque input wrong by A01-001
+5,margins row 10,actuator (plain ratio),0.944 vs 0.432; 2.1x,coordinator-verified margin about 1x,WRONG,auditors 01/02/06
+5,margins row 11,bearings (plain ratios),10 050 h / 5.01; 20x / 3.3x,ratios reproduce; old loads; s0 is at design load,INCONSISTENT,"A09-013, A09-036"
+5,margins row 12,shaft (value/limit - 1),3.06; +53,arithmetic OK; 2.66 with final masses,INCONSISTENT,A09-013
+5,summary table,repeated values and reference,2.642; 505.1; 2480; section 5.3,as above,OK,cross-page
+5,margins table,stated limits,10 N; 2.5; 0.8 x 41.4; 0.6 x 41.4; 85 %; 50 / 70 %; 55 A; 1.5 / 1.4; 2 x; 500 h; 1.5; 2.0,products 33.12 and 24.84; team targets,OK,HANDOFF rule 6; recompute.py
+5,margins table,part identifiers,#5200; 380:1; 61804; 20 x 17.5; 10 050; 62 %,"CAD, BOM",OK,"CSV, BOM"
+5,margins table,margins header units,18 marks and section references,template,OK,template.txt
+5,margins table,cases missing from the table,T/W at the set-point only,untrimmed -25 % compliance 2.465; 2455 rpm 2.586,UNSUPPORTED,"A09-002, A09-068"
+5,margins table,density basis of power rows,343.4; 25.5; 31.4; 1.97,2.1 % higher at 1.225,INCONSISTENT,A09-010
+6,margins row 13,spar static and fatigue (value/limit - 1),2.28 / 5.05; +14 / +236,2.27 / 5.04; +13 / +236,WRONG,fea_json.py; A09-026
+6,margins row 14,blade skin (value/limit - 1),3.75; +88,+87,WRONG,recompute.py; A09-026
+6,margins row 15,spider bosses (value/limit - 1),3.32 / 2.61; +66 / +30,3.34 / 2.61 from F7; margins reproduce,INCONSISTENT,A09-046
+6,margins row 15,bonded boss,4.4; 4.9,4.47; 4.94,OK,recompute.py
+6,margins row 16,crank (value/limit - 1),4.2 / 2.47 / 1.63; +180 / +64 / +8.6,4.22 (percentile) / 2.47 / 1.62; +8.0,WRONG,fea_json.py; A09-026
+6,margins row 17,pins and insert (value/limit - 1),3.46 / 2.95 / 1.86; +130 / +96 / +24,"crank pin 2.94; eccentric pin and insert are scaled, not final FEA",WRONG,fea_json.py; A09-026
+6,margins row 18,buckling (value/limit - 1),2.96 / 2.25; +48 / +12.5,margins reproduce; rod modulus wrong,UNSUPPORTED,"A09-015, A09-047"
+6,margins row 19,vibration (value/limit - 1 of a percentage),10.2; +2.0,10.18; 0.2 percentage points,OK,recompute.py
+6,margins row 20,limit speed (value/limit - 1),2728; 2980; +9.2,arithmetic OK; about 2780 at final masses,INCONSISTENT,A09-013
+6,reason (1),"solids, drawings",83; nine,83; nine sheets,OK,"STEP, drawing folder"
+6,reason (1),"every part in CAD, no collisions",every part,five bought lines are not modelled,UNSUPPORTED,Figure 25; A09-050
+6,reason (1),imports,"three, 2-3 weeks",more than three; belt has no listing,WRONG,"BOM; A09-025, A09-051"
+6,reason (1),prototype cost,"Rs 85,239","85,239",OK,BOM column sum
+6,reason (2),y+,about 1,"mean 1.0-1.3, maximum 3.9",OK,"CFD_results_v18.md:69 (log value, not re-run)"
+6,reason (2),cycle convergence,0.04 %,thrust +0.03 %; power +0.62 % and drifting,UNSUPPORTED,cfd_check.py; A09-005
+6,reason (2),near-wall agreement,5 %,+5.0 %,OK,"cfd_check.py, recompute.py"
+6,reason (3),every part meets target,every part,not shown,UNSUPPORTED,A09-020
+6,top risk (1),low edge and date,13.09 N; +30.8 %; 14 Nov,+30.9 %; 1880 rpm run already done,WRONG,"A09-060, A09-007"
+6,top risk (2),pre-set and limit,12.4; 14; 2980; +9.2 %,12.19 pre-set and about 2780 rpm at final masses,INCONSISTENT,A09-013
+6,top risk (3),current,25.5 A; 62 %; 2.7 %; 80 % rule +5.2,25.6 A; 62 %; 2.7; +5.1,INCONSISTENT,"A09-028, A09-027"
+6,open items,fallback V3115,"+32.6 g, 534 g, 2.52 / 2.80",below 2.5 at the low edge,WRONG,coordinator-verified; A09-001
+6,open items,speed cap,"24.1 A, 2400 rpm","24.3 A, 2417 rpm",WRONG,coupled_thrust.json; A09-016
+6,open items,shroud mass,+2-3 g,no design or source,NOT_CHECKABLE,tagged HYP in FEA tables
+6,open items,thrust band,13.09-16.10 N,13.097-16.106,OK,recompute.py
+6,open items,numerical allowance,+-5 %; +-8.1 %; results 14 Nov,assumed placeholders; date passed,UNSUPPORTED,analyse_v18.py; A09-007
+6,margins table,stated limits and cases,1.5; 2.0; 0.25 mm; 10 x 4.5; 7075; 150; 44.7; 60 %; 10 %; 1.1 x 2480; 2455-2505; 7.5-30; +25 %,source documents,OK,FEA tables
+6,reason text,repeated values,1976; 2191; 2290; 2400; 2490; 20 x 17.5; 21.1; BT-11; 900KV; 2.625,as in their rows,OK,cross-page
+6,top risk (2),offset held,hold the working eccentricity at 14 mm,only with the trim,UNSUPPORTED,A09-002
+6,margins table,crank with specified balance,+8.6 %,about -9 %,UNSUPPORTED,A09-003
+6,reason (2),wording,independent calibrated model,not independent,UNSUPPORTED,A09-048
+6,open items,lead-in,same list as the risk register,register has another list,INCONSISTENT,A09-019
+7,open items,vibration,10.2 %; 2455-2505; 7.5-30 N/um,10.18 % by FEA; a prediction,OK,FEA_template_tables.md:323
+7,open items,crank edge,1.63; 2.47; 4.2; target 1.5,1.62,WRONG,fea_json.py; A09-026
+7,open items,coupon,10^6 cycles at +-35 N,47 N peak if balanced as specified,INCONSISTENT,A09-003
+7,open items,phi0 band,-5 to +22,E16 -4.5; LOM-1 +21.8,OK,cfd_check.py; lom_check.py
+7,open items,direction budget,+-1.14; +-2.11,1.134; 2.109,OK,kinematics_template_tables.md 6.9
+7,open items,T/W vs team target,3.9 % short; +5.6,4.0 % short; +5.6,WRONG,recompute.py; A09-027
+7,open items,governor,2480 +-25; not yet set,consistent; lower end costs T/W,INCONSISTENT,A09-068
+7,open items,pre-set,12.4 mm for 14 mm,12.19 at final masses,INCONSISTENT,A09-013
+7,open items,motor mass,76.0; 78.6,78.6 is the maker value,INCONSISTENT,maker page; A09-009
+7,open items,gearmotor mass,not published,11 g is published,WRONG,pololu.com/product/5200/specs; A09-037
+7,section 2,calibration agreement,within +-5 % of two rotors,"+4 / -5 %, the calibration rotors themselves",UNSUPPORTED,page 53; A09-048
+7,section 2,inflow and effective angle,15; +-5.6,source says 15; +-5.5,WRONG,stage1_vs_stage2.md:133; A09-034
+7,section 2,Stage 1 re-run,5.6-5.8 N; about 5300 rpm,5.56-5.83; 5240-5365,OK,stage1_check.py
+7,section 2,'Stage 1 rotor' comparison,3240-3380 rpm; 201-298 W,four-blade variant with the new pitch,WRONG,stage1_check.py; A09-034
+7,section 2,Stage 2 LOM speed and power,1960-2050; 177-262 W,1962-2051; 177-262,OK,lom_check.py scaled
+7,section 2,power saving,12 %,11.9-12.1 % (size effect only),OK,recompute.py
+7,section 2,blade pull,105 N,0.008 x 0.075 x 418.9^2 = 105,OK,"stage1.txt, hand calculation"
+7,section 2,section thickness and spar,6; 10.5; 8 x 6.4,0.12 x 50; 0.15 x 70; BOM,OK,"hand calculation, BOM"
+7,section 2,mass,239 g; 505.1 g,Stage 1 value confirmed; 505.1 from CSV,OK,"stage1.txt, CSV"
+7,open items,repeated values and IDs,2.5; 2.642; 2.75; 0.25; 0-360; BT-3; 21.1 rev 6,as in their rows,OK,cross-page
+7,section 2,repeated values,4000; 20; 0012; 0015; 45.7; 27.1; 360; 2.937; 1976-2191,as in their rows,OK,cross-page
+7,section 2,what Stage 1 left out,refined model adds the air drawn through the rotor,see page 4,UNSUPPORTED,A02-022
+7,open items,trim condition,pre-set predicted for 14 mm,failure without trim not stated,UNSUPPORTED,A09-002
+7,open items,wording and test ID,verified by FEA; BT tap test,predicted; no such ID,INCONSISTENT,"A09-045, A09-062"
+8,Figure 1,thrust bars,11.40; 5.69; 14.55,11.4; mean of 5.56/5.83; 14.55,OK,"media image3, stage1_check.py"
+8,Figure 1,power bars,159; 148; 344,158.8; mean of 112/183; 343.4 rounded up,OK,media image3
+8,Figure 1,mass bars,239.0; 239.0; 505.1,stage1.txt; CSV,OK,media image3
+8,Figure 1,T/W bars,4.870; 2.429; 2.937; low 2.642,2.429 = mean 5.69 N / 239 g,OK,media image3
+8,Figure 1 caption,content,"Stage 1 estimate, re-run, Stage 2",matches the image,OK,media image3
+8,evolution table,diameter and width,150 to 220; 280 to 250,Stage 1 report and CAD,OK,"stage1.txt, CAD"
+8,evolution table,speed comparison,1960-2050 instead of 3240-3380,comparison is a modified Stage 1 variant,INCONSISTENT,A09-034
+8,evolution table,acceleration,880 g to 470 g,880; 472.6 at the lower speeds,OK,hand calculation
+8,evolution table,power change,-12 %,-11.9 to -12.1,OK,recompute.py
+8,evolution table,flow area,0.042 to 0.055 m2,0.042; 0.055,OK,recompute.py
+8,evolution table,threshold,10 N,official requirement,OK,template.txt line 123
+9,evolution table,blade count,3 to 4; 11 % lower speed,3626/3778 to 3239/3384 = -10.7/-10.4 %,OK,stage1_check.py
+9,evolution table,chord and profile,50/0012 to 70/0015; 8 x 6.4,stage1.txt; BOM,OK,source documents
+9,evolution table,best profile claim,best power loading of tested profiles,thesis not re-read,NOT_CHECKABLE,reference 2
+9,evolution table,operating speed,4000 to 2480,stage1.txt; design point,OK,source documents
+9,evolution table,acceleration,1342 to 756 g,1341.9; 756.5,OK,recompute.py
+9,evolution table,pitch frequency,66.7 to 41.3 Hz,66.7; 41.3,OK,recompute.py
+9,evolution table,pitch law,+-20 to +45.7/-27.1; 35.5,matches,OK,"stage1.txt, kin_check.py"
+9,evolution table,pitch effect,5.8 to 12.2 N,5.83 to 12.17 (optimistic calibration only),OK,stage1_check.py
+9,evolution table,actuator and motor Stage 1,270 KV; 55 g; 15 g,same,OK,stage1.txt
+9,evolution table,drive duty,1.32 / 1.64 N m,1.322 / 1.640 from the report's power,WRONG,recompute.py (power itself challenged); omits pitching work: A01-001 / A02-001 / A06-001 (re-verified)
+9,evolution table,actuator margin,2.1x,about 1x,WRONG,auditors 01/02/06
+9,evolution table,thrust,14.6; 13.1-16.1,14.55; 13.09-16.10,WRONG,A09-008
+9,evolution table,power,158.8/196.6; 343.4/451.8,196.66; chain reproduces; pitching work omitted,WRONG,auditors 01/02; omits pitching work: A01-001 / A02-001 / A06-001 (re-verified)
+9,evolution table,mass,0.239 to 0.5051,source values,OK,"stage1.txt, CSV"
+9,evolution table,loads called measured,carry the measured loads,nothing was measured,WRONG,A09-049
+9,evolution table,T/W,4.87 to 2.937 at 14.6 N,2.937 at 14.55 N,WRONG,A09-008
+9,evolution table,materials,Al Ø4 to CFRP 20 x 17.5,stage1.txt; CAD,OK,source documents
+9,evolution table,Change Made? vocabulary,Refined; Yes (method),template allows Yes / No,INCONSISTENT,A09-066
+9,evolution table,identifiers,2812; 925; 5200; 380; 270 KV; 4.53; 5.5,BOM and Stage 1 report,OK,"BOM, stage1.txt"
+9,evolution table,repeated values,10.5; 25 %; 360; 11.4 N; 10 N; 41.3,as in their rows,OK,cross-page
+9,evolution table,measured optimum,45 / 25 class,thesis result quoted in stage1_vs_stage2.md,NOT_CHECKABLE,reference 2 not re-read
+9,evolution table,wording,Verified CAD mass,estimated mass,UNSUPPORTED,A09-048
+9,evolution table,density basis,343.4; 1.32,at rho 1.2,INCONSISTENT,A09-010
+10,Figure 2,Stage 1 row,239; 4.87; 5.6-5.8 N,matches,OK,"media image4, stage1.txt"
+10,Figure 2,v13/v14 row,R100; c62; e 5.95; +-8.5,history files not re-run,NOT_CHECKABLE,media image4
+10,Figure 2,v15 row,707; 1.73,12/(0.707 g0) = 1.73,OK,hand calculation
+10,Figure 2,v16-v18 rows,457.3; 458.8; 460.9; T/W 2.67; 2.66; 2.65,CAD reports; 12 N basis,OK,"cad_v17_report.md, hand calculation"
+10,Figure 2,v19 row,476.7; 2.56,465.5; 2.62,WRONG,CSV; A09-040
+10,Figure 2,v20 row,468.4; 2.61,468.4; 2.61,OK,CSV
+10,Figure 2,v21 row,477.4; 2.56; 2400 rpm,477.4; 2.563,OK,CSV
+10,Figure 2,final row,Pololu #5198; >= 10 % at 2490 rpm,#5200; 2480 +-25 rpm,WRONG,media image4; A09-021
+10,Figure 2,final mass and T/W,505.1; 2.937; 2.642,design point,OK,media image4
+10,2.1 assumption 1,air density,1.225 kg/m3 retained,ISA value; CFD uses 1.2,INCONSISTENT,A09-010
+11,2.1 assumption 2,coefficients and re-run,0.9; 0.5; 15; 5.6-5.8 N,Stage 1 values; re-run reproduces,OK,"stage1.txt, stage1_check.py"
+11,2.1 assumption 3,drag and FM,0.03; 0.05-0.12; 0.50,0.4955 floors to 0.49,WRONG,summary_v18.json; A09-008
+11,2.1 assumption 4,efficiencies,85; 95; 10 to 80; 95; 10,chain reproduces,WRONG,recompute.py (values themselves assumed); omits pitching work: A01-001 / A02-001 / A06-001 (re-verified)
+11,2.1 assumption 5,mass and T/W change,239 to 505.1; 4.87 to 2.937,consistent,OK,cross-page
+11,2.1,vocabulary,Refined; Completed as planned,Retained / Revised / Rejected,INCONSISTENT,A09-066
+11,2.2 row 1,CFD and thrust,13.0 N at 2284; 14.6 at 2480,13.01; 14.55,WRONG,A09-008
+11,2.2 row 2,kinematics,+45.7/-27.1; 35.5; 74.8-144,45.705/-27.127; 35.527; 74.81-143.95,OK,kin_check.py (140 guideline: A09-063)
+11,2.2 row 2,adjustable rod ends,+-0.05 with adjustable ends,fixed bonded strips,WRONG,"CAD, drawing 05; A09-014"
+11,2.2 row 3,final FEA speed,2480 rpm,2490 rpm,WRONG,fea_json.py; A09-031
+11,2.2 row 3,factors,3.06; 2.28; 5.05; 4.2,2.27; 5.04; 3.06 uses old loads,WRONG,"A09-026, A09-013"
+11,2.2 row 4,drive and actuator,KV925; 5.5; 55 A; 380:1; 2.1x,parts match; margin about 1x,WRONG,auditors 01/02/06
+11,2.2 row 5,vibration and balance,10.2; G6.3; +-0.02 g,10.18; G6.3 allowance 0.024 g,OK,recompute.py (ballast absent: A09-003)
+11,2.2 row 6,bearing life,10 050 h; 5.01; 70 mm,old loads; s0 at design load,INCONSISTENT,"A09-013, A09-036"
+11,2.2,Stage 1 questions complete,six questions,"six in Stage 1 section 12.2, same order",OK,stage1.txt
+11,2.1 and 2.2,identifiers and repeats,4000; 343.4; 451.8; 2812; 5200; 61804; ISO 281; 050 h; v21_1,as in their rows,OK,cross-page
+11,2.1 and 2.2,density and scope,343.4 W; every load-carrying part,rho 1.2; not every part,UNSUPPORTED,"A09-010, A09-020"
+12,section 3 thrust,"target, status, margins",14.6; 13.09; +45.5; +30.8,14.55; 13.09; +45.5; +30.9,WRONG,"A09-008, A09-060"
+12,section 3 thrust,speed for 10 N,1976-2191,1976-2191,OK,coupled_thrust.json
+12,section 3 T/W,team target comparison,+6.7 vs 2.75; 3.9 under; +5.6,+6.8; 4.0 under; +5.6,WRONG,"recompute.py; A09-027, A09-060"
+12,section 3 rotor type,pitch,+45.7 / -27.1,reproduced,OK,kin_check.py
+12,section 3 vectoring,range and budget,360; 1:1; +-1.14,identity and RSS reproduce,OK,kinematics tables
+12,section 3 vectoring,actuator margin,2.1x,about 1x,WRONG,auditors 01/02/06
+12,section 3 outcome,verified,"Verified: scripts, 44 tests",numerical checks only,UNSUPPORTED,"A09-048, A09-064"
+12,section 3 manufacturability,labour,45 h,planning estimate,NOT_CHECKABLE,manufacturing_assembly_plan.md
+12,section 3 manufacturability,availability,Parts available in India,imports; belt unquoted,UNSUPPORTED,"A09-025, A09-051"
+12,architecture,rotor,70; 250; 8 x 6.4; 110; 20 x 17.5,"CAD, BOM",OK,"CAD, BOM"
+12,architecture,pitch linkage,25; 115.08; Ø4,CAD,OK,CAD parameters
+12,architecture,steering gear,10-16; 68; 15; 4.53; 6800,68/15 = 4.533; CAD,OK,drawing 06
+12,architecture,gearmotor,drop-in for the #5198 modelled in the CAD,CAD holds #5200,WRONG,CSV; A09-038
+12,architecture,drive,88; 16; 12 mm; 5.5; 61804; 70 mm,"CAD, BOM",OK,"drawings 01, 08"
+12,section 3,"limits, identifiers, repeats",2.5; 2.642; 2.937; 505.1; 0015; 2480; 5200; 380; 2812,as in their rows,OK,cross-page
+12,architecture,pinion fit,15-tooth pinion on the gearmotor,shaft too short in the CAD,INCONSISTENT,A06-023
+12,section 3 T/W,condition and mass basis,2.642; 505.1,needs trim; 507.7 g with maker motor,UNSUPPORTED,"A09-002, A09-009"
+13,architecture,frame,"two plates, three standoffs, three struts, bolted at both plates",CSV and drawing 01,OK,"CSV, Figure 22"
+13,Figure 3,title mass,505.1 g,CSV total,OK,media image5
+13,Figure 3,"callouts 1-10, dimensions",88T/16T; 70; 20 x 17.5; 220; 4 x 0015; c 70; 250; 1.5; 4.5 x 2.5; M3,CAD values,OK,media image5
+13,Figure 3,"callouts 3 and 11, pointing",Spiders; Vectoring gearmotor,dots on the shaft and on the plate arm,WRONG,crops/fig3_callout11.png; A09-054
+13,Figure 3,callout 1,Belt 2MGT 12 mm,belt is not modelled; dot on the pulley,INCONSISTENT,A09-050
+13,section 4,template prompt,logic-flow diagram requested,supplied as Figure 4,OK,template.txt line 139
+13,Figure 3 caption,software version,AutoCAD Mechanical 2027; v21_1,same on page 45,OK,cross-page
+14,Figure 4,requirements box,10 N; 2.5,official values,OK,media image6
+14,Figure 4,CAD and DFMA boxes,77 solids; Rs 75.4 k,"83; Rs 85,239",WRONG,media image6; A09-039
+14,Figure 4,kinematics box,+45.70 / -27.13,reproduced,OK,kin_check.py
+14,Figure 4,aero box,12.36 N at 2284; 14.55 N at 2480,12.3595; 14.556,OK,recompute.py
+14,Figure 4,link-load box,56; 41/60; 0.17,contradicts body; 34.1; 42.6/61.4; 0.169 at final masses,WRONG,linkage_load_check.py; A09-013
+14,Figure 4,FEA box,10.2 %; 2480 +-25,10.18,OK,media image6
+14,Figure 4,mass box,476.7 to 505.1; 2.937 / 2.642,v19 is 465.5,WRONG,A09-039
+14,Figure 4,"loop boxes A, B, D, E",3 %; 13 %; 20 x 17.5; 12.4; 50.6; 12.36,source documents; E16 rod differs,INCONSISTENT,A09-006
+14,Figure 4,loop C,28.6; 12.7; 3.3 g,28.6; 23.9 with v19 at 465.5; 3.3,WRONG,A09-039
+14,section 4 table,kinematics check,equals CAD exactly; 44 tests,1.8e-15 rad; 44 module tests,OK,evidence K5; pytest copy
+15,section 4 table,aero checks,y+ 1; 0.04 %; 5 %,power and direction not converged,UNSUPPORTED,A09-005
+15,section 4 table,FEA checks,2290-2400; 0.3 %; 2 %,1.424/1.420 = 0.28 %; reactions recorded only,OK,page 53
+15,section 4 table,mass check,ledger matches CAD,505.05 both,OK,CSV and BOM sums
+15,section 4 table,motor check,test point within 5 %,false at final duty,WRONG,A09-012
+15,section 4 table,DFMA check,every CAD solid has a BOM line,names map in the BOM,OK,BOM and CSV
+15,item 1,screening,8.40 N at 1880; 2290 then 2480,8.396; history,OK,cfd_check.py
+15,item 1,spider-core change,4 to 6; +1.1 g; 30 % at 2284,30 % in the sweep table,OK,FEA_report_v16.md:160-162
+15,item 1,worst 4P separation,12.3 %,11.4 %,WRONG,FEA_template_tables.md:323; A09-045
+15,item 2,duty,343.4; 1.32; 1.64; 5.5; 62 %,reproduces; power challenged,WRONG,auditors 01/02; A09-010; omits pitching work: A01-001 / A02-001 / A06-001 (re-verified)
+15,item 3,linkage force,31.6; 37; 70; 12.4; 14; 2980,42.6 N and 12.19 at final masses,WRONG,A09-013
+15,item 4,mass and T/W,505.1; 2480; 2.937; 2.642,design point,OK,"design_point.json (see A09-002, A09-003)"
+15,section 5,template prompt,method must be justified and checked,answered in 5.1-5.3,OK,template.txt line 153
+15,section 4,versions and standards,CalculiX 2.23; ISO 281; ISO 286; v21_1,log (S1); standards,OK,evidence S1
+15,section 4,repeated values,20 x 17.5; 25 %; 18 marks,as in their rows,OK,cross-page
+16,5.1 method,span and references,250 mm; [5]; [4],consistent,OK,CFD case
+16,5.1 method,independent calibrated model,independent,"same-team calibrated model, set up wrongly",UNSUPPORTED,"A09-004, A09-048"
+16,5.1 software,versions,OpenFOAM v14; Gmsh 4.15; Python 3.13,log and handoff,OK,"log.mpirun.head, HANDOFF"
+16,5.1 geometry,rotor,4; 70; 110; 250; 25 %; +45.7/-27.1; 14,case_meta,OK,case files
+16,5.1 geometry,15 and 16 mm variants,exact CAD pitch table,rod lengths also changed,WRONG,case_meta; A09-006
+16,5.1 conditions,density,1.2; 2 % below; conservative,conservative for thrust only,WRONG,A09-010
+16,5.1 conditions,"speed, Reynolds, far field",2284; 26.3; 1.2e5; 20 R; 1.5e-5,26.31; 1.228e5; RD 2.2 m,OK,"recompute.py, case_meta"
+16,5.1 conditions,mesh,248 k; 2e-5 m; y+ 1.0-1.3,248194; mean 1.0-1.3 (maximum 3.9 not printed),INCONSISTENT,checkMesh log; A09-070
+16,5.1 conditions,time step,at most 0.5; median 0.16,0.500; 0.161,OK,history_coarse.csv time differences
+16,5.1 conditions,duration,12 turns; 2-turn spin-up,12.000; ramp_revs 2,INCONSISTENT,"cfd_check.py, case_meta; 11 turns of rotation in 12 periods: A01-026"
+16,5.1 verification,convergence,6-12 within 2 %; 0.04 %,thrust 2.1 %; power 7.7 %; direction 5.5 deg,WRONG,cfd_check.py; A09-005
+16,5.1 verification,statistical uncertainty,0.47 %; 0.98 %,summary 0.467; 0.977 (invalid on a trend),OK,summary_v18.json (arithmetic only)
+16,5.1 verification,near-wall agreement,5 %; 2 %,5.0; 2.15,WRONG,recompute.py; A09-060
+16,5.1 verification,blade symmetry,1.2 %,1.43 %,WRONG,cfd_check.py; A09-044
+16,5.1 verification,runs in progress,14 Nov; 446 k; 1880,1880 done 21 Nov; GCI open,WRONG,A09-007
+16,5.1 verification,level check,0.50; 0.44-0.64,0.49; source range 0.32-0.72,INCONSISTENT,"A09-008, A09-065"
+16,5.1 limitations,3D factors,0.90-1.00; 1.15-1.55,coded values,UNSUPPORTED,analyse_v18.py (validity: aero auditors); band narrowed from 0.85: A01-003 / A02-003
+16,5.2 B0,case and result,1880; 14; 109 k; 8.40; 101.9; 0.66; +0.5,8.396; 101.9; 0.657; +0.50,WRONG,cfd_check.py; power part: omits pitching work: A01-001 / A02-001 / A06-001 (re-verified)
+16,5.1,repeated values,NACA 0015; 1.225; +-8.1 %; 10^-5,as in their rows,OK,cross-page
+16,5.1,CFD shaft,rotor geometry,"CFD shaft is 15 mm, CAD 20 mm",INCONSISTENT,A01-023
+17,5.2 E15,result,9.59; 140; 0.58,9.591; 140.3; 0.583,WRONG,cfd_check.py; power part: omits pitching work: A01-001 / A02-001 / A06-001 (re-verified)
+17,5.2 E15,setting,15 mm (+47.9/-30.6),needs rod 114.65,WRONG,kin_check.py; A09-006
+17,5.2 E16,result,9.49; 159; 0.51,9.486; 159.1; 0.506,WRONG,cfd_check.py; power part: omits pitching work: A01-001 / A02-001 / A06-001 (re-verified)
+17,5.2 E16,setting,16 mm (+50.6/-33.8),needs rod 114.30,WRONG,kin_check.py; A09-006
+17,5.2 P1,2D result,13.01; 178.8; 0.72,13.013; 178.8; 0.723,WRONG,cfd_check.py (pitching work: auditors 01/02); thrust OK; power omits pitching work: A01-001 / A02-001 / A06-001 (re-verified)
+17,5.2 P1,3D result,12.4 (11.1-13.7),12.35 (11.12-13.66),WRONG,A09-008
+17,5.2 P2,grid study,446 k; results 14 Nov,no result,WRONG,A09-007
+17,5.2 L1,sweep,1500-3000; 8-16 mm; 0-360; two calibrations,rpm list and code present,OK,rpm_points.json (settings: auditors 01/02)
+17,5.3 thrust,design point,14.6 (13.1-16.1); 1976-2191,14.55 (13.09-16.10),WRONG,A09-008
+17,5.3 power,factors,1.35; 10 %; 268; 343.4; 268-426; 451.8,arithmetic reproduces; pitching work omitted,WRONG,auditors 01/02; recompute.py; omits pitching work: A01-001 / A02-001 / A06-001 (re-verified)
+17,5.3 loading,lift arc,100-260 deg,visible in Figure 6,OK,media image12
+17,5.3 loading,peak and identity,16 N; identical,"also -17 N, 23 N resultant; not identical",WRONG,cfd_check.py; A09-044
+17,5.3 loading,spin load,194 N,172 N (219 with crank end),WRONG,A09-043
+17,5.3 plots,content,"wake at four azimuths; f1, f4",one azimuth; f1 and f4 absent,WRONG,media map; A09-054
+17,5.3 sensitivity,rpm scaling,both within 5 %,1.8 / 1.1 % on the same mesh,INCONSISTENT,A09-007
+17,5.3 sensitivity,offset,+14 %; +37 %,+14.2; +37.7; confounded,WRONG,"A09-006, A09-060"
+17,5.3 sensitivity,near-wall,+5 %,+5.0,OK,recompute.py
+17,5.2,case descriptors,1880; 2284; 2480; 109 k; 248 k; cfd_v18,case files,OK,checkMesh logs
+17,5.3,factors,0.95; 0.80; 1.15; 1.55; 10 %,coded values,OK,"analyse_v18.py, design_point.json (validity: A01-003, A02-009)"
+17,5.3 power,density basis,343.4 W,at rho 1.2,WRONG,A09-010; omits pitching work: A01-001 / A02-001 / A06-001 (re-verified)
+18,5.3 confidence,"converged, reliably solved",cycle-converged; solved reliably,"power, direction and inner loop not converged",WRONG,A09-005
+18,5.3 confidence,noise effect,at most 1.5 %,1.6 % on power,WRONG,CFD_results_v18.md:113; A09-005
+18,5.3 confidence,Reynolds,1.2e5,1.228e5,OK,recompute.py
+18,5.3 confidence,low edge,30.8 %; T/W above 2.5,30.9; needs the trim,INCONSISTENT,"A09-060, A09-002"
+18,Figure 5 left,design point and labels,2490; 14.7 (13.2-16.2); 348 (272-431),2480; 14.55 (13.09-16.10); 343.4 (268-426),WRONG,media image7; A09-021
+18,Figure 5 left,anchor and 12 N markers,2284; 2141/2251/2373,summary_v18.json,OK,media image7
+18,Figure 5 right,design line,2490 rpm,2480,WRONG,media image8; A09-021
+18,Figure 5 right,CFD markers,8.40; 9.59; 9.49; 13.01; 101.9; 140; 159; 178.8,raw files,WRONG,cfd_check.py; power markers: omits pitching work: A01-001 / A02-001 / A06-001 (re-verified)
+18,Figure 5 right,LOM-1 curves,two curves,wrong settings,WRONG,auditors 01/02; A09-004
+18,Figure 5 caption,values,2480; 14.6; 343.4; 268-426,image says 2490,INCONSISTENT,A09-021
+18,Figure 6,fields,rev 12; t = 0.3152 s; angle 0,12 x 0.02627 = 0.3152,OK,media image9-11
+18,Figure 6,blade forces,per-blade traces,"spikes to -32 N, one trace differs",OK,media image12 (plot matches raw data)
+18,Figures 5 and 6,legibility,2.45 in wide,text about 2 pt,WRONG,A09-055
+18,5.3 and Figure 5,repeated values,10^5; 13.1; 16.1,see rows,INCONSISTENT,A09-008
+18,5.3 confidence,verification status,Grid convergence is running,no result,WRONG,A09-007
+18,5.3 confidence,wording,independent near-wall treatment,same solver and turbulence model,UNSUPPORTED,A09-048
+19,paragraph,near-wall agreement,5 %; 2 %,5.0; 2.15,WRONG,recompute.py; A09-060
+19,paragraph,model gap,9-21; 38-78 %,LOM-1 settings and frame error,WRONG,auditors 01/02; A09-004
+19,paragraph,lower bound,independent lower bound,not a bound,WRONG,A09-004
+19,paragraph,direction,CFD 9; LOM-1 15 the other way,both positive in the module frame,WRONG,auditors 01/02; lom_check.py
+19,method table,production row,13.0; 178.8; 80.9,13.013; 178.8; 80.88,WRONG,cfd_check.py (power: auditors 01/02); power part: omits pitching work: A01-001 / A02-001 / A06-001 (re-verified)
+19,method table,scaled B0 row,12.4; 182.7; 89.5,12.39; 182.7; 89.5,WRONG,recompute.py; power part: omits pitching work: A01-001 / A02-001 / A06-001 (re-verified)
+19,method table,LOM-1 optimistic row,11.8; 246.2; 105.6,wrong settings and frame,WRONG,auditors 01/02; A09-004
+19,method table,LOM-1 conservative row,10.3; 318.4; 104.7,wrong settings and frame,WRONG,auditors 01/02; A09-004
+19,trusted-model table,thrust,9-21 %; 5 %,gap wrong; 5.0 % OK,WRONG,A09-004
+19,trusted-model table,power,38-78 %; upper bound,not a proven bound,UNSUPPORTED,A09-004
+19,trusted-model table,direction,+-10; 25; 105 vs 81,same side,WRONG,A09-004
+19,trusted-model table,loads,CFD only,statement,OK,method statement
+19,trusted-model table,sweeps,e 14/15/16 confirmed,CFD changed the rod too,UNSUPPORTED,A09-006
+19,trusted-model table,3D effects,neither; literature then bench,correctly caveated,OK,method statement
+19,method table,model settings,cd0 0.05; 0.12; 1880; 2284; section 3.5,code values,OK,analyse_v18.py
+19,trusted-model table,convergence,converged,power and direction are not,WRONG,A09-005
+20,Figure 7 top,rated labels,14.55; 13.09-16.10; 2480,14.556; 13.097-16.106,OK,coupled_thrust.json
+20,Figure 7 top,10 N labels,2191; 2166 fixed e,2190.5; 2165.8,OK,coupled_thrust.json
+20,Figure 7 top,T/W 2.5 line,12.38 N at 505.1 g,12.383,OK,recompute.py
+20,Figure 7 middle,compliance curves,+-25 %; 14 mm,uses old pin force,INCONSISTENT,A09-013
+20,Figure 7 bottom,untrimmed case,13.51 mm; 2.465 / 2.578,13.510; 2.465; 2.578; failure not in the text,UNSUPPORTED,coupled_thrust.json; A09-002
+20,Figure 7 bottom,axes and floor,0.0426; 2.625; -14 %/mm,file values; slope confounded,INCONSISTENT,A09-006
+20,Figure 7 caption,working offset,12.4 to 13.97,14.28 at final masses,WRONG,linkage_load_check.py; A09-013
+20,Figure 7 caption,rated thrust unchanged,unchanged,-0.1 %,INCONSISTENT,k = 0.99893
+20,section 6,linkage dimensions,110; 25; 115.08; 14,CAD,OK,CAD parameters
+20,section 6,pitch,+45.7 / -27.1,45.705 / -27.127,OK,kin_check.py
+20,section 6,slot and pre-set,10-16; 12.4; 14; 2480,pre-set from old loads,INCONSISTENT,A09-013
+20,Figure 7 caption and heading,repeats,1976; section 9.7; 12 marks,as in their rows,OK,cross-page
+21,Figure 8 left,dimensions and range,R 110; 25; 115.08; +45.70 / -27.13,reproduced,OK,kin_check.py
+21,Figure 8 left,blade labels,10/+45.7; 100/+4.8; 190/-27.1; 280/+1.8,45.66; 4.84; -27.09; 1.79,OK,kin_check.py
+21,Figure 8 left,legibility,title and footer,clipped,WRONG,png/p21; A09-055
+21,Figure 8 right,mechanism render,"cranks, rods, pin, turntable, gearmotor",all visible,OK,png/p21
+21,section 6 table,mean pitch,5.7-6.5; +0.15; 6.13,5.704-6.522; 0.155; 6.133,OK,kin_check.py
+21,section 6 table,rod adjustment,+-1 mm; 3.4-8.8,3.45-8.88 kinematically; no adjuster exists,WRONG,A09-014
+21,section 6 table,amplitude,24.7-41.5; 35.5; +45.7/-27.1,24.677-41.468; 35.527,OK,kin_check.py
+21,section 6 table,encoder,20 670; 0.017,20 627; 0.017,WRONG,maker ratio 379.17; A09-037
+21,section 6 table,phase range,0-360; 0/90/180/270 checked,CAD sweep report,OK,cad_v21_1_report.md (not re-run)
+21,section 6 table,displacement,88.0; +-815; 4.53,87.96; 816,WRONG,recompute.py; A09-060
+21,section 6 table,actuator torque,0.163; 0.432; eta 0.85,old masses; coordinator-verified error,WRONG,auditors 01/02/06; A09-013
+21,section 6 table,actuator margins,0.944; 2.1; 2.5; 5.8; 11.5,margin about 1x; 2.5/0.432 = 5.7,WRONG,auditors 01/02/06; A09-060
+21,section 6 table,vectoring,360; +-1.14; +-2.11,budget reproduces,OK,kinematics tables
+21,section 6 table,vehicle use,+-19,showcase assumption,NOT_CHECKABLE,outside the module
+21,section 6 table,response,102; 85; 0.93; 1.81; 3.2,102.5; steps fit a 0.05 s lag; 3.25,INCONSISTENT,recompute.py (load case challenged); load case changes: A06-002
+21,section 6 table,stall fraction,8.9 %,8.7 % at 0.432,WRONG,recompute.py; A09-060
+21,section 6 table,speed channel,2-5 Hz,controller assumption,NOT_CHECKABLE,no control model in the report
+21,section 6,repeats and section numbers,14; 16; 2480; 5200; 20 670; 6.1; 6.2; 6.4; 6.6; 6.7,sections exist in kinematics_template_tables.md only,INCONSISTENT,section_targets.py; A09-062
+21,section 6 table,units and label,N or N m; Hz or ms; 88.0,choose one unit; pin path,INCONSISTENT,A09-066
+22,6.1 turntable,law and rate,1:1; 360; 102; 4.53,identity reproduces; rate arithmetic,OK,"lom_check.py, recompute.py"
+22,6.1 speed,magnitude,14.55; 13.09-16.10; 12.4 to 14.0,thrust OK; offset from old loads,INCONSISTENT,A09-013
+22,6.1 speed,10 N,2089; 2191,2088.1; 2190.5,OK,coupled_thrust.json
+22,6.1 speed,direction unchanged,unchanged,moves 1.4 deg in LOM-1,WRONG,A09-035
+22,6.1 speed,step response,0.06 s for 10 %,assumed torque headroom,WRONG,"kinematics_template_tables.md:141; uses 41.4 A, which the 31.41 A limit forbids: A06-019"
+22,6.1 speed,governor,2480; +-25,band costs T/W at 2455,INCONSISTENT,A09-068
+22,6.1 slot,amplitude and top pitch,24.7-41.5; +32 to +54; 10-16; 12.4,24.68-41.47; 32.07-54.13,OK,kin_check.py
+22,6.1 slot,LOM-1 thrust and phi0,5.4 to 9.2; 24 to 22,5.376 to 9.182; 24.19 to 21.79,OK,lom_check.py
+22,6.1 slot,sensitivity,+2.8 per mm,slot mean 2.80,OK,kin_check.py
+22,6.1 slot,stall threshold,about 50,seen with another rod length,UNSUPPORTED,A09-006
+22,6.1 rod,adjuster,threaded; +-1 mm,none in the design,WRONG,A09-014
+22,6.1 rod,sensitivity,+2.7; +-0.05 to +-0.14,2.710; 0.136,OK,kin_check.py
+22,6.1 differential,vehicle range,+-19,showcase,NOT_CHECKABLE,outside the module
+22,6.1,identifiers and repeats,5200; 8838; E55; 1880; 14; section 9.8,as in their rows,OK,cross-page
+23,Figure 9 top,schedule labels,+45.70; -27.13; mean 6.13; L 115.08,45.705; -27.127; 6.133,OK,kin_check.py
+23,Figure 9 bottom,pre-set curve,12.4: +39.9 / -23.4,39.875 / -23.372,OK,kin_check.py
+23,Figure 9 bottom,rated curve,14.0: +45.7 / -27.1; 13.97 computed,pitch OK; 13.97 from old loads,INCONSISTENT,A09-013
+23,Figure 9 bottom,slot limit,16: +54.1 / -31.9,54.131 / -31.921,OK,kin_check.py
+23,Figure 9 bottom,stall band,50; CFD E16,E16 used rod 114.30,UNSUPPORTED,A09-006
+23,Figure 9 caption,layout,left / right,top / bottom,WRONG,png/p23; A09-054
+23,Figure 9 caption,repeats,14; 2480,as in their rows,OK,cross-page
+24,Figure 10,LOM-1 directions,21.8; 111.8; 201.8; 291.8,21.79 + eps,OK,lom_check.py
+24,Figure 10,CFD directions,0.5; 90.5; 180.5; 270.5,screening value; production 9.1 (drifting),INCONSISTENT,A09-035
+24,Figure 10,magnitude,"9.18 N, 1880 rpm, 2D",9.182,OK,lom_check.py
+24,Figure 10,blade angles,-0.7; +44.4; +7.9; -26.9,90 deg spacing on the curve,OK,"evaluated from the plotted schedule, visual"
+24,Figure 10,CAD views,four angles,"four tiles without labels, scattered",INCONSISTENT,png/p24; A09-054
+24,Figure 10 caption,phi0,screening; production 9,two values in one figure,INCONSISTENT,A09-035
+24,Figure 10 caption,angles,0 / 90 / 180 / 270,as in the image,OK,media image18
+25,Figure 11,gear and parts,380:1; 68/15; 4.53; m 0.8; 16/88; 12 mm; 5.5; 6S,"CAD, BOM",OK,media image23
+25,Figure 11,operating labels,2480 +-25; 12.4 to 14.0; R 110; 14.55,design point; offset from old loads,OK,media image23 (see A09-013)
+25,Figure 11,rpm does not turn thrust,without turning it,contradicted by phi0(rpm) in the same figure,WRONG,A09-035
+25,actuator paragraph,load,0.163; 4 per turn; 4.53; 0.432,wrong load case,WRONG,auditors 01/02/06; A09-013
+25,actuator paragraph,margins,1.6; 2.1; 0.944; 5.8; 2.5,1.7; about 1x; 5.7,WRONG,auditors 01/02/06; A09-060
+25,actuator paragraph,counts,20 670,20 627,WRONG,A09-037
+25,actuator paragraph,step times,0.93; 1.81,0.88 + 0.05; 1.76 + 0.05,OK,recompute.py
+25,control law,symmetry,10^-12,identity,OK,evidence K6
+25,actuator paragraph,identifiers and repeats,298:1; 5198; 5200; 90; 180; 20 670,maker pages; counts wrong,INCONSISTENT,A09-037
+26,direction budget,mechanism,+-0.54; +-1.09,0.535; 1.089,OK,kinematics_template_tables.md 6.9
+26,direction budget,calibrated,+-1.14; +-2.11,1.134; 2.109,OK,kinematics_template_tables.md 6.9
+26,direction,controller start,9 deg; three speeds,drifting CFD value,UNSUPPORTED,"A09-035, A09-005"
+26,7.1 components,list,"blade, rotor, boss, frame, cranks, pins, rods, bearings","hubs, bonds, gears and pulleys absent",INCONSISTENT,A09-020
+26,7.1 loads,torque,1.32; 1.64,arithmetic; power challenged,WRONG,auditors 01/02; omits pitching work: A01-001 / A02-001 / A06-001 (re-verified)
+26,7.1 loads,linkage,31.6; 37; 60; 2290,42.6 / 61.4 at final masses,WRONG,A09-013
+26,7.1 loads,side load,3 g,design assumption,NOT_CHECKABLE,FEA_template_tables.md:184
+26,7.1 loads,run speed,final geometry at 2480,2490,WRONG,fea_json.py; A09-031
+26,7.1 loads,load steps,25 = 24 + worst,25 steps,OK,fea_json.py
+26,7.1 constraints,stiffness,7.5-15 N/um,margins use 7.5-30,INCONSISTENT,A09-045
+26,7.1 materials,moduli,60; 110 GPa; foam 36 MPa; 3.86 GPa; 92 MPa,quoted supplier/typical values,NOT_CHECKABLE,datasheets not re-read
+26,7.1 mesh,blade and crank,60 758; 32 162,71 280; 37 023 for final runs,WRONG,fea_json.py; A09-032
+26,7.1 mesh,boss,47-274 k; within 6 %,"last change 5.7 %, not monotone",INCONSISTENT,A09-046
+26,7.1 mesh,frame,36 k,method-run size,NOT_CHECKABLE,output not re-read
+26,7.1 mesh checks,"beam, reactions",0.3 %; 2 %,0.28 %; recorded,OK,page 53
+26,7.1 criteria,allowables,300; 150; 1.5; 500 h; 10 %,240 MPa and buckling targets missing,INCONSISTENT,"A09-036, A09-047"
+26,7.1,standards and materials,ISO 281; 6061; 7075; 61804; 2400; 32 162; 758; section 9.3,node counts and citation stale,INCONSISTENT,"A09-032, A09-069"
+26,section 6 and 7,repeats,Figure 11; 14 marks; 21.1,as in their rows,OK,cross-page
+26,7.1,density and scaled speeds,1.32 N m; 2290-2400,rho 1.2; upper boss 2445,INCONSISTENT,"A09-010, A09-072"
+27,7.2 blade,stresses,65.9; 44.7; 74.1,65.91; source 44.7 and 74.1,OK,"fea_json.py, FEA tables"
+27,7.2 blade,skin,40 MPa; 3.75,33.83 x 1.182 = 40.0; 3.75,OK,evidence S1
+27,7.2 blade,twist,0.58,v19 method run (evidence S1),INCONSISTENT,not a final-geometry value
+27,7.2 blade,FOS,2.28; 4.55; 5.05,2.27; 4.55; 5.04,WRONG,fea_json.py; A09-026
+27,7.2 shaft,stresses,49; 65 MPa,49.0 at 53.8 N; 64.6 at 70.9 N,INCONSISTENT,A09-036
+27,7.2 shaft,FOS and bearings,3.06; 3.72 vs 240; 10 050; 5.01,reproduce on old loads; mislabelled,INCONSISTENT,"A09-013, A09-036"
+27,7.2 shaft,deflection,dash,required by template,UNSUPPORTED,A09-057
+27,7.2 bosses,stress,45; 57 MPa,44.85; 57.36,OK,recompute.py
+27,7.2 bosses,FOS,3.32 / 2.61; 4.4,3.34 / 2.61; 4.47,INCONSISTENT,A09-046
+27,7.2 bosses,deflection and hub,dash,no hub result,UNSUPPORTED,"A09-057, A09-020"
+27,7.2 frame,stresses,11 / 25 / 25,pad solid model 59.1,WRONG,Figure 12; A09-018
+27,7.2 frame,tilt,0.21,0.28 at 130 N,WRONG,FEA_template_tables.md:105; A09-018
+27,7.2 frame,compliance,0.008 mm/N,0.0080,OK,FEA tables
+27,7.2 frame,buckling,2.25; 4.5 x 2.5,inertia-scaled 3.3; criterion changed,INCONSISTENT,A09-047
+27,7.2 crank,load,-34.3 to +20.1,-34.33 / +20.07 at 2490,OK,linkage_load_check.py (balance: A09-003)
+27,7.2 crank,stress and deflection,79.0; 0.13; 0.3 deg,79.04; atan = 0.30,OK,fea_json.py
+27,7.2 crank,FOS,6.4; 4.2; 2.47; 1.63,6.3; 4.22; 2.47; 1.62,WRONG,fea_json.py; A09-026
+27,7.2 crank pin,stress,118; 0.13,118.4; deflection from v20,OK,fea_json.py
+27,7.2 crank pin,FOS,2.95,2.94,WRONG,fea_json.py; A09-026
+27,7.2 eccentric pin,FOS,3.46 / 1.86; 60 N,scaled on old loads,INCONSISTENT,A09-013
+27,7.2 rods,section and FOS,1.5 mm wall; 2.96,6 x 1.5 strip; tube modulus used,WRONG,"A09-014, A09-015"
+27,7.2,identifiers and repeats,684ZZ; 7075; 61804; 0.25; 10; 15; 17.5; 70; 150; 300; 2480; 050,as in their rows,OK,cross-page
+27,7.2,deflection sources,0.58 deg; 0.13 mm,v19/v20 runs,INCONSISTENT,A09-071
+28,Figure 12,blade skin,max 33.7 MPa; v19,33.83 in S1 (node averaging),OK,media image24
+28,Figure 12,crank,rod 39.5 N; max 109 MPa; v20,"superseded load; final 34.3 N, pin 118",INCONSISTENT,media image25; A09-065
+28,Figure 12,eccentric pin,max 71.6 MPa; v19,method run,NOT_CHECKABLE,media image26; raw not re-read
+28,Figure 12,motor pad,max 59.1 MPa; belt 130 N; s 42,contradicts 25 MPa on page 27,INCONSISTENT,media image27; A09-018
+28,Figure 12 caption,scaling,(rpm/2290)^2,crank and pin are not scaled,INCONSISTENT,A09-065
+28,page layout,numbers in captions,2290; 2480,method-run speed declared,OK,evidence S1
+28,Figure 12 caption,citation,section 9.3,scaling method only,OK,design_margin_study.md 9.3
+29,Figure 13,run title,2490 rpm; 60 N; 130 N; 20 x 17.5; span 70,caption says 2480,WRONG,media image28; A09-021
+29,Figure 13,footer,max 115 MPa; pin 120 MPa,final pin 118,WRONG,media image28; A09-021
+29,Figure 13 caption,bound,115; 1.30; 2.6,1.304; 2.609,OK,recompute.py
+29,Figure 13 caption,final spar,74.1; 2.02; 4.05,unplugged value; 4.04,INCONSISTENT,A09-026
+29,Figure 13 caption,allowables,150; 600; 300; 0.5,600/4; 600/2,OK,hand calculation
+29,Figure 14,frame stress,max 26.8 MPa; x0.54 / x0.48,"beam model, v20",OK,media image29
+29,Figure 13 caption,legibility,file names,underscores hidden,WRONG,png/p29; A09-055
+30,Figure 15 left,window and modes,2275-2525; 188 Hz; 13 N above 2375,pre-plug modes; stale annotation,WRONG,media image30; A09-045
+30,Figure 15 right,rated and limit lines,2490; 2739,2480; 2728,WRONG,media image31; A09-021
+30,Figure 15 right,compliance,0.043; 0.0537; fold 2980,0.0426; 0.0532; old loads,INCONSISTENT,design_point.json; A09-013
+30,Figure 15 caption,values,12.4; 14; 2480; 2980,old loads,INCONSISTENT,A09-013
+30,conclusion,final results,2.28; 4.55; 74.1 to 44.7; 5.05; 4.2; 2.47; 1.63; 2.95,2.27; 5.04; 1.62; 2.94,WRONG,A09-026
+30,conclusion,retired value,1.52,v19 history,OK,FEA_template_tables.md:287
+30,conclusion,scaled results,3.06; 3.72; 10 050; 3.32; 2.61; 3.46; 2.96; 2.25,"old loads, labels, modulus",INCONSISTENT,"A09-013, A09-015, A09-036"
+30,conclusion,twist,0.58 below 1,passes; limit only stated here,INCONSISTENT,"evidence S1; v19 value, unscaled: A09-071"
+30,conclusion,bosses,4.4; 4.9; 2.61; mesh-converged,numbers OK; convergence claim not,UNSUPPORTED,A09-046
+30,conclusion,plug,20 mm; +2.4 g; 2.02 to 2.28,2.43 g; 2.27,WRONG,CSV; A09-026
+30,conclusion,chamfer and coupon,0.5 x 45; 10^6; +-35 N,source; load too low if balanced,INCONSISTENT,A09-003
+30,conclusion,changes,10 x 8; 15 x 13; 20 to 70; 4 to 6; 6802 to 61804,CAD history,OK,"cad reports, BOM"
+30,conclusion,marginal parts,none named,asked by the template,UNSUPPORTED,A09-057
+30,conclusion and caption,repeats,0.25; 1.1; 4.5; 7.2; 10.2; 12; 17.5; 21.1; 25; 050; 60; 150; 300; 505.1; 2290; 2400; 2455; 2505,as in their rows,OK,cross-page
+30,conclusion,"deflection, speeds, scope",0.58; 2290-2400; predicted to meet,scaled 0.69; 2445; exceptions,INCONSISTENT,"A09-071, A09-072, A09-020"
+30,Figure 15 left,legibility,title and legend,clipped and overlapping,WRONG,A09-055
+31,motor,model and rating,KV925; 6S; 41.4 A (10 s),maker page,OK,ligpower.com product page
+31,motor,duty,25.6; 62; 81.6; 31.4; 76,arithmetic reproduces; throttle doubtful,WRONG,recompute.py; A09-011; omits pitching work: A01-001 / A02-001 / A06-001 (re-verified)
+31,motor,speed,13 640,2480 x 5.5,OK,recompute.py
+31,motor,mass sensitivity,76.0; 78.6; 507.7; 2.922 / 2.629,reproduces,OK,recompute.py (booking: A09-009)
+31,motor,lead length,250 mm,maker 18AWG x 250,OK,maker page
+31,motor,fallback,+32.6; 534; 2.52 / 2.80,below 2.5,WRONG,coordinator-verified; A09-001
+31,motor,speed cap,24.1; 2400,24.3; 2417,WRONG,A09-016
+31,ESC,rating and mass,55 A; 5.7 g,4.7 + 1.0 capacitor in the BOM,INCONSISTENT,BOM row 43; capacitor rating and mass: A06-022
+31,ESC,use,47; 57 %,47; 58,WRONG,A09-027
+31,battery,assumption,21.0; 3.5; 35 A,6 x 3.5 = 21.0; 451.8/21 = 21.5 A,OK,hand calculation
+31,battery,electrical input,451.8 W,power challenged,WRONG,auditors 01/02; omits pitching work: A01-001 / A02-001 / A06-001 (re-verified)
+31,actuator,ratings,0.94; 2.5; 12 CPR; 380:1,max-efficiency torque is 1.0 on the maker page,WRONG,A09-037
+31,actuator,margins,0.432; 2.1; 5.8,about 1x,WRONG,auditors 01/02/06
+31,actuator,mass,about 11 g (to weigh),11 g published,INCONSISTENT,A09-037
+31,actuator,CAD identity,drop-in for the #5198 in the CAD,CAD holds #5200,WRONG,A09-038
+31,bearings,size,20 x 32 x 7; 70 mm; 6800,CAD and SKF,OK,drawing 08
+31,bearings,life,10 050; 5.01,old loads; label,INCONSISTENT,"A09-013, A09-036"
+31,bearings and battery,mass,dash,template requires a mass,UNSUPPORTED,A09-057
+31,controller,part and mass,RP2350; 3 g,outside the module on page 32,OK,BOM and page 32
+31,section 8,identifiers and repeats,2812; 925; 3115; 900KV; 2.625; 4.53; 68T; 15T; 360; 8838; 61804; 13; 640; 050,as in their rows,OK,cross-page
+31,section 8,density basis,25.6 A; 451.8 W,at rho 1.2,INCONSISTENT,A09-010
+32,quantity table,shaft power,343.4; 1.35; 10 %; 268-426,reproduces; pitching work omitted,WRONG,auditors 01/02; recompute.py; omits pitching work: A01-001 / A02-001 / A06-001 (re-verified)
+32,quantity table,electrical power,451.8,451.76,WRONG,recompute.py (arithmetic only); omits pitching work: A01-001 / A02-001 / A06-001 (re-verified)
+32,quantity table,peak current,31.4; 25.6; 55,31.41; 25.51,WRONG,design_point.json (density: A09-010); omits pitching work: A01-001 / A02-001 / A06-001 (re-verified)
+32,quantity table,motor margin,-2.7 / +5.2,-2.7 / +5.1,WRONG,A09-027
+32,quantity table,throttle margin,81.6; 85; +3.6,+4.0; stale,WRONG,A09-027
+32,quantity table,actuator margin,2.1x; 0.944; 0.432; 5.8; 11.5,about 1x; unit column is %,WRONG,auditors 01/02/06; A09-066
+32,quantity table,electronics mass,5.7 + 11.3 + 1 + 6 = 24.0; Pico 3 g,24.0,OK,recompute.py
+32,quantity table,repeats,0.0240; 0.95; 0.80; 0.6; 0.8; 41.4; 2480; BT-11; v21_1,as in their rows,OK,recompute.py
+32,quantity table,throttle and load case,81.6; 0.432,maker table; load case,UNSUPPORTED,"A09-011, A09-013"
+33,Figure 16,governor and motor,2490 +-25; 13 695; 0.255 / 0.317,2480; 13 640; 0.253 / 0.314,WRONG,media image32; A09-021
+33,Figure 16,supply and parts,21-25 V; 55 A; 5.7 g; 130T; 16/88; 5.5; 5-6 V; 11 g; 4.53; 3 g,BOM,OK,media image32
+33,section 9 blade,lay-up,93 g/m2; 8 x 6.4; 60 C,BOM,OK,BOM line 1
+33,section 9 blade,tolerances,0.2; 0.1; 0.02 g; 0.3 mm,plan values; ballast missing,INCONSISTENT,A09-003
+33,section 9 frame,tolerances,0.05; 0.2,plan values,OK,manufacturing plan
+33,section 9 shaft,fits,20 -0.005/-0.025; 77; 0.01; 70,drawing 08 and plan,OK,drawing 08
+33,section 9 hub,tolerances,R 110 +-0.05; 0.05,plan,OK,manufacturing plan
+33,section 9 hub,lead time,1-2 weeks,page 39 says 5-7 days,INCONSISTENT,A09-052
+33,section 9,identifiers,6061; 61804; 17.5,"CAD, BOM",OK,BOM
+34,section 9 mechanism,gear,68; 33.2 +0.05/+0.10; 19 M7; 10-16; Ø4; 6800,0.8 x 83/2 = 33.2,OK,"hand calculation, drawing 06"
+34,section 9 mechanism,import,gearmotor and driver imported,driver is stocked in India,INCONSISTENT,BOM 45; A09-051
+34,section 9 linkages,tolerances,25.00 +-0.02; 115.08 +-0.05; 0.27 deg,0.271,OK,recompute.py
+34,section 9 linkages,construction,"tubes, 1.5 mm wall",solid strips,WRONG,A09-014
+34,assembly,sub-assemblies,six,matches Figure 18,OK,media image34
+34,assembly,balance,+-0.02 g; on the pivot,no ballast booked,INCONSISTENT,A09-003
+34,assembly,end play,preload 0.1-0.2 mm,contradiction in terms,INCONSISTENT,A09-067
+34,assembly,acceptance,+-0.5 deg; 0.1 mm,Gate B uses +-1 deg,INCONSISTENT,A09-059
+34,assembly,unbalance,G6.3; 0.024 g at 110 mm,0.0239,OK,recompute.py
+34,section 9,repeats,45.7; 27.1; 7075; Figures 17-19,as in their rows,OK,cross-page
+35,Figure 17,exploded view,module,"standoffs, struts and feet absent",WRONG,media image33; A09-053
+35,Figure 18,box values,+1 spare; 0.01 g; 25 %; 20 x 17.5; 115.08 +-0.05; 77; 70; 16T; 68T; 15T; 0.05; 12 mm,"plan, CAD",OK,media image34
+35,Figure 18,checks,+45.70 / -27.13 +-0.5; G6.3; 12.4,pitch OK; pre-set from old loads,OK,media image34 (see A09-013)
+35,Figure 18,preload wording,preload (0.1-0.2 mm axial play),end play,INCONSISTENT,A09-067
+35,Figure 18,ballast,ballast CG to 25 % chord,ballast mass not booked,UNSUPPORTED,A09-003
+36,Figure 19,seven steps,steps 1-7,pulley shown fitted before the cartridge,WRONG,media image35; A09-053
+36,Figure 20,dimensions,70; OD 35; L 77; 32.8; 0.3/14/0.3; 20 x 17.5; M5,"CAD, drawing 08",OK,media image36
+36,Figure 20,labels,items 1-12,each leader ends on the named part,OK,media image36
+36,template prompt,DFMA explanation,requested,answered on page 37,OK,template.txt line 304
+36,Figure 19 caption,file pattern,v21_1_asm,images exist,OK,media map
+37,DFMA,part commonality,one CNC program; one panel; four identical,spiders 9.53 g each; CAD,OK,CSV
+37,DFMA,rod sensitivity,2.7 per mm; +-0.05,2.710,OK,kin_check.py
+37,DFMA,general tolerances,0.05; 0.01; 0.1-0.2,plan values,OK,manufacturing plan
+37,DFMA,pins,"threaded, cannot walk out",pressed dowels,WRONG,drawing 05; A09-033
+37,DFMA,bushing,8 mm,iglidur J ID 8,OK,BOM line 3
+37,DFMA,actuator saving,-6.7 g,18.0 to 11.3,OK,CSV and BOM
+37,DFMA,mass and T/W,505.1; 2.937; 2.642,arithmetic OK; balance and motor booking,INCONSISTENT,"A09-003, A09-009"
+37,DFMA,cost,"85,239; 47,538; batch of five","85,239; 47,538",OK,BOM column sums
+37,DFMA,labour,45 h,estimate,NOT_CHECKABLE,planning value
+37,Figure 21 left,history bars,707; 457; 459; 461; 466; 468; 477,CAD totals,OK,"CSV, CAD reports"
+37,Figure 21 left,waterfall,477.4 +21.2 -6.7 +5.6 +4.6 +4.5 +3.3 -4.8 = 505.1,505.1,OK,recompute.py
+37,Figure 21 left,limit,508.5 g; 2.64,508.4; 2.642,WRONG,A09-029
+37,Figure 21 right,eleven category pairs,15640/7856 ... 1600/1200,"totals 85,239 and 47,538",OK,recompute.py
+37,package table,CAD files,"dwg, stp, SAT, lsp, csv",all exist,OK,file listing
+37,package table,drawings,9 sheets,nine PDFs exist; package not built,OK,folder listing (delivery: A09-023)
+37,package table,aero files,seven sources,all exist,OK,refs_check.py
+37,DFMA and package,identifiers,7075; v18; v21.1; 10,as in their rows,OK,file listing
+37,Figure 21 caption,floor,2.5 + 5 % = 2.625,2.625,OK,hand calculation
+37,DFMA,rods,thinner rod walls,solid strips,WRONG,A09-014
+37,Figure 21,legibility,two charts at 3.2 in,too small,WRONG,A09-055
+38,package table,structural files,five sources,all exist,OK,refs_check.py
+38,package table,kinematic files,44 tests,"44 module, 54 collected",INCONSISTENT,A09-064
+38,package table,BOM,"85,239","85,239",OK,BOM sum
+38,package table,risk register,42; 10; 0,44; 10; 0,WRONG,register parse; A09-019
+38,readiness thrust,values,14.6; +46; 13.09; +31,14.55; +45.5; 13.09; +30.9,WRONG,A09-008
+38,readiness thrust,10 N speeds,1976-2191,1976-2191,OK,coupled_thrust.json
+38,readiness T/W,values,2.937 +17.4; 2.642 +5.6; 505.1,arithmetic OK; conditional,UNSUPPORTED,"A09-002, A09-003, A09-068"
+38,readiness stress,values,2.28; 5.05; 4.2; 2.95; 3.06,2.27; 5.04; 2.94,WRONG,A09-026
+38,readiness stress,every FOS passes,every factor,exceptions exist,UNSUPPORTED,A09-020
+38,package and readiness,references and repeats,v16; v19; v21_1; v18; 10 N; 2.5; 2480; 5.3; 7.2; 9.3,files exist; 9.3 superseded,INCONSISTENT,A09-069
+38,readiness T/W,mass basis,505.1,507.7 with maker motor,INCONSISTENT,A09-009
+39,readiness drive,currents,31.4; +5.2; 25.5; 2.7; 41.4,31.41; +5.1; 25.6,WRONG,"A09-027, A09-028"
+39,readiness drive,"throttle, ESC",81.6; 47 %,throttle contradicted by maker data,UNSUPPORTED,A09-011
+39,readiness drive,belt,1.96,1.97,WRONG,recompute.py; A09-022
+39,readiness drive,actuator,2.1x,about 1x,WRONG,auditors 01/02/06
+39,readiness drive,bearings,10 050 h,old loads,INCONSISTENT,A09-013
+39,readiness availability,lead times,2-3 weeks; motor stock,belt unquoted; more imports,UNSUPPORTED,"A09-025, A09-051"
+39,readiness fabrication,effort,"45 h; 5-7 days; 85,239",page 33 says 1-2 weeks,INCONSISTENT,A09-052
+39,statement,headline,14.6; 2480; 360; 2.937; 2.642; 2.5,14.55; conditional T/W,WRONG,"A09-008, A09-002"
+39,open items,motor,25.5; 62; 2.7; fallback; speed cap,25.6; fallback fails; 24.3 A,WRONG,"A09-001, A09-016, A09-028"
+39,open items,thrust band,13.09-16.10,13.097-16.106,OK,recompute.py
+39,open items,verification,14 Nov; +-5; +-8.1,stale date; assumed allowance,WRONG,A09-007
+39,open items,vibration,10.2; 2455-2505; 7.5-30,10.18,OK,FEA tables
+39,open items,crank,1.63; 1.5; 2.47; 4.2; +-35,1.62,WRONG,A09-026
+39,readiness and open items,repeats,0.25; 0.6; 0.8; 10; 11; 12 mm; 21.1; 050; 60 %; 900; 1880; 2400; 3115; 2.625; 2.52; 2.80; 24.1; 32.6; 534,wrong ones are in their rows,INCONSISTENT,"A09-001, A09-016"
+39,open items,same list as section 1,eleven rows,identical text on pages 6-7 and 39-40,OK,fill_template.py OPEN
+39,open items,revision,v21.1 rev 6; 21,CAD revision,OK,cross-page
+39,readiness and statement,scope and conditions,every part; ESC 47 %; BT tap test,not every part; balance; rho 1.2; no such test ID,UNSUPPORTED,"A09-020, A09-003, A09-010, A09-062"
+40,open items,direction,+-1.14; +-2.11; -5 to +22,reproduces,OK,"kinematics tables, cfd_check.py"
+40,open items,T/W target,3.9; +5.6,4.0; +5.6,WRONG,A09-027
+40,open items,governor,2480 +-25,band costs T/W,INCONSISTENT,A09-068
+40,open items,pre-set,12.4; 14; 2480,12.19 at final masses,INCONSISTENT,A09-013
+40,open items,masses,76.0; 78.6; 11 not published,11 is published,WRONG,A09-037
+40,top risks,count and ranking,34; top 8,44; R39 missing,WRONG,A09-019
+40,top risks,"L x S products, eight rows",16 to 9; 20 to 8; 16 to 6; 16 to 6; 12 to 6 (four rows),all products correct,OK,recompute.py
+40,top risks R2,values,343; 426; 13 695,343.4; 426; 13 640,WRONG,A09-022
+40,top risks R1,values,707 to 437; -13.1; -2.8; 505.1; 3.3,437 is an early v16; rest from source,INCONSISTENT,A09-040
+40,top risks R4,values,248 k; 13.01; 178.8; +0.04; 14 Nov,date and convergence stale,WRONG,"A09-005, A09-007"
+40,top risks R15,values,6.7; 3.3,6.69; 3.34,OK,recompute.py
+40,top risks R17,factors and band,0.90/0.95/1.00; 1.55/1.35/1.15; 13.09-16.10; 268-426,coded values,OK,analyse_v18.py
+40,top risks R21,knock-down,0.5,FEA criterion,OK,FEA tables
+40,test plan P0,values,9 sheets; OD 35; L 77; span 70,drawings,OK,drawing 08
+40,test plan P1,mass gate,0.1 g; 505.1; hard 513,hard 508.4,WRONG,A09-029
+40,test plan P2,gates,8-11 Hz; 0.5 % FS; 1 deg; 25 rpm,plan targets,OK,build_test_plan.md
+40,test plan P3,gates,SF 1.5; 2 x load; 15 %,plan targets,OK,build_test_plan.md
+40,tables,completeness,22 ellipses,cut-off cells,WRONG,A09-056
+40,top risks,identifiers,R24; R27; 925; 2812; 5200; 8838; 61804; 88T; 55; XL330; FT 0206; FT 0208; BT-2; 330,FT codes undefined,INCONSISTENT,A09-061
+40,"open items, risks, plan",repeats,2.642; 2.75; 2.5; 2.937; 2.625; 17.5; 13; 695; 21.1; 2284; 1880; 5.5; 60; 150; 300; 360; 0.3/14/0.3; 2.0,as in their rows,OK,cross-page
+40,top risks R1,"mass sequence, split across columns",8437 (the residual 8 next to 437 g),8 is correct; 437 is stale,INCONSISTENT,A09-040
+40,open items and risks,trim and shorthand,pre-set; 343 W,failure without trim; 343.4,INCONSISTENT,"A09-002, A09-060"
+41,test plan BT-11,gates,80 C; 100 C; 60 %,plan targets,OK,build_test_plan.md
+41,test plan BT-11b,gates,0.02 mm; 10 min; 12 mm,plan targets,OK,build_test_plan.md
+41,test plan BT-5a,build,2 plies; 8 x 6.4; 0.5/6/0.5; 0.5,"CAD, BOM",OK,BOM
+41,test plan BT-5b,gate pitch,+-1 of 45.70/27.13; 39.87/23.37; +-0.5,angles OK; tolerance differs from page 34,INCONSISTENT,A09-059
+41,test plan BT-5b,gate mass,505.1; 508.4; G6.3,508.4,OK,recompute.py
+41,test plan BT-6,trim gate,14.0-14.5; +45.7 to +47.7; 14.0-14.1,45.705 to 47.669,OK,kin_check.py
+41,test plan BT-7,gate IDs,"A1, A2, A4",undefined in the report,INCONSISTENT,A09-056
+41,test plan BT-8,sweep,15 deg; 24 points; 2100; 2480,360/15 = 24,OK,hand calculation
+41,test plan BT-8,stale value,ccx:ecc-for-thrust -0.7,internal name and old value,WRONG,A09-035
+41,test plan BT-9,endurance,6 x 5 = 30 min; 20 cycles,30,OK,hand calculation
+41,test plan BT-10,wall check,1.5 D vs 3 D,plan,OK,build_test_plan.md
+41,next phase,proof run,100 rpm steps; 2750 rpm passing 2P,2750 is on the resonance,WRONG,A09-017
+41,Figure 22,dimensions,74.5; 70; 360; 250; 465.6; 220; 331.77; z 129; 331.8 x 312.5,summary and CAD values,OK,media image39
+41,Figure 22,title block,v21.1; 505.1; 2480; 88/16; 130T; 2026-11-13; 1 of 9,final values,OK,media image39
+41,test plan,phase weeks,13.5; 14; 17,P9 and P10 overlap by one week,OK,build_test_plan.md
+41,test plan,identifiers,R42; 61804; 21.1,"BOM, register",OK,cross-page
+41,test plan BT-6,zero-pitch step,blades at e = 0 (no pitch),slot is 10-16 mm and e = 0 gives +5.41 deg constant,WRONG,section_targets.py; A09-074
+41,test plan BT-7,zero-pitch tare,zero-pitch blades,not possible with the 115.08 mm rod,WRONG,A09-074
+42,Figure 22 caption,unit carried over,mm,caption continues from page 41,OK,png/p42
+42,Figure 23,gear and slot,54.4; 22; 16; 10; 33.2; 28.5; 19; R12.5-23; 10.6,0.8 x 68 = 54.4; 33.2; drawing values,OK,media image40
+42,Figure 23,pre-set notes,12.4 (12.42); 12.0-12.9; 0.06; 14.0-14.5; 10.35-16,0.5/8 = 0.0625; old loads,INCONSISTENT,media image40; A09-013
+42,Figure 23 caption,sheet list,"02-05, 07 and 08 in the set",08 is Figure 24,INCONSISTENT,A09-054
+42,Figure 24,cartridge,32 H7; 70; 77; 35; 34; 22.6; 2.5; 2.7; 1.5; 0.01; 8.0,70 + 7 = 77; (35-32)/2 = 1.5,OK,media image41
+43,Figure 25,50 item masses,items 1-50,equal to the CSV,OK,"media image42, CSV"
+43,Figure 25,totals,476.6; 28.5; 505.1; 216.4; 2480; 14.55/13.09; 2.937/2.642,"CSV, design point",OK,media image42
+43,Figure 25,catalogue-mass note,motor carries catalogue mass,76.00 vs 78.6,WRONG,A09-009
+43,reference 1,official requirements,10 N; 2.5; read 2026-11-07,match the brief,OK,template.txt lines 123-127 (URL not fetched)
+43,reference 2,thesis,handle 1903/11257; 45/25; 25 %; 0015,handle resolves in search,OK,drum.lib.umd.edu (content not re-read)
+43,reference 3,journal paper,10.2514/1.C031461; 0.5-0.8,not found by search,NOT_CHECKABLE,WebSearch
+43,reference 4,paper,2512.24258; 0.65; 0.54 to 0.72,same on arXiv,OK,arxiv.org/abs/2512.24258v1
+43,section 11,citation use,reference list,17 of 21 never cited in the body,INCONSISTENT,refs_check.py; A09-061
+43,references,identifiers and years,10.48550; 19; 2010; 2013; 2025; 70 mm,as listed in the sources found,OK,WebSearch
+43,references,markup,*CycloProp: ...*,literal asterisks in titles (24 on pages 43-44),WRONG,png/p43; A09-061
+44,reference 5,title,Effects of end faces design,begins 'Investigation of the effects',WRONG,scholar.sfu-kras.ru record; A09-061
+44,reference 5,factors,0.95-1.07; 1.03-1.67,paper tables not re-read,NOT_CHECKABLE,aero auditors
+44,reference 6,identifier and title,2608.20951,exists as listed,OK,arxiv.org (5-7 % not re-read)
+44,reference 7,identifier and title,2603.08277,exists as listed,OK,arxiv.org
+44,reference 8,thesis and accuracy,1903/3068; +-0.4,solver 24.41/26.46 vs 24.07/26.11,OK,own four-bar on the Parsons linkage (URL not fetched)
+44,reference 9,patent,US11591084,not fetched,NOT_CHECKABLE,not looked up
+44,reference 10,journal paper,10.2514/1.C034712,not found by search,NOT_CHECKABLE,WebSearch
+44,reference 11,report,TN-528; 19930081270,exists as listed,OK,ntrs.nasa.gov
+44,reference 12,motor data,78.6; 6S; 41.4 A (10 s),maker page,OK,ligpower.com page
+44,reference 12,duty,0.255; 0.317; 13 695,0.253; 0.314; 13 640,WRONG,A09-022
+44,reference 13,ESC,55 A; 6S,BOM quotes the same page,NOT_CHECKABLE,page not fetched
+44,reference 14,actuator data,0.94; 2.5; 2.1,1.0 published; margin about 1x,WRONG,A09-037; auditors 01/02/06
+44,reference 15,belt,0.2157; 13 695; 2.32; 1.00; 0.500; 1.96/1.57,0.2163 at 13 640; 1.97/1.59,WRONG,A09-022
+44,reference 16,bearing ratings,4.03; 2.32 kN,confirmed,OK,RS Online / Applied listings
+44,reference 16,source link,igus link,no SKF link,INCONSISTENT,A09-061
+44,reference 17,Stage 1 report,27 Sep 2026; supplementary folder,folder not built,UNSUPPORTED,A09-023
+44,reference 18,OpenFOAM,v14,log,OK,case log
+44,references,identifiers and years,10.1088; 1742; 6596; 1105; 012029; 2018; 10.48550; 2026; 2005; 2023; 11591084; 1993; 0081270; 1935; 1779; 51; 98; 29; 90; 2990; 800; 281; 32,link fragments and dates,OK,format check only
+44,references,maker and part identifiers,2812; 925; 5200; 380; 298; 8838; 4.53; 5.5; 61804; 6800; 050; 5.01; 695; 68617291604,as in their rows,OK,cross-page
+44,references,design band,0.90-1.00; 1.15-1.55,coded values,OK,"analyse_v18.py (validity: A01-003, A02-009)"
+44,reference 16,catalogue pages,"17000, pp. 268-269",not consulted,NOT_CHECKABLE,SKF catalogue
+44,references,values split across columns,10050 h; URL 29 next to 298:1 (29298); ISO 281 next to 800dd (281800),10 050 h as in its row; identifiers,OK,png/p44
+44,reference 16,bearing load label,s0 5.01 at the peak load,at the design load,INCONSISTENT,A09-036
+45,reference 19,CalculiX,2.23,log quoted in S1,OK,evidence S1
+45,reference 20,Gmsh,"79(11), 2009; nme.2579",standard citation,OK,known citation
+45,reference 21,OSTI report,5049529; 1980,"report number found, title differs",INCONSISTENT,WebSearch; title differs: A09-061
+45,tools AutoCAD,model,83; 505.1,83; 505.05,OK,"STEP, CSV"
+45,tools OpenFOAM,cases,three; 10 turns,10.000 each,OK,cfd_check.py
+45,tools OpenFOAM,convergence,below 1 %; 0.04 %,E15 +1.5 %; production power +0.6 % drifting,WRONG,A09-005
+45,tools OpenFOAM,reprocessing,8.40,8.396,OK,cfd_check.py
+45,tools Gmsh,mesh quality,34; 0.52; 59.2; 2.02; y+ 1.0-1.3,33.6; 0.524; 59.16; 2.020,INCONSISTENT,"checkMesh logs; y+ is a mean, maximum 3.9: A09-070"
+45,tools CalculiX,checks,0.3 %; 2 %,0.28 %; recorded,OK,page 53
+45,tools Python,tests,44 passed (12 Nov 2026),54 collected; date impossible for the final files,INCONSISTENT,"A09-064, A09-042"
+45,tools Python,solver agreement,2e-15; 0.4 deg,1.8e-15; 0.36,OK,K5; Parsons recomputation
+45,tools AI,team verification,every number traced,no human check; many numbers untraced,UNSUPPORTED,A09-058
+45,declaration,wording,We confirm ...,unchanged template text,OK,template.txt lines 344-345
+45,references and tools,versions and identifiers,10.1002; 10.2172; 4.15; 3.13; 11.1; 11.2; 2027; 14,logs and records,OK,logs
+45,reference 21,title,Flow curvature effects on Darrieus turbines,scan title differs,INCONSISTENT,A09-061 (LIKELY)
+45,tools Gmsh,y+,1.0-1.3,mean; maximum 3.9,INCONSISTENT,A09-070
+46,declaration,team ID,TM-68617291604,consistent,OK,page 1
+46,declaration,signature,signature of the team leader,unfilled,WRONG,png/p46; A09-024
+46,declaration,date,date,unfilled,WRONG,png/p46; A09-024
+46,rubric,"weights, criteria 1-4",5; 8; 7; 8,template,OK,template.txt lines 355-366
+47,rubric,"weights, criteria 5-11",18; 12; 14; 8; 8; 7; 5,template,OK,template.txt lines 367-386
+47,rubric,total,100,100,OK,hand sum
+47,philosophy,four bullets,template text,unchanged,OK,template.txt lines 391-394
+47,footer,page number,Page 47 of 54,47,OK,PDF
+47,rubric,total weight,100,100,OK,hand sum
+47,page text,total,100 marks,100,OK,template.txt
+48,philosophy,last bullet,template text,unchanged,OK,template.txt line 395
+48,Appendix A,package,supplied as one folder,"not built, no link",WRONG,A09-023
+48,Appendix A,counts,9 sheets; 44 tests,nine; 44 module tests,OK,"folder, pytest copy"
+48,Appendix B,"pitch, offset",+45.7; -27.1; 14,reproduced,OK,kin_check.py
+48,Appendix B,phi0,small fixed offset,-5 to +22 and speed-dependent,INCONSISTENT,A09-035
+48,Appendix B,calibration,+-5 %,+4/-5 on its own calibration rotors,UNSUPPORTED,A09-048
+48,Appendix B,definitions,"FM, FOS, L10, T/W, tags",standard,OK,definitions
+48,Appendix C,run date,12 Nov 2026; 3.13.14; 1 min,precedes its inputs,WRONG,A09-042
+48,C.1 F1,rated thrust,14.55; 13.09-16.10; 1976-2191; 1953-2166; 12.359; 0.99892; 0.99979,reproduced,OK,"recompute.py, coupled_thrust.json"
+48,C.1 F2,power,343.4; 268.9/343.3/426.0; 1.322/1.640; 451.8,arithmetic reproduced; pitching work omitted,WRONG,auditors 01/02; omits pitching work: A01-001 / A02-001 / A06-001 (re-verified)
+48,Appendix A,identifiers,68617291604; 21; 11_ai; cfd; v21_1,file names,OK,packager list
+48,Appendix B,definitions with numbers,L10 = 90 % survival; T/W must exceed 2.5,correct,OK,"ISO 281, template"
+48,C.1 F1 and F2,formula inputs,11.121; 13.663; 0.99892; 14.556; 13.097; 16.106; 2284; 2480; 25; 18; 268; 9.8; 11; 21.1,reproduced,OK,recompute.py
+48,C.1 F2,band high,426,omits pitching work,WRONG,A01-001 / A02-001; omits pitching work: A01-001 / A02-001 / A06-001 (re-verified)
+48,C.1 F2,density basis,343.4 W,at rho 1.2,WRONG,A09-010; omits pitching work: A01-001 / A02-001 / A06-001 (re-verified)
+49,C.1 F3,mass and T/W,505.1; 505.05; 476.6; 28.5; 216.4; 83; 2.937; 2.642; +0.6; +5.6; -4.0; 3.39,reproduced,OK,"CSV, STEP, recompute.py"
+49,C.1 F4,cost,"85,239; 47,538",reproduced,OK,BOM sums
+49,C.1 F5,current,25.51; 61.6; 31.41; 75.9,61.6; 75.9,WRONG,recompute.py; omits pitching work: A01-001 / A02-001 / A06-001 (re-verified)
+49,C.1 F5,throttle,81.6,conflicts with maker data,UNSUPPORTED,A09-011
+49,C.1 F6,belt,0.2530; 0.3139; 1.976; 1.593; 130T,reproduced,WRONG,recompute.py; omits pitching work: A01-001 / A02-001 / A06-001 (re-verified)
+49,C.1 F7,bosses,55.31; 50.72; 49.73; 1.037; 2.62; 32.31; 41.67; 1.076; 3.34,arithmetic reproduced; body says 3.32,INCONSISTENT,A09-046
+49,C.1 F8,vibration,10.2; 92.0; 2505; 11.4; 2980; 1.20; 3346; 12.42,10.18; 11.4; 2980/2480 = 1.20,OK,recompute.py (old loads: A09-013)
+49,C.1 F9,bearings and shaft,10 050; 5.01; 3.06; 4.90; 3.72,reproduce on old loads; labels,INCONSISTENT,"A09-013, A09-036"
+49,C.1 F10,pitch,45.705; 27.127; 39.874; 23.372,45.705; 27.127; 39.875; 23.372,OK,kin_check.py
+49,C.1 F10,collisions,0 in all 9 sweeps,seven listed; needs AutoCAD,INCONSISTENT,A09-062
+49,C.1 F11,row absent,numbering F10 to F12,no F11,INCONSISTENT,A09-062
+49,C.1 F12,verification,446 k; 14 Nov,1880 done; GCI open,WRONG,A09-007
+49,C.1 F13,structure,2.28; 5.05; 1.63; 2.95; 65.9; 74.1; 44.7,2.27; 5.04; 1.62; 2.94,WRONG,A09-026
+49,C.1 F3-F6,formula inputs,0.5051; 9.80665; 14.55; 13.09; 2.625; 2.5; 2.75; 3.3; 41.4; 88; 16; 5.5; 1.97; 1.59; 1.5; 1.4; 21; 25,reproduced from printed inputs,OK,recompute.py
+49,C.1 F7,other mesh levels,2.85; 2.91; 4.48; 4.79; 4.94; 30.20; 29.26; 44.85; 6.69; 6.7; 7.2; 300; 150; 0.5; 2400; 2490; 2.6; 4.9,2.852; 2.909; 4.477; 4.790; 4.943; 6.689,OK,hand calculation
+49,C.1 F8-F10,repeats,7.5; 15; 2455; 2505; 12.4; 17.5; 20; 70; 60; 90; 180; 270; 0.0124; 39.87; 23.37; 45.70; 27.13; 050; 61804,as in their rows,OK,kin_check.py
+49,C.1 F12-F13,repeats,8.1; 4.2; 4.55; 0.25; 2.47; 3.75; 4.5; 2.96; 2.25; 3.46; 1.86; 9.3; 9.8; 7075; 30,see their rows,INCONSISTENT,"A09-026, A09-069"
+49,C.1 F13,scaled flag,the last four scaled,five are scaled (skin too),WRONG,A09-072
+49,C.1,revision and allowance,18; 21.1,CAD revision,OK,cross-page
+49,C.1 F13,rods,1.5 mm wall; 2.96,strip; 1.61 at 60 GPa,WRONG,"A09-014, A09-015"
+50,C.1 F14,actuator,0.165; 0.436; 0.437; 2.16; 2.8; 5.7; 1.6; 11.5,superseded values; margin about 1x,WRONG,A09-022; auditors 01/02/06
+50,C.1 F15,mount,14; 14.1; 32.8; M5,drawing and component selection,UNSUPPORTED,"Figure 20, component_selection.md:201; drawing of another motor; thread hand: A06-010 / A06-011"
+50,C.1 F15,belt pull,0.305; 59.9; 74.9; source 77,61.7; 77.1,WRONG,A09-022
+50,C.2 A1,B0,8.40; 0.07; 101.9; 0.657; 89.5; +0.2,8.396; 101.9; 0.657; 89.5; +0.23,WRONG,cfd_check.py; power part: omits pitching work: A01-001 / A02-001 / A06-001 (re-verified)
+50,C.2 A2,E15,9.59; 140.3; 0.583; +0.6,last change +1.5 %,WRONG,cfd_check.py; A09-005
+50,C.2 A3,E16,9.49; 159.1; 0.506; +0.8,reproduced; rod differs,WRONG,cfd_check.py (A09-006); power part: omits pitching work: A01-001 / A02-001 / A06-001 (re-verified)
+50,C.2 A4,LOM-1,8.40-9.18; 156/202 W; 21.4/21.8,8.399/9.182; shaft 155.8/201.5; 21.43/21.79,OK,lom_check.py
+50,C.2 A5,history,2290; 12.1; 2050-2300; 1.484,reads as current,INCONSISTENT,A09-065
+50,C.2 A6,history,182.7; 223.3; 293,182.7; 223.3; 293.8,OK,recompute.py
+50,C.2 A6b,history and check value,256.6; 1.089; 432; 1.653,drive is checked at 426 / 1.640,WRONG,A09-022
+50,C.2 A7,Stage 1,11.43; 5.83/5.56; 112/183,5.83/5.56 reproduced,OK,stage1_check.py
+50,C.1 F14,formula inputs,0.165; 4.533; 0.85; 0.0428; 0.74; 380; 297.92; 298; 0.944; 0.94; 1.25; 2.5; 2.86; 5.8; 7.7; 2.1; 5198; 5200; 8838; R41; R42,arithmetic on superseded inputs,INCONSISTENT,"A09-022, A06-017"
+50,C.1 F15,formula inputs,0.00509; 2812; 4000; 7075; 11,16T pitch radius 5.093 mm,OK,hand calculation
+50,C.2 A1-A4,repeats,0.66; 0.58; 0.51; 140; 159; 18; 21; 25; 10; 12; 1880,raw files,WRONG,cfd_check.py (power: A01-001); power part: omits pitching work: A01-001 / A02-001 / A06-001 (re-verified)
+50,C.2 A5,history arithmetic,1.484; 12.46; 12.09; 11.84; 12.34; 9.97; 11.8; 12.3; 12.4; 10.0; 11.1; 13.7; 2251; 2140; 2373; 2054; 1954; 2166,1.4837; 12.47; summary_v18.json,OK,"hand calculation, history"
+50,C.2 A6,history arithmetic,223; 1.10; 0.9; 0.95; 0.80; 364; 300; 293,182.7 x 1.10/0.9 = 223.3,OK,"hand calculation, history"
+50,C.2 A6b,history,257; 173; 373; 373.0; 1.09; 0.77; 1.50; 0.50; 0.495; 0.34; 0.74; 1.35; 2250.5; 2372.5; 41; 42; 68; 160; 2284,summary_v18.json,OK,history
+50,C.2 A6b,k_P comparison,219 W at 12 N,209 W at 12 N; 219 W is at 2284 rpm,WRONG,256.6 x 1.10/1.35; A09-065
+50,C.2 A7,Stage 1,5.6; 11.4; 140,reproduced,OK,stage1_check.py
+50,C.2 A3,FM,0.5 (0.506),0.506,WRONG,cfd_check.py; power part: omits pitching work: A01-001 / A02-001 / A06-001 (re-verified)
+50,C.2 A6b,figure of merit,FM rotor 0.50,0.49,WRONG,A09-008
+51,C.2 A8,production,13.01; 12.85; 2.06; 178.8; 0.723; 80.9; 12.40; 182.7,reproduced; power omits pitching work,WRONG,cfd_check.py; auditors 01/02; thrust OK; power omits pitching work: A01-001 / A02-001 / A06-001 (re-verified)
+51,C.2 A8,symmetry and change,+0.6; 3.25-3.29,x components only; convergence,INCONSISTENT,"A09-044, A09-005"
+51,C.2 A8,verification,14 Nov,1880 done,WRONG,A09-007
+51,"C.3 M1, M3",rows absent,as M1; M1-M4,no M1 or M3 row,INCONSISTENT,A09-062
+51,C.3 M2,v20 mass,474.7; 446.4; 474.66; 72 solids,CSV 468.4; 73 bodies,WRONG,"CSV, STEP count; A09-041"
+51,C.3 M4,v20 cost,"66,709; 35,372",history CSV not re-summed,NOT_CHECKABLE,superseded row
+51,C.4 K1-K3,schedule,45.705; 27.127; 39.874; 23.372; 6.133; 35.527; 3.029,reproduced,OK,kin_check.py
+51,C.4 K4,transmission,74.81-143.95; 2.8e-17,74.81-143.95; round-off,OK,kin_check.py
+51,C.4 K5,solver difference,1.8e-15,test passes,OK,pytest copy
+51,C.4 K6,symmetry,9.1821; 0.000,9.182,OK,lom_check.py
+51,C.4 K7,old loads,31.61/45.48; 37.4/53.8; 39.5,reproduced for v19 masses; not final,INCONSISTENT,linkage_load_check.py; A09-013
+51,C.4 K8,turntable,0.165; 0.1643; 7.7; 10.3,reproduces the superseded margin,WRONG,A09-022
+51,C.5 S1,v19 blade,33.83; 53.03; 20.91; 8.9; 4.4; 0.58,300/33.83 = 8.87; 150/33.83 = 4.43,OK,hand calculation (raw not re-read)
+51,C.2 A8,descriptors,0.72; 8.1; 446; 13; 2284; 330; 288,logs,OK,cfd_check.py
+51,C.3 M2 and M4,history arithmetic,2.578; 2.58; 11.64; 14.8; 28.3; 199.7; 446.36; 40; 12; 18; 23,12/(0.47466 g0) = 2.578; on a superseded total,INCONSISTENT,A09-041
+51,C.4 K1-K2,history pitches,34.25; 34.251; 19.43; 19.432; 36.18; 36.181; 20.82; 20.818; 10.7; 11.3; 0.0107; 0.0113; 0.0124; 45.70; 27.13; 39.87; 23.37,34.252/-19.432; 36.181/-20.818,OK,section_targets.py
+51,C.4 K3-K4,repeats,6.13; 35.53; 3.03; 74.8; 144.0,reproduced,OK,kin_check.py
+51,C.4 K7,history loads,14.5; 31.6; 45.5; 1.182; 37; 38; 54; 0.953; 0.95; 34.8; 50.1; 46.3; 2490; 2290,34.83/50.11/-46.32 for v18 reproduced,OK,linkage_load_check.py (history)
+51,C.4 K8,history,0.0426; 0.436; 0.85; 4.53; 0.52; 2.00; 0.139; 0.195; 5.0; 6.5; 1.6; 2.1; 10; 298; 380; 5198; 5200; 8838,2.00/0.195 = 10.3,INCONSISTENT,A09-022
+51,C.5 S1,history,33.8; 53.0; 20.9; 0.02; 2.23; 58.5; 68; 2480; 21; 21.1,rounds S1,OK,page 51
+51,C.3 and C.4,repeats,2.5; 12.4,official limit; pre-set,OK,cross-page
+52,C.5 S2,v19 shaft,116.3; 67.5; 61; 1.29/2.06; 0.0812,150/116.3; 240/116.3,OK,hand calculation
+52,C.5 S3,v19 spiders,29.57 x 7 = 207.0; 19.96 x 7 = 139.7,207.0; 139.7,OK,hand calculation
+52,C.5 S3b,boss,41.67; 37.80; 39.95; +6; 7.2; 3.6,"7.20; 3.60; +5.7, not monotone",INCONSISTENT,A09-046
+52,C.5 S4,v19 frame,104.75 x 1.23 = 128.8; 19.79; 8.29; 0.0047,128.8,OK,hand calculation (raw not re-read)
+52,C.5 S5,v19 crank,161.10; 273.02; 1.6; 2.4,method run,NOT_CHECKABLE,raw not re-read
+52,C.5 S6,v19 pin,84.73; 50.21; 39.24; 12.30; 113.35,method run,NOT_CHECKABLE,raw not re-read
+52,C.5 S7,rod history,1108; 28; 2.96,1106.7; 28.0; final uses wrong modulus,WRONG,"A09-015, A09-060"
+52,C.5 S8,6802 history,1736.6/844/370; 3.59/2.82/2.14,method run,NOT_CHECKABLE,ISO check quoted in the row
+52,C.5 S9,v19 Campbell,63.2; 13.0; 2.3,method run,NOT_CHECKABLE,raw not re-read
+52,C.5 S10,v19 offset,2.97; 11.28; 2630; 2350,method run,NOT_CHECKABLE,raw not re-read
+52,C.6 C1,collisions,0; 309 s,needs AutoCAD; sweep list incomplete,NOT_CHECKABLE,A09-062
+52,C.6 C2,solids,83; 77 + 2 + 4; v19 61; v20 72,83; v20 73,WRONG,STEP count; A09-041
+52,C.5 S2,history,67.5; 35; 31.6; 61; 0.081; 15; 13; 130; 60; 50,67.5 x 31.6/35 = 60.9,OK,hand calculation
+52,C.5 S3 and S3b,history,207; 140; 102; 99; 23; 32.19; 33.69; 34.19; 34; 14.32; 13.50; 13.88; 123.6; 41.7; 0.5; 3.3; 6.7; 2400; 2490,quoted from the JSON row,NOT_CHECKABLE,raw not re-read
+52,C.5 S4 and S6,history,129; 2.9; 0.268; 0.27; 0.005; 19.8; 8.3; 84.7; 50.2; 39.2; 12.3; 113; 17.4; 273; 161,method runs,NOT_CHECKABLE,raw not re-read
+52,C.5 S7,history,6 x 3; 110 GPa; 115.08; 39.5; 1107,1106.7; SF 28.0,OK,hand calculation
+52,C.5 S8-S10,history,1737; 1742; 842; 844.0; 2.8; 2.1; 5.0; 45.5; 63; 69.5; 11.5; 0.0; 1700; 1880; 2000; 12; 12.4; 11.3; 30; 16; 18; 25,method runs,NOT_CHECKABLE,raw not re-read
+52,C.5 S9,label,"Campbell, final geometry","v19 geometry (15 x 13 shaft, 6802)",WRONG,A09-065
+52,C.6 C1-C2,history,231; 278; 180; 270; 90; 14; 15; 19.8; 21; 21.1; 38; 211; 7075; 2290,logs of an AutoCAD run,NOT_CHECKABLE,needs AutoCAD
+52,C.5 S2 and S3,values split across columns,1.5 mm; 300 MPa; 99102 (p99 102),history,NOT_CHECKABLE,raw not re-read
+52,C.5 S7,rod description,final rods 1.5 mm wall,solid strip,WRONG,A09-014
+53,C.6 C3,pitch match,yes,same solver values,OK,kin_check.py
+53,C.7 T1,tests,44 passed; 7.3 s,"44 pass, 10 skip in a copy; 54 in the suite",INCONSISTENT,A09-064
+53,C.8 kinematics vs data,Parsons,24.40/26.47 vs 24.07/26.11; 0.4; e 4.575; R 59.2; L 60.18; a 10.83,24.415/26.457,OK,own four-bar
+53,C.8 kinematics vs CAD,differences,1.8e-15; 0.006; 0.05; 12-16,solver agreement,OK,K5 (table differences not re-run)
+53,C.8 internal,closure,2.8e-17,round-off,OK,kin_check.py
+53,C.8 calibration,quad,1.96 vs 1.91; +2.7; +4/-5,"2.6-2.7; calibration, not validation",UNSUPPORTED,A09-048
+53,C.8 CFD vs LOM,band,8.40 in 8.40-9.18,"correct here, contradicts page 19",INCONSISTENT,A09-004
+53,C.8 CFD vs data,FM ranges,0.66; 0.39-0.65; 0.54-0.72,page 16 gives another range,INCONSISTENT,A09-065
+53,C.8 CFD vs data,pitch finding,50/20 below 45/25,E16 changed the rod,UNSUPPORTED,A09-006
+53,C.8 screening numerics,changes,+0.2/+0.6/+0.8,+0.23/+1.50/+0.81,WRONG,cfd_check.py; A09-005
+53,C.8 screening numerics,symmetry,+-5 %,about +-7 %,WRONG,cfd_check.py; A09-044
+53,C.8 screening numerics,"mesh, times",109 k; 33.6; 0.52; 792/1864/719,109485; 33.60; 0.524; same,OK,logs
+53,C.8 production numerics,mesh,248 k; 59.2; 2.02,248194; 59.16; 2.020,OK,checkMesh log
+53,C.8 production numerics,convergence and allowance,+0.6; +0.04; 0.47/0.98; 5 % / 8 %,drifting; 8.1 elsewhere,INCONSISTENT,A09-005
+53,C.8 production numerics,grid,248 to 446 k; r 1.34,1.341,OK,recompute.py
+53,C.8 FEA method,beam,1.424 vs 1.420; 0.3 %,0.28 %,OK,hand calculation
+53,C.8,descriptors,2005; Table 3.1; 200; 76.2; 2008; 14; 18; 21; 4867,"thesis, method reference, build id",OK,identifiers
+53,C.8,power calibration,k_P 1.0-1.4,the design band is 1.15-1.55,WRONG,A09-073; A01-029
+53,C.8,Irwin data,measured 0.39-0.65,CFD values are called measured,UNSUPPORTED,A02-023
+53,C.8,coverage,1.000,log value,NOT_CHECKABLE,solver log not re-read
+53,C.8,beam case,254 mm; 384; 1880; 3.25; 3.29,closed form quoted,OK,hand check of 0.28 %
+53,C.8,build id,a4867fc914c1 (914),identifier,OK,png/p53
+53,C.8,verification status,"running, results 14 Nov",1880 done; GCI open,WRONG,A09-007
+54,C.8 FEA reactions,agreement,within 2 %; false 169 mm traced,recorded,NOT_CHECKABLE,FEA_report_v16.md
+54,C.8 meshes,node counts,60 758; 55 225; 32 162; 18 000; 549; 340,final blade 71 280 and crank 37 023,WRONG,A09-032
+54,C.8 meshes,point stress,within +-6 %,not monotone,INCONSISTENT,A09-046
+54,C.8 collisions,sweeps,83; 9 sweeps; 10/12.0/12.4/12.9/16; 90/180/270,1 + 5 + 3 = 9,OK,recompute.py (not re-run)
+54,C.8 data integrity,audits,none nil,needs AutoCAD,NOT_CHECKABLE,cad_v21_1_report.md
+54,C.8 bookkeeping,v21.1,505.05 vs 505.1,505.05,OK,"CSV, BOM"
+54,C.8 bookkeeping,v19 and intermediate,465.43; 502.62; 501.56,465.43 in the BOM; intermediates not saved,OK,BOM total row
+54,C.8 bookkeeping,v20,474.66,468.43 final,WRONG,BOM total row; A09-041
+54,C.8 bookkeeping,row reference,M1-M4,M1 and M3 absent,INCONSISTENT,A09-062
+54,footer,page number,Page 54 of 54,54,OK,PDF
+54,C.8,descriptors,12; 14; 15; 18 000; 32 162; 55 225; 60 758; 38; 99; 162; 211; 225; 231; 278; 758,node counts stale for the final models,INCONSISTENT,A09-032
+54,C.8,intermediate totals,465.5; 474.7; 501.6; 502.6,465.43; 468.43 for final v20; intermediates not saved,INCONSISTENT,A09-041
+54,C.8,values split across columns,32; (32162); 99162 (p99 next to 162),final crank mesh is 37 023,INCONSISTENT,A09-032
+54,C.8 bookkeeping,history,474.66 vs 474.7 (v20),468.43,WRONG,A09-040

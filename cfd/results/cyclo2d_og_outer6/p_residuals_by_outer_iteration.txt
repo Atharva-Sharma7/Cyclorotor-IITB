@@ -1,0 +1,10 @@
+# cyclo2d_og_outer6, log.mpirun (not archived; kept in the WSL run folder). Steps with 13 < t/period <= 14 (period 0.02626970227670753 s).
+# Mean initial residual of the first 'Solving for p' line after each 'PIMPLE: Iteration N' line.
+# Made 2026-11-25 with awk over the full log (cfd/og_checks/compare_runs.py does not read logs).
+steps 2255
+outer iteration 1: mean initial p residual 0.0390 (n=2255)
+outer iteration 2: mean initial p residual 0.0325 (n=2255)
+outer iteration 3: mean initial p residual 0.0213 (n=2255)
+outer iteration 4: mean initial p residual 0.0193 (n=2255)
+outer iteration 5: mean initial p residual 0.0184 (n=2255)
+outer iteration 6: mean initial p residual 0.0187 (n=2255)

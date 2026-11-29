@@ -1,0 +1,35 @@
+K7.5  primary                                  T01 38.7  WB1 67.4  WF1 85.3  A01 107.4  WB2 114.7  T02 118.2  D21 158.6  WB3 177.7  WF2 180.0
+K7.5  blade 14.50 g (CAD solid)                T01 39.7  WB1 68.9  WF1 86.3  A01 109.5  WB2 117.1  T02 121.6  D21 161.8  WF2 182.9  WB3 197.2  WB4 199.0
+K7.5  bushings pinned in bending               T01 36.6  WB1 49.0  WF1 85.0  WB2 91.1  A01 98.2  T02 101.2  D21 116.6  WF2 138.6  WB3 146.7  WB4 148.5  D22 188.3  D23 190.1
+K7.5  spider: project solid-equivalent beams   T01 49.5  WB1 77.3  WF1 86.7  T02 176.3
+K7.5  pulley free in torsion                   WB1 67.4  WF1 85.3  A01 106.9  T01 109.3  WB2 114.7  D21 158.6  WB3 177.7  WF2 180.0
+K7.5  inner rings 0 g                          T01 38.7  WB1 67.4  WF1 85.3  A01 107.4  WB2 114.7  T02 118.2  D21 158.6  WB3 177.7  WF2 180.0
+K7.5  inner rings 9 g                          T01 38.7  WB1 67.4  WF1 85.3  A01 107.4  WB2 114.7  T02 118.2  D21 158.6  WB3 177.7  WF2 180.0
+K7.5  rod share kinetic (1.03 g)               T01 39.0  WB1 67.9  WF1 86.0  A01 107.8  WB2 115.5  T02 119.1  D21 159.4  WB3 178.1  WF2 180.6
+K7.5  rod share full (2.64 g)                  T01 37.6  WB1 65.6  WF1 83.0  A01 105.8  WB2 112.0  T02 115.3  D21 156.0  WB3 173.7  WB4 176.1  WF2 177.9
+K7.5  pitch frozen at +45.7 deg                T01 38.8  WB1 67.4  WF1 85.3  A01 107.0  WB2 113.7  T02 120.6  D21 157.3  WB3 174.1  WF2 179.0
+K7.5  pitch frozen at -27.1 deg                T01 38.6  WB1 67.4  WF1 85.3  A01 107.7  WB2 115.6  T02 117.8  D21 160.0  WB3 177.6  WF2 181.1
+K7.5  tube shear modulus 42.3 GPa (project)    T01 63.3  WB1 72.6  WF1 94.5  A01 107.5  WB2 119.4  D21 159.0  T02 167.2  WF2 180.9
+K7.5  mesh h 10 mm                             T01 38.7  WB1 67.4  WF1 85.3  A01 107.3  WB2 114.7  T02 118.2  D21 158.6  WB3 177.6  WF2 180.0
+K7.5  mesh h 2.5 mm                            T01 38.7  WB1 67.4  WF1 85.3  A01 107.4  WB2 114.7  T02 118.2  D21 158.6  WB3 177.7  WF2 180.0
+K15   primary                                  T01 38.7  WB1 69.4  WF1 88.8  A01 107.4  WB2 116.4  T02 118.2  D21 158.6  WB3 177.7  WF2 180.2
+K15   blade 14.50 g (CAD solid)                T01 39.7  WB1 70.9  WF1 89.9  A01 109.5  WB2 118.8  T02 121.6  D21 161.8  WF2 183.1  WB3 197.2  WB4 199.0
+K15   bushings pinned in bending               T01 36.6  WB1 49.5  WF1 88.6  WB2 94.3  A01 98.2  T02 101.2  D21 116.6  WF2 138.7  WB3 146.7  WB4 148.5  D22 188.3  D23 190.1
+K15   spider: project solid-equivalent beams   T01 49.5  WB1 80.7  WF1 90.5  T02 176.3
+K15   pulley free in torsion                   WB1 69.4  WF1 88.8  A01 106.9  T01 109.3  WB2 116.4  D21 158.6  WB3 177.7  WF2 180.2
+K15   inner rings 0 g                          T01 38.7  WB1 69.4  WF1 88.8  A01 107.4  WB2 116.4  T02 118.2  D21 158.6  WB3 177.7  WF2 180.2
+K15   inner rings 9 g                          T01 38.7  WB1 69.4  WF1 88.8  A01 107.4  WB2 116.4  T02 118.2  D21 158.6  WB3 177.7  WF2 180.2
+K15   rod share kinetic (1.03 g)               T01 39.0  WB1 69.9  WF1 89.5  A01 107.8  WB2 117.2  T02 119.1  D21 159.4  WB3 178.1  WF2 180.9
+K15   rod share full (2.64 g)                  T01 37.6  WB1 67.5  WF1 86.4  A01 105.8  WB2 113.7  T02 115.3  D21 156.0  WB3 173.7  WB4 176.1  WF2 178.1
+K15   pitch frozen at +45.7 deg                T01 38.8  WB1 69.4  WF1 88.8  A01 107.0  WB2 115.4  T02 120.6  D21 157.3  WB3 174.1  WF2 179.2
+K15   pitch frozen at -27.1 deg                T01 38.6  WB1 69.4  WF1 88.8  A01 107.7  WB2 117.3  T02 117.8  D21 160.0  WB3 177.7  WF2 181.3
+K15   tube shear modulus 42.3 GPa (project)    T01 63.3  WB1 74.8  WF1 99.4  A01 107.5  WB2 122.4  D21 159.0  T02 167.2  WF2 181.2
+K15   mesh h 10 mm                             T01 38.7  WB1 69.4  WF1 88.8  A01 107.3  WB2 116.4  T02 118.2  D21 158.6  WB3 177.6  WF2 180.2
+K15   mesh h 2.5 mm                            T01 38.7  WB1 69.4  WF1 88.8  A01 107.4  WB2 116.4  T02 118.2  D21 158.6  WB3 177.7  WF2 180.2
+K7.5  project-like inputs                      WB1 87.8  WF1 97.6  T01 107.8
+K7.5  project-like inputs + linkage            WB1 60.9  WF1 97.2  T01 105.1
+K15   project-like inputs                      WB1 92.6  WF1 102.9  T01 107.8
+K15   project-like inputs + linkage            WB1 65.2  WF1 102.0  T01 105.0
+K30   project-like inputs                      WB1 95.4  WF1 105.9  T01 107.8
+K30   project-like inputs + linkage            WB1 67.6  WF1 104.8  T01 105.1
+sens exit 0

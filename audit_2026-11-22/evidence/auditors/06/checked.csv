@@ -1,0 +1,238 @@
+page,location,quantity,report_value,recomputed_value,status,source_or_method
+project,"maker data, motor",KV,925,925,OK,https://www.ligpower.com/product/v2812-fpv-motor.html
+project,"maker data, motor",configuration and pole pairs,"12N14P, 7 [HYP in project]","12N14P, 7",OK,https://www.ligpower.com/product/v2812-fpv-motor.html
+project,"maker data, motor",mass with 250 mm leads,78.6 g,78.6 g,OK,https://www.ligpower.com/product/v2812-fpv-motor.html
+project,"maker data, motor",peak current and duration,41.4 A (10 s),41.4 A (10 s); it is the battery = motor current of the HQ8045 100 % row,OK,https://www.ligpower.com/product/v2812-fpv-motor.html (hobbyrc.co.uk says 60 s and readymaderc mixes KV1155 values: the maker is taken)
+project,"maker data, motor",maximum power,1013 W (10 s),"1013.3 W (10 s), electrical",OK,https://www.ligpower.com/product/v2812-fpv-motor.html
+project,"maker data, motor",idle current,1.0 A [HYP],1.16 A at 10 V,WRONG,https://www.ligpower.com/product/v2812-fpv-motor.html
+project,"maker data, motor",internal resistance,"not published, 0.060 ohm [HYP]",not published for the KV925,NOT_CHECKABLE,https://www.ligpower.com/product/v2812-fpv-motor.html; the related 2812 KV900/950 lists 58.7 mOhm
+project,"maker data, motor",motor-plus-ESC voltage drop per ampere,0.060 ohm,0.142-0.212 ohm (60-100 % rows),WRONG,motor_model_validate.py
+project,"maker data, motor",bench row HQ8045 60 %,"12 A, 300 W, 9962 rpm","12.0 A, 299.7 W, 9961.83 rpm",OK,https://www.ligpower.com/product/v2812-fpv-motor.html
+project,"maker data, motor",shaft,"Ø5 x 14, M5",4 mm shaft listed; length and thread not given,UNSUPPORTED,https://www.ligpower.com/product/v2812-fpv-motor.html; project drawing is for another 2812
+project,"maker data, motor",body,Ø32.9 x 38.55 overall,Ø41 x 33.4 at retailers; maker text gives none,NOT_CHECKABLE,hobbyrc.co.uk; maker drawing image not downloaded
+project,"maker data, motor",bearing size and side-load rating,none,none published,NOT_CHECKABLE,https://www.ligpower.com/product/v2812-fpv-motor.html
+project,"maker data, motor",price and stock in India,"Rs 4,604; 4 in stock",Rs 4604.36; availability 4,OK,electropi.in product page 2026-11-22
+project,"maker data, 2812 drawing",drawing page variant,used as V2812 KV925,"2812 KV900/950, 73.4 g, 5 mm shaft, 53.09 A",WRONG,https://uav-en.tmotor.com/2026/Motor_0126/1335.html
+project,"maker data, V3115","mass, resistance, idle, peak, maximum power, shaft","111.2 g, 42.71 mOhm, 1.4 A, 64.37 A, 787 W, 5 mm",same (787 W is shaft power in the bench table),OK,https://uav-en.tmotor.com/2026/Motor_0126/1338.html
+project,"maker data, ESC",continuous / burst,55 A / 60 A 10 s,55 A / 60 A 10 s,OK,https://shop.iflight.com/BLITZ-E55-Single-55A-ESC-Pro1779 (read via search; page fetch blocked) + robotshop.com
+project,"maker data, ESC","mass, cells, firmware","4.7 g, 2-6S, BLHeli_32","4.7 g, 2-6S, BLHeli_32 32.9",OK,https://shop.iflight.com/BLITZ-E55-Single-55A-ESC-Pro1779 (read via search; page fetch blocked) + robotshop.com
+project,"maker data, ESC",capacitor,"35 V, 1.0 g",">= 220 uF, 50 V for 6S; mass not found",WRONG,https://shop.iflight.com/BLITZ-E55-Single-55A-ESC-Pro1779 (read via search; page fetch blocked) + robotshop.com
+project,"maker data, ESC",BEC,none,none listed,OK,https://shop.iflight.com/BLITZ-E55-Single-55A-ESC-Pro1779 (read via search; page fetch blocked) + robotshop.com
+project,"maker data, ESC",firmware support,current,BLHeli_32 closed June 2024,UNSUPPORTED,https://oscarliang.com/end-of-blheli_32
+project,"maker data, gearmotor","#5200 exists as 380:1 HPCB 6 V, 12 CPR, back connector",yes,yes,OK,https://www.pololu.com/product/5200/specs
+project,"maker data, gearmotor",ratio,380,379.17,WRONG,https://www.pololu.com/product/5200/specs
+project,"maker data, gearmotor",no-load speed and current,"85 rpm, 0.15 A","85 rpm (±20 %), 0.15 A (±50 %)",OK,https://www.pololu.com/product/5200/specs
+project,"maker data, gearmotor",stall torque and current,"5.0 kg cm, 1.5 A, theoretical",same,OK,https://www.pololu.com/product/5200/specs
+project,"maker data, gearmotor",maximum-efficiency torque,"0.944 kg cm, 'not on the page'","1.0 kg cm at 68 rpm, 0.40 A, 30 %",WRONG,https://www.pololu.com/product/5200/specs and /5201/specs
+project,"maker data, gearmotor",mass,"not published, about 11 g",11 g published,WRONG,https://www.pololu.com/product/5200/specs
+project,"maker data, gearmotor",instantaneous torque limit,2.5 kg cm,2.5 kg cm (380:1 and 1000:1),OK,https://www.pololu.com/product/5200
+project,"maker data, gearmotor",continuous rating,none,"none; guidance <= 25 % of stall current, keep well below the limits",OK,https://www.pololu.com/product/5200
+project,"maker data, gearmotor",output shaft,3 mm D,"3 mm D, 10 mm long",OK,https://www.pololu.com/product/5200/specs
+project,"maker data, gearmotor",encoder,12 CPR on the motor,"12 CPR, both edges of both channels, 2.7-18 V",OK,https://www.pololu.com/product/5200
+project,"maker data, gearmotor","backlash, gearbox life",3 deg [HYP]; no life,not published,NOT_CHECKABLE,https://www.pololu.com/product/5200
+project,"maker data, #5198","max-efficiency point, stall, no-load, ratio",0.74 kg cm 85 rpm 0.42 A 26 %; 3.4 kg cm; 110 rpm; 297.92,same,OK,https://www.pololu.com/product/5198/specs
+project,"maker data, driver","DRV8838 #2990 current, voltage, mass","1.7 A, 0.3 g","1.7 A continuous, 1.8 A peak, 0-11 V, logic 1.8-7 V, 0.3 g",OK,https://www.pololu.com/product/2990/specs
+project,"maker data, belt",width factors,0.60 / 1.00 / 1.64 / 2.32,same,OK,"Gates LP&P manual, seen through search extract"
+project,"maker data, belt",length factor 116-135 T,1.00,1.00 for that band in a Gates GT3 table (pitch not confirmed in the extract),OK,"Gates GT3 selection document, search extract"
+project,"maker data, belt",16T 6 mm rated torque at 10 / 12 / 14 krpm,2.29 / 2.07 / 1.88 lb in,not reached,NOT_CHECKABLE,PDF table not exposed by search and no download allowed; 10 % lower rating lowers both SF by 10 %
+project,"maker data, belt",minimum pulley and teeth in mesh,16T; not stated,16T is a rated row; full rating needs >= 6 TIM; 6.4 here,OK,Gates extract; powertrain_calc.py
+project,"maker data, belt",12 mm 130T availability,"orderable, 2-3 weeks","no listing; custom, quote, 2-4 weeks [HYP]",WRONG,"BOM_v21_1.csv:52; manufacturing_assembly_plan.md:293,348"
+project,"maker data, controller",Pico 2 MCU and mass,"RP2350, 3 g",RP2350; 3 g (secondary source),OK,element14 Pico 2 introduction
+project,"maker data, controller",bidirectional DShot on RP2350,assumed,library lists it as still to adjust and test,UNSUPPORTED,https://github.com/bastian2001/pico-bidir-dshot
+project,"maker data, sensor",A3144 supply,on the Pico,4.5-24 V,WRONG,Allegro A3144 data sheet
+project,"maker data, bushing",iglidur J friction,not used,"0.09 greased, 0.06-0.18 dry",UNSUPPORTED,https://www.igus.eu/info/plain-bearings-iglidur-j-material-data
+project,CAD,motor centre distance,74.5 mm,74.501 mm (STEP),OK,step_drive.py
+project,CAD,centre distance for 130T,74.5 mm,74.44 mm; slot covers it,OK,powertrain_calc.py
+project,CAD,pulley planes,coplanar,both centred on z 354.0,OK,step_drive.py
+project,CAD,gear centre distance,33.2 mm,33.2 mm = 27.2 + 6.0,OK,step_actuator.py
+project,CAD,pinion on gearmotor shaft,on the shaft,"17.6-21.6 mm from the gearbox face, shaft 10 mm",WRONG,step_actuator.py
+project,CAD,rotation sense against pulley thread,drive tightens it,clockwise from the shaft tip loosens a right-hand thread,WRONG,step_blade_sense.py
+project,CAD,motor riser,32.8 mm,32.8 mm,OK,step_drive.py
+project,BOM,standoff,30 mm part faced to 32.8,impossible,WRONG,BOM_v21_1.csv:47
+4,evidence paragraph,LOM-1 power excess over CFD,38-78 %,17-52 %,WRONG,misc_checks.py
+5,summary,shaft power,343.4 W (268-426),403.2 W (315-501),WRONG,verify_pitch_power.py
+5,summary,shaft power arithmetic as defined,343.4 / 268 / 426,343.34 / 268.9 / 426.0 from 178.8 W,OK,misc_checks.py
+5,summary,electrical power arithmetic,451.8 W,343.4/0.95/0.80 = 451.8,OK,arithmetic
+5,summary,"electrical power, physical",451.8 W,478 W at 343 W shaft; 579 W at 403 W,WRONG,powertrain_calc.py
+5,summary,module mass used for T/W,505.1 g,505.1 g (CSV total),OK,mass breakdown CSV
+5,summary,T/W arithmetic,2.937 / 2.642,2.9374 / 2.6426,OK,arithmetic
+5,margins,mass limit for 2.625,508.5 g; 3.4 g,"508.498 g, so 508.4 and 3.3 g rounded against",INCONSISTENT,misc_checks.py
+5,margins,mass limit for 2.5,533.9 g; 28.8 g,533.92 g; 28.8 g,OK,misc_checks.py
+5,margins,"motor current high edge, project inputs",31.4 A,31.41 A,OK,powertrain_calc.py --i0 1.0
+5,margins,motor current high edge,31.4 A,31.6 A (maker I0); 36.9 A (pitch power),WRONG,powertrain_calc.py
+5,margins,motor margin high edge,+5.2 %,+5.15 % with project inputs; -11.4 % corrected,WRONG,powertrain_calc.py
+5,margins,"motor current design, project inputs","25.5 A, 62 %","25.51 A, 61.6 %",OK,powertrain_calc.py --i0 1.0
+5,margins,motor current design,25.5 A,25.7 A (maker I0); 30.0 A (pitch power),WRONG,powertrain_calc.py
+5,margins,motor margin design,-2.7 %,-2.69 % with project inputs; -20.6 % corrected,WRONG,powertrain_calc.py
+5,margins,0.6 and 0.8 limits,24.8 / 33.1 A,24.84 / 33.12 A,OK,arithmetic
+5,margins,"throttle, project formula",81.6 %,81.59 %,OK,powertrain_calc.py --i0 1.0
+5,margins,"throttle, physical",81.6 %,93.4 % (96.9 % with pitch power),WRONG,motor_model_validate.py; powertrain_calc.py
+5,margins,throttle margin convention,+4.1 %,+4.0 % as (limit-value)/limit,INCONSISTENT,misc_checks.py
+5,margins,"ESC percent, project inputs",47 / 57 %,46.4 / 57.1 %,OK,powertrain_calc.py --i0 1.0
+5,margins,ESC percent,47 / 57 %,54.5 / 67.1 %,WRONG,powertrain_calc.py
+5,margins,ESC margins,+7.8 / +22.5 %,+7.2 / +18.4 % in the motor convention; -8.9 / +4.2 % corrected,WRONG,misc_checks.py; powertrain_calc.py
+5,margins,"belt SF, project inputs",1.97 / 1.59,1.98 / 1.59 at 13 640 rpm,OK,powertrain_calc.py
+5,margins,belt SF,1.97 / 1.59,1.68 / 1.36,WRONG,powertrain_calc.py
+5,margins,belt margins arithmetic,+31.3 / +13.5 %,1.97/1.5-1 = 31.3; 1.59/1.4-1 = 13.5,OK,arithmetic
+5,margins,actuator allowed torque,0.944 kg cm,1.0 kg cm,WRONG,https://www.pololu.com/product/5200/specs
+5,margins,actuator demand,0.432 kg cm,0.980 / 1.358 kg cm,WRONG,turntable_combined.py
+5,margins,actuator margin,2.1x,1.02x / 0.73x,WRONG,turntable_combined.py
+6,top risks (3),motor statement,25.5 A; 62 %; high edge meets,30.0 A; 72.4 %; high edge fails,WRONG,powertrain_calc.py
+6,build-ready (1),belt orderable,imported 2-3 weeks,"no listing, quote pending",WRONG,BOM_v21_1.csv:52
+6,open items,rung 1 mass,+2-3 g,508.1 g (2.627); on the listed motor 510.7 g (2.614 < 2.625),INCONSISTENT,powertrain_calc.py
+6,open items,rung 2,534 g; 2.52 / 2.80,540.3 g; 2.470 / 2.746,WRONG,misc_checks.py
+6,open items,speed cap,"24.1 A, 2400 rpm",2417 rpm; 28.5 / 35.1 A,WRONG,powertrain_calc.py
+7,open items,firmware current limit,specified,31.41 A is motor current; sensor reading point unknown,INCONSISTENT,powertrain_calc.py
+7,open items,#5200 mass,not published,11 g,WRONG,https://www.pololu.com/product/5200/specs
+7,open items,motor mass statement,76.0 booked; 78.6 listed,"as stated (leads trimmed to 60 mm, BOM)",OK,https://www.ligpower.com/product/v2812-fpv-motor.html; BOM
+8,Figure 1,shaft power,344; 268-426,404; 315-501,WRONG,misc_checks.py
+9,evolution,belt ratio,5.5 : 1,88/16 = 5.5,OK,arithmetic
+9,evolution,gear ratio,4.53 : 1,68/15 = 4.5333,OK,arithmetic
+9,evolution,"rotor torque, project inputs",1.32 / 1.64 N m,1.322 / 1.640,OK,P/omega
+9,evolution,rotor torque,1.32 / 1.64 N m,1.553 / 1.927,WRONG,powertrain_calc.py
+9,evolution,power,343.4 / 451.8 W,403.2 / 530.6 W,WRONG,powertrain_calc.py
+9,evolution,actuator margin,2.1x,0.73-1.02x,WRONG,turntable_combined.py
+10,Figure 2,actuator and rated rpm,#5198; 2490 rpm,#5200; 2480 rpm,INCONSISTENT,design_point.json
+11,assumption 4,Stage 1 efficiencies combined,0.80,0.85 x 0.95 = 0.81,OK,arithmetic
+11,assumption 4,efficiency at this point,0.80,0.73-0.76,UNSUPPORTED,motor_model_validate.py
+11,assumption 3,figure of merit,0.50,0.42,WRONG,misc_checks.py
+11,question 4,compared at rated torque,yes,at the old 0.218 N m duty,UNSUPPORTED,component_selection.md:56-65
+11,question 4,actuator margin,2.1x,0.73-1.02x,WRONG,turntable_combined.py
+12,requirements,actuator margin,2.1x,0.73-1.02x,WRONG,turntable_combined.py
+12,architecture,gear,"68T, 15T, 4.53",68/15,OK,STEP
+12,architecture,drop-in for #5198 in CAD,yes,CAD models #5200,INCONSISTENT,CSV; Figure 25
+12,architecture,"hubless pulley, belt width, ratio","16T, 12 mm, 5.5",as CAD,OK,"STEP, CSV"
+14,Figure 4,turntable torque,<= 0.17 N m,0.37-0.52 N m,WRONG,turntable_combined.py
+15,methodology,maker test point within 5 %,[M],no maker torque; -9 % to -23 %; speed -27 %,WRONG,misc_checks.py
+15,coupling 2,"motor 62 %, belt above target",yes,72 %; belt 1.36 at high edge,WRONG,powertrain_calc.py
+15,coupling 2,power and torque,"343.4 W, 1.32 / 1.64 N m","403.2 W, 1.553 / 1.927 N m",WRONG,powertrain_calc.py
+16,methodology,near-wall power agreement,2 %,3.8 %,WRONG,misc_checks.py
+16,methodology,FM against measured range,0.50 inside 0.44-0.64,"0.42, below it",WRONG,misc_checks.py
+16,matrix B0,power / FM,101.9 W / 0.66,101.88 Mz only reproduced; true 112.8 / 0.59,WRONG,verify_pitch_power.py
+17,matrix E15,power / FM,140 W / 0.58,151.6 / 0.54,WRONG,verify_pitch_power.py
+17,matrix E16,power / FM,159 W / 0.51,169.6 / 0.47,WRONG,verify_pitch_power.py
+17,matrix P1,thrust,13.01 N,13.013 N,OK,turntable_torque.py from forces.dat
+17,matrix P1,power,178.8 W,178.79 Mz only reproduced; true 209.95,WRONG,verify_pitch_power.py
+17,outputs,electrical,451.8 W,530.6 W at 0.80; 579 W on maker data,WRONG,powertrain_calc.py
+17,sensitivity,E15 power rise,+37 %,+34 %,WRONG,misc_checks.py
+18,Figure 5,design-point labels,2490 rpm; 14.7 N; 348 W,2480 rpm; 14.55 N; 403 W,WRONG,"image, enlarged"
+19,table,O-grid power; B0 scaled,178.8; 182.7,210.0; 202.2,WRONG,misc_checks.py
+21,kinematics table,encoder counts,20 670,20 627,WRONG,misc_checks.py
+21,kinematics table,resolution,0.017 deg,0.0175 deg,OK,powertrain_calc.py
+21,kinematics table,pin travel per turn,88.0 mm,87.96 mm,OK,2 pi 14
+21,kinematics table,gearmotor travel,±815 deg,±816 deg,WRONG,misc_checks.py
+21,kinematics table,inertial torque with the v18 assembly,0.163 N m,0.161-0.163 N m,OK,inertia_lagrange.py; turntable_torque.py
+21,kinematics table,"inertial torque, v21.1",0.163 N m,0.177 N m,WRONG,inertia_lagrange.py
+21,kinematics table,average torque,about 0,0.154 N m aerodynamic; 0.286 with greased friction,WRONG,turntable_torque.py
+21,kinematics table,peak torque,0.163 N m,0.370 / 0.513 N m,WRONG,turntable_combined.py
+21,kinematics table,conversion to gearmotor,0.432 kg cm,0.4314 (rounded up),OK,misc_checks.py
+21,kinematics table,gear efficiency direction,divide by 0.85,correct for slewing against the load (conservative),OK,derivation
+21,kinematics table,"instantaneous margin, arithmetic",5.8x,"5.795, so 5.7 rounded down",INCONSISTENT,misc_checks.py
+21,kinematics table,instantaneous margin,5.8x,2.55x / 1.84x,WRONG,turntable_combined.py
+21,kinematics table,"stall margin, arithmetic",11.5x,11.56,OK,misc_checks.py
+21,kinematics table,no-load turntable rate,85 rpm / 4.53,112.5 deg/s,OK,powertrain_calc.py
+21,kinematics table,"loaded rate, report's load",102 deg/s,102.8 deg/s with the peak used as a steady load,OK,linear speed-torque line
+21,kinematics table,loaded rate,102 deg/s,103 / 95 deg/s against the true mean,INCONSISTENT,powertrain_calc.py
+21,kinematics table,percent of stall,8.9 %,8.6 % at 2480 rpm,WRONG,misc_checks.py
+21,kinematics table,"step times, arithmetic",0.93 / 1.81 s,0.93 / 1.81 s at 102 deg/s + 0.05 s,OK,arithmetic
+21,kinematics table,"bandwidth, arithmetic",3.2 Hz,102/(2 pi 5) = 3.25,OK,arithmetic
+22,control,10 % rpm step,0.06 s,0.10 s at the 31.41 A limit; 0.23 s corrected,WRONG,powertrain_calc.py
+22,control,hub shift along eccentric only,direction unchanged,1.9-3.6 deg at rated,WRONG,misc_checks.py
+25,actuator text,torque averages zero,yes,0.154-0.286 N m mean,WRONG,turntable_torque.py
+25,actuator text,#5198 margin,1.6x,1.71x at 2480 rpm,INCONSISTENT,misc_checks.py
+25,actuator text,margins of #5200,2.1x; 5.8x,0.73-1.02x; 1.8-2.5x,WRONG,turntable_combined.py
+25,actuator text,counts,20 670,20 627,WRONG,misc_checks.py
+26,loads,rotor torque,1.32 / 1.64 N m,1.553 / 1.927 N m,WRONG,powertrain_calc.py
+26,vectoring,pinion handles the ripple,asserted,"steady load; holding, heat, life untested",UNSUPPORTED,turntable_combined.py
+31,"selection, motor","rating, model","41.4 A (10 s), KV925, 6S",same,OK,https://www.ligpower.com/product/v2812-fpv-motor.html
+31,"selection, motor",motor speed,13 640 rpm,13 640,OK,2480 x 5.5
+31,"selection, motor",currents,25.6; 31.4 A (76 %),30.0; 36.9 A (89.1 %),WRONG,powertrain_calc.py
+31,"selection, motor",throttle,81.6 %,96.9 %,WRONG,powertrain_calc.py
+31,"selection, motor",T/W with the listed mass,507.7 g; 2.922 / 2.629,507.7; 2.9224 / 2.6291,OK,powertrain_calc.py
+31,"selection, motor",fallback rung 2,534 g; 2.52 / 2.80,540.3; 2.470 / 2.746,WRONG,misc_checks.py
+31,"selection, motor",speed cap,24.1 A; 2400 rpm,2417 rpm; 28.5 A,WRONG,powertrain_calc.py
+31,"selection, motor",thermal capability,pending,loss 116-154 W; adverse estimate not shown,UNSUPPORTED,powertrain_calc.py
+31,"selection, ESC",rating,55 A,55 A,OK,https://shop.iflight.com/BLITZ-E55-Single-55A-ESC-Pro1779 (read via search; page fetch blocked) + robotshop.com
+31,"selection, ESC",loading,47 / 57 %,54.5 / 67.1 %,WRONG,powertrain_calc.py
+31,"selection, ESC",mass,5.7 g,4.7 g + capacitor of unverified mass,UNSUPPORTED,https://shop.iflight.com/BLITZ-E55-Single-55A-ESC-Pro1779 (read via search; page fetch blocked) + robotshop.com
+31,"selection, battery",end-of-pack voltage,21.0 V,6 x 3.5 = 21.0 V; reasonable assumption,OK,arithmetic
+31,"selection, battery",supply,>= 35 A,"battery 27.6 / 36.1 A, so >= 40 A (as the test plan)",WRONG,powertrain_calc.py
+31,"selection, battery",outside module mass,yes,consistent with the quoted requirement list,OK,report page 31 and reference 1
+31,"selection, actuator","model, driver, encoder, gear",as printed,confirmed,OK,https://www.pololu.com/product/5200/specs
+31,"selection, actuator",key rating,0.94 kg cm,1.0 kg cm,WRONG,https://www.pololu.com/product/5200/specs
+31,"selection, actuator",instantaneous rating,2.5 kg cm,2.5 kg cm,OK,https://www.pololu.com/product/5200
+31,"selection, actuator",mass,"about 11 g, to weigh",11 g published,WRONG,https://www.pololu.com/product/5200/specs
+31,"selection, actuator",margins,2.1x; 5.8x,0.73-1.02x; 1.8-2.5x,WRONG,turntable_combined.py
+31,"selection, actuator",supply,6 V motor,Figure 16 shows 5 V / 6 V,INCONSISTENT,powertrain_calc.py
+31,"selection, controller","model, mass","Pico 2, RP2350, 3 g",same,OK,public product data
+32,summary,shaft power,343.4 (268-426),403.2 (315-501),WRONG,misc_checks.py
+32,summary,electrical,451.8 W,530.6 at 0.80; 579 on maker data,WRONG,powertrain_calc.py
+32,summary,peak current,31.4 A,36.9 A motor; 36.1 A battery,WRONG,powertrain_calc.py
+32,summary,motor margin,-2.7 / +5.2 %,-20.6 / -11.4 %,WRONG,powertrain_calc.py
+32,summary,throttle margin,+3.6 %,4.0 with project inputs (3.6 is 2490 rpm); -14.0 corrected,WRONG,misc_checks.py
+32,summary,actuator margin unit,%,ratio,INCONSISTENT,image
+32,summary,actuator margin,2.1x,0.73-1.02x,WRONG,turntable_combined.py
+32,summary,electronics mass sum,24.0 g,5.7 + 11.3 + 1 + 6 = 24.0,OK,CSV
+32,summary,Pico excluded,3 g off-module,consistent with CSV,OK,CSV
+33,Figure 16,"governor, speeds, torques",2490; 13 695; 0.255 / 0.317,2480; 13 640; 0.253 / 0.314,WRONG,image
+33,Figure 16,"ESC, belt, ratio",55 A; 12 mm 130T; 5.5,same,OK,image
+33,Figure 16,actuator supply,5 V / 6 V,6 V only,INCONSISTENT,https://www.pololu.com/product/5200/specs
+33,Figure 16,signal routing,"DShot, eRPM, PWM/dir, hall",coherent with the parts,OK,datasheets
+34,DFMA,pinion mounting,on the gearmotor shaft,needs extension and coupler,WRONG,step_actuator.py
+34,DFMA,gear centre distance,33.2 mm,33.2,OK,STEP
+38,readiness,"thrust, T/W arithmetic",+46 / +31 %; +17.4 / +5.6 %,45.5 / 30.9; 17.5 / 5.7 before rounding down,OK,arithmetic
+39,readiness,motor and actuator acceptable,predicted yes,no,WRONG,powertrain_cases.txt
+39,readiness,belt,1.96,1.97 at the report's power; 1.68 corrected,WRONG,powertrain_calc.py
+39,readiness,throttle,81.6 %,96.9 %,WRONG,powertrain_calc.py
+39,readiness,parts availability,yes,belt not listed,WRONG,BOM_v21_1.csv:52
+39,readiness,motor in Indian stock,yes,4 units at one seller,OK,electropi.in
+39,open items,fallback rung 2 and cap,2.52 / 2.80; 2400 rpm,2.470 / 2.746; 2417 rpm,WRONG,misc_checks.py
+40,risk R2,motor rpm,13 695,13 640,WRONG,arithmetic
+40,risk R2,demand,343 / 426 W,404 / 501 W,WRONG,misc_checks.py
+40,risk R27,#5200 mass,not published,11 g,WRONG,https://www.pololu.com/product/5200/specs
+40,BT-4,current limit verified,31.41 A,measuring point undefined,INCONSISTENT,build_test_plan.md:85
+41,BT-11,thermal gate criteria,80 / 100 C,criteria plausible; outcome needs test,NOT_CHECKABLE,no bench data
+41,BT-11b,side-load check,2 h bench,no rating to judge it by,NOT_CHECKABLE,no bearing data
+41,next phase,2750 rpm proof run,feasible,"beyond 21 V, current limit and belt target",WRONG,powertrain_calc.py --rpm 2750
+44,reference 12,link,ligpower,"reachable, correct product",OK,https://www.ligpower.com/product/v2812-fpv-motor.html
+44,reference 12,duty,0.255 / 0.317 at 13 695,0.253 / 0.314 at 13 640 (0.297 / 0.369 corrected),WRONG,powertrain_calc.py
+44,reference 13,link and data,"55 A, 6S",confirmed,OK,https://shop.iflight.com/BLITZ-E55-Single-55A-ESC-Pro1779 (read via search; page fetch blocked) + robotshop.com
+44,reference 14,link,#5198 page for the #5200,#5200 page has the data,WRONG,https://www.pololu.com/product/5200/specs
+44,reference 14,DRV8838 link,2990/specs,"reachable, correct",OK,https://www.pololu.com/product/2990/specs
+44,reference 15,rating and SF,0.2157 at 13 695; 1.96 / 1.57,0.2163 at 13 640; 1.98 / 1.59; 1.68 / 1.36 corrected,WRONG,powertrain_calc.py
+44,reference 15,12 mm rating arithmetic,0.2157 x 2.32 = 0.500,0.500,OK,arithmetic
+48,F2,"power, torque",343.4; 1.322 / 1.640; 451.8,403.2; 1.553 / 1.927; 530.6,WRONG,misc_checks.py
+49,F5,currents,25.51 / 31.41 A,reproduced with I0 1.0; 29.94 / 36.88 A corrected,WRONG,powertrain_calc.py
+49,F5,throttle,81.6 %,96.9 %,WRONG,powertrain_calc.py
+49,F6,motor torque,0.2530 / 0.3139,0.2530 / 0.3140 reproduced,OK,powertrain_calc.py
+49,F6,belt SF,1.97 / 1.59,1.68 / 1.36,WRONG,powertrain_calc.py
+50,F14,demand,"0.165 N m, 0.436 kg cm",0.370 / 0.513 N m,WRONG,turntable_combined.py
+50,F14,scaling arithmetic,0.74 x 380/297.92 = 0.944,arithmetic correct; maker value 1.0,WRONG,https://www.pololu.com/product/5200/specs
+50,F14,25 % basis,2.8x of stall torque,1.9x of stall current,UNSUPPORTED,powertrain_calc.py
+50,F15,"belt pull, project power",77 N,77.8 N vector sum,OK,powertrain_calc.py
+50,F15,belt pull,77 N,"91.3 N corrected, plus preload",WRONG,powertrain_calc.py
+50,F15,re-run arithmetic,0.305 / 0.00509,stale 2445 rpm torque,INCONSISTENT,drivetrain-select.md
+50,F15,mount closed by design,yes,thread loosens; drawing of another variant,WRONG,step_blade_sense.py
+50,A6b,drive checked at,432 W / 1.653 N m,426 / 1.640; 500 / 1.927 corrected,WRONG,misc_checks.py
+51,A8,thrust,13.01 N; Fx 12.85; Fy 2.06,13.013; 12.848; 2.063,OK,turntable_torque.py
+51,A8,power,178.8 W,209.95 W,WRONG,verify_pitch_power.py
+51,K8,"turntable torque, margin",0.165; 2.1x,0.370-0.513; 0.73-1.02x,WRONG,turntable_combined.py
+53,verification,near-wall power,-2 %,+3.8 %,WRONG,misc_checks.py
+11,Stage 1 baseline,shaft and electrical power,158.8 / 196.6 W; 0.85 x 0.95,158.8/(0.85 x 0.95) = 196.6; as in the Stage 1 report,OK,"repo_docx/stage1.txt:160,369"
+21,actuator gear,tooth bending at the corrected peak,not in report,14 MPa rim / 20 MPa pinion against 92 / 159 MPa,OK,"Lewis, Ft = 0.513/0.0272 N, face 4 mm, m 0.8"
+31,"selection, driver",DRV8838 loading,not in report,"0.25-0.34 A mean, 1.5 A stall, against 1.7 A",OK,powertrain_calc.py; https://www.pololu.com/product/2990/specs
+31,"selection, ESC",electrical speed,not in report,95 480 eRPM at 13 640 rpm,OK,powertrain_calc.py
+31,"selection, belt",belt speed and teeth in mesh,not in report,"7.3 m/s; 6.4 teeth, full rating",OK,powertrain_calc.py
+31,"selection, belt",installation tension,'by the Gates method',no static-tension value in the project,NOT_CHECKABLE,manufacturing_assembly_plan.md:140 gives a 2 mm / 2 N guess
+31,"selection, belt",shaft-pulley torque transfer,bonded and pinned,about 0.2 MPa bond shear at 1.93 N m,OK,manufacturing_assembly_plan.md:198; hand calculation
+31,"selection, motor","top of governor band 2505 rpm, high edge",not in report,"32.2 A, 99.6 % throttle (report power); 37.6 A, belt 1.33 (corrected)",WRONG,powertrain_calc.py
+project,fallback ladder,V3115 throttle at 5.5 : 1,82-83 %,at least 86.7 % (88.7 % corrected) from its own bench table,WRONG,T-Motor 3115 table; motor_model_validate.py
+project,fallback ladder,back-up motor,report: V3115,risk register and build-test plan: XING2 3110 KV900,INCONSISTENT,risk_register.md:113; build_test_plan.md:105
+project,mass CSV,motor trimmed to 60 mm leads,76.0 g,conservative: 570 mm of 18 AWG is more than 2.6 g,OK,BOM_v21_1.csv line for Motor_V2812_KV925
+project,mass CSV,belt 12 mm 130T,4.3 g [HYP],"about 3.1 g from the Gates mass constant, so booked conservatively",OK,component_selection.md:194; Gates M 0.039 for 6 mm seen in extract
+project,mass CSV,wiring incl. XT60,6.0 g,no breakdown for a 28-36 A harness,NOT_CHECKABLE,BOM_v21_1.csv line Wiring
+project,mass CSV,gearmotor + driver,11.3 g,11 + 0.3 = 11.3,OK,Pololu specifications
+5,margins,same current on every page,"25.5 A (p5, 6, 39); 25.6 A (p31, 32); 25.51 (p49)",one value needed,INCONSISTENT,text search
+21,accuracy budget,backlash term,±0.33 deg,"3/4.533/2 = 0.331, on an assumed 3 deg",OK,kinematics_template_tables.md 6.9
+21,accuracy budget,RSS and worst case,±0.54 / ±1.09; ±1.14 / ±2.11,"0.536 / 1.089; 1.135 / 2.109 (omits the 1.9-3.6 deg shift, A06-002)",OK,hand calculation
+21,actuator,holding heat and life,not in report,0.25-0.34 A mean at zero speed; life unpublished,NOT_CHECKABLE,powertrain_calc.py; needs bench

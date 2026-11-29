@@ -29,7 +29,7 @@ Stage 2 is **report-only**: the official Word template, filled with CAD, CFD, FE
 
 | Item | Value |
 |---|---|
-| Rotor | 3 blades, NACA 0012, Ø150 class, four-bar pitch linkage, pitch +45.7° / −27.1° |
+| Rotor | 4 blades, NACA 0015, Ø220, four-bar pitch linkage, pitch +45.7° / −27.1° |
 | Vectoring | 360° eccentric turntable, Pololu **#5200 380:1** gearmotor + DRV8838, 2.1× torque margin vs max-efficiency point |
 | Shaft / bearings | 20 × 17.5 CFRP shaft, SKF 61804-2RS1, 70 mm span |
 | Drive | T-Motor V2812 KV925, hubless threaded 16T → 88T (5.5 : 1), Gates 2MGT 12 mm 130T belt, BLITZ E55 ESC |

@@ -1,0 +1,160 @@
+{
+ "job": "insert_e120_L2",
+ "e_set": 12.0,
+ "level": "L2",
+ "sizes": {
+  "h_glob": 0.85,
+  "h_loc": 0.18,
+  "h_wall": 0.34,
+  "box_t": 0.6
+ },
+ "n_nodes": 112350,
+ "n_elem": {
+  "EINS": 47939,
+  "EPIN": 22903
+ },
+ "mesh_s": 47.7,
+ "checks": {
+  "EINS": {
+   "volume": 2197.6462108229616,
+   "min_detJ": 0.0017600285901190659,
+   "n_negative": 0,
+   "max_midnode_offset_rel": 0.05725035689330503,
+   "mass_g": 5.9336447692219965,
+   "mass_cad_g": 5.93
+  },
+  "EPIN": {
+   "volume": 358.1326984226114,
+   "min_detJ": 0.002066362691566246,
+   "n_negative": 0,
+   "max_midnode_offset_rel": 0.05856284060387805,
+   "volume_exact": 358.1415625092364,
+   "volume_err_rel": -2.4750231620407348e-05
+  }
+ },
+ "n_tie_slave_faces": 900,
+ "n_wall_faces": 2302,
+ "n_bc": {
+  "seat": 1909,
+  "shoulder": 564,
+  "disc_od": 1423
+ },
+ "unit_cases": [
+  {
+   "name": "R1X",
+   "desc": "1 N along +x (slot axis, outward) on the MR84ZZ seat of rod 1, resultant at z -25.000",
+   "info": {
+    "z_resultant": -25.000000684646153,
+    "area": 37.69858491830428
+   }
+  },
+  {
+   "name": "R1Y",
+   "desc": "1 N along +y (across the slot) on the MR84ZZ seat of rod 1, resultant at z -25.000",
+   "info": {
+    "z_resultant": -25.000000684646153,
+    "area": 37.69858491830428
+   }
+  },
+  {
+   "name": "R2X",
+   "desc": "1 N along +x (slot axis, outward) on the MR84ZZ seat of rod 2, resultant at z -30.000",
+   "info": {
+    "z_resultant": -30.00000078922085,
+    "area": 37.698599815063204
+   }
+  },
+  {
+   "name": "R2Y",
+   "desc": "1 N along +y (across the slot) on the MR84ZZ seat of rod 2, resultant at z -30.000",
+   "info": {
+    "z_resultant": -30.00000078922085,
+    "area": 37.698599815063204
+   }
+  },
+  {
+   "name": "R3X",
+   "desc": "1 N along +x (slot axis, outward) on the MR84ZZ seat of rod 3, resultant at z -35.000",
+   "info": {
+    "z_resultant": -35.000000353496645,
+    "area": 37.69856444765412
+   }
+  },
+  {
+   "name": "R3Y",
+   "desc": "1 N along +y (across the slot) on the MR84ZZ seat of rod 3, resultant at z -35.000",
+   "info": {
+    "z_resultant": -35.000000353496645,
+    "area": 37.69856444765412
+   }
+  },
+  {
+   "name": "R4X",
+   "desc": "1 N along +x (slot axis, outward) on the MR84ZZ seat of rod 4, resultant at z -40.000",
+   "info": {
+    "z_resultant": -40.00000035349664,
+    "area": 37.6985644476542
+   }
+  },
+  {
+   "name": "R4Y",
+   "desc": "1 N along +y (across the slot) on the MR84ZZ seat of rod 4, resultant at z -40.000",
+   "info": {
+    "z_resultant": -40.00000035349664,
+    "area": 37.6985644476542
+   }
+  },
+  {
+   "name": "SP",
+   "desc": "set-screw pair: +1 N +x on the M3 bore of the bridge (x 18-20.4, 22.50 mm2) and -1 N -x on the pin at the cup point (z -44.5, 1.25 mm2)",
+   "info": {
+    "sum_F": [
+     2.1510571102112408e-16,
+     0.0,
+     0.0
+    ],
+    "area_bridge": 22.497376416755273,
+    "area_cup": 1.2520113179674606
+   }
+  }
+ ],
+ "echk": [
+  28588,
+  61469,
+  29192,
+  32039,
+  33790,
+  68297,
+  63509,
+  24367,
+  60360,
+  46411,
+  32707,
+  22826,
+  35428,
+  48591,
+  51709,
+  55751,
+  25103,
+  39106,
+  60312,
+  40946,
+  86029,
+  72199,
+  87771,
+  78560,
+  82124,
+  75317,
+  75061,
+  85752,
+  83759,
+  79909
+ ],
+ "frame": "module: turntable axis x=y=0, slot along +x, z = CAD z",
+ "assumptions": [
+  "pin tied to both slot walls over +/-15 deg strips (bearing + clamp as positional restraint)",
+  "6800 outer-ring land r 8.2-9.5",
+  "gear torque reacted tangentially on the disc OD R11 (PA-CF pocket)",
+  "threads not modelled (M3 bore smooth R1.35)"
+ ]
+}

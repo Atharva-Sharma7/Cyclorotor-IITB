@@ -1,0 +1,2330 @@
+[
+ {
+  "id": "A07-001",
+  "title": "The blade balance the report demands needs at least 41 g of ballast; none is in the 505.1 g, and with it the low-edge T/W is below 2.5",
+  "severity": "CRITICAL",
+  "type": "MISSING",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 4,
+    "location": "The design, mass",
+    "previous": "weighs 505.1 g",
+    "corrected": "weighs at least 561.0 g as specified",
+    "action": "REPLACE",
+    "replacement_text": "As specified (blades balanced on the pitch axis, panels laminated to the process plan, bearing spacer fitted) the module is at least 561.0 g: T/W 2.645 at the central thrust and 2.379 at the lower edge. The lower edge does not meet the official 2.5. Alternative, only after a design change: withdraw the balance requirement, re-run rods, crank, spar, bushings, pre-set and actuator for the unbalanced blade, and quote at least 519.9 g, T/W 2.853 / 2.567 (proven items only)."
+   },
+   {
+    "page": 4,
+    "location": "The design, bold sentence",
+    "previous": "Thrust-to-weight: 2.937 as the design value (central CFD), and 2.642 at the lower edge of the modelled uncertainty band",
+    "corrected": "2.645 central; 2.379 at the lower edge, which fails > 2.5",
+    "action": "REPLACE"
+   },
+   {
+    "page": 5,
+    "location": "summary table, Estimated module mass",
+    "previous": "0.5051",
+    "corrected": "0.5610 (minimum, as specified)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 5,
+    "location": "summary table, Estimated thrust-to-weight ratio",
+    "previous": "2.937 design value; 2.642 at the lower edge of the uncertainty band",
+    "corrected": "2.645 / 2.379",
+    "action": "REPLACE"
+   },
+   {
+    "page": 5,
+    "location": "summary table, T/W evidence column",
+    "previous": "+17.4 % and +5.6 % over the official 2.5",
+    "corrected": "+5.8 % and -4.8 % against the official 2.5",
+    "action": "REPLACE"
+   },
+   {
+    "page": 5,
+    "location": "margins table, Thrust-to-weight",
+    "previous": "2.937 / 2.642; +17.4 % / +5.6 %",
+    "corrected": "2.645 / 2.379; +5.8 % / -4.8 %",
+    "action": "REPLACE"
+   },
+   {
+    "page": 5,
+    "location": "margins table, mass for the 2.625 floor",
+    "previous": "505.1 g; 3.4 g",
+    "corrected": "561.0 g; -52.5 g",
+    "action": "REPLACE"
+   },
+   {
+    "page": 5,
+    "location": "margins table, mass for T/W 2.5",
+    "previous": "505.1 g; 28.8 g",
+    "corrected": "561.0 g; -27.1 g",
+    "action": "REPLACE"
+   },
+   {
+    "page": 7,
+    "location": "open items, T/W team target",
+    "previous": "2.642 vs the 2.75 team target (3.9 % short); official 2.5 predicted met (+5.6 %)",
+    "corrected": "2.379 vs 2.75 (-13.5 %); official 2.5 not met at the low edge (-4.8 %)",
+    "action": "REWORD"
+   },
+   {
+    "page": 7,
+    "location": "section 2, Mass",
+    "previous": "505.1 g, T/W 2.937",
+    "corrected": "561.0 g, T/W 2.645 / 2.379",
+    "action": "REPLACE"
+   },
+   {
+    "page": 8,
+    "location": "Figure 1, mass and T/W panels",
+    "previous": "505.1; 2.937; low edge 2.642",
+    "corrected": "561.0; 2.645; low edge 2.379",
+    "action": "REPLACE",
+    "source_of_previous": "inside a figure: read from report_src/png/pNN.png or the drawing PDF, not in the text layer"
+   },
+   {
+    "page": 9,
+    "location": "evolution table, Estimated module mass",
+    "previous": "0.5051 kg (CAD solids + catalogue parts)",
+    "corrected": "0.5610 kg minimum, as specified",
+    "action": "REPLACE"
+   },
+   {
+    "page": 9,
+    "location": "evolution table, Estimated T/W ratio",
+    "previous": "2.937 at 14.6 N",
+    "corrected": "2.645 at 14.55 N; 2.379 at 13.09 N",
+    "action": "REPLACE"
+   },
+   {
+    "page": 10,
+    "location": "Figure 2, v21.1 row",
+    "previous": "505.1; 2.937 low 2.642",
+    "corrected": "561.0; 2.645 low 2.379",
+    "action": "REPLACE",
+    "source_of_previous": "inside a figure: read from report_src/png/pNN.png or the drawing PDF, not in the text layer"
+   },
+   {
+    "page": 11,
+    "location": "assumption 5",
+    "previous": "239 g → 505.1 g; T/W 4.87 → 2.937",
+    "corrected": "239 g → 561.0 g; T/W 4.87 → 2.645",
+    "action": "REPLACE"
+   },
+   {
+    "page": 12,
+    "location": "requirements table, T/W",
+    "previous": "Predicted to meet (CFD + CAD mass) at the central value (2.937). The lower edge of the modelled uncertainty band, 2.642, is 3.9 % under the 2.75 team target and +5.6 % over the official 2.5 (505.1 g)",
+    "corrected": "Central 2.645; lower edge 2.379, below the official 2.5 (561.0 g)",
+    "action": "REWORD"
+   },
+   {
+    "page": 12,
+    "location": "requirements table, T/W margin",
+    "previous": "+6.7 % vs 2.75; lower edge +5.6 % vs 2.5",
+    "corrected": "-3.8 % vs 2.75; lower edge -4.8 % vs 2.5",
+    "action": "REPLACE"
+   },
+   {
+    "page": 13,
+    "location": "Figure 3 title",
+    "previous": "CAD mass 505.1 g",
+    "corrected": "mass at least 561.0 g as specified",
+    "action": "REPLACE",
+    "source_of_previous": "inside a figure: read from report_src/png/pNN.png or the drawing PDF, not in the text layer"
+   },
+   {
+    "page": 15,
+    "location": "paragraph 4",
+    "previous": "the final design is 505.1 g",
+    "corrected": "the final design is at least 561.0 g",
+    "action": "REPLACE"
+   },
+   {
+    "page": 15,
+    "location": "paragraph 4",
+    "previous": "T/W 2.937 (design) and 2.642 (lower edge of the uncertainty band)",
+    "corrected": "2.645 / 2.379",
+    "action": "REPLACE"
+   },
+   {
+    "page": 30,
+    "location": "spar plug sentence",
+    "previous": "in CAD rev 6 and the 505.1 g mass",
+    "corrected": "in CAD rev 6; state the corrected module mass",
+    "action": "REWORD"
+   },
+   {
+    "page": 33,
+    "location": "DFMA table, Blade",
+    "previous": "balance point on the pivot ±0.3 mm",
+    "corrected": "keep only with the ballast in the mass, or withdraw after re-analysis",
+    "action": "REWORD"
+   },
+   {
+    "page": 34,
+    "location": "Steps that need care",
+    "previous": "matching the blade masses to ±0.02 g with the balance point on the pivot",
+    "corrected": "as above",
+    "action": "REWORD"
+   },
+   {
+    "page": 35,
+    "location": "Figure 18, SA1",
+    "previous": "ballast CG to 25 % chord",
+    "corrected": "ballast CG to 25 % chord (at least 10.3 g per blade, 41.1 g per module)",
+    "action": "REPLACE",
+    "source_of_previous": "inside a figure: read from report_src/png/pNN.png or the drawing PDF, not in the text layer"
+   },
+   {
+    "page": 37,
+    "location": "Mass paragraph",
+    "previous": "The final design is 505.1 g",
+    "corrected": "The final design is at least 561.0 g",
+    "action": "REPLACE"
+   },
+   {
+    "page": 37,
+    "location": "Mass paragraph",
+    "previous": "T/W 2.937 design, 2.642 lower edge",
+    "corrected": "2.645 / 2.379",
+    "action": "REPLACE"
+   },
+   {
+    "page": 38,
+    "location": "readiness table, T/W",
+    "previous": "Predicted yes (CFD + CAD mass): 2.937 design value (+17.4 %); 2.642 at the lower edge of the uncertainty band (+5.6 %); 505.1 g",
+    "corrected": "Central 2.645 (+5.8 %); lower edge 2.379 (-4.8 %): not met over the band; 561.0 g",
+    "action": "REWORD"
+   },
+   {
+    "page": 39,
+    "location": "build-readiness statement",
+    "previous": "2.937 as the design value and 2.642 at the lower edge of the modelled uncertainty band, both above the official 2.5",
+    "corrected": "2.645 as the design value and 2.379 at the lower edge; the lower edge is below the official 2.5",
+    "action": "REWORD"
+   },
+   {
+    "page": 40,
+    "location": "open items, T/W team target",
+    "previous": "2.642 vs the 2.75 team target (3.9 % short); official 2.5 predicted met (+5.6 %)",
+    "corrected": "2.379; official 2.5 not met at the low edge",
+    "action": "REWORD"
+   },
+   {
+    "page": 40,
+    "location": "risk R1, status",
+    "previous": "CAD v21.1 505.1 g → T/W 2.937 central / 2.642 low edge, margin 3.3 g to the 2.625 floor",
+    "corrected": "561.0 g → 2.645 / 2.379; -52.5 g to the floor",
+    "action": "REPLACE"
+   },
+   {
+    "page": 40,
+    "location": "BT-2",
+    "previous": "module projected ≤ 505.1 g",
+    "corrected": "the specified build projects to at least 561.0 g; redesign before the gate",
+    "action": "REWORD"
+   },
+   {
+    "page": 41,
+    "location": "Gate B",
+    "previous": "mass ≤ 505.1 g goal, ≤ 508.4 g hard",
+    "corrected": "cannot be met with the specified balance and lamination",
+    "action": "REWORD"
+   },
+   {
+    "page": 41,
+    "location": "Figure 22, drawing 01 note",
+    "previous": "Module mass (CAD) 505.1 g",
+    "corrected": "CAD solids and lumps 505.1 g; as-specified minimum 561.0 g",
+    "action": "REPLACE",
+    "source_of_previous": "inside a figure: read from report_src/png/pNN.png or the drawing PDF, not in the text layer"
+   },
+   {
+    "page": 43,
+    "location": "Figure 25, parts list",
+    "previous": "MODULE TOTAL: 505.1 g; T/W 2.937 / 2.642",
+    "corrected": "561.0 g; T/W 2.645 / 2.379; add the missing rows",
+    "action": "REPLACE",
+    "source_of_previous": "inside a figure: read from report_src/png/pNN.png or the drawing PDF, not in the text layer"
+   },
+   {
+    "page": 45,
+    "location": "tools table, AutoCAD",
+    "previous": "mass 505.1 g from the solids",
+    "corrected": "CAD subtotal 505.1 g; specified items outside the model are added in the ledger",
+    "action": "REWORD"
+   },
+   {
+    "page": 49,
+    "location": "evidence F3",
+    "previous": "Mass 505.1 g; T/W 2.937 central / 2.642 low edge; ≈ 3.3 g of headroom",
+    "corrected": "561.0 g; 2.645 / 2.379; -52.5 g against the floor",
+    "action": "REPLACE"
+   },
+   {
+    "page": 54,
+    "location": "Mass bookkeeping",
+    "previous": "Passed",
+    "corrected": "Arithmetic passed; completeness failed",
+    "action": "REWORD"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "cyclorotor_v21_1.lsp",
+    "line": 275,
+    "previous": "(\"BLADE\" . 129.0), uniform, no ballast",
+    "corrected": "shell density plus a separate ballast solid",
+    "line_text": "(setq C211_RHO '((\"BLADE\" . 129.0) (\"CFRP\" . 1550.0) (\"AL\" . 2700.0) (\"AL7075\" . 2810.0)"
+   },
+   {
+    "file": "docs/research/mass_ledger_v21_1.md",
+    "line": 130,
+    "previous": "Blade build (resin content, CG ballast) 0 to +6",
+    "corrected": "CG ballast alone at least +41.1 g (literal specification)",
+    "line_text": "| Blade build (resin content, CG ballast) | 0 to +6 | ±1.5 g per blade; the first blade is weighed before the set is made |"
+   },
+   {
+    "file": "docs/research/mass_ledger_v21_1.md",
+    "line": 140,
+    "previous": "Any overrun is taken back from blade ballast",
+    "corrected": "delete: there is no ballast in the mass to take back",
+    "line_text": "Any overrun is taken back from blade ballast and the 11.5 g fastener and adhesive allowance before the frame is closed. Against the official T/W 2.5 the margin is 29 g."
+   },
+   {
+    "file": "docs/research/manufacturing_assembly_plan.md",
+    "line": 57,
+    "previous": "Add tungsten putty in an LE pocket until the CG is at 25 % c ±0.3 mm",
+    "corrected": "state 10.3 g minimum (10.9 g with putty) per CAD blade, or withdraw",
+    "line_text": "- Add tungsten putty in an LE pocket until the CG is at 25 % c ±0.3 mm, on the pivot axis."
+   },
+   {
+    "file": "docs/research/manufacturing_assembly_plan.md",
+    "line": 251,
+    "previous": "take mass back from blade ballast",
+    "corrected": "delete",
+    "line_text": "| I-2 | incoming and after making | **weigh every part** (0.01 g for blades, pins and rods; 0.1 g for the rest) and log it against `mass_ledger_v21_1.md` | update the ledger. CAD 505.1 g; **hard budget 508.4 g (T/W < 2.625 at 13.09 N above it, only 3.3 g over "
+   },
+   {
+    "file": "docs/research/design_point.json",
+    "line": 7,
+    "previous": "\"mass_g\": 505.1",
+    "corrected": "561.0; regenerate T/W",
+    "line_text": "\"mass_g\": 505.1,"
+   },
+   {
+    "file": "tools/cyclo/vectoring.py",
+    "line": 340,
+    "previous": "x_cg = 0.0 if balanced else first / m",
+    "corrected": "a balanced case must add the ballast mass and its inertia",
+    "line_text": "x_cg = 0.0 if balanced else first / m"
+   },
+   {
+    "file": "tools/cyclo/optimise_v21_1.py",
+    "line": 205,
+    "previous": "pitching_assembly(g0, balanced=True)",
+    "corrected": "balanced by adding mass, or use the unbalanced assembly",
+    "line_text": "s0 = v.load_summary(v.link_loads(g0, 2290, v.pitching_assembly(g0, balanced=True), aero=False))"
+   }
+  ],
+  "why_wrong": "The CAD blade is a uniform solid whose centre of mass is at 43.7 % chord. The report, figure 18, the plan and the test plan all require it on the 25 % axis, which is only possible by adding mass ahead of the axis. The booked mass contains none.",
+  "derivation": "STEP blade centroid to pivot d = 13.079 mm (4 of 4 blades); m = 14.502 g; first moment 189.7 g.mm. Balanced body: blade, spar and plug, 23.17 g (manufacturing_assembly_plan.md:56-57 is done before the crank is fitted). m_b >= (189.7 - 0.3*23.17)/(17.5 + 0.3) = 10.27 g per blade = 41.06 g, for a point mass exactly on the leading edge with the whole tolerance used (a physical lower bound). Putty at 10 g/cm3 has a 16.42 mm arm: 43.7 g. 505.1 + 41.06 alone = 546.1 g: T/W 2.716 / 2.444. Official limit at 13.09 N: 533.92 g. Cumulative with the other proven items (+14.81 g): 560.94 g, T/W 2.645 / 2.379. Sensitivity to the definition: the EQ-DYN-001 assembly (crank and pin credited) needs 18.8-22.0 g (T/W 2.548-2.533 at the low edge, CAD plus ballast alone); the most generous one (rod bearing and rod end also credited, +-0.5 mm) still needs 5.15 g, which breaks the 2.625 floor (2.616).",
+  "reproduce": "python -I -B mass_rebuild.py; python -I -B mass_scenarios.py (sections \"ballast\", \"scenarios\")",
+  "refutation_tried": "Checked whether 14.5 g already includes ballast, as the BOM description \"LE ballast\" suggests: the density is uniform and the centroid is 13.08 mm aft. A balanced 14.5 g blade would leave at most 8.30 g for skin and core; dry fibre and foam alone are 10.13 g. Checked whether the linkage balances it: it does not for the subassembly specified, and only partly under the wider definitions above. Checked whether FEA carries it: final_checks uses 21.5-22.1 g per blade and rod forces -34.3/+20.1 N, which is an unbalanced blade without ballast. A counterweight outside the airfoil would be a redesign: on a 30 mm forward arm it needs about 24 g, and with the proven omissions that still gives 544 g and T/W 2.45 at the low edge. Same root cause as A08-003 and A10-005, derived independently from the STEP.",
+  "downstream": [
+   "Spar, spider bosses, pivot bushings: centrifugal mass rises about 1.48 times, so spar FOS 2.28 would fall to about 1.5 by linear scaling (RERUN)",
+   "Rotating mass 216.4 -> at least 257 g: Campbell margin 10.2 % must be re-run (whirl frequency falls roughly as m^-0.5)",
+   "Pitch inertia rises about 30 %: pin force, pre-set 12.42 mm, actuator torque and the pitching power of A01-001 change",
+   "If the requirement is withdrawn instead, the mass falls but rods, crank, bushings and spar need the unbalanced case"
+  ]
+ },
+ {
+  "id": "A07-002",
+  "title": "The 10.8 g of laminating epoxy specified for the sandwich spiders and plates is booked at zero; it alone breaks the 2.625 floor",
+  "severity": "CRITICAL",
+  "type": "MISSING",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 5,
+    "location": "margins table, mass for the 2.625 floor",
+    "previous": "505.1 g; 3.4 g",
+    "corrected": "515.9 g; -7.4 g (this item alone)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 5,
+    "location": "summary table, mass and T/W",
+    "previous": "505.1 g; 2.937 / 2.642",
+    "corrected": "515.9 g; 2.876 / 2.587 (this item alone; every headline location and the cumulative value are in A07-001)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 37,
+    "location": "Mass paragraph",
+    "previous": "The final design is 505.1 g including the frame struts, motor pad and spider doublers",
+    "corrected": "+10.8 g laminating epoxy",
+    "action": "ADD",
+    "replacement_text": "The sandwich skins are bonded to their cores with about 150 g/m² of epoxy per face, 10.8 g per module, which is added to the CAD subtotal."
+   },
+   {
+    "page": 40,
+    "location": "risk R1",
+    "previous": "margin 3.3 g to the 2.625 floor",
+    "corrected": "-7.4 g from this item alone",
+    "action": "REPLACE"
+   },
+   {
+    "page": 43,
+    "location": "Figure 25, parts list",
+    "previous": "(absent) lamination-epoxy row",
+    "corrected": "add a lamination-epoxy row of 10.8 g",
+    "action": "ADD",
+    "source_of_previous": "inside a figure: read from report_src/png/pNN.png or the drawing PDF, not in the text layer"
+   },
+   {
+    "page": 49,
+    "location": "evidence F3",
+    "previous": "≈ 3.3 g of headroom",
+    "corrected": "-7.4 g from this item alone",
+    "action": "REPLACE"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "cyclorotor_v21_1.lsp",
+    "line": 279,
+    "previous": "(\"SANDWICH\" . 113.6) (\"SANDWICH_SP\" . 264.0)",
+    "corrected": "add 0.300 kg/m2 of bond resin: 134.1 and 308.9 kg/m3",
+    "line_text": "(\"SANDWICH\" . 113.6) (\"SANDWICH_SP\" . 264.0) (\"POLY\" . 1400.0)"
+   },
+   {
+    "file": "cyclorotor_v21_1.lsp",
+    "line": 281,
+    "previous": "(\"SANDWICH_LO\" . 123.0)",
+    "corrected": "147.1 kg/m3 (also the derived PAD / PADROOT densities)",
+    "line_text": "(\"BRG_MR84\" . 0.0) (\"BRG_684\" . 0.0)"
+   },
+   {
+    "file": "docs/research/BOM_v21_1.csv",
+    "line": 54,
+    "previous": "CONS_laminating_epoxy, mass 0.00",
+    "corrected": "10.8 g in the module mass",
+    "line_text": "53,consumable,CONS_laminating_epoxy,-,-,1,Laminating epoxy 1 kg kit (e.g. Araldite LY 556/Aradur or CF hobby resin),-,\"Blades, sandwich panels\",N,buy,TNT Ecomp / IndiaMART resin sellers,0.00,0.00,0.00,0.00,+0.00,1500,1500,400,400,[HYP] retail kit; batch share "
+   }
+  ],
+  "why_wrong": "The panel densities contain only cured skins and core. The manufacturing plan bonds bought cured skins to the core with about 150 g/m² of epoxy on each face, and the BOM books that epoxy as a consumable with zero mass.",
+  "derivation": "LISP:279 (2*0.3*1550 + 14*52)/14.6 = 113.6, and the same form for the other panels: no resin term. manufacturing_assembly_plan.md section 2.2: \"Skins are bought CFRP plate\", \"about 150 g/m² per face\". STEP area = volume/thickness: spiders 2 x 5158.8, lower plate 11683.6, upper plate 10168.0, pad 2325.9, pad root 1448.2 mm2; total 35943 mm2. 0.035943 m2 x 2 faces x 150 g/m2 = 10.78 g. 505.07 -> 515.85 g: T/W 2.876 / 2.587; the floor allows 508.50 g.",
+  "reproduce": "python -I -B mass_scenarios.py (section \"sandwich bond lines\")",
+  "refutation_tried": "The 11.5 g \"Fasteners_adhesive\" lump says \"adhesive mass included\". Its listed hardware alone is 11.30 g (14 Ti screws, washers, nuts, plugs, clips, shims) before any insert or adhesive. The lump was 15 g in v16, when the side plates were solid CFRP, and was only ever reduced. The laminating resin has its own BOM row at 0 g.",
+  "downstream": [
+   "Frame and spider modal masses, and the rotating mass (+3.1 g in the spiders)"
+  ]
+ },
+ {
+  "id": "A07-003",
+  "title": "The specified 63 mm aluminium bearing spacer and the cartridge shoulders do not exist in the CAD or mass; the modelled rotor has no axial location",
+  "severity": "CRITICAL",
+  "type": "MISSING",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 5,
+    "location": "margins table, mass for the 2.625 floor",
+    "previous": "3.4 g",
+    "corrected": "-2.6 to -7.3 g (this item alone)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 12,
+    "location": "Drive and bearings",
+    "previous": "Two SKF 61804 bearings sit 70 mm apart in an aluminium cartridge; the rotor hangs from them.",
+    "corrected": "add axial retention",
+    "action": "ADD",
+    "replacement_text": "A 63 mm spacer between the inner rings, cartridge shoulders and shaft retention (to be added to CAD and mass) locate the rotor axially."
+   },
+   {
+    "page": 34,
+    "location": "Steps that need care",
+    "previous": "bearing preload (0.1–0.2 mm axial play)",
+    "corrected": "no shoulder, spacer or retainer exists to set play or preload",
+    "action": "REWORD"
+   },
+   {
+    "page": 35,
+    "location": "Figure 18, steps that need care",
+    "previous": "bearing preload (0.1-0.2 mm axial play)",
+    "corrected": "as page 34",
+    "action": "REWORD",
+    "source_of_previous": "inside a figure: read from report_src/png/pNN.png or the drawing PDF, not in the text layer"
+   },
+   {
+    "page": 36,
+    "location": "Figure 20",
+    "previous": "(absent) spacer, shoulders and retainers",
+    "corrected": "redraw after the parts are modelled",
+    "action": "RERUN",
+    "source_of_previous": "inside a figure: read from report_src/png/pNN.png or the drawing PDF, not in the text layer"
+   },
+   {
+    "page": 42,
+    "location": "Figure 24, drawing 08",
+    "previous": "Ø32 bore straight through",
+    "corrected": "add shoulders or an outer spacer, and the inner spacer",
+    "action": "RERUN",
+    "source_of_previous": "inside a figure: read from report_src/png/pNN.png or the drawing PDF, not in the text layer"
+   },
+   {
+    "page": 43,
+    "location": "Figure 25, parts list",
+    "previous": "(absent) spacer row",
+    "corrected": "+6.1 g minimum; 10.7 g for a Ø22 abutment",
+    "action": "ADD",
+    "source_of_previous": "inside a figure: read from report_src/png/pNN.png or the drawing PDF, not in the text layer"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "cyclorotor_v21_1.lsp",
+    "line": 554,
+    "previous": "cartridge bored Ø32 over the full 77 mm",
+    "corrected": "add shoulders and an inner-ring spacer",
+    "line_text": "(c211:sub s (c211:cyl 0.0 0.0 (- cb 1.0) C211_BRG_RO (+ C211_CART_L 2.0)))"
+   },
+   {
+    "file": "docs/research/manufacturing_assembly_plan.md",
+    "line": 122,
+    "previous": "Al spacer tube between the inner rings (length to the cartridge shoulder spacing)",
+    "corrected": "a modelled, weighed part; the shoulders it refers to do not exist",
+    "line_text": "| 61804 pair spacing and preload | centres 70 | Al spacer tube between the inner rings (length to the cartridge shoulder spacing ±0.02); 20 mm wave washer; axial play 0.1–0.2 mm without the washer | 0.1 mm shims | the 70 mm span carries the rod-resultant momen"
+   }
+  ],
+  "why_wrong": "The plan sets the bearing play with an aluminium tube between the inner rings, matched to cartridge shoulders. The CAD bore is plain, the shaft is plain, the nearest rotor parts are 2 and 3 mm from the bearings, and no spacer is in the CAD, BOM or fastener lump.",
+  "derivation": "STEP: bearing faces z 274 and 337, so the spacer is 63 mm; shaft Ø20. Al ring Ø21.2/20.1 (0.55 mm wall, the thinnest credible) = 6.07 g; Ø22/20.1 = 10.69 g. 505.07 -> 511.1-515.8 g: T/W 2.902 / 2.611 to 2.876 / 2.588; headroom to the floor is 3.39 g. Gaps: upper spider top 265 to bearing 267 = 2.0 mm; bearing 344 to pulley 347 = 3.0 mm.",
+  "reproduce": "python -I -B geometry_audit.py; python -I -B mass_scenarios.py",
+  "refutation_tried": "Searched all 45 CSV rows, 83 STEP bodies, the 66 BOM rows and the lump description (which lists wave washers and shims only). A retaining compound could carry some axial load, but the plan specifies the spacer explicitly (SA4 step 2) and needs it for the stated play. See also A08-005 and A08-045.",
+  "downstream": [
+   "Bearing preload and life",
+   "Shaft and cartridge stiffness model",
+   "Rotating mass +6 to +11 g"
+  ]
+ },
+ {
+  "id": "A07-004",
+  "title": "The blade density was cut to 129 kg/m³ by using the dry fabric weight (93 g/m²) as if it were the cured ply weight",
+  "severity": "HIGH",
+  "type": "MISCALCULATION",
+  "confidence": "LIKELY",
+  "changes": [
+   {
+    "page": 37,
+    "location": "Mass paragraph",
+    "previous": "Mass reductions paid for the stiffer shaft and bearings: thinner blade plies",
+    "corrected": "the blade saving is not supported: two 93 g/m² plies cure to about 2 x 169 g/m²",
+    "action": "REWORD",
+    "replacement_text": "The blade mass is an estimate until the first blade is weighed: two 93 g/m² fabric plies plus resin, core, spar bond and end seals give about 16 g per blade before ballast (14.5 g was budgeted; 15.5–24 g is plausible)."
+   },
+   {
+    "page": 5,
+    "location": "summary table, Estimated module mass",
+    "previous": "505.1 g",
+    "corrected": "+6.5 g (skins at FWF 0.55, core, bond, seal); range +4.2 to +39.3 g; more ballast follows (A07-001)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 7,
+    "location": "section 2, Mass",
+    "previous": "Stage 2 takes every mass from CAD solids and catalogue parts",
+    "corrected": "the blade density is an assumed lay-up, not CAD evidence",
+    "action": "REWORD"
+   },
+   {
+    "page": 43,
+    "location": "Figure 25, parts list, item 2",
+    "previous": "58.01",
+    "corrected": "64.5 (likely); 62.2–97.3 plausible; without ballast",
+    "action": "REPLACE",
+    "source_of_previous": "inside a figure: read from report_src/png/pNN.png or the drawing PDF, not in the text layer"
+   },
+   {
+    "page": 33,
+    "location": "DFMA table, Blade",
+    "previous": "two 93 g/m² carbon plies",
+    "corrected": "two plies of 93 g/m² dry fabric (about 169 g/m² cured each)",
+    "action": "REWORD"
+   },
+   {
+    "page": 9,
+    "location": "evolution table, Estimated module mass",
+    "previous": "Mass now from CAD volumes and real parts",
+    "corrected": "blade and panels use estimated areal densities",
+    "action": "REWORD"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "cyclorotor_v21_1.lsp",
+    "line": 275,
+    "previous": "(\"BLADE\" . 129.0)",
+    "corrected": "about 143 kg/m3 before ballast (16.1 g), then replace by a weighed coupon",
+    "line_text": "(setq C211_RHO '((\"BLADE\" . 129.0) (\"CFRP\" . 1550.0) (\"AL\" . 2700.0) (\"AL7075\" . 2810.0)"
+   },
+   {
+    "file": "docs/research/mechanical_design_research.md",
+    "line": 135,
+    "previous": "skin = perimeter x span x plies x gsm ... resin and adhesive 1 g",
+    "corrected": "gsm must be the cured ply weight (dry weight / fibre weight fraction)",
+    "line_text": "Calculation basis for O1: core = V x 32 kg/m3 = 4.0 g; skin = perimeter x span x plies x gsm = 0.144 x 0.25 x 2 x 0.150 kg/m2 = 10.8 g; spar = 23.6 g/m x 0.28 m = 6.6 g; fittings (two plugs, crank) 3 g; resin and adhesive 1 g."
+   },
+   {
+    "file": "docs/research/handover/bom-manufacturing.md",
+    "line": 54,
+    "previous": "Blade 18.8 -> 14.5 g by 2 x ≈ 93 gsm",
+    "corrected": "invalid: dry fabric weight was substituted for cured ply weight",
+    "line_text": "| L1 | **Blade skin: 2 plies of ≈ 93 gsm (1K twill or spread-tow) instead of 2 × 150 gsm**. Keeps the ±45/0-90 two-ply architecture. Blade 18.8 g (layup estimate) → 14.5 g; CAD 16.3 → 14.5 g | **−17.2** vs as-built (−7.2 in CAD terms) | `C18_RHO` \"BLADE\" 145 →"
+   }
+  ],
+  "why_wrong": "The original estimate used a cured ply weight of 150 g/m². The mass-cut L1 put the dry weight of a 93 g/m² fabric into the same formula, so it lost the resin of both plies. The density went from 145 to 129 kg/m³ as the largest item in a list of cuts made to recover T/W.",
+  "derivation": "Team formula with 93 substituted: 4.0 + 0.144*0.25*2*93 + 3 + 1 = 14.70 g, which is the 14.5 booked. Perimeter 143.97 mm. Cured ply at fibre weight fraction 0.55 = 93/0.55 = 169 g/m2 (public check: 210 g/m2 cloth cures to 0.25 mm, i.e. 375 g/m2 at 1.5 g/cm3, FWF 0.56; easycomposites.co.uk hand-laminate guide). Skins 12.11 + core 3.34 = 15.45 g with zero bond, uptake, seal or seam; with bond 0.36 and seal 0.32, 16.13 g (+6.5 g per module). Low case 15.54, central 18.16, high 24.33 g per blade. handover/bom-manufacturing.md:54-62: this cut is 17.2 g of a 32.2 g list that took the projection from 498.6 g (T/W 2.45 at 12 N) to 466.4 g (2.62); without it, 2.53.",
+  "reproduce": "python -I -B mass_scenarios.py (section \"blade section\")",
+  "refutation_tried": "At FWF 0.60, a very good result for wet lay-up, skins and core alone come to 14.47 g, so 14.5 g needs zero spar adhesive, zero foam uptake and zero end seal. \"93 gsm\" is named as the fabric (1K / spread tow) in the BOM, drawing 02 and page 33, so it is not a cured weight.",
+  "downstream": [
+   "Blade CG moves to 47-48 % chord: more ballast",
+   "Skin FEA thickness 0.19 mm, centrifugal loads, pitch inertia, Campbell"
+  ]
+ },
+ {
+  "id": "A07-005",
+  "title": "The fastener, wiring and as-built allowances cannot hold the hardware the design shows; proven plus likely items put the low-edge T/W below 2.5 even without ballast (ESC counted, as the team does)",
+  "severity": "HIGH",
+  "type": "MISSING",
+  "confidence": "LIKELY",
+  "changes": [
+   {
+    "page": 5,
+    "location": "margins table, mass for T/W 2.5 at the low edge",
+    "previous": "28.8 g",
+    "corrected": "-5.1 g with proven + likely items and no ballast (539.0 g, T/W 2.752 / 2.476); -63.0 g with the specified ballast",
+    "action": "REPLACE"
+   },
+   {
+    "page": 32,
+    "location": "Estimated total electronics mass",
+    "previous": "0.0240 kg; ESC 5.7 + actuator 11.3 + index sensor 1 + wiring 6 = 24.0 g",
+    "corrected": "0.0264 kg minimum: ESC with 50 V capacitor 6.6 + actuator with cable 12.8 + sensor 1 + wiring 6; up to about 0.035 kg with XT60, power pair and harness",
+    "action": "REPLACE"
+   },
+   {
+    "page": 37,
+    "location": "Mass paragraph",
+    "previous": "titanium screws",
+    "corrected": "the 11.5 g lump is used up by the hardware alone (11.30 g)",
+    "action": "REWORD"
+   },
+   {
+    "page": 40,
+    "location": "risk R1",
+    "previous": "margin 3.3 g to the 2.625 floor",
+    "corrected": "state the cumulative growth ledger (proven / likely / plausible)",
+    "action": "REWORD"
+   },
+   {
+    "page": 43,
+    "location": "Figure 25, items 46–50",
+    "previous": "Bought, not modelled: 28.5 g",
+    "corrected": "itemise: hardware, inserts, bonds, cable, harness, XT60, brackets",
+    "action": "REWORD",
+    "source_of_previous": "inside a figure: read from report_src/png/pNN.png or the drawing PDF, not in the text layer"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "cyclorotor_v21_1.lsp",
+    "line": 304,
+    "previous": "'(\"Wiring\" 6.0) '(\"Fasteners_adhesive\" 11.5)",
+    "corrected": "itemised rows",
+    "line_text": "(setq C211_PURCHASED (list (list C211_ESC_NAME C211_ESC_G) '(\"Wiring\" 6.0) '(\"Fasteners_adhesive\" 11.5)"
+   },
+   {
+    "file": "docs/research/mass_ledger_v21_1.md",
+    "line": 133,
+    "previous": "As-built range ≈ 505–514 g → T/W 2.60–2.64",
+    "corrected": "proven 560.9 g; proven + likely 596.9 g; worst plausible 705.4 g (as documented, with ballast)",
+    "line_text": "| **As-built range** | **≈ 505–514 g → T/W 2.60–2.64 at 13.09 N** | the 2.625 floor holds up to 508.4 g (CAD + 3.3 g); the build is held to that budget, see below |"
+   },
+   {
+    "file": "docs/research/BOM_v21_1.csv",
+    "line": 46,
+    "previous": "+ encoder cable; CAD 11.3 g",
+    "corrected": "11.0 + 0.3 + cable (1.2–3.5 g)",
+    "line_text": "45,part,VectorServo_Pololu5200,VectorServo_Pololu5200,,1,Pololu #5200 380:1 Micro Metal Gearmotor HPCB 6 V with 12 CPR encoder (back connector) + DRV8838 carrier #2990 + encoder cable; CAD 11.3 g kept; gearmotor mass 11.0 g estimate (family basis; weigh on rec"
+   }
+  ],
+  "why_wrong": "The lump names inserts, plugs, clips, washers, shims and all adhesive, but the screws, nuts, plugs, washers and clips in that list already weigh 11.3 g. The encoder cable is named inside the actuator row at zero grams. Brackets, pulley flanges and edge sealing shown in the plan have no mass.",
+  "derivation": "Hardware by ISO 4762 masses at Ti 4.43 g/cm3: screws 7.21, washers 0.48, nuts 1.23, three plugs 1.13, clips 0.20, wave washers 0.65, shims 0.40 = 11.30 g. 11.0 gearmotor + 0.3 DRV8838 = 11.3, so the cable is 0 g; Pololu #4764 is 7.5 g per 75 cm. Cumulative: Report = 505.1 g, T/W 2.937 / 2.642; A: proven omissions and corrections = 519.9 g, T/W 2.853 / 2.567; A+B: PROVEN ONLY, module as documented = 560.9 g, T/W 2.645 / 2.379; A+B+C: PROVEN + LIKELY = 596.9 g, T/W 2.485 / 2.236; A+B+C+D: WORST PLAUSIBLE = 705.4 g, T/W 2.103 / 1.892; A+C: proven + likely, balance requirement withdrawn = 539.0 g, T/W 2.752 / 2.476; A+C+D: worst plausible, balance requirement withdrawn = 614.5 g, T/W 2.414 / 2.172. Every row is in mass_ledger_corrected.csv.",
+  "reproduce": "python -I -B build_deliverables.py (writes mass_ledger_corrected.csv); python -I -B mass_scenarios.py",
+  "refutation_tried": "Credits were applied (overlapping solids -1.38 g, PAHT-CF -2.04 g). A shorter motor lead could recover up to 3.7 g (A07-025), which still leaves the no-ballast proven + likely case at 535.3 g against 533.9 g. Definition sensitivity: the team counts the ESC, which the official list does not name. Without ESC and capacitor this case is 532.4 g (T/W 2.786 / 2.507), marginally over 2.5; the proven case with ballast still fails (2.676 / 2.408). The likely tier is not proven and is kept apart.",
+  "downstream": [
+   "R1 and R44 risk scores",
+   "Every T/W statement",
+   "Vibration model masses"
+  ]
+ },
+ {
+  "id": "A07-006",
+  "title": "The \"interference check of all solids\" skipped most pairs: 20 pairs of solids overlap permanently in the released STEP",
+  "severity": "HIGH",
+  "type": "UNSUPPORTED",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 6,
+    "location": "reason (1)",
+    "previous": "83 solids, no collisions in any rotor or turntable position",
+    "corrected": "no moving-part collisions were found in the sweeps; 20 joint pairs still overlap because holes and sockets are not modelled",
+    "action": "REWORD",
+    "replacement_text": "A CAD sweep of the moving parts found no collisions. The model still omits 20 joint holes and sockets, which must be added before drawings are released."
+   },
+   {
+    "page": 11,
+    "location": "open question 2",
+    "previous": "no collisions",
+    "corrected": "no moving-part collisions in the sweeps",
+    "action": "REWORD"
+   },
+   {
+    "page": 21,
+    "location": "phase control range",
+    "previous": "no collisions at 0/90/180/270°",
+    "corrected": "no moving-part collisions at 0/90/180/270°",
+    "action": "REWORD"
+   },
+   {
+    "page": 45,
+    "location": "tools table, AutoCAD",
+    "previous": "no collisions in any sweep",
+    "corrected": "no moving-part collisions in any sweep; 20 static overlaps",
+    "action": "REWORD"
+   },
+   {
+    "page": 49,
+    "location": "evidence F10",
+    "previous": "0 collisions",
+    "corrected": "0 moving collisions among the pairs tested; 20 static interferences",
+    "action": "REWORD"
+   },
+   {
+    "page": 52,
+    "location": "evidence C1",
+    "previous": "0 collisions in every sweep of the final build",
+    "corrected": "as F10",
+    "action": "REWORD"
+   },
+   {
+    "page": 54,
+    "location": "CAD collision sweeps",
+    "previous": "Interference check of all solids",
+    "corrected": "check of moving-to-fixed pairs and selected moving pairs of different blades",
+    "action": "REWORD"
+   },
+   {
+    "page": 54,
+    "location": "CAD collision sweeps, status",
+    "previous": "Passed",
+    "corrected": "Motion sweep passed; all-solid interference check failed (20 pairs)",
+    "action": "REPLACE"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "cyclorotor_v21_1.lsp",
+    "line": 865,
+    "previous": "c211:check tests moving x fixed and filtered moving pairs; no fixed x fixed, no same-blade pair",
+    "corrected": "test every pair, with a written list of intended joints",
+    "line_text": "(defun c211:check (stp / ang hits mv fx i j a b th0)"
+   },
+   {
+    "file": "cyclorotor_v21_1.lsp",
+    "line": 777,
+    "previous": "turntable spigot through an uncut plate",
+    "corrected": "cut the hole",
+    "line_text": "(c211:add (c211:ring 0.0 0.0 zlo C211_TTB_RI C211_SPIGOT_RI (+ C211_PLATE_T_LO C211_TTB_W C211_TT_T)) \"TurntableSpigot\" \"AL\" nil)"
+   },
+   {
+    "file": "cyclorotor_v21_1.lsp",
+    "line": 807,
+    "previous": "standoffs through uncut plates",
+    "corrected": "cut holes or shorten the tubes",
+    "line_text": "(c211:add (c211:ring (car v) (cadr v) zlo C211_STANDOFF_RO C211_STANDOFF_RI (- (+ zp C211_PLATE_T) zlo))"
+   },
+   {
+    "file": "cyclorotor_v21_1.lsp",
+    "line": 461,
+    "previous": "crank pin through an uncut crank",
+    "corrected": "cut Ø4 H7",
+    "line_text": "(strcat \"CrankPin_\" (itoa (1+ j))) \"STEEL\" T)"
+   },
+   {
+    "file": "docs/report/evidence_matrix.md",
+    "line": 148,
+    "previous": "Interference check of all solids",
+    "corrected": "describe the filtered check",
+    "line_text": "| **CAD collision sweeps** | Interference check of all solids over full rotor revolutions, at 4 turntable angles and both slot ends | 0 collisions on the **final Rev v21.1 rev 6 (83 solids; 9 sweeps after the spar-plug move: 5° steps at e 14, 15° steps at e 10"
+   }
+  ],
+  "why_wrong": "c211:check never tests fixed against fixed, two parts of the same blade, or most other moving pairs, so it could not support \"all solids\". An all-pairs test of the exported file finds 20 overlaps.",
+  "derivation": "Both solids, overlap volume and position (mm; static, so present at every rotor and turntable angle): LowerSidePlate x TurntableSpigot: 743.2 mm3, box x -5.0..5.0, y -5.0..5.0, z -67.6..-55.0; UpperSidePlate x StrutFoot_90: 150.7 mm3, box x -5.0..5.0, y 175.0..185.0, z 281.6..289.6; UpperSidePlate x StrutFoot_330: 150.7 mm3, box x 150.9..160.9, y -95.0..-85.0, z 281.6..289.6; UpperSidePlate x StrutFoot_210: 150.4 mm3, box x -160.9..-150.9, y -95.0..-85.0, z 281.6..289.6; UpperSidePlate x Standoff_90: 126.7 mm3, box x -3.0..3.0, y 177.0..183.0, z 275.0..289.6; UpperSidePlate x Standoff_210: 126.7 mm3, box x -158.9..-152.9, y -93.0..-87.0, z 275.0..289.6; UpperSidePlate x Standoff_330: 126.7 mm3, box x 152.9..158.9, y -93.0..-87.0, z 275.0..289.6; LowerSidePlate x Standoff_90: 109.5 mm3, box x -3.0..3.0, y 177.0..183.0, z -67.6..-55.0; LowerSidePlate x Standoff_330: 108.9 mm3, box x 152.9..158.9, y -93.0..-87.0, z -67.6..-55.0; LowerSidePlate x Standoff_210: 108.9 mm3, box x -158.9..-152.9, y -93.0..-87.0, z -67.6..-55.0; Crank_4 x CrankPin_4: 56.6 mm3, box x -26.9..-22.9, y -110.3..-106.3, z -19.5..-15.0; Crank_2 x CrankPin_2: 56.6 mm3, box x 22.6..26.6, y 112.6..116.6, z -19.5..-15.0; Crank_1 x CrankPin_1: 56.6 mm3, box x 125.7..129.7, y -19.6..-15.6, z -19.5..-15.0; Crank_3 x CrankPin_3: 56.6 mm3, box x -100.9..-96.9, y 20.4..24.4, z -19.5..-15.0; StrutCollar x Strut_210: 54.7 mm3, box x -25.1..-18.2, y -19.5..-9.3, z 339.0..343.6; StrutCollar x Strut_90: 54.6 mm3, box x -2.2..2.2, y 21.8..28.5, z 339.0..343.6; StrutCollar x Strut_330: 54.4 mm3, box x 18.2..25.1, y -19.5..-9.3, z 339.0..343.6; StrutFoot_210 x Strut_210: 9.6 mm3, box x -153.7..-150.9, y -90.0..-85.0, z 290.5..295.6; StrutFoot_330 x Strut_330: 9.6 mm3, box x 150.9..153.7, y -90.0..-85.0, z 290.5..295.6; StrutFoot_90 x Strut_90: 9.6 mm3, box x -2.2..2.2, y 175.0..176.7, z 290.5..295.6.",
+  "reproduce": "python -I -B interference.py; python -I -B motion_interference.py C:/CycloProp/Cyclorotor-IITB-main 0   (and part 3)",
+  "refutation_tried": "Exclusion of intended or false overlaps: (1) bounding boxes only select candidate pairs (127 of 3403); a hit needs sample points inside both trimmed B-reps, with a three-ray majority. (2) Line-on-line fits give zero volume and are not hits: bearing bores and seats, plug in spar, pins in bearing bores, spigot in bearing. (3) The only modelled thread (M3 screw at pitch diameter 2.675 in a 2.70 bore) does not overlap. (4) The motor and gearmotor envelopes overlap nothing. (5) A true p6 press fit would be below 1 mm3; the crank pins overlap by 56.6 mm3 each, the full pin section. All 20 are intended joints without their hole or socket (smallest 9.6 mm3, at least 1.7 mm deep), so they are modelling and evidence errors, not running collisions. An independent sweep found no other collision above 1 mm3: 72 positions at 5° (e 14) and 72 at 15° (e 10, 12.4, 16). Other turntable angles follow from the z and radius separation of the fixed parts. The sweep samples 900 points per candidate pair and can miss slivers, so the close pairs were also checked in closed form (linkage_clearance.txt); the smallest running gaps are 0.16 and 0.25 mm at the eccentric stop. Correction to A08-044: the gearmotor output shaft does not cross the lower plate (it is outside the plate outline, zero overlap).",
+  "downstream": [
+   "1.38 g is double counted (credited in the ledger)",
+   "No hole appears on the drawings (A07-014)"
+  ]
+ },
+ {
+  "id": "A07-007",
+  "title": "The quoted envelope is a snapshot at one rotor angle: the running module is 331.9 mm in y, not 312.5 mm",
+  "severity": "HIGH",
+  "type": "MISCALCULATION",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 4,
+    "location": "Rotor width row",
+    "previous": "module 331.8 × 312.5 × 465.6",
+    "corrected": "module 331.8 × 331.9 × 465.6 running (331.8 × 334.8 × 465.6 at the 16 mm slot end)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 41,
+    "location": "Figure 22, drawing note",
+    "previous": "Overall bounding box (mm): 331.8 x 312.5 x 465.6",
+    "corrected": "Operating envelope (mm): 331.8 x 331.9 x 465.6 at e 14; 331.8 x 334.8 x 465.6 at e 16",
+    "action": "RERUN",
+    "source_of_previous": "inside a figure: read from report_src/png/pNN.png or the drawing PDF, not in the text layer"
+   },
+   {
+    "page": 41,
+    "location": "Figure 22 caption (continues on page 42)",
+    "previous": "envelope 331.8 × 312.5 × 465.6 mm",
+    "corrected": "operating envelope 331.8 × 331.9 × 465.6 mm",
+    "action": "REPLACE"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "cyclorotor_v21_1.lsp",
+    "line": 913,
+    "previous": "c211:bbox of the current build at theta 0",
+    "corrected": "envelope over a full revolution and the slot range",
+    "line_text": "(defun c211:bbox (/ mn mx b)"
+   },
+   {
+    "file": "cyclorotor_v21_1_drawings.lsp",
+    "line": 229,
+    "previous": "Overall bounding box",
+    "corrected": "operating envelope",
+    "line_text": "(c211d:txt 30 30 \"Overall bounding box (mm):\" 3.0)"
+   }
+  ],
+  "why_wrong": "The bounding box was taken with the rotor at 0°. Its lower y limit is a boss doubler at 122.5 mm, while the blade trailing edges sweep to 141.9 mm in every direction.",
+  "derivation": "Static STEP box reproduces 331.77 x 312.50 x 465.60 (y -122.5..190.0). Own four-bar solution (0.0005° from the STEP blade orientations): blade maximum radius 141.86 mm at e 14, 144.79 at e 16. y = 190.0 + 141.86 = 331.85 mm.",
+  "reproduce": "python -I -B geometry_audit.py",
+  "refutation_tried": "The x and z extents are set by fixed parts and are correct. The y maximum (190) is a frame arm. Only the negative-y side changes. The sweep does not depend on the turntable angle.",
+  "downstream": [
+   "Vehicle integration and guard clearances",
+   "Wires and mounts must stay outside r 145 mm"
+  ]
+ },
+ {
+  "id": "A07-008",
+  "title": "Blade sweep diameter is 283.7 mm, not about 304 mm: the trailing edge was swung out at the wrong pitch extreme",
+  "severity": "MEDIUM",
+  "type": "MISCALCULATION",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 4,
+    "location": "Rotor diameter row",
+    "previous": "blade sweep Ø ≈ 304",
+    "corrected": "blade sweep Ø ≈ 284 (283.7 at e 14; 289.6 at the 16 mm slot end)",
+    "action": "REPLACE"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/report/fill_template.py",
+    "line": 206,
+    "previous": "blade sweep Ø ≈ 304",
+    "corrected": "blade sweep Ø ≈ 284",
+    "line_text": "\"Rotor diameter\": [\"220 (blade pivot circle); blade sweep Ø ≈ 304\", None, \"§3; drawing 01 [CAD]\"],"
+   },
+   {
+    "file": "docs/research/cad_v16_report.md",
+    "line": 24,
+    "previous": "≈ 152 mm at 45° pitch [CALC]",
+    "corrected": "141.9 mm at −27.1°",
+    "line_text": "- Two 3-arm CFRP side plates are joined by three CFRP tube standoffs at r = 180 mm, outside the blade sweep (≈ 152 mm at 45° pitch [CALC])."
+   }
+  ],
+  "why_wrong": "In this CAD positive pitch turns the leading edge outward, so at +45.7° the trailing edge points inward. The outer radius is set by the trailing edge at −27.1°.",
+  "derivation": "r = |P + profile rotated by pitch| over a revolution: max 141.86 mm (TE at -27.13°), diameter 283.71. The printed 304 is reproduced only by putting the TE outward at +45.7°: 2*sqrt((110 + 52.5 sin 45.7°)^2 + (52.5 cos 45.7°)^2) = 304.1.",
+  "reproduce": "python -I -B geometry_audit.py",
+  "refutation_tried": "Checked the sign on the STEP itself: blade 1 at +45.14° has its centroid inward of the pivot, blade 3 at -26.41° outward. Section B-B of drawing 01 shows the same. The error is conservative for clearance.",
+  "downstream": [
+   "Blade-to-standoff clearance is 35.1 mm (32.2 at e 16)",
+   "The 152 mm wiring keep-out may stay as a conservative limit"
+  ]
+ },
+ {
+  "id": "A07-009",
+  "title": "The one-piece bearing cartridge cannot be inserted into the upper plate",
+  "severity": "HIGH",
+  "type": "UNSUPPORTED",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 34,
+    "location": "assembly sequence",
+    "previous": "SA4 upper plate with cartridge and motor",
+    "corrected": "not buildable until the lower lug is separable or a passage is designed",
+    "action": "REWORD"
+   },
+   {
+    "page": 42,
+    "location": "Figure 24, drawing 08",
+    "previous": "Lug pair at 30 deg: INTEGRAL with the cartridge (one-piece 6061), bonded to both motor-pad skins; must not be loose plates.",
+    "corrected": "make the lower lug a separate pinned or bonded part, and re-check the pad root",
+    "action": "RERUN",
+    "source_of_previous": "inside a figure: read from report_src/png/pNN.png or the drawing PDF, not in the text layer"
+   },
+   {
+    "page": 36,
+    "location": "Figure 20",
+    "previous": "(drawn) integral lugs above and below the plate",
+    "corrected": "redraw after the fix",
+    "action": "RERUN",
+    "source_of_previous": "inside a figure: read from report_src/png/pNN.png or the drawing PDF, not in the text layer"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "cyclorotor_v21_1_drawings.lsp",
+    "line": 432,
+    "previous": "must not be loose plates",
+    "corrected": "a buildable split lug",
+    "line_text": "(c211d:txt 200 85 \"bonded to both motor-pad skins; must not be loose plates.\" 3.0)"
+   },
+   {
+    "file": "cyclorotor_v21_1.lsp",
+    "line": 553,
+    "previous": "integral lug under the plate",
+    "corrected": "separate part or insertion feature",
+    "line_text": "(c211:uni s (c211:link '(0.0 0.0) p C211_PAD_LUG_W (- zp C211_CFL_T) C211_CFL_T))))"
+   }
+  ],
+  "why_wrong": "The cartridge has integral lugs above and below a 14.6 mm plate whose only opening is a closed Ø35.1 bore. Neither end can pass through it.",
+  "derivation": "STEP: lug material beyond r 18 at z 272.5–275.0 and 289.6–292.1, to r 26.5. The lug footprint (10 mm wide) was tested at 180 orientations through the plate, pad and pad root: none is free; at least 70 % is blocked in the best one.",
+  "reproduce": "python -I -B geometry_audit.py (line \"lug 10 wide ...\")",
+  "refutation_tried": "A bayonet turn needs a through slot, which neither the CAD nor drawing 07 has, and would remove the skin the lug bonds to. The drawing explicitly forbids a loose lug.",
+  "downstream": [
+   "Pad-root tilt and strength result",
+   "Cartridge mass and drawing"
+  ]
+ },
+ {
+  "id": "A07-010",
+  "title": "The blade with its bonded spar cannot be slid into the bonded rotor cage as the report describes",
+  "severity": "HIGH",
+  "type": "UNSUPPORTED",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 34,
+    "location": "Steps that need care",
+    "previous": "sliding each spar through both spider bushings",
+    "corrected": "fit all blades before the second spider is bonded, or use a removable spider",
+    "action": "REWORD",
+    "replacement_text": "All four blade-and-spar assemblies are placed in the jig before the second spider is bonded; a removable spider joint is needed for blade replacement."
+   },
+   {
+    "page": 35,
+    "location": "Figure 18, steps that need care",
+    "previous": "spar through both bushings",
+    "corrected": "as page 34",
+    "action": "REWORD",
+    "source_of_previous": "inside a figure: read from report_src/png/pNN.png or the drawing PDF, not in the text layer"
+   },
+   {
+    "page": 36,
+    "location": "Figure 19, steps 1 and 2",
+    "previous": "blades, then the bonded cage",
+    "corrected": "show the revised order",
+    "action": "RERUN",
+    "source_of_previous": "inside a figure: read from report_src/png/pNN.png or the drawing PDF, not in the text layer"
+   },
+   {
+    "page": 37,
+    "location": "Lower risk by design",
+    "previous": "the frame comes apart for service",
+    "corrected": "blades cannot be replaced without cutting the bonded cage",
+    "action": "REWORD"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/research/manufacturing_assembly_plan.md",
+    "line": 171,
+    "previous": "Slide each blade and spar (SA1) through the upper bushings, through the blade gap and into the lower bushings",
+    "corrected": "assemble before bonding the second spider",
+    "line_text": "4. Slide each blade and spar (SA1) through the upper bushings, through the blade gap and into the lower bushings. Check the 4 mm blade gaps at both ends and free rotation of each spar (< 5 N·mm by hand)."
+   }
+  ],
+  "why_wrong": "The spar is bonded inside a 250 mm long, 70 mm wide blade before the cage step, and the cage is bonded first. The rigid spar is longer than the opening and the blade has almost no axial room.",
+  "derivation": "STEP: spar 287.5 mm; clear opening between bushings 256.0 mm. Freeing an end needs 12.0 mm down or 19.5 mm up; the room is 3.5 and 2.0 mm.",
+  "reproduce": "python -I -B geometry_audit.py",
+  "refutation_tried": "Tilting does not help, because both ends must leave Ø8.1 bushings. The blade cannot pass an Ø11 bore. A loose spar could be slid in and bonded to the blade inside the cage, but that contradicts the moulded-in spar of pages 33 and 35 and figure 19 step 1. Same conclusion as A08-012.",
+  "downstream": [
+   "Five-hour blade life in the plan implies replacement, which is not possible"
+  ]
+ },
+ {
+  "id": "A07-011",
+  "title": "The M4 nut that is to clamp the adjustable eccentric pin cannot fit at the 12.4 mm pre-set, or at 14 mm",
+  "severity": "HIGH",
+  "type": "UNSUPPORTED",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 42,
+    "location": "Figure 23, drawing 06",
+    "previous": "Eccentric pin 4 hardened dowel, 7 mm in Al (disc 4 + boss 3), clamped by M4 thin nut.",
+    "corrected": "a clamp that fits over the whole adjustment range",
+    "action": "RERUN",
+    "source_of_previous": "inside a figure: read from report_src/png/pNN.png or the drawing PDF, not in the text layer"
+   },
+   {
+    "page": 12,
+    "location": "Thrust steering",
+    "previous": "the pin sits in a slotted aluminium insert (offset 10–16 mm)",
+    "corrected": "its clamping is not yet a buildable detail",
+    "action": "REWORD"
+   },
+   {
+    "page": 6,
+    "location": "risk (2)",
+    "previous": "the spin rig trims the pre-set",
+    "corrected": "trim needs a redesigned pin clamp",
+    "action": "REWORD"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "cyclorotor_v21_1_drawings.lsp",
+    "line": 369,
+    "previous": "clamped by M4 thin nut",
+    "corrected": "new clamp",
+    "line_text": "(c211d:txt 30 70 \"Eccentric pin 4 hardened dowel, 7 mm in Al (disc 4 + boss 3), clamped by M4 thin nut.\" 3.0)"
+   },
+   {
+    "file": "cyclorotor_v21_1.lsp",
+    "line": 650,
+    "previous": "nut not modelled",
+    "corrected": "model the clamp",
+    "line_text": ";; (shouldered dowel clamped by an M5 thin nut under the web; nut not modelled)"
+   },
+   {
+    "file": "docs/research/manufacturing_assembly_plan.md",
+    "line": 131,
+    "previous": "H7 / m6 press in the insert",
+    "corrected": "a press fit cannot also be an adjustable slot",
+    "line_text": "| Eccentric pin in turntable insert | **Ø4** | H7 / m6, transition; **7 mm engagement in Al** | light press + Loctite 638 | 107 MPa at 60 N on the CAD arm, FOS 3.59 |"
+   }
+  ],
+  "why_wrong": "Under the web the nut runs into the insert skirt and, at the pre-set, the turntable bearing. Above the boss the gap to the lowest rod eye is thinner than the nut. A dowel also has no thread.",
+  "derivation": "M4 ISO 4035: 7 AF x 2.2. With a flat facing the axis its inner edge is at e - 3.5: r 8.9 at e 12.4, inside the r 11 skirt and the r 9.5 bearing (15 % and 7 % of the nut volume); r 10.5 at e 14 (3 % in the skirt). It only clears from e = 14.5. Above the boss: 1.5 mm of room against 2.2 mm.",
+  "reproduce": "python -I -B geometry_audit.py",
+  "refutation_tried": "The set screw is a one-sided stop and does not clamp; the plan also calls for an m6 press fit, which contradicts the F7 slot.",
+  "downstream": [
+   "Eccentricity, pre-set, thrust and trim all rely on this joint"
+  ]
+ },
+ {
+  "id": "A07-012",
+  "title": "All four crank pins stop inside their bearings (2.5 of 4 mm engaged); the threaded, clipped pins claimed do not exist",
+  "severity": "HIGH",
+  "type": "INCONSISTENT",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 37,
+    "location": "Lower risk by design",
+    "previous": "threaded crank pins that cannot walk out [FT][8]",
+    "corrected": "crank pins pressed and retained with Loctite 648; length and rod retention still to be corrected",
+    "action": "REWORD"
+   },
+   {
+    "page": 43,
+    "location": "Figure 25, item 15",
+    "previous": "7.30",
+    "corrected": "+0.6 to +1.5 g after full-width pins and retention",
+    "action": "RERUN",
+    "source_of_previous": "inside a figure: read from report_src/png/pNN.png or the drawing PDF, not in the text layer"
+   },
+   {
+    "page": 36,
+    "location": "Figure 19, step 3",
+    "previous": "linkage as modelled",
+    "corrected": "redraw with full-width pins and retention",
+    "action": "RERUN",
+    "source_of_previous": "inside a figure: read from report_src/png/pNN.png or the drawing PDF, not in the text layer"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "cyclorotor_v21_1.lsp",
+    "line": 460,
+    "previous": "(c211:cyl ... (- rodz 1.0) C211_PIN_R ...)",
+    "corrected": "run the pin through the bearing (bottom at rodz - 2.5) plus clip length",
+    "line_text": "(c211:add (c211:cyl (car q) (cadr q) (- rodz 1.0) C211_PIN_R (- (+ zc C211_CRANK_T) (- rodz 1.0)))"
+   },
+   {
+    "file": "docs/research/BOM_v21_1.csv",
+    "line": 12,
+    "previous": "M2.5 thread + e-clip",
+    "corrected": "either model and draw it, or delete it",
+    "line_text": "11,part,CrankPin,CrankPin,CrankPin_1..CrankPin_4,4,\"Hardened dowel Ø4 h6 (≥ 50 HRC), lengths per rod layer, M2.5 thread + e-clip\",STEEL,\"Lathe: cut, M2 thread at crank end + nut, e-clip groove at rod end; shoulder-pin not plain dowel (PAPER_0401)\",Y,make,Colle"
+   }
+  ],
+  "why_wrong": "When the rods were thinned from 3 to 1.5 mm, the 4 mm bearing boss grew downward but the pin length stayed at \"rod plane minus 1 mm\". Nothing retains the bearings on the pins.",
+  "derivation": "STEP, every blade: pin bottom = rod plane - 1.0; bearing bottom = rod plane - 2.5; engagement 2.5 mm, 1.5 mm overhang. Example blade 1: pin z -26..-15, bearing -27.5..-23.5. Drawing 05 specifies a plain press-fit dowel, with no thread or groove.",
+  "reproduce": "python -I -B geometry_audit.py",
+  "refutation_tried": "The plan and BOM do mention a thread and a clip, but there is no length for either: the top is flush with the crank and the bottom is inside the bearing.",
+  "downstream": [
+   "684ZZ load rating and life",
+   "Crank-pin bending and Goodman 2.95",
+   "Mass +0.6 to +1.5 g"
+  ]
+ },
+ {
+  "id": "A07-013",
+  "title": "The gearmotor is mounted to nothing and its shaft cannot reach the pinion",
+  "severity": "HIGH",
+  "type": "MISSING",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 12,
+    "location": "Thrust steering",
+    "previous": "turns it through a 15-tooth pinion",
+    "corrected": "through a pinion on a supported extension shaft with coupler and a cradle, all still to be designed",
+    "action": "REWORD"
+   },
+   {
+    "page": 34,
+    "location": "DFMA table, Pitch mechanism",
+    "previous": "7075 pinion on the gearmotor shaft",
+    "corrected": "7075 pinion on a coupled, supported extension shaft",
+    "action": "REWORD"
+   },
+   {
+    "page": 13,
+    "location": "Figure 3, item 11",
+    "previous": "(absent) gearmotor mount",
+    "corrected": "add cradle, screws and coupler",
+    "action": "RERUN",
+    "source_of_previous": "inside a figure: read from report_src/png/pNN.png or the drawing PDF, not in the text layer"
+   },
+   {
+    "page": 35,
+    "location": "Figure 17",
+    "previous": "(absent) gearmotor mount",
+    "corrected": "add cradle, screws and coupler",
+    "action": "RERUN",
+    "source_of_previous": "inside a figure: read from report_src/png/pNN.png or the drawing PDF, not in the text layer"
+   },
+   {
+    "page": 31,
+    "location": "Pitch actuator, mass",
+    "previous": "≈ 11 g",
+    "corrected": "11 g published, plus 0.3 g driver, 1.2–3.5 g cable, 1.9–6.2 g mount and coupler",
+    "action": "REPLACE"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "cyclorotor_v21_1.lsp",
+    "line": 800,
+    "previous": "envelope box beyond the plate edge",
+    "corrected": "mount on an arm or bracket",
+    "line_text": "(c211:add (c211:box (- sx (/ (car v) 2.0)) (- (/ (cadr v) 2.0)) (- zlo (caddr v)) (car v) (cadr v) (caddr v))"
+   },
+   {
+    "file": "cyclorotor_v21_1.lsp",
+    "line": 803,
+    "previous": "Ø3 shaft starting at the gearbox face",
+    "corrected": "coupler, extension and support",
+    "line_text": "(c211:add (c211:cyl sx 0.0 zlo 1.5 (- ttz zlo)) \"ServoOutputShaft\" \"STEEL\" nil)"
+   }
+  ],
+  "why_wrong": "The envelope lies outside the plate hub and between the arms. The pinion is above both the plate and the bearing, far beyond the end of the output shaft. The official definition explicitly counts mounting hardware.",
+  "derivation": "STEP: 0.6 % of the gearmotor top face touches the lower plate (one corner); no other support is within 0.3 mm. Pinion 17.6–21.6 mm from the gearbox face; Pololu states the shaft adds 10 mm (pololu.com/product/5200/specs). The modelled \"ServoOutputShaft\" occupies the space of the real shaft.",
+  "reproduce": "python -I -B geometry_audit.py",
+  "refutation_tried": "The plan mentions a \"clamped cradle\" and a \"coupling\", which confirms that the parts are needed; neither is in CAD, BOM mass or drawings. Reach agrees with A06-023 and A08-046; the missing mount is additional.",
+  "downstream": [
+   "Backlash and the ±1.14° direction budget",
+   "Mass +1.9 to +6.2 g"
+  ]
+ },
+ {
+  "id": "A07-014",
+  "title": "The claimed mounting interface does not exist: no vehicle, motor or cartridge bolt hole, plug or insert is modelled or dimensioned",
+  "severity": "HIGH",
+  "type": "MISSING",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 13,
+    "location": "Frame and mounting",
+    "previous": "The module bolts to the vehicle at both plates.",
+    "corrected": "planned; the interface is not yet designed",
+    "action": "REWORD",
+    "replacement_text": "The intended vehicle interface is six M3 bolts at the standoff ends; the plugs, holes and inserts must still be modelled, dimensioned and weighed."
+   },
+   {
+    "page": 37,
+    "location": "package table, Dimensioned drawings for key parts",
+    "previous": "Yes (9 sheets)",
+    "corrected": "Partly: 9 sheets; hole patterns, plugs, inserts, lower plate and small machined parts are missing",
+    "action": "REWORD"
+   },
+   {
+    "page": 41,
+    "location": "Figure 22, drawing note",
+    "previous": "M3 through each standoff end plug (6 places).",
+    "corrected": "model and dimension it; the upper ends are filled by the strut-foot spigots",
+    "action": "RERUN",
+    "source_of_previous": "inside a figure: read from report_src/png/pNN.png or the drawing PDF, not in the text layer"
+   },
+   {
+    "page": 6,
+    "location": "reason (1)",
+    "previous": "every part is defined in a parametric CAD model",
+    "corrected": "not yet: mounts, plugs, inserts, spacer, belt and electronics are not modelled",
+    "action": "REWORD"
+   },
+   {
+    "page": 33,
+    "location": "DFMA table, Frame",
+    "previous": "CFRP standoffs and struts bolted",
+    "corrected": "struts and feet are bonded; standoff bolting is not yet detailed",
+    "action": "REWORD"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "cyclorotor_v21_1_drawings.lsp",
+    "line": 228,
+    "previous": "M3 through each standoff end plug (6 places).",
+    "corrected": "real holes and plugs",
+    "line_text": "(c211d:txt 160 66 \"M3 through each standoff end plug (6 places).\" 3.0)"
+   },
+   {
+    "file": "cyclorotor_v21_1.lsp",
+    "line": 720,
+    "previous": "solid strut foot with a spigot in the standoff",
+    "corrected": "foot with through or tapped hole",
+    "line_text": "(strcat \"StrutFoot_\" (itoa (fix a))) \"AL\" nil)"
+   },
+   {
+    "file": "cyclorotor_v21_1.lsp",
+    "line": 807,
+    "previous": "standoff 357.2 long through both plates",
+    "corrected": "330.0 if bolted between the plates, as the plan says",
+    "line_text": "(c211:add (c211:ring (car v) (cadr v) zlo C211_STANDOFF_RO C211_STANDOFF_RI (- (+ zp C211_PLATE_T) zlo))"
+   }
+  ],
+  "why_wrong": "All fastener axes run through solid material. The end plugs do not exist, and at the top their place is taken by bonded strut-foot spigots. The tube length contradicts \"bolted between the plates\".",
+  "derivation": "Point probes in STEP: 4 of 4 motor bolts, 3 of 3 cartridge screws, 3 of 3 upper vehicle bolts and 3 of 3 lower bolt positions are blocked. Standoff 357.2 mm against 330.0 mm between inner faces. No hole dimension on any of the 9 sheets except the cartridge lug Ø2.7.",
+  "reproduce": "python -I -B geometry_audit.py; python -I -B drawings_extract.py",
+  "refutation_tried": "Read all nine PDFs, both their annotations and rendered vectors. The belt-tension motor slot (±2 mm) in the plan is absent as well.",
+  "downstream": [
+   "Mass of plugs, inserts and any vehicle bracket",
+   "Frame-FEA boundary condition \"bolted at both plates\""
+  ]
+ },
+ {
+  "id": "A07-015",
+  "title": "Four different crank-pin lengths build in 30 times the G6.3 unbalance that the report promises",
+  "severity": "HIGH",
+  "type": "MISCALCULATION",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 11,
+    "location": "open question 5",
+    "previous": "balance G6.3; blades matched ±0.02 g",
+    "corrected": "design unbalance 160 g·mm (G192) before build scatter; G6.3 needs about 2.0 g of correction masses",
+    "action": "REWORD"
+   },
+   {
+    "page": 34,
+    "location": "acceptance",
+    "previous": "balance grade G6.3 (0.024 g at 110 mm per spider)",
+    "corrected": "keep as target; add 1.7 g lower-plane and 0.3 g upper-plane correction, or equal pins",
+    "action": "REWORD"
+   },
+   {
+    "page": 37,
+    "location": "Fewer unique parts",
+    "previous": "cranks and rods are identical",
+    "corrected": "add: the crank pins differ (1.08–2.56 g) and unbalance the rotor",
+    "action": "REWORD"
+   },
+   {
+    "page": 41,
+    "location": "Gate B",
+    "previous": "balance ≤ G6.3",
+    "corrected": "reachable only with design correction masses",
+    "action": "REWORD"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "cyclorotor_v21_1.lsp",
+    "line": 460,
+    "previous": "pin length by rod layer",
+    "corrected": "equal-mass pins or designed counterweights",
+    "line_text": "(c211:add (c211:cyl (car q) (cadr q) (- rodz 1.0) C211_PIN_R (- (+ zc C211_CRANK_T) (- rodz 1.0)))"
+   },
+   {
+    "file": "docs/research/manufacturing_assembly_plan.md",
+    "line": 238,
+    "previous": "Weigh the cranks, rods and crank pins and match each set within ±0.02 g",
+    "corrected": "impossible for pins that differ by 1.48 g",
+    "line_text": "1. **Component level:** match the blades within ±0.02 g with the CG on the pivot (I-3). Weigh the cranks, rods and crank pins and match each set within ±0.02 g. A 1 g mismatch at R 110 alone gives 7.4 N of 1P force at 2480 rpm."
+   }
+  ],
+  "why_wrong": "The pins are 11, 16, 21 and 26 mm long at a radius of about 115 mm. That imbalance is in the design and has no mass correction in the model.",
+  "derivation": "Mass-weighted centroids of all moving STEP solids over 720 steps, rotor frame: U = 159.9 g.mm. G6.3 at 2480 rpm and 216.4 g allows 5.25 g.mm (30.4 times). Grade G192; rotating force 10.8 N (74 % of the thrust). Two-plane correction 191.1 and 31.2 g.mm = 2.02 g at r 110.",
+  "reproduce": "python -I -B mass_scenarios.py (section \"design unbalance\")",
+  "refutation_tried": "The periodic CG motion of the pitching blades cancels for four identical assemblies; only the pin differences remain. The plan requires matching within 0.02 g while saying that the pins differ in length.",
+  "downstream": [
+   "+2.0 g",
+   "1P load on bearings, frame and thrust stand",
+   "Vibration claims"
+  ]
+ },
+ {
+  "id": "A07-016",
+  "title": "The adjustable threaded rod ends relied on for pitch trim are not in the design",
+  "severity": "HIGH",
+  "type": "INCONSISTENT",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 11,
+    "location": "open question 2, remaining uncertainty",
+    "previous": "Rod length set to ±0.05 mm with adjustable ends",
+    "corrected": "Rod length fixed to ±0.05 mm in a bonding jig; no adjustment",
+    "action": "REWORD"
+   },
+   {
+    "page": 21,
+    "location": "mean pitch range",
+    "previous": "adjustable rod ends (±1 mm) give 3.4–8.8°",
+    "corrected": "delete, or design adjustable ends and add their mass",
+    "action": "DELETE"
+   },
+   {
+    "page": 22,
+    "location": "control workflow, rod length",
+    "previous": "Rod length L (threaded rod ends, ±1 mm, ground)",
+    "corrected": "Rod length L (fixed, jig-bonded eyes; a build tolerance, not a control input)",
+    "action": "REWORD"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/research/kinematics_template_tables.md",
+    "line": 150,
+    "previous": "threaded rod ends, ±1 mm",
+    "corrected": "fixed length",
+    "line_text": "| 4 | Rod length L (threaded rod ends, ±1 mm, ground) | Mean pitch bias θ₀ (+2.7° per mm); blade-to-blade matching | Fine trim of \\|T\\| and power loading; equalises the 4 blades (a 1P force imbalance if mismatched) | ±0.05 mm matching → ±0.14° |"
+   },
+   {
+    "file": "docs/research/risk_register.md",
+    "line": 153,
+    "previous": "Adjustable rod ends (threaded, lock-nutted), or rods matched",
+    "corrected": "only the jig option exists",
+    "line_text": "| **R37** | T | **Rod-length sensitivity:** pitch bias moves by 2.7° per mm of rod length; the slotted eccentric also changes the required length [kinematics] | Pitch schedule bias error → thrust loss or asymmetry between blades → 1P vibration | 3×3 = 9 | Adju"
+   },
+   {
+    "file": "docs/research/build_test_plan.md",
+    "line": 90,
+    "previous": "set each rod length by its rod end",
+    "corrected": "not possible on this hardware",
+    "line_text": "| **P5** (5 → 8) | BT-5b | Assemble frame, cage (61804 centres 70 mm), linkage and belt drive; load the firmware limits and record them in the build log. **Static checks:** <br>• set each rod length by its rod end until the blade's pitch matches the schedule ("
+   }
+  ],
+  "why_wrong": "The CAD, drawing 05, the BOM and the plan all define a one-piece CFRP strip with bonded bosses and bonded bearings. There is no thread or adjuster.",
+  "derivation": "STEP Rod_1..4: one solid each (V 1392.63 mm3, identical). LISP c211:build-moving: link plus two bosses. BOM row 12: \"bonded eye bosses ... bond rod-eye bearings\". Plan: fixed centre distance 115.08 ± 0.05 in jig F7.",
+  "reproduce": "python -I -B mass_rebuild.py; drawing 05 in work/sheet05.png",
+  "refutation_tried": "The plan corrects pitch by re-setting the bonded crank angle and \"never by bending rods\", which confirms that there is no adjuster. See also A08-023.",
+  "downstream": [
+   "Pitch-trim range 3.4–8.8°",
+   "R37 mitigation and BT-5b procedure",
+   "Adjusters would add mass"
+  ]
+ },
+ {
+  "id": "A07-017",
+  "title": "The rods are flat strips, not tubes with a 1.5 mm wall",
+  "severity": "MEDIUM",
+  "type": "INCONSISTENT",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 34,
+    "location": "DFMA table, Linkages",
+    "previous": "rods are CFRP tubes with 1.5 mm wall and bonded eye bosses",
+    "corrected": "rods are flat CFRP strips 6 × 1.5 mm, routed from QI plate, with bonded eye bosses",
+    "action": "REPLACE"
+   },
+   {
+    "page": 37,
+    "location": "Mass paragraph",
+    "previous": "thinner rod walls",
+    "corrected": "thinner rod strips (1.5 mm)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 49,
+    "location": "evidence F13",
+    "previous": "rods 1.5 mm wall Euler 2.96",
+    "corrected": "rods 6 × 1.5 mm strip; buckling to be recomputed for a QI strip (A08-004)",
+    "action": "REWORD"
+   },
+   {
+    "page": 52,
+    "location": "evidence S7",
+    "previous": "Final rods 1.5 mm wall",
+    "corrected": "Final rods 6 × 1.5 mm strip",
+    "action": "REWORD"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/report/fill_template.py",
+    "line": 581,
+    "previous": "rods are CFRP tubes with 1.5 mm wall",
+    "corrected": "rods are 6 × 1.5 mm CFRP strips",
+    "line_text": "\"Linkages\": [\"7075, CFRP\", \"Cranks CNC-milled four at a time; rods are CFRP tubes with 1.5 mm wall and bonded eye bosses, eyes reamed, ball bearings bonded in a length jig\", \"Crank 25.00 ±0.02; rod 115.08 ±0.05 (0.1 mm = 0.27° of pitch)\", \"Karkhana.io or local"
+   }
+  ],
+  "why_wrong": "A wrong section shape is described for a buckling-critical part.",
+  "derivation": "LISP c211:link with C211_ROD_W 6.0 and C211_ROD_T 1.5; STEP volume matches the strip to 1e-4; drawing 05 says \"CFRP 1.5 mm QI plate\".",
+  "reproduce": "python -I -B mass_rebuild.py",
+  "refutation_tried": "No tube of any kind appears among the rod solids or BOM rows.",
+  "downstream": [
+   "Rod buckling factor 2.96 (A08-004)"
+  ]
+ },
+ {
+  "id": "A07-018",
+  "title": "The pivot-bushing flanges sit 1 mm off the spiders, and the bushing in the BOM has another size",
+  "severity": "MEDIUM",
+  "type": "INCONSISTENT",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 37,
+    "location": "Lower risk by design",
+    "previous": "greased 8 mm pivot bushings",
+    "corrected": "greased 8 mm pivot bushings; size and axial location to be corrected",
+    "action": "REWORD"
+   },
+   {
+    "page": 43,
+    "location": "Figure 25, item 21",
+    "previous": "PivotBushing 8 POLY 5.04",
+    "corrected": "select a real part; JFM-0810-07 is Ø10 / flange 15 / 7 long, about 3.5 g for eight",
+    "action": "RERUN",
+    "source_of_previous": "inside a figure: read from report_src/png/pNN.png or the drawing PDF, not in the text layer"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "cyclorotor_v21_1.lsp",
+    "line": 451,
+    "previous": "(foreach zb (list (- zl 1.0) (- zh 1.0)) ... flange below zb",
+    "corrected": "seat each flange on the spider face",
+    "line_text": "(foreach zb (list (- zl 1.0) (- zh 1.0))"
+   },
+   {
+    "file": "cyclorotor_v21_1_drawings.lsp",
+    "line": 293,
+    "previous": "Bushing bores 11.1 H7",
+    "corrected": "bore for the selected part (10 H7 for JFM-0810-07)",
+    "line_text": "(c211d:txt 275 108 \"Bushing bores 11.1 H7 for iglidur J 8 mm flange bushings (greased).\" 3.0)"
+   },
+   {
+    "file": "docs/research/BOM_v21_1.csv",
+    "line": 4,
+    "previous": "igus JFM-0810-07 for an OD 11, flange 14, L 8 bushing",
+    "corrected": "matching part and dimensions",
+    "line_text": "3,part,PivotBushing,PivotBushing,\"PivotBushing_1..4 (x2 per blade, one per spider)\",8,\"iglidur J (or J4) polymer flange bushing, ID 8, OD 11, flange 14 x 1, L 8\",POLY,Buy standard flange bushing; press into spider bore with Loctite 638; GREASE at assembly and "
+   }
+  ],
+  "why_wrong": "Both flanges float. Neither the blade nor the spar is located axially: it can move 3.5 mm toward the crank end and 2 mm the other way. The priced bushing would drop through the Ø11.1 bore with 1.1 mm of clearance.",
+  "derivation": "STEP: flange-to-spider gaps 1.00 mm at both ends. igus JFM-0810-07: d1 8, d2 10, d3 15, b1 7. The CAD models OD 11, flange 14, 8 long.",
+  "reproduce": "python -I -B geometry_audit.py",
+  "refutation_tried": "The plan says \"flange outboard\", and the CAD also puts the upper flange inboard. See also A08-009 and A08-045.",
+  "downstream": [
+   "Rod-eye misalignment from up to 3.5 mm of float",
+   "Spider boss wall and FEA",
+   "Pressure-velocity value"
+  ]
+ },
+ {
+  "id": "A07-019",
+  "title": "\"Both side plates from one panel\" is impossible: their thicknesses differ",
+  "severity": "MEDIUM",
+  "type": "STALE",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 37,
+    "location": "Fewer unique parts",
+    "previous": "both side plates from one panel",
+    "corrected": "the two side plates need two panels (0.3/14/0.3 upper, 0.3/12/0.3 lower)",
+    "action": "REPLACE"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/report/fill_template.py",
+    "line": 603,
+    "previous": "both side plates from one panel",
+    "corrected": "two panels",
+    "line_text": "\"**Fewer unique parts.** Both spiders come from one CNC program and both side plates from one panel. The four blades, spars, cranks and rods are identical. One pin drives all four rods, so a single actuator steers the thrust.\","
+   }
+  ],
+  "why_wrong": "The upper plate was thickened after this sentence was written.",
+  "derivation": "STEP: 14.6 mm and 12.6 mm. manufacturing_assembly_plan.md section 2.2 says \"each has its own panel\".",
+  "reproduce": "python -I -B geometry_audit.py",
+  "refutation_tried": "The skins are the same thickness, but the cores are not. Same as A08-052.",
+  "downstream": [
+   "Cost and labour"
+  ]
+ },
+ {
+  "id": "A07-020",
+  "title": "The \"released\" drawings carry stale values and leave out features needed to make the parts",
+  "severity": "MEDIUM",
+  "type": "STALE",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 37,
+    "location": "package table, Dimensioned drawings for key parts",
+    "previous": "Yes (9 sheets)",
+    "corrected": "Partly; re-issue after correction",
+    "action": "REWORD"
+   },
+   {
+    "page": 37,
+    "location": "package table entry 04_shaft: text inside drawing 04",
+    "previous": "04_shaft: \"upper hub OD 23\"",
+    "corrected": "\"upper hub OD 27\"",
+    "action": "REPLACE",
+    "source_of_previous": "inside a figure: read from report_src/png/pNN.png or the drawing PDF, not in the text layer"
+   },
+   {
+    "page": 37,
+    "location": "package table entry 05_crank_rod: text inside drawing 05",
+    "previous": "05_crank_rod: \"Spar root FOS 2.02 (FEA, 2490 rpm)\"",
+    "corrected": "spar 2.28 with the plug, subject to re-analysis with corrected masses",
+    "action": "REPLACE",
+    "source_of_previous": "inside a figure: read from report_src/png/pNN.png or the drawing PDF, not in the text layer"
+   },
+   {
+    "page": 37,
+    "location": "package table entry 03_spider: text inside drawing 03",
+    "previous": "03_spider: \"upper and lower identical\"; \"264 kg/m3\"",
+    "corrected": "the lower spider carries four doublers; 266 kg/m3 before bond resin",
+    "action": "REPLACE",
+    "source_of_previous": "inside a figure: read from report_src/png/pNN.png or the drawing PDF, not in the text layer"
+   },
+   {
+    "page": 40,
+    "location": "BT-1",
+    "previous": "Release the Rev v21.1 drawings (9 sheets)",
+    "corrected": "correct, then release",
+    "action": "REWORD"
+   },
+   {
+    "page": 42,
+    "location": "Figure 23 caption",
+    "previous": "sheets 02–05, 07 and 08 are in the drawing set",
+    "corrected": "sheets 02–05 and 07 are in the drawing set (08 is Figure 24)",
+    "action": "REWORD"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "cyclorotor_v21_1_drawings.lsp",
+    "line": 308,
+    "previous": "upper hub OD 23",
+    "corrected": "upper hub OD 27",
+    "line_text": "(c211d:txt 230 254 \"Hubs: 6061, bonded; lower hub OD 27, upper hub OD 23.\" 3.0)"
+   },
+   {
+    "file": "cyclorotor_v21_1_drawings.lsp",
+    "line": 334,
+    "previous": "Spar root FOS 2.02 (FEA, 2490 rpm).",
+    "corrected": "current value, or delete",
+    "line_text": "(c211d:txt 130 203 \"structural epoxy (3M DP490 or Loctite EA 9466). Spar root FOS 2.02 (FEA, 2490 rpm).\" 3.0)"
+   },
+   {
+    "file": "cyclorotor_v21_1_drawings.lsp",
+    "line": 277,
+    "previous": "Spider (upper and lower identical)",
+    "corrected": "show the lower doublers",
+    "line_text": "(setq box (c211d:frame 3 2.0 \"Spider (upper and lower identical)\") zh (c211d:z \"spd_hi\"))"
+   },
+   {
+    "file": "cyclorotor_v21_1_drawings.lsp",
+    "line": 291,
+    "previous": "264 kg/m3",
+    "corrected": "266 kg/m3 (309 with bond resin)",
+    "line_text": "(c211d:txt 275 120 \"CFRP sandwich 0.5 / 6 Rohacell / 0.5 (t = 7), 264 kg/m3.\" 3.0)"
+   },
+   {
+    "file": "docs/research/manufacturing_assembly_plan.md",
+    "line": 99,
+    "previous": "pin lengths per drawing sheet 5",
+    "corrected": "add 11/16/21/26 mm (or corrected lengths) to sheet 5",
+    "line_text": "| CrankPin_1..4 | Ø4 hardened dowel (≥ 50 HRC) | college lathe: cut to the rod-layer lengths (drawing sheet 5); M2.5 thread at the crank end; e-clip groove at the rod end | Ø4 **m6** (press fit in the crank, rev 6) |"
+   }
+  ],
+  "why_wrong": "Fixed text strings were not updated with the model, and the sheets omit whole parts and features.",
+  "derivation": "PDF annotations (work/drawings_text.txt) against STEP: upper hub OD is 27.00. The four pin lengths appear on no sheet. The lower plate thickness 12.6, all plate holes, spigot, collar, feet, standoff length, strut length and spacer have no dimension.",
+  "reproduce": "python -I -B drawings_extract.py; python -I -B geometry_audit.py",
+  "refutation_tried": "All title blocks correctly say v21.1, the sheet count is 9, and sheets 01 and 09 carry 505.1 g, 2480 rpm and the current design point. Only the items listed are wrong. See also A08-026.",
+  "downstream": [
+   "Parts made from sheet 04 would have the wrong hub"
+  ]
+ },
+ {
+  "id": "A07-021",
+  "title": "Figure 19 shows an assembly order that is physically impossible",
+  "severity": "MEDIUM",
+  "type": "INCONSISTENT",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 36,
+    "location": "Figure 19, steps 2 and 4",
+    "previous": "shaft pulley fitted in step 2; bearing cartridge and upper plate in step 4",
+    "corrected": "fit the pulley after the cartridge, as in manufacturing_assembly_plan.md final step 2",
+    "action": "RERUN",
+    "source_of_previous": "inside a figure: read from report_src/png/pNN.png or the drawing PDF, not in the text layer"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "cyclorotor_v21_1_figures.lsp",
+    "line": 15,
+    "previous": "ShaftPulley* in step \"02\"",
+    "corrected": "a step after the upper-plate group",
+    "line_text": "(\"02\" \"UpperSpider,LowerSpider,UpperHub,LowerHub,MainShaft,PivotBushing_*,BossDoubler_*,ShaftPulley*\")"
+   }
+  ],
+  "why_wrong": "A Ø56 pulley bonded on the shaft in step 2 cannot pass through the Ø20 bearing bores of step 4.",
+  "derivation": "C211F_STEPS lists ShaftPulley* in \"02\" and BearingCartridge with MainBearing_* in \"04\". Pulley OD 56.0; bearing bore 20.0.",
+  "reproduce": "Read cyclorotor_v21_1_figures.lsp:13-20 and page 36.",
+  "refutation_tried": "The pulley is above the cartridge, and the upper spider and hub close the other end. The written plan has the right order, so only the figure is wrong. Same as A08-054.",
+  "downstream": [
+   "Build-readiness evidence"
+  ]
+ },
+ {
+  "id": "A07-022",
+  "title": "Small density and catalogue-mass errors, in both directions",
+  "severity": "LOW",
+  "type": "MISCALCULATION",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 43,
+    "location": "Figure 25, items 12 and 13",
+    "previous": "9.53 each",
+    "corrected": "9.60 each before bond resin (266.0 kg/m3)",
+    "action": "REPLACE",
+    "source_of_previous": "inside a figure: read from report_src/png/pNN.png or the drawing PDF, not in the text layer"
+   },
+   {
+    "page": 43,
+    "location": "Figure 25, item 21",
+    "previous": "5.04",
+    "corrected": "5.37 for the modelled size at 1.49 g/cm3",
+    "action": "REPLACE",
+    "source_of_previous": "inside a figure: read from report_src/png/pNN.png or the drawing PDF, not in the text layer"
+   },
+   {
+    "page": 43,
+    "location": "Figure 25, items 10 and 20",
+    "previous": "12.45; 5.07",
+    "corrected": "11.00; 4.48 at the PAHT-CF data-sheet density 1.06",
+    "action": "REPLACE",
+    "source_of_previous": "inside a figure: read from report_src/png/pNN.png or the drawing PDF, not in the text layer"
+   },
+   {
+    "page": 43,
+    "location": "Figure 25, item 46",
+    "previous": "ESC_BLITZ_E55 5.7",
+    "corrected": "6.6 (4.7 + 1.9 for a 220 µF, 50 V capacitor)",
+    "action": "REPLACE",
+    "source_of_previous": "inside a figure: read from report_src/png/pNN.png or the drawing PDF, not in the text layer"
+   },
+   {
+    "page": 31,
+    "location": "ESC row, mass",
+    "previous": "5.7 g",
+    "corrected": "6.6 g",
+    "action": "REPLACE"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "cyclorotor_v21_1.lsp",
+    "line": 279,
+    "previous": "(\"SANDWICH_SP\" . 264.0) (\"POLY\" . 1400.0)",
+    "corrected": "266.0; 1490",
+    "line_text": "(\"SANDWICH\" . 113.6) (\"SANDWICH_SP\" . 264.0) (\"POLY\" . 1400.0)"
+   },
+   {
+    "file": "cyclorotor_v21_1.lsp",
+    "line": 276,
+    "previous": "(\"PACF\" . 1200.0)",
+    "corrected": "1060 for Bambu PAHT-CF, or name another filament",
+    "line_text": "(\"STEEL\" . 7850.0) (\"BRASS\" . 8500.0) (\"PACF\" . 1200.0)"
+   },
+   {
+    "file": "cyclorotor_v21_1.lsp",
+    "line": 302,
+    "previous": "C211_ESC_G 5.7",
+    "corrected": "6.62",
+    "line_text": "(setq C211_ESC_NAME \"ESC_BLITZ_E55\" C211_ESC_G 5.7)"
+   }
+  ],
+  "why_wrong": "The spider density was rounded down from the value that its own formula gives. The bushing density is not that of iglidur J. The capacitor has a too-low voltage rating. The print density is too high, which is a credit.",
+  "derivation": "(2*0.5*1550 + 6*52)/7 = 266.0: +0.14 g. igus iglidur J 1.49: +0.32 g. Panasonic EEUFR1H221 1.92 g against 1.0 g: +0.92 g. mechanical_design_research.md section 2.5 gives PAHT-CF 1.06: -2.04 g. Net -0.66 g.",
+  "reproduce": "python -I -B mass_scenarios.py (section \"adjustments\")",
+  "refutation_tried": "All other densities are defensible: aluminium 2700/2810, steel 7850, stainless 7930, CFRP tube 1550 (1500-1600), foam 52. Catalogue masses checked: 61804 18 g, 61800 5.0-5.4, MR84ZZ 0.56, DRV8838 0.3, #5200 11, ESC 4.7, belt 4.3.",
+  "downstream": [
+   "Included in step A of the mass ledger"
+  ]
+ },
+ {
+  "id": "A07-023",
+  "title": "Mass limits are rounded the wrong way and the gates disagree (508.5 / 508.4 / 513 g)",
+  "severity": "MEDIUM",
+  "type": "INCONSISTENT",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 5,
+    "location": "margins table, mass for the 2.625 floor",
+    "previous": "≤ 508.5 g; margin 3.4 g",
+    "corrected": "≤ 508.4 g; margin 3.3 g (before the omissions of A07-001 to 005)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 40,
+    "location": "BT-2 gate",
+    "previous": "hard 513 g, otherwise apply the R1 reserve",
+    "corrected": "hard 508.4 g (513 g gives T/W 2.601 at the low edge, under the floor)",
+    "action": "REPLACE"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/report/fill_template.py",
+    "line": 232,
+    "previous": "f\"≤ {FLOOR_G:.1f} g\" and f\"{FLOOR_G - M:.1f} g\"",
+    "corrected": "round both down",
+    "line_text": "[\"Module mass for the 2.625 floor (official 2.5 + 5 %) at the low-edge thrust\", f\"≤ {FLOOR_G:.1f} g\", f\"{M:.1f} g\", f\"{FLOOR_G - M:.1f} g\"],"
+   },
+   {
+    "file": "docs/research/build_test_plan.md",
+    "line": 84,
+    "previous": "hard 513 g",
+    "corrected": "hard 508.4 g",
+    "line_text": "| **P1** (0 → 4) | BT-2 | Goods-in inspection: weigh every purchased and made part (0.1 g) against its row in the rev 6 CAD CSV (**weigh-in gate per part, R44:** a part over its row stops the build until the running total is shown to stay under 508.4 g; fallba"
+   },
+   {
+    "file": "docs/research/mass_ledger_v21_1.md",
+    "line": 135,
+    "previous": "At the 13.09 N central thrust",
+    "corrected": "At the 13.09 N low-edge thrust",
+    "line_text": "**Weight control.** The CAD mass leaves 3.3 g to the 508.4 g floor limit at 13.09 N; the full as-built allowance (+8.5 g) would use it up. The build therefore has a hard budget: **the finished module must weigh 508.4 g or less** (CAD + 3.3 g). At the 13.09 N c"
+   },
+   {
+    "file": "docs/research/mass_ledger_v21_1.md",
+    "line": 133,
+    "previous": "T/W 2.60–2.64",
+    "corrected": "T/W 2.596–2.642 (round down: 2.59)",
+    "line_text": "| **As-built range** | **≈ 505–514 g → T/W 2.60–2.64 at 13.09 N** | the 2.625 floor holds up to 508.4 g (CAD + 3.3 g); the build is held to that budget, see below |"
+   },
+   {
+    "file": "docs/research/risk_register.md",
+    "line": 160,
+    "previous": "Fallback order: (1) the M2 lever",
+    "corrected": "M2 is already applied and cannot be spent again",
+    "line_text": "| **R44** | T | **Weight growth during build:** the as-built module grows past the CAD 505.1 g (layup resin, adhesive fillets, wiring, fasteners, the imported Pololu #5200 with no published mass). The headroom to the 2.625 low-edge floor is only **≈ 3.3 g** (1"
+   }
+  ],
+  "why_wrong": "The table says that it rounds against the design but rounds 508.498 and 3.398 up. A hard gate of 513 g would pass a module that fails the floor it protects.",
+  "derivation": "13.09/(2.625 x 9.80665) = 508.498 g; headroom 3.398 g. T/W at 513 g = 2.6020.",
+  "reproduce": "python -I -B mass_scenarios.py (section \"limits\")",
+  "refutation_tried": "Pages 40, 41 and 49 and the ledger already use 508.4 and 3.3. R1 \"reserve\" is -3.1 g of unverified pad-root core and cannot cover 7.9 g. 533.9 and 28.8 are correct.",
+  "downstream": [
+   "Build gates"
+  ]
+ },
+ {
+  "id": "A07-024",
+  "title": "The printed T/W formula does not give the printed T/W: the numerator is 14.55 N, not 14.6 N",
+  "severity": "MEDIUM",
+  "type": "INCONSISTENT",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 4,
+    "location": "The design",
+    "previous": "makes 14.6 N",
+    "corrected": "makes 14.55 N",
+    "action": "REPLACE"
+   },
+   {
+    "page": 5,
+    "location": "summary table, T/W evidence",
+    "previous": "14.6 N and 13.09 N ÷ (0.5051 kg × 9.80665)",
+    "corrected": "14.55 N and 13.09 N ÷ (module mass × 9.80665)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 5,
+    "location": "Predicted thrust",
+    "previous": "14.6 at 2480 rpm",
+    "corrected": "14.55 at 2480 rpm",
+    "action": "REPLACE"
+   },
+   {
+    "page": 5,
+    "location": "margins table, Thrust",
+    "previous": "14.6 / 13.09 N",
+    "corrected": "14.55 / 13.09 N",
+    "action": "REPLACE"
+   },
+   {
+    "page": 9,
+    "location": "Predicted thrust",
+    "previous": "14.6 N at ≈ 2480 rpm",
+    "corrected": "14.55 N at 2480 rpm",
+    "action": "REPLACE"
+   },
+   {
+    "page": 9,
+    "location": "Estimated T/W ratio",
+    "previous": "2.937 at 14.6 N",
+    "corrected": "2.937 at 14.55 N (then correct for mass, A07-001)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 11,
+    "location": "open question 1",
+    "previous": "14.6 N (3D) at 2480 rpm",
+    "corrected": "14.55 N (3D) at 2480 rpm",
+    "action": "REPLACE"
+   },
+   {
+    "page": 12,
+    "location": "Thrust row",
+    "previous": "14.6 N rated",
+    "corrected": "14.55 N rated",
+    "action": "REPLACE"
+   },
+   {
+    "page": 17,
+    "location": "power prediction",
+    "previous": "14.6 N (band 13.1–16.1 N)",
+    "corrected": "14.55 N (band 13.09–16.10 N)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 18,
+    "location": "Figure 5 caption",
+    "previous": "14.6 N (band 13.1–16.1 N)",
+    "corrected": "14.55 N (band 13.09–16.10 N)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 38,
+    "location": "readiness table, thrust",
+    "previous": "14.6 N at 2480 rpm (+46 %)",
+    "corrected": "14.55 N at 2480 rpm (+45.5 %)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 39,
+    "location": "build-readiness statement",
+    "previous": "makes 14.6 N",
+    "corrected": "makes 14.55 N",
+    "action": "REPLACE"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/report/fill_template.py",
+    "line": 230,
+    "previous": "{r1(Tr)}",
+    "corrected": "two decimals, or round down to 14.5",
+    "line_text": "[\"Thrust (official ≥ 10 N): design / low edge\", \"≥ 10 N\", f\"{r1(Tr)} / {T_LOW:.2f} N at {DP['rpm_rated']} rpm\", f\"{pct(Tr, 10)} / {pct(T_LOW, 10)}\"],"
+   }
+  ],
+  "why_wrong": "Rounding 14.55 up to 14.6 favours the design and makes the stated derivation unreproducible.",
+  "derivation": "14.6/(0.5051 x 9.80665) = 2.9475, printed 2.937. 14.55/(0.5051 x 9.80665) = 2.9374.",
+  "reproduce": "Hand calculation; python -I -B mass_scenarios.py (section \"limits\")",
+  "refutation_tried": "design_point.json, drawing 09, Figure 1 and page 22 use 14.55.",
+  "downstream": []
+ },
+ {
+  "id": "A07-025",
+  "title": "The 2.6 g lead-trim saving does not follow from cutting 18 AWG leads from 250 to 60 mm",
+  "severity": "MEDIUM",
+  "type": "UNSUPPORTED",
+  "confidence": "NEEDS_DATA",
+  "changes": [
+   {
+    "page": 31,
+    "location": "Motor row",
+    "previous": "76.0 g (CAD); 78.6 g listed",
+    "corrected": "78.6 g as supplied; 72.3–78.8 g after the leads are cut (weigh)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 31,
+    "location": "Motor row",
+    "previous": "The CAD books 76.0 g; at the listed 78.6 g (with 250 mm leads) the module is 507.7 g and T/W 2.922 / 2.629, still above 2.5",
+    "corrected": "a 2.6 g saving needs about 80 mm cut from each lead; a 190 mm cut saves about 6.3 g. On the corrected mass, the listed motor adds 2.6 g.",
+    "action": "REWORD"
+   },
+   {
+    "page": 7,
+    "location": "open items, Motor and gearmotor mass",
+    "previous": "CAD books 76.0 g for the motor (maker lists 78.6 g with leads)",
+    "corrected": "76.0 g assumes a cut not yet defined; 78.6 g as supplied",
+    "action": "REWORD"
+   },
+   {
+    "page": 40,
+    "location": "open items, Motor and gearmotor mass",
+    "previous": "CAD books 76.0 g for the motor (maker lists 78.6 g with leads)",
+    "corrected": "as page 7",
+    "action": "REWORD"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "cyclorotor_v21_1.lsp",
+    "line": 294,
+    "previous": "C211_MOTOR_G 76.0",
+    "corrected": "78.6 until weighed, or a defined cut with a measured wire mass",
+    "line_text": "(setq C211_MOTOR_G 76.0  C211_SERVO_G 11.3  C211_BRG61804_G 18.0  C211_BRG6800_G 5.0"
+   },
+   {
+    "file": "docs/research/BOM_v21_1.csv",
+    "line": 21,
+    "previous": "leads trimmed 250 → 60 mm (78.6 → 76.0 g)",
+    "corrected": "inconsistent: a 190 mm cut is about 6.3 g",
+    "line_text": "20,part,Motor_V2812_KV925,Motor_V2812_KV925,Motor_MN4006_class,1,\"T-Motor Velox V2812 KV925, 6S, 250 mm leads (14 poles [HYP])\",MOTOR,Buy; trim leads (saves 2-4 g); slotted mount on upper plate for belt tension,N,buy,Electropi (4 in stock) / robu.in,78.60,76.0"
+   }
+  ],
+  "why_wrong": "The two halves of the assumption do not agree, and 60 mm leads only reach an ESC beside the motor. The assembly plan puts the ESC on a standoff 157 mm away.",
+  "derivation": "3 x 0.190 m x 11 g/m (18 AWG) = 6.27 g, giving 72.3 g. 2.6 g is 79 mm per lead. One seller gives 78 g with 30 mm leads, which at 60 mm would be about 78.8 g. Coordinator-verified base: 78.6 g with cable, 4 mm shaft (A06-011).",
+  "reproduce": "python -I -B mass_scenarios.py (last line)",
+  "refutation_tried": "76.0 g is conservative if the 78.6 g really includes 250 mm leads and they are cut to 60 mm; it is optimistic if the leads must reach the ESC position of the plan. Only weighing resolves it.",
+  "downstream": [
+   "-3.7 to +2.8 g (T/W ±0.02)"
+  ]
+ },
+ {
+  "id": "A07-026",
+  "title": "Centre of mass is never reported: it is about 50 mm from the thrust plane",
+  "severity": "MEDIUM",
+  "type": "MISSING",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 13,
+    "location": "Frame and mounting",
+    "previous": "The module bolts to the vehicle at both plates.",
+    "corrected": "add the centre of mass",
+    "action": "ADD",
+    "replacement_text": "With the rotor at 0°, the CAD solids have their centre of mass about 50 mm from the mid-span thrust plane toward the motor end and 15 mm off the rotor axis; the mounts must carry the resulting moment (about 0.73 N·m at rated thrust)."
+   },
+   {
+    "page": 41,
+    "location": "Figure 22, drawing 01",
+    "previous": "(absent) centre of mass",
+    "corrected": "mark (13.0, 6.8, 179.1) mm for the CAD solids; update with the corrected mass",
+    "action": "ADD",
+    "source_of_previous": "inside a figure: read from report_src/png/pNN.png or the drawing PDF, not in the text layer"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "cyclorotor_v21_1_drawings.lsp",
+    "line": 230,
+    "previous": "bounding box only",
+    "corrected": "add mass and centre of mass",
+    "line_text": "(c211d:txt 30 25 (strcat (rtos (car (caddr bb)) 2 1) \" x \" (rtos (cadr (caddr bb)) 2 1) \" x \" (rtos (caddr (caddr bb)) 2 1)"
+   }
+  ],
+  "why_wrong": "Integration readiness and packaging are scored, and a vehicle designer needs the mass, centre of mass and interface together.",
+  "derivation": "Volume centroid x density over the 83 STEP bodies: (13.0, 6.8, 179.1) mm, z = 0 at the lower-spider top, thrust plane z 129. 14.55 N x 50.1 mm = 0.73 N.m. With the five lumps at assumed positions: (13.5, 7.1, 182.2).",
+  "reproduce": "python -I -B mass_scenarios.py (section \"centre of mass\")",
+  "refutation_tried": "Searched the report and drawing set. The only centre-of-mass statements concern the blade balance. The value depends slightly on rotor angle and will move with the omitted items.",
+  "downstream": [
+   "Vehicle trim and mount loads"
+  ]
+ },
+ {
+  "id": "A07-027",
+  "title": "\"Geometric 476.6 g\" and \"every mass from CAD solids\" overstate the evidence: only 342.1 g is volume × density",
+  "severity": "MEDIUM",
+  "type": "WORDING",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 5,
+    "location": "summary table, module mass evidence",
+    "previous": "505.1 g (geometric 476.6 g + purchased 28.5 g; rotating 216.4 g; 83 solids) [CAD]",
+    "corrected": "505.1 g CAD subtotal (342.1 g volume × assumed density + 134.5 g catalogue masses on envelopes + 28.5 g allowances); rotating 216.4 g; 83 solids",
+    "action": "REPLACE"
+   },
+   {
+    "page": 7,
+    "location": "section 2, Mass",
+    "previous": "Stage 2 takes every mass from CAD solids and catalogue parts",
+    "corrected": "Stage 2 takes masses from CAD volumes with assumed densities, catalogue values and allowances",
+    "action": "REWORD"
+   },
+   {
+    "page": 7,
+    "location": "open items, vibration",
+    "previous": "as-built rotating mass",
+    "corrected": "as-modelled rotating mass",
+    "action": "REWORD"
+   },
+   {
+    "page": 8,
+    "location": "Figure 1 note",
+    "previous": "CAD v21.1 as built 505.1 g",
+    "corrected": "CAD v21.1 as modelled; nothing is built",
+    "action": "REWORD",
+    "source_of_previous": "inside a figure: read from report_src/png/pNN.png or the drawing PDF, not in the text layer"
+   },
+   {
+    "page": 9,
+    "location": "evolution table, T/W",
+    "previous": "Verified CAD mass",
+    "corrected": "Estimated CAD mass",
+    "action": "REWORD"
+   },
+   {
+    "page": 15,
+    "location": "workflow table, Mass / T-W",
+    "previous": "Ledger matches the CAD",
+    "corrected": "ledger arithmetic matches the CAD; completeness and densities are not verified",
+    "action": "REWORD"
+   },
+   {
+    "page": 22,
+    "location": "control workflow",
+    "previous": "as-built Campbell",
+    "corrected": "as-modelled Campbell",
+    "action": "REWORD"
+   },
+   {
+    "page": 30,
+    "location": "section 7",
+    "previous": "as-built rotating mass",
+    "corrected": "as-modelled rotating mass",
+    "action": "REWORD"
+   },
+   {
+    "page": 39,
+    "location": "build-readiness statement",
+    "previous": "with the mass taken from CAD solids and real parts",
+    "corrected": "with the mass estimated from CAD, catalogue values and allowances",
+    "action": "REWORD"
+   },
+   {
+    "page": 39,
+    "location": "open items, vibration",
+    "previous": "as-built rotating mass",
+    "corrected": "as-modelled rotating mass",
+    "action": "REWORD"
+   },
+   {
+    "page": 43,
+    "location": "Figure 25",
+    "previous": "Geometric (CAD solids): 476.6 g",
+    "corrected": "Volume × density 342.1 g; catalogue masses on envelope solids 134.5 g",
+    "action": "REPLACE",
+    "source_of_previous": "inside a figure: read from report_src/png/pNN.png or the drawing PDF, not in the text layer"
+   },
+   {
+    "page": 45,
+    "location": "tools table",
+    "previous": "mass 505.1 g from the solids",
+    "corrected": "342.1 g from solids, the rest from catalogue values and allowances",
+    "action": "REWORD"
+   },
+   {
+    "page": 49,
+    "location": "evidence F3",
+    "previous": "geometric 476.6 + purchased 28.5",
+    "corrected": "342.1 computed + 134.5 catalogue + 28.5 allowances",
+    "action": "REPLACE"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "cyclorotor_v21_1.lsp",
+    "line": 910,
+    "previous": "GEOMETRIC_g includes assigned catalogue masses",
+    "corrected": "report three subtotals",
+    "line_text": "(list (list \"GEOMETRIC_g\" (atof (rtos tot 2 1))) (list \"PURCHASED_g\" pur)"
+   }
+  ],
+  "why_wrong": "For the motor, gearmotor and 11 bearings the script sets the density so that the solid returns the typed mass. Those masses are inputs, not results of the CAD. Nothing has been built.",
+  "derivation": "Assigned: motor 76.0 + gearmotor 11.3 + 61804 36.0 + 6800 5.0 + MR84 2.2 + 684 4.0 = 134.5 g. 476.572 - 134.5 = 342.072 g.",
+  "reproduce": "python -I -B mass_rebuild.py",
+  "refutation_tried": "The split and all rows are arithmetically correct; only the label is wrong.",
+  "downstream": []
+ },
+ {
+  "id": "A07-028",
+  "title": "The mass history contradicts itself and the cited CSV files",
+  "severity": "MEDIUM",
+  "type": "STALE",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 10,
+    "location": "Figure 2, v19 row",
+    "previous": "476.7; 2.56",
+    "corrected": "465.5; 2.62",
+    "action": "REPLACE",
+    "source_of_previous": "inside a figure: read from report_src/png/pNN.png or the drawing PDF, not in the text layer"
+   },
+   {
+    "page": 10,
+    "location": "Figure 2, v21.1 row",
+    "previous": "E55; Pololu #5198; pre-set 12.4",
+    "corrected": "E55; Pololu #5200; pre-set 12.4",
+    "action": "REPLACE",
+    "source_of_previous": "inside a figure: read from report_src/png/pNN.png or the drawing PDF, not in the text layer"
+   },
+   {
+    "page": 37,
+    "location": "Figure 21, left",
+    "previous": "v16 457",
+    "corrected": "437 if the CSV is the record, or re-export the CSV and state 457.3",
+    "action": "RERUN",
+    "source_of_previous": "inside a figure: read from report_src/png/pNN.png or the drawing PDF, not in the text layer"
+   },
+   {
+    "page": 40,
+    "location": "risk R1",
+    "previous": "v15 → v16 (707 → 437 g)",
+    "corrected": "use one v16 value throughout (the cited CSV gives 436.7 g; Figures 2 and 21 print 457)",
+    "action": "REWORD"
+   },
+   {
+    "page": 51,
+    "location": "evidence M2",
+    "previous": "CAD v20: 474.7 g; 72 solids; T/W 2.58",
+    "corrected": "468.4 g; 73 solids; T/W 2.61 (the cited file)",
+    "action": "REPLACE"
+   },
+   {
+    "page": 51,
+    "location": "evidence M4",
+    "previous": "mass column 474.66 g = CAD v20",
+    "corrected": "CAD v20 is 468.4 g",
+    "action": "REPLACE"
+   },
+   {
+    "page": 52,
+    "location": "evidence C1 / C2",
+    "previous": "v20 72",
+    "corrected": "v20 73",
+    "action": "REPLACE"
+   },
+   {
+    "page": 54,
+    "location": "Mass bookkeeping",
+    "previous": "474.66 vs 474.7 g (v20)",
+    "corrected": "468.43 vs 468.4 g (v20)",
+    "action": "REPLACE"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "tools/cyclo/stage1_eval.py",
+    "line": 299,
+    "previous": "\"476.7\"",
+    "corrected": "\"465.5\"",
+    "line_text": "\"drive for 2290 rpm; rod\\nresultant 35 N → bearings\", \"476.7\", f\"{tw12(476.7):.2f}\", C4),"
+   },
+   {
+    "file": "tools/cyclo/stage1_eval.py",
+    "line": 304,
+    "previous": "Pololu #5198",
+    "corrected": "Pololu #5200",
+    "line_text": "(\"v21.1\\nfinal\", \"13 Nov\", \"shaft 20 × 17.5, 61804 span 70;\\n16T/88T 5.5 : 1, 12 mm belt,\\nE55; Pololu #5198; pre-set 12.4\","
+   },
+   {
+    "file": "docs/report/evidence_matrix.md",
+    "line": 84,
+    "previous": "474.7 g; 72 solids",
+    "corrected": "468.4 g; 73 solids",
+    "line_text": "| M2 | **History.** **CAD v20 (new tonight): 474.7 g** (geometric 446.4 + purchased 28.3), rotating 199.7 g → **T/W 2.58 at 12 N**; 11.64 N gives 2.5; margin 14.8 g. 72 solids | Same, `(c20:mass)` after the FEA fixes (frame struts + motor pad +19.2 g, Ø4 crank"
+   },
+   {
+    "file": "docs/report/evidence_matrix.md",
+    "line": 122,
+    "previous": "v20 72",
+    "corrected": "v20 73",
+    "line_text": "| C2 | **Rev v21.1 rev 6 = 83 solids** (77 at the 08:38 export + slot-stop set screw and jam nut + 4 spar root plugs). History: v19 61, v20 72 | `(c211:build)` count; STEP export | Drawing 09 parts list | `cad/cyclorotor_v21_1.stp` (rev 6, 12:14); history `cyc"
+   }
+  ],
+  "why_wrong": "The history uses a projected v19 mass as if it were CAD and an overwritten v20 export as if it were the file on disk.",
+  "derivation": "cad/cyclorotor_v19_mass_breakdown.csv: 465.5 (Figure 21 agrees). v20 CSV: 468.4, count sum 73, and cyclorotor_v20.stp has 73 bodies. v16 CSV: 436.7, while cad_v16_report.md:106 reports a later 457.3. T/W v19 at 12 N = 12/(0.4655 x 9.80665) = 2.628.",
+  "reproduce": "Sum the part and purchased rows of cad/cyclorotor_v16..v20_mass_breakdown.csv; count MANIFOLD_SOLID_BREP in the STEP files.",
+  "refutation_tried": "v15 707, v17 458.8, v18 460.9 and v21 477.4 all reconcile. See also A02-026 and A10-019.",
+  "downstream": [
+   "Design-evolution evidence"
+  ]
+ },
+ {
+  "id": "A07-029",
+  "title": "The margin function truncates floating-point noise: two correct margins lose 0.1 point",
+  "severity": "LOW",
+  "type": "CODE_BUG",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 5,
+    "location": "summary and margins tables, thrust at the low edge",
+    "previous": "+30.8 %",
+    "corrected": "+30.9 %",
+    "action": "REPLACE"
+   },
+   {
+    "page": 6,
+    "location": "risk (1)",
+    "previous": "+30.8 % over 10 N",
+    "corrected": "+30.9 % over 10 N",
+    "action": "REPLACE"
+   },
+   {
+    "page": 12,
+    "location": "requirements table, Thrust",
+    "previous": "low edge +30.8 %",
+    "corrected": "low edge +30.9 %",
+    "action": "REPLACE"
+   },
+   {
+    "page": 12,
+    "location": "requirements table, T/W",
+    "previous": "+6.7 % vs 2.75",
+    "corrected": "+6.8 % on the printed mass (superseded by A07-001)",
+    "action": "REPLACE"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "docs/report/fill_template.py",
+    "line": 97,
+    "previous": "v = math.trunc((a / b - 1) * 1000) / 10",
+    "corrected": "v = math.trunc(round((a / b - 1) * 1000, 6)) / 10",
+    "line_text": "v = math.trunc((a / b - 1) * 1000) / 10"
+   }
+  ],
+  "why_wrong": "a/b - 1 is stored as 0.30899999 and 0.06799999, and truncation drops them by a whole step.",
+  "derivation": "13.09/10 - 1 = 0.309 exactly; 2.937/2.75 - 1 = 0.068 exactly.",
+  "reproduce": "Hand calculation, against fill_template.py:94-98",
+  "refutation_tried": "The other margins on page 5 were recomputed and are unaffected. The thrust item is also A01-030.",
+  "downstream": []
+ },
+ {
+  "id": "A07-030",
+  "title": "Figure 3 labels are wrong or misleading",
+  "severity": "LOW",
+  "type": "WORDING",
+  "confidence": "PROVEN",
+  "changes": [
+   {
+    "page": 13,
+    "location": "Figure 3, callout 11",
+    "previous": "Vectoring gearmotor (Pololu 380:1), leader ending on the lower-plate arm",
+    "corrected": "move the leader onto the blue gearmotor body",
+    "action": "RERUN",
+    "source_of_previous": "inside a figure: read from report_src/png/pNN.png or the drawing PDF, not in the text layer"
+   },
+   {
+    "page": 13,
+    "location": "Figure 3, callout 1",
+    "previous": "Belt 2MGT 12 mm, 88T/16T = 5.5:1, pointing at the shaft pulley",
+    "corrected": "88T shaft pulley; the belt is not modelled",
+    "action": "REWORD",
+    "source_of_previous": "inside a figure: read from report_src/png/pNN.png or the drawing PDF, not in the text layer"
+   },
+   {
+    "page": 13,
+    "location": "Figure 3, callout 10",
+    "previous": "Mounting: standoff bosses, M3, both plates",
+    "corrected": "intended mounting points; holes and plugs are not modelled",
+    "action": "REWORD",
+    "source_of_previous": "inside a figure: read from report_src/png/pNN.png or the drawing PDF, not in the text layer"
+   }
+  ],
+  "project_files_to_fix": [
+   {
+    "file": "cyclorotor_v21_1_figures.lsp",
+    "line": 9,
+    "previous": "architecture callout anchors",
+    "corrected": "anchor 11 on VectorServo_Pololu5200",
+    "line_text": ";;; ==========================================================================="
+   }
+  ],
+  "why_wrong": "A reader is shown the wrong part as the actuator, and a belt that is not in the model.",
+  "derivation": "Page 13 render: leader 11 ends at pixel (882, 1212) on the dark arm; the blue body spans about x 894-904, y 1177-1197. No belt among the 83 STEP bodies.",
+  "reproduce": "View report_src/png/p13.png; python -I -B mass_rebuild.py (body list)",
+  "refutation_tried": "Every other callout points at the part it names.",
+  "downstream": [
+   "The belt is outside the collision check"
+  ]
+ }
+]

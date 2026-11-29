@@ -1,0 +1,16 @@
+ramp_revs = 2.0
+ecc_mm = 14.0
+rod_mm = 115.08
+level = medium (cfd/og_medium/remesh.py r=1.414, n_surf 180; effective r 1.34)
+rpm = 2284.0
+omega = 239.1799206933029
+period = 0.02626970227670753
+dt = 3.648569760653824e-05
+dtheta = 0.5
+revs = 8.0
+RD = 2.2
+R_ROT = 0.178
+R_BD = 0.06
+span = 0.001
+cells_gmsh = 446196
+pitch0_deg = [45.14017953511598, 10.586840127043505, -26.408826605801142, -3.91954909840721]

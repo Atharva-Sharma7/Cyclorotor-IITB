@@ -58,7 +58,7 @@ def post(case, revs_avg=2.0, t_end=None, csv=None):
 
 def history(csv):
     d = np.genfromtxt(csv, delimiter=",", names=True)
-    return d["t"], d["Fx_N"], d["Fy_N"], d["Mz_Nm"]
+    return d["t"], d["Fx_N"], d["Fy_N"], d["P_W"]
 
 
 def per_rev(t, f, period):
@@ -66,7 +66,8 @@ def per_rev(t, f, period):
     out = []
     dt = np.diff(t, prepend=t[0])
     k = 0
-    while (k + 1) * period <= t[-1] + 1e-12:
+    tol = 1e-6 * period
+    while (k + 1) * period <= t[-1] + tol:
         m = (t > k * period) & (t <= (k + 1) * period + 1e-12)
         out.append(np.sum(f[m] * dt[m]) / np.sum(dt[m]))
         k += 1
@@ -85,9 +86,9 @@ for lev, case in cases.items():
     r = post(case, csv=csv)
     r.update(period=period, omega=omega, rpm=float(m["rpm"]), cells=int(m["cells_gmsh"]))
     if csv:
-        t, fx, fy, mz = history(csv)
+        t, fx, fy, pw = history(csv)
         Tr = np.hypot(per_rev(t, fx, period), per_rev(t, fy, period))
-        Pr = np.abs(per_rev(t, mz, period)) * omega
+        Pr = per_rev(t, pw, period)          # full input power, pitching work included
         r["per_rev_T"] = Tr.round(3).tolist(); r["per_rev_P"] = Pr.round(2).tolist()
         # statistical uncertainty: std of the last 4 revolution means / sqrt(2) (2-rev average), plus drift
         last = Tr[-4:]
@@ -120,17 +121,22 @@ if "coarse" in res and "medium" in res:
 # (our spider ends are partly closed, so a fully open end bounds the power). The first draft used 0.85 / 1.65,
 # which implied a 3D FM of 0.29, below every measured cyclorotor in our library ([FT 0101] 0.44, [FT 0206] 0.54).
 K = {"low": dict(kT=0.90, kP=1.55), "central": dict(kT=0.95, kP=1.35), "high": dict(kT=1.00, kP=1.15)}
-ref = res.get("medium") or res.get("coarse")
 base = res["coarse"]
+# The medium grid replaces the baseline only if it ran to the same revolution. The 8-rev medium case is compared
+# at revs 7-8, where power still drifts, so it gives a grid difference and not a new baseline.
+use_medium = "medium" in res and res["medium"]["nrev"] >= base["nrev"] - 1e-3
+ref = res["medium"] if use_medium else base
 # numerical uncertainty on the 2D value (fraction): grid (GCI) + statistics, RSS
 def _z(x):
     return 0.0 if x is None or (isinstance(x, float) and math.isnan(x)) else x
 
 
-U_T = math.hypot(gci["T"]["GCI_fine"] if gci else 0.05, _z(base.get("U_stat_T")))
-U_P = math.hypot(gci["P"]["GCI_fine"] if gci else 0.08, _z(base.get("U_stat_P")))
+# GCI_fine belongs to the medium grid. On the coarse baseline the index is r^p times larger (p = 2 as above).
+on_ref = 1.0 if use_medium or not gci else gci["r"] ** 2
+U_T = math.hypot(on_ref * gci["T"]["GCI_fine"] if gci else 0.05, _z(base.get("U_stat_T")))
+U_P = math.hypot(on_ref * gci["P"]["GCI_fine"] if gci else 0.08, _z(base.get("U_stat_P")))
 T2, P2, n0 = ref["T"], ref["P"], base["rpm"]
-band = {"U_num_T": U_T, "U_num_P": U_P, "T2D": T2, "P2D_aero": P2, "rpm_ref": n0, "source": "medium" if "medium" in res else "coarse"}
+band = {"U_num_T": U_T, "U_num_P": U_P, "T2D": T2, "P2D_aero": P2, "rpm_ref": n0, "source": "medium" if use_medium else "coarse"}
 for name, k in K.items():
     # thrust low edge: low k_T and -U_T; power high edge (pessimistic) pairs with the low-thrust edge
     sT = {"low": 1 - U_T, "central": 1.0, "high": 1 + U_T}[name]
@@ -191,11 +197,11 @@ if not a.nowrite:
         f = tmp / ("history_%s.csv" % lev)
         if lev not in res or not f.exists():
             continue
-        t, fx, fy, mz = history(f)
+        t, fx, fy, pw = history(f)
         per = res[lev]["period"]
         m = t > t[-1] - per
         psi = ((t[m] - (t[-1] - per)) / per) * 360
-        for axx, y, nm in zip(axs, (fx[m], fy[m], mz[m] * res[lev]["omega"]), ("Fx (N)", "Fy (N)", "aero power  Mz·Ω (W)")):
+        for axx, y, nm in zip(axs, (fx[m], fy[m], pw[m]), ("Fx (N)", "Fy (N)", "input power incl. pitching (W)")):
             from scipy.signal import medfilt
             axx.plot(psi, y, color=col[lev], lw=0.6, alpha=0.25)
             axx.plot(psi, medfilt(y, 9), color=col[lev], lw=1.8, label=lab[lev].split(" (")[0] + ", median of 9")
@@ -203,7 +209,7 @@ if not a.nowrite:
     for axx in axs:
         axx.set_xlabel("rotor azimuth, last rev (deg)"); axx.set_xticks([0, 90, 180, 270, 360])
     axs[0].legend(frameon=False, fontsize=8, loc="upper left")
-    fig.text(0.01, 0.01, "faint: raw samples (step-to-step odd-even oscillation, numerical; filtering moves the mean T by +1.1 %, P by +1.6 %)", fontsize=7, color=INK2)
+    fig.text(0.01, 0.01, "faint: raw samples (step-to-step odd-even oscillation, numerical; filtering moves the mean T by +1.1 %)", fontsize=7, color=INK2)
     fig.tight_layout(rect=(0, 0.04, 1, 1)); fig.savefig(FIG / "f2_phase_resolved.png", dpi=160); plt.close(fig)
 
     # F3: 3D thrust band and shaft power vs rpm (two panels, shared x; no dual axis)

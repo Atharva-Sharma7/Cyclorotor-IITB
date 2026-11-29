@@ -1,0 +1,17 @@
+ramp_revs = 2.0
+ecc_mm = 14.0
+rod_mm = 113.5
+level = coarse
+rpm = 2284.0
+omega = 239.1799206933029
+period = 0.02626970227670753
+dt = 3.648569760653824e-05
+dtheta = 0.5
+revs = 12.0
+RD = 2.2
+R_ROT = 0.178
+R_BD = 0.06
+span = 0.001
+cells_gmsh = 248202
+pitch0_deg = [39.31576339461619, 6.852746783815717, -30.20028154336265, -7.653642441635011]
+purpose = T/W lever test (26 Nov 2026, session 50df5a1d, user: "take full control and do all necessary fixes"): rods 113.5 mm instead of 115.08, everything else identical to the production case (all dictionaries byte-identical to cfd/og_prod except the motion tables in constant/dynamicMeshDict; e 14 mm, 2284 rpm, maxCo 12, nOuter 3, 12 revs with a 2-rev spin-up). Compare with the production re-run over the same revolution windows (7-8 and, if reached, 11-12). LOM-1 rod sweep at 2284 rpm (vectoring.lom1, both calibrations): 114.1 mm +7.9/+11.3 % thrust, +3.6 % power; 113.6 mm +8.4/+12.3 %, +3.4 %; 113.3 mm +8.4/+12.4 %, +3.1 %; gain flat over 113.3-113.6, so 113.5 was chosen. mesh = tools/cfd/make_cyclo2d.py --ogrid --rpm 2284 --revs 12 --dtheta 0.5 --maxco 12 --ramp_revs 2 --y1 2e-5 --nbl_layers 22 --nsurf 150 --nte 4 --rod_mm 113.5 (248202 cells; blades start at different pitch angles, so the mesh is not byte-identical to production).

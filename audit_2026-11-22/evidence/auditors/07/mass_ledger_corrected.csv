@@ -1,0 +1,43 @@
+step,evidence,item,delta_g,finding,basis,cumulative_g,cumulative_TW_central,cumulative_TW_low
+A,PROVEN,"Panel lamination epoxy, 150 g/m2 per face",10.78,A07-002,project process specification x STEP panel areas,515.85,2.876,2.587
+A,PROVEN,"Al inner-ring spacer, 63 mm, thinnest credible wall (0.55 mm)",6.07,A07-003,"specified part, absent from CAD, BOM and lump",521.92,2.842,2.557
+A,PROVEN,Spider density 264 -> 266.0,0.14,A07-022,the LISP's own formula,522.06,2.841,2.556
+A,PROVEN,iglidur J 1.40 -> 1.49,0.32,A07-022,igus data,522.38,2.840,2.555
+A,PROVEN,"ESC capacitor 35 V -> 50 V, 220 uF",0.92,A07-022,iFlight requirement; 1.92 g part (see A06-022),523.30,2.835,2.550
+A,PROVEN,Credit: material removed by missing holes and sockets,-1.38,A07-006,interference.csv,521.92,2.842,2.557
+A,PROVEN,Credit: PAHT-CF 1.20 -> 1.06,-2.04,A07-022,project's own data-sheet value,519.88,2.853,2.567
+B,PROVEN,"Blade balance as specified: lower bound (point mass at the leading edge, +-0.3 mm used up)",41.06,A07-001,CAD blade CG 13.08 mm aft,560.94,2.645,2.379
+C,LIKELY,Spacer with a Ø22 bearing abutment instead of the minimum wall,4.62,A07-003,one assumption: wall,565.56,2.623,2.360
+C,LIKELY,"Encoder cable, named in the BOM at 0 g",1.50,A07-005,7.5 g per 75 cm; one assumption: 15 cm,567.06,2.616,2.353
+C,LIKELY,"Blade lay-up: cured plies (FWF 0.55), core, spar bond, end seal",6.52,A07-004,210 g cloth cures to 0.25 mm,573.58,2.586,2.327
+C,LIKELY,Extra ballast for that lay-up (CG 33.5 mm from the leading edge),16.84,A07-001,putty 10 g/cm3,590.42,2.512,2.260
+C,LIKELY,Rotor balance masses for unequal crank pins,2.02,A07-015,two-plane calculation,592.44,2.504,2.253
+C,LIKELY,"Inserts, potting and structural bonds beyond a full hardware lump",2.00,A07-005,minimum,594.44,2.495,2.245
+C,LIKELY,"Gearmotor cradle, screws and shaft coupler",1.90,A07-013,minimum,596.34,2.487,2.238
+C,LIKELY,Crank-pin extension for full bearing width (1.5 mm each),0.60,A07-012,geometry,596.94,2.485,2.236
+D,PLAUSIBLE,"Blade lay-up at FWF 0.45, core 34, resin uptake, seams",32.79,A07-004,growth,629.73,2.356,2.119
+D,PLAUSIBLE,Ballast for that blade,33.00,A07-001,growth: 90.9 g in all,662.73,2.238,2.014
+D,PLAUSIBLE,Spacer Ø22.6 wall,3.57,A07-003,growth,666.30,2.226,2.003
+D,PLAUSIBLE,Encoder cable 35 cm,2.00,A07-005,growth,668.30,2.220,1.997
+D,PLAUSIBLE,ESC capacitor upper mass,0.48,A07-022,growth,668.78,2.218,1.995
+D,PLAUSIBLE,"Inserts, potting and bonds, all points",12.00,A07-005,growth,680.78,2.179,1.960
+D,PLAUSIBLE,Panel edge sealing,6.50,A07-005,growth,687.28,2.158,1.942
+D,PLAUSIBLE,Cradle and coupler upper mass,4.30,A07-013,growth,691.58,2.145,1.930
+D,PLAUSIBLE,Hall bracket,1.50,A07-005,growth,693.08,2.140,1.925
+D,PLAUSIBLE,"Wiring above 6 g (XT60, 18 AWG pair, signal harness)",7.00,A07-005,growth,700.08,2.119,1.906
+D,PLAUSIBLE,"Crank pins, nuts and clips upper mass",0.90,A07-012,growth,700.98,2.116,1.904
+D,PLAUSIBLE,88T pulley flanges,0.65,A07-005,growth,701.63,2.114,1.902
+D,PLAUSIBLE,Balance putty cover,1.00,A07-015,growth,702.63,2.111,1.899
+D,PLAUSIBLE,Motor leads left longer (76.0 -> 78.8),2.80,A07-025,growth,705.43,2.103,1.892
+
+tier,,,,,,mass_g,TW_central,TW_low
+Report,,,,,,505.07,2.937,2.642
+A: proven omissions and corrections,,,,,,519.88,2.853,2.567
+"A+B: PROVEN ONLY, module as documented",,,,,,560.94,2.645,2.379
+A+B+C: PROVEN + LIKELY,,,,,,596.94,2.485,2.236
+A+B+C+D: WORST PLAUSIBLE,,,,,,705.43,2.103,1.892
+"A+C: proven + likely, balance requirement withdrawn",,,,,,539.04,2.752,2.476
+"A+C+D: worst plausible, balance requirement withdrawn",,,,,,614.53,2.414,2.172
+"A+B, ESC and capacitor not counted",,,,,,554.32,2.676,2.408
+"A+B+C, ESC and capacitor not counted",,,,,,590.32,2.513,2.261
+"A+C without ballast, ESC and capacitor not counted",,,,,,532.42,2.786,2.507

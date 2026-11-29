@@ -1,0 +1,649 @@
+--- a/tools/cfd/post_forces.py
++++ b/tools/cfd/post_forces.py
+@@ -4,7 +4,9 @@
+ span (250 mm). This is the 2D (infinite-span) result; apply the 2D->3D correction band
+ of CFD_methodology.md section 4 before quoting a 3D thrust.
+ Thrust direction: degrees from +y towards -x... reported as atan2(Fx, Fy) like LOM-1.
+-Power: P = |Mz * Omega| (aerodynamic shaft power on the blades + shaft wall).
++Power: P = Omega Mz - sum_b M_p,b d(theta_b)/dt, the full input power including the work of pitching the
++blades (tools/cfd/input_power.py; CFD_methodology.md "Required outputs"). Fixed 2026-11-22: it was |Mz Omega|,
++which omitted the pitching work (production case 178.8 -> 210 W). Thrust is unaffected.
+ Usage: python tools/cfd/post_forces.py <case_dir (Windows or \\\\wsl.localhost path)> [--revs_avg 2]
+        [--t_end T] [--csv out.csv]
+ Averaging (fixed 2026-11-12, see CFD_results_v18.md): every mean is TIME-weighted, each sample
+@@ -14,9 +16,11 @@
+ """
+ import argparse
+ import math
+-import re
++import sys
+ from pathlib import Path
+ 
++from input_power import power_history, read_meta
++
+ ap = argparse.ArgumentParser()
+ ap.add_argument("case")
+ ap.add_argument("--revs_avg", type=float, default=2.0)
+@@ -25,32 +29,10 @@
+ ap.add_argument("--csv", default=None, help="write the total-force history (t, psi_deg, Fx, Fy, Mz; 3D-span scaled)")
+ a = ap.parse_args()
+ case = Path(a.case)
+-meta = dict(l.split(" = ", 1) for l in (case / "case_meta.txt").read_text().splitlines() if " = " in l)
++meta = read_meta(case)
+ omega, period, span2d = float(meta["omega"]), float(meta["period"]), float(meta["span"])
+ scale = a.span3d / span2d
+-NUM = r"[-+]?\d*\.?\d+(?:[eE][-+]?\d+)?"
+-
+-
+-def read(name):
+-    rows = []
+-    for f in sorted((case / "postProcessing" / name).glob("*/forces.dat"), key=lambda p: float(p.parent.name)):
+-        for line in f.read_text().splitlines():
+-            if line.startswith("#") or not line.strip():
+-                continue
+-            v = [float(x) for x in re.findall(NUM, line)]
+-            if len(v) >= 13:
+-                t = v[0]
+-                F = [v[1] + v[4], v[2] + v[5], v[3] + v[6]]
+-                M = [v[7] + v[10], v[8] + v[11], v[9] + v[12]]
+-                rows.append((t, F, M))
+-    rows.sort(key=lambda r: r[0])
+-    dedup = []                       # restarts can repeat a time: keep the last occurrence
+-    for r in rows:
+-        if dedup and abs(r[0] - dedup[-1][0]) < 1e-12:
+-            dedup[-1] = r
+-        else:
+-            dedup.append(r)
+-    return dedup
++TOL = 1e-6 * period                  # endTime has 10 significant digits, so it can fall just short of N periods
+ 
+ 
+ def tmean(rows, t0, t1, get):
+@@ -65,9 +47,12 @@
+     return num / den if den > 0 else float("nan"), den
+ 
+ 
+-tot = read("forces_total")
+-tend = a.t_end if a.t_end is not None else tot[-1][0]
+-tot = [r for r in tot if r[0] <= tend + 1e-12]
++try:
++    tot, blades, orbital, pitching = power_history(case, meta, a.t_end)
++except ValueError as err:
++    sys.exit(f"post_forces: {err}")
++tend = tot[-1][0]
++power = [(r[0], (o + p) * scale, o * scale) for r, o, p in zip(tot, orbital, pitching)]
+ nrev = tend / period
+ t0 = tend - a.revs_avg * period
+ win = [r for r in tot if r[0] > t0]
+@@ -75,13 +60,14 @@
+ Fy = tmean(tot, t0, tend, lambda r: r[1][1])[0] * scale
+ Mz = tmean(tot, t0, tend, lambda r: r[2][2])[0] * scale
+ T = math.hypot(Fx, Fy)
+-P = abs(Mz * omega)
++P = tmean(power, t0, tend, lambda r: r[1])[0]
++P_orb = tmean(power, t0, tend, lambda r: r[2])[0]
+ A = 2 * 0.110 * a.span3d
+ FM = T ** 1.5 / math.sqrt(2 * 1.2 * A) / P if P > 0 else float("nan")
+ # cycle-to-cycle convergence: mean |F| per revolution
+ per_rev = []
+ k = 0
+-while (k + 1) * period <= tend + 1e-12:
++while (k + 1) * period <= tend + TOL:
+     fx = tmean(tot, k * period, (k + 1) * period, lambda r: r[1][0])[0] * scale
+     fy = tmean(tot, k * period, (k + 1) * period, lambda r: r[1][1])[0] * scale
+     if not math.isnan(fx):
+@@ -89,18 +75,17 @@
+     k += 1
+ print(f"simulated {nrev:.2f} rev, averaging last {a.revs_avg} rev ({len(win)} samples, time-weighted), span scale x{scale:.0f}")
+ print(f"2D-equivalent thrust T = {T:.2f} N  (Fx {Fx:.2f}, Fy {Fy:.2f}), direction atan2(Fx,Fy) = {math.degrees(math.atan2(Fx, Fy)):.1f} deg")
+-print(f"torque Mz = {Mz:.4f} N m  -> aero power {P:.1f} W ; power loading {T / P:.4f} N/W ; FM(A=2Rb) {FM:.3f}")
++print(f"torque Mz = {Mz:.4f} N m  -> aero power {P:.1f} W (orbital {P_orb:.1f} + pitching {P - P_orb:.1f}) ; power loading {T / P:.4f} N/W ; FM(A=2Rb) {FM:.3f}")
+ print("mean |F| per revolution:", ", ".join(f"{x:.2f}" for x in per_rev))
+ if len(per_rev) >= 2:
+     print(f"last cycle-to-cycle change {100 * (per_rev[-1] - per_rev[-2]) / per_rev[-2]:+.1f} %")
+-for j in range(1, 5):
+-    b = read("forces_blade%d" % j)
++for j, (b, _) in enumerate(blades, 1):
+     if b:
+         fx = tmean(b, t0, tend, lambda r: r[1][0])[0] * scale; fy = tmean(b, t0, tend, lambda r: r[1][1])[0] * scale
+         print(f"  blade{j} mean force ({fx:.2f}, {fy:.2f}) N")
+ if a.csv:
+     with open(a.csv, "w") as fh:
+-        fh.write("t,psi_deg,Fx_N,Fy_N,Mz_Nm" + chr(10))
+-        for r in tot:
+-            fh.write(f"{r[0]:.8g},{math.degrees(omega * r[0]):.4f},{r[1][0] * scale:.6g},{r[1][1] * scale:.6g},{r[2][2] * scale:.6g}" + chr(10))
++        fh.write("t,psi_deg,Fx_N,Fy_N,Mz_Nm,P_W" + chr(10))
++        for r, p in zip(tot, power):
++            fh.write(f"{r[0]:.8g},{math.degrees(omega * r[0]):.4f},{r[1][0] * scale:.6g},{r[1][1] * scale:.6g},{r[2][2] * scale:.6g},{p[1]:.6g}" + chr(10))
+     print("wrote", a.csv)
+--- a/cfd/results/cyclo2d_og_prod/analyse_v18.py
++++ b/cfd/results/cyclo2d_og_prod/analyse_v18.py
+@@ -58,7 +58,7 @@
+ 
+ def history(csv):
+     d = np.genfromtxt(csv, delimiter=",", names=True)
+-    return d["t"], d["Fx_N"], d["Fy_N"], d["Mz_Nm"]
++    return d["t"], d["Fx_N"], d["Fy_N"], d["P_W"]
+ 
+ 
+ def per_rev(t, f, period):
+@@ -66,7 +66,8 @@
+     out = []
+     dt = np.diff(t, prepend=t[0])
+     k = 0
+-    while (k + 1) * period <= t[-1] + 1e-12:
++    tol = 1e-6 * period
++    while (k + 1) * period <= t[-1] + tol:
+         m = (t > k * period) & (t <= (k + 1) * period + 1e-12)
+         out.append(np.sum(f[m] * dt[m]) / np.sum(dt[m]))
+         k += 1
+@@ -85,9 +86,9 @@
+     r = post(case, csv=csv)
+     r.update(period=period, omega=omega, rpm=float(m["rpm"]), cells=int(m["cells_gmsh"]))
+     if csv:
+-        t, fx, fy, mz = history(csv)
++        t, fx, fy, pw = history(csv)
+         Tr = np.hypot(per_rev(t, fx, period), per_rev(t, fy, period))
+-        Pr = np.abs(per_rev(t, mz, period)) * omega
++        Pr = per_rev(t, pw, period)          # full input power, pitching work included
+         r["per_rev_T"] = Tr.round(3).tolist(); r["per_rev_P"] = Pr.round(2).tolist()
+         # statistical uncertainty: std of the last 4 revolution means / sqrt(2) (2-rev average), plus drift
+         last = Tr[-4:]
+@@ -120,17 +121,22 @@
+ # (our spider ends are partly closed, so a fully open end bounds the power). The first draft used 0.85 / 1.65,
+ # which implied a 3D FM of 0.29, below every measured cyclorotor in our library ([FT 0101] 0.44, [FT 0206] 0.54).
+ K = {"low": dict(kT=0.90, kP=1.55), "central": dict(kT=0.95, kP=1.35), "high": dict(kT=1.00, kP=1.15)}
+-ref = res.get("medium") or res.get("coarse")
+ base = res["coarse"]
++# The medium grid replaces the baseline only if it ran to the same revolution. The 8-rev medium case is compared
++# at revs 7-8, where power still drifts, so it gives a grid difference and not a new baseline.
++use_medium = "medium" in res and res["medium"]["nrev"] >= base["nrev"] - 1e-3
++ref = res["medium"] if use_medium else base
+ # numerical uncertainty on the 2D value (fraction): grid (GCI) + statistics, RSS
+ def _z(x):
+     return 0.0 if x is None or (isinstance(x, float) and math.isnan(x)) else x
+ 
+ 
+-U_T = math.hypot(gci["T"]["GCI_fine"] if gci else 0.05, _z(base.get("U_stat_T")))
+-U_P = math.hypot(gci["P"]["GCI_fine"] if gci else 0.08, _z(base.get("U_stat_P")))
++# GCI_fine belongs to the medium grid. On the coarse baseline the index is r^p times larger (p = 2 as above).
++on_ref = 1.0 if use_medium or not gci else gci["r"] ** 2
++U_T = math.hypot(on_ref * gci["T"]["GCI_fine"] if gci else 0.05, _z(base.get("U_stat_T")))
++U_P = math.hypot(on_ref * gci["P"]["GCI_fine"] if gci else 0.08, _z(base.get("U_stat_P")))
+ T2, P2, n0 = ref["T"], ref["P"], base["rpm"]
+-band = {"U_num_T": U_T, "U_num_P": U_P, "T2D": T2, "P2D_aero": P2, "rpm_ref": n0, "source": "medium" if "medium" in res else "coarse"}
++band = {"U_num_T": U_T, "U_num_P": U_P, "T2D": T2, "P2D_aero": P2, "rpm_ref": n0, "source": "medium" if use_medium else "coarse"}
+ for name, k in K.items():
+     # thrust low edge: low k_T and -U_T; power high edge (pessimistic) pairs with the low-thrust edge
+     sT = {"low": 1 - U_T, "central": 1.0, "high": 1 + U_T}[name]
+@@ -191,11 +197,11 @@
+         f = tmp / ("history_%s.csv" % lev)
+         if lev not in res or not f.exists():
+             continue
+-        t, fx, fy, mz = history(f)
++        t, fx, fy, pw = history(f)
+         per = res[lev]["period"]
+         m = t > t[-1] - per
+         psi = ((t[m] - (t[-1] - per)) / per) * 360
+-        for axx, y, nm in zip(axs, (fx[m], fy[m], mz[m] * res[lev]["omega"]), ("Fx (N)", "Fy (N)", "aero power  Mz·Ω (W)")):
++        for axx, y, nm in zip(axs, (fx[m], fy[m], pw[m]), ("Fx (N)", "Fy (N)", "input power incl. pitching (W)")):
+             from scipy.signal import medfilt
+             axx.plot(psi, y, color=col[lev], lw=0.6, alpha=0.25)
+             axx.plot(psi, medfilt(y, 9), color=col[lev], lw=1.8, label=lab[lev].split(" (")[0] + ", median of 9")
+@@ -203,7 +209,7 @@
+     for axx in axs:
+         axx.set_xlabel("rotor azimuth, last rev (deg)"); axx.set_xticks([0, 90, 180, 270, 360])
+     axs[0].legend(frameon=False, fontsize=8, loc="upper left")
+-    fig.text(0.01, 0.01, "faint: raw samples (step-to-step odd-even oscillation, numerical; filtering moves the mean T by +1.1 %, P by +1.6 %)", fontsize=7, color=INK2)
++    fig.text(0.01, 0.01, "faint: raw samples (step-to-step odd-even oscillation, numerical; filtering moves the mean T by +1.1 %)", fontsize=7, color=INK2)
+     fig.tight_layout(rect=(0, 0.04, 1, 1)); fig.savefig(FIG / "f2_phase_resolved.png", dpi=160); plt.close(fig)
+ 
+     # F3: 3D thrust band and shaft power vs rpm (two panels, shared x; no dual axis)
+--- a/cfd/rerun/audit_1880.py
++++ b/cfd/rerun/audit_1880.py
+@@ -1,7 +1,10 @@
+ """Read-only audit of the archived 1880 result: revolution 8, restart overlaps, blade spread, scaling."""
+-import math, re
++import math, re, sys
+ from pathlib import Path
+ 
++sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools" / "cfd"))
++from input_power import power_history, read_meta  # noqa: E402
++
+ RES = Path(__file__).resolve().parents[1] / "results"
+ NUM = r"[-+]?\d*\.?\d+(?:[eE][-+]?\d+)?"
+ 
+@@ -36,7 +39,7 @@
+ 
+ 
+ def as_tool(segs):
+-    # what post_forces.py does: forces.dat only, sort, merge exact repeats
++    # what post_forces.py did until 2026-11-22: forces.dat only, sort, merge exact repeats
+     rows = sorted([r for f, s in segs if f.name == "forces.dat" for r in s], key=lambda r: r[0])
+     out = []
+     for r in rows:
+@@ -59,20 +62,31 @@
+     return [250 * x / den for x in n]
+ 
+ 
++def pmean(series, t0, t1):
++    num = den = 0.0
++    for a, b in zip(series, series[1:]):
++        if t0 < b[0] <= t1 + 1e-9:
++            num += (b[0] - a[0]) * b[1]
++            den += b[0] - a[0]
++    return num / den
++
++
+ out = {}
+ for case, last in (("cyclo2d_og_1880", 8), ("cyclo2d_og_prod", 12)):
+     p, w = meta(case)
+     segs = segments(case)
++    tot, _, orb, pit = power_history(RES / case, read_meta(RES / case))
++    series = [(r[0], 250 * (o + q)) for r, o, q in zip(tot, orb, pit)]   # input power, pitching work included
+     print("==", case)
+     for f, s in segs:
+         print("  file %s/%s t %.10g..%.10g (rev %.3f..%.3f) n=%d" % (f.parent.name, f.name, s[0][0], s[-1][0], s[0][0] / p, s[-1][0] / p, len(s)))
+-    for label, rows in (("as post_forces", as_tool(segs)), ("overlap removed", clean(segs))):
++    for label, rows in (("exact-repeat merge", as_tool(segs)), ("overlap removed", clean(segs))):
+         pr = [math.hypot(*mean(rows, k * p, (k + 1) * p)[:2]) for k in range(last)]
+         print("  [%s] samples %d, per-rev %s" % (label, len(rows), ", ".join("%.3f" % x for x in pr)))
+         print("     last change rev %d->%d: %+.2f %%" % (last - 1, last, 100 * (pr[-1] / pr[-2] - 1)))
+         for end in sorted({8, last}):
+             fx, fy, mz = mean(rows, (end - 2) * p, end * p)
+-            out[case, label, end] = T, P = math.hypot(fx, fy), abs(mz * w)
++            out[case, label, end] = T, P = math.hypot(fx, fy), pmean(series, (end - 2) * p, end * p)
+             print("     revs %d-%d: T %.4f P %.3f" % (end - 1, end, T, P))
+     mags = [math.hypot(*mean(clean(segments(case, "forces_blade%d" % j)), (last - 2) * p, last * p)[:2]) for j in range(1, 5)]
+     print("  blade |F|", ["%.3f" % x for x in mags], "max/min-1 = %.2f %%" % (100 * (max(mags) / min(mags) - 1)))
+@@ -84,4 +98,4 @@
+     print("vs prod revs %d-%d: dT %+.3f %% dP %+.3f %% exponents %.3f %.3f" % (
+         end - 1, end, 100 * (T1 / (T0 * r * r) - 1), 100 * (P1 / (P0 * r ** 3) - 1),
+         math.log(T1 / T0) / math.log(r), math.log(P1 / P0) / math.log(r)))
+-print("vs B0: dT %+.3f %% dP %+.3f %%" % (100 * (T1 / 8.40 - 1), 100 * (P1 / 101.9 - 1)))
++print("vs B0: dT %+.3f %% dP %+.3f %%" % (100 * (T1 / 8.40 - 1), 100 * (P1 / 112.75 - 1)))
+--- /dev/null
++++ b/tools/cfd/input_power.py
+@@ -0,0 +1,136 @@
++"""Force histories and mechanical input power of the 2D cyclorotor CFD cases.
++
++Power (CFD_methodology.md, "Required outputs", item 2):
++    P = -sum_b [ F_b . v_pivot,b + M_p,b * (Omega + d theta/dt) ]
++      = omega * Mz_total - sum_b M_p,b * d theta_b/dt          (clockwise rotor, omega > 0)
++The second term is the work of pitching the blades through the four-bar. |Mz| * omega alone misses it.
++
++The forces functionObject writes each blade moment about a FIXED CofR (the initial pivot position). It is
++moved to the moving pivot with  M_p = M_C + (C - P) x F. Using M_C directly gives a wrong pitching term.
++
++The motion (ramp, four-bar) is the one make_cyclo2d.py prescribes. case_meta.txt is checked against its
++own pitch0_deg, so a wrong eccentric or rod length is refused and never used silently.
++"""
++import ast
++import math
++import re
++from pathlib import Path
++
++NUM = re.compile(r"[-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?")
++N_BLADES, R, CRANK = 4, 0.110, 0.025        # as make_cyclo2d.py
++
++
++def read_meta(case):
++    lines = (Path(case) / "case_meta.txt").read_text().splitlines()
++    return dict(line.split(" = ", 1) for line in lines if " = " in line)
++
++
++def read_history(case, name):
++    """Return (rows, CofR). rows = [(t, (Fx, Fy, Fz), (Mx, My, Mz))], pressure + viscous.
++
++    Every segment (forces.dat, forces_<time>.dat) is read. A restart supersedes whatever the killed
++    segment wrote after the restart time. Incomplete last lines of a running case are ignored.
++    """
++    segments, cofr = [], None
++    for f in (Path(case) / "postProcessing" / name).glob("*/forces*.dat"):
++        rows = []
++        for line in f.read_text().splitlines():
++            if line.startswith("#"):
++                if "CofR" in line:
++                    cofr = tuple(float(x) for x in NUM.findall(line.split(":", 1)[1])[:3])
++                continue
++            if not line.rstrip().endswith("))"):
++                continue
++            v = [float(x) for x in NUM.findall(line)]
++            if len(v) >= 13:
++                rows.append((v[0], (v[1] + v[4], v[2] + v[5], v[3] + v[6]), (v[7] + v[10], v[8] + v[11], v[9] + v[12])))
++        if rows:
++            segments.append((rows[0][0], float(f.parent.name), f.name, rows))
++    if not segments:
++        raise ValueError(f"no {name} data under {Path(case) / 'postProcessing'}")
++    merged = []
++    for start, _, _, rows in sorted(segments):
++        while merged and merged[-1][0] >= start - 1e-12:
++            merged.pop()
++        merged.extend(rows)
++    return merged, cofr
++
++
++def _wrap(angle):
++    return (angle + math.pi) % (2 * math.pi) - math.pi
++
++
++class Motion:
++    """Prescribed rotor angle and blade pitch of one case."""
++
++    def __init__(self, meta):
++        self.omega, self.period = float(meta["omega"]), float(meta["period"])
++        self.ramp = float(meta.get("ramp_revs", 0.0)) * self.period
++        self.e = float(meta.get("ecc_mm", 14.0)) / 1000       # cases older than these keys used 14 / 115.08
++        self.rod = float(meta.get("rod_mm", 115.08)) / 1000
++        if "pitch0_deg" not in meta:
++            raise ValueError("case_meta.txt has no pitch0_deg, so the prescribed motion cannot be verified")
++        stored = ast.literal_eval(meta["pitch0_deg"])
++        for j, want in enumerate(stored):
++            got = math.degrees(self.pitch(2 * math.pi * j / N_BLADES))
++            if abs(got - want) > 1e-3:
++                raise ValueError(f"blade {j + 1}: pitch from ecc_mm / rod_mm is {got:.4f} deg but pitch0_deg says "
++                                 f"{want:.4f} deg; case_meta.txt does not describe this case's motion")
++
++    def pitch(self, az):
++        """Nose-out pitch at azimuth az (same branch as make_cyclo2d.alpha)."""
++        wx, wy = R * math.cos(az) - self.e, R * math.sin(az)
++        w = math.hypot(wx, wy)
++        c = (self.rod ** 2 - CRANK ** 2 - w ** 2) / (2 * CRANK * w)
++        b, d = math.atan2(wy, wx), math.acos(max(-1.0, min(1.0, c)))
++        tangent = az - math.pi / 2
++        return min(_wrap(b - d - tangent), _wrap(b + d - tangent), key=abs)
++
++    def spin(self, t):
++        """(rotor angle, angular speed), both positive clockwise."""
++        if t < self.ramp:
++            x = math.pi * t / self.ramp
++            return 0.5 * self.omega * (t - self.ramp / math.pi * math.sin(x)), 0.5 * self.omega * (1 - math.cos(x))
++        return 0.5 * self.omega * self.ramp + self.omega * (t - self.ramp), self.omega
++
++    def blade(self, j, angle, speed, h=1e-6):
++        """Pivot position and pitch rate of blade j."""
++        az = 2 * math.pi * j / N_BLADES - angle
++        slope = _wrap(self.pitch(az + h) - self.pitch(az - h)) / (2 * h)
++        return R * math.cos(az), R * math.sin(az), -speed * slope
++
++
++def power_history(case, meta, t_end=None):
++    """Return (total, blades, orbital, pitching): histories cut at the time that every file has reached,
++    and the two power terms [W per 2D span] at each sample of the total. Input power = orbital + pitching."""
++    motion = Motion(meta)
++    total, _ = read_history(case, "forces_total")
++    blades = [read_history(case, f"forces_blade{j + 1}") for j in range(N_BLADES)]
++    end = min([total[-1][0]] + [rows[-1][0] for rows, _ in blades] + ([] if t_end is None else [t_end]))
++    total = [r for r in total if r[0] <= end + 1e-12]
++    for j, (rows, cofr) in enumerate(blades):
++        if cofr is None:
++            raise ValueError(f"forces_blade{j + 1}: no CofR in the file header; the pivot moment cannot be formed")
++    blades = [([r for r in rows if r[0] <= end + 1e-12], cofr) for rows, cofr in blades]
++
++    orbital, pitching, at = [], [], [0] * N_BLADES
++    for t, _, M in total:
++        angle, speed = motion.spin(t)
++        orbital.append(speed * M[2])
++        work = 0.0
++        for j, (rows, cofr) in enumerate(blades):
++            k = at[j]
++            while k + 1 < len(rows) and rows[k + 1][0] <= t:
++                k += 1
++            at[j] = k
++            t0, F0, M0 = rows[k]
++            t1, F1, M1 = rows[min(k + 1, len(rows) - 1)]
++            f = (t - t0) / (t1 - t0) if t1 > t0 and t > t0 else 0.0
++            fx = F0[0] + f * (F1[0] - F0[0])
++            fy = F0[1] + f * (F1[1] - F0[1])
++            mc = M0[2] + f * (M1[2] - M0[2])
++            px, py, rate = motion.blade(j, angle, speed)
++            mp = mc + (cofr[0] - px) * fy - (cofr[1] - py) * fx
++            work -= mp * rate
++        pitching.append(work)
++    return total, blades, orbital, pitching
+--- /dev/null
++++ b/tools/tests/test_post_forces.py
+@@ -0,0 +1,243 @@
++"""Regression tests for the CFD power post-processing (audit 2026-11-22, causes C01 and H06).
++
++Input power of the prescribed-motion rotor (CFD_methodology.md, "Required outputs", item 2):
++    P = -sum_b [ F_b . v_pivot,b + M_p,b * (Omega + d theta/dt) ]
++The forces functionObject writes blade moments about a FIXED point, so they must be moved to the moving pivot.
++"""
++import json
++import math
++import re
++import shutil
++import subprocess
++import sys
++from pathlib import Path
++
++import numpy as np
++import pytest
++
++ROOT = Path(__file__).resolve().parents[2]
++sys.path.insert(0, str(ROOT))
++from tools.cyclo import vectoring  # noqa: E402  (independent kinematics for the expected values)
++
++POST = ROOT / "tools" / "cfd" / "post_forces.py"
++RESULTS = ROOT / "cfd" / "results"
++R, SPAN3D, SPAN2D = 0.110, 0.250, 0.001
++SCALE = SPAN3D / SPAN2D
++RPM = 2284.0
++OMEGA = RPM * 2 * math.pi / 60
++PERIOD = 2 * math.pi / OMEGA
++NSTEP = 180             # samples per revolution
++M0, Q = 0.12, 0.001     # blade couple about the moving pivot: M0 - Q * theta_dot [N m, 250 mm span]
++FX, FY = 2.0, 0.25      # constant force on each blade through its pivot [N, 250 mm span]
++
++
++def run(script, *args, ok=True):
++    p = subprocess.run([sys.executable, "-B", str(script), *map(str, args)], capture_output=True, text=True)
++    if ok:
++        assert p.returncode == 0, p.stderr
++    return p
++
++
++def number(pattern, text):
++    m = re.search(pattern + r"\s*([-+]?\d+(?:\.\d+)?)", text)
++    assert m, f"{pattern!r} not found in:\n{text}"
++    return float(m.group(1))
++
++
++def per_rev(text):
++    return [float(v) for v in re.search(r"mean \|F\| per revolution:(.*)", text).group(1).split(",")]
++
++
++def synthetic_rows(revs, ramp=0.0, force=1.0):
++    n = int(revs * NSTEP)
++    t = np.linspace(0.0, revs * PERIOD, n + 1)
++    Tr = ramp * PERIOD
++    if ramp:
++        in_ramp = t < Tr
++        ang = np.where(in_ramp, 0.5 * OMEGA * (t - Tr / math.pi * np.sin(math.pi * t / Tr)),
++                       0.5 * OMEGA * Tr + OMEGA * (t - Tr))
++        om = np.where(in_ramp, 0.5 * OMEGA * (1 - np.cos(math.pi * t / Tr)), OMEGA)
++    else:
++        ang, om = OMEGA * t, np.full_like(t, OMEGA)
++    h = 1e-6
++    blades, mz_total = {}, np.zeros_like(t)
++    for j in range(4):
++        az = j * math.pi / 2 - ang
++        dth = (vectoring.pitch(az + h) - vectoring.pitch(az - h)) / (2 * h)
++        Mp = (M0 - Q * (-om * dth)) / SCALE
++        fx, fy = np.full_like(t, FX * force / SCALE), np.full_like(t, FY * force / SCALE)
++        px, py = R * np.cos(az), R * np.sin(az)
++        c = (R * round(math.cos(j * math.pi / 2)), R * round(math.sin(j * math.pi / 2)))
++        Mc = Mp + (px - c[0]) * fy - (py - c[1]) * fx           # moment about the fixed CofR
++        blades["forces_blade%d" % (j + 1)] = (c, fx, fy, Mc)
++        mz_total += Mp + px * fy - py * fx
++    blades["forces_total"] = ((0.0, 0.0), np.full_like(t, 4 * FX * force / SCALE),
++                              np.full_like(t, 4 * FY * force / SCALE), mz_total)
++    return t, blades
++
++
++def write_forces(case, t, data, start="0", keep=None, fname="forces.dat", factor=1.0):
++    keep = np.ones_like(t, bool) if keep is None else keep
++    for name, ((cx, cy), fx, fy, mz) in data.items():
++        d = case / "postProcessing" / name / start
++        d.mkdir(parents=True, exist_ok=True)
++        out = ["# Forces", "# CofR          : (%.8e %.8e 0.00000000e+00)" % (cx, cy),
++               "# Time          forces(pressure viscous)\tmoments(pressure viscous)"]
++        for ti, a, b, m in zip(t[keep], fx[keep] * factor, fy[keep] * factor, mz[keep] * factor):
++            out.append("%.10g\t((%.10e %.10e 0) (0 0 0)) ((0 0 %.10e) (0 0 0))" % (ti, a, b, m))
++        (d / fname).write_text("\n".join(out) + "\n")
++
++
++def write_meta(case, revs, ramp=0.0, ecc_mm=14.0, cells=248194):
++    pitch0 = [float(np.degrees(vectoring.pitch(np.array([j * math.pi / 2])))[0]) for j in range(4)]
++    case.mkdir(parents=True, exist_ok=True)
++    (case / "case_meta.txt").write_text(
++        f"ramp_revs = {ramp}\necc_mm = {ecc_mm}\nrod_mm = 115.08\nrpm = {RPM}\nomega = {OMEGA!r}\n"
++        f"period = {PERIOD!r}\nrevs = {revs}\nspan = {SPAN2D}\ncells_gmsh = {cells}\npitch0_deg = {pitch0}\n")
++
++
++def make_case(case, revs=6, ramp=0.0, force=1.0, cells=248194):
++    write_meta(case, revs, ramp, cells=cells)
++    t, data = synthetic_rows(revs, ramp, force)
++    write_forces(case, t, data)
++    return case
++
++
++def expected_power():
++    az = np.linspace(0, 2 * math.pi, 3600, endpoint=False)
++    h = 1e-6
++    dth = (vectoring.pitch(az + h) - vectoring.pitch(az - h)) / (2 * h)
++    orbital = 4 * M0 * OMEGA
++    return orbital, 4 * Q * OMEGA ** 2 * float(np.mean(dth ** 2))
++
++
++@pytest.mark.parametrize("ramp", [0.0, 2.0])
++def test_power_includes_the_work_of_pitching_the_blades(tmp_path, ramp):
++    out = run(POST, make_case(tmp_path / "case", revs=6, ramp=ramp)).stdout
++    orbital, pitching = expected_power()
++    assert number("aero power", out) == pytest.approx(orbital + pitching, abs=0.3)
++
++
++@pytest.mark.parametrize("case,thrust,power", [
++    ("cyclo2d_og_prod", 13.01, 209.95),
++    ("cyclo2d_og_1880", 8.66, 115.09),
++    ("cyclo2d_nobl", 8.40, 112.75),
++    ("cyclo2d_e15", 9.59, 151.46),
++    ("cyclo2d_e16", 9.49, 169.60),
++])
++def test_archived_cases_give_input_power_and_unchanged_thrust(case, thrust, power):
++    out = run(POST, RESULTS / case).stdout
++    assert number("thrust T =", out) == thrust
++    assert number("aero power", out) == pytest.approx(power, abs=0.15)
++
++
++def test_last_revolution_is_listed_when_end_time_is_rounded_just_below_it(tmp_path):
++    case = tmp_path / "case"
++    write_meta(case, 6)
++    t, data = synthetic_rows(6)
++    t = t.copy()
++    t[-1] -= 2e-11                      # what endTime with 10 significant digits does
++    write_forces(case, t, data)
++    assert len(per_rev(run(POST, case).stdout)) == 6
++
++
++def test_restart_supersedes_what_the_killed_segment_wrote_after_the_checkpoint(tmp_path):
++    case = tmp_path / "case"
++    write_meta(case, 6)
++    t, data = synthetic_rows(6)
++    cut = 4.5 * PERIOD
++    write_forces(case, t, data, keep=t < cut)
++    stale = (t >= cut) & (t < 5.5 * PERIOD)
++    for name in data:                   # stale tail of the killed run, at times the restart does not repeat
++        f = case / "postProcessing" / name / "0" / "forces.dat"
++        bad = ["%.10g\t((9 9 0) (0 0 0)) ((0 0 9) (0 0 0))" % (ti + 0.3 * PERIOD / NSTEP) for ti in t[stale]]
++        f.write_text(f.read_text() + "\n".join(bad) + "\n")
++    write_forces(case, t, data, start="%.10g" % cut, keep=t >= cut)
++    out = run(POST, case).stdout
++    assert number("thrust T =", out) == pytest.approx(math.hypot(4 * FX, 4 * FY), abs=0.01)
++
++
++def test_restart_file_with_a_time_suffix_is_read(tmp_path):
++    case = tmp_path / "case"
++    write_meta(case, 6)
++    t, data = synthetic_rows(6)
++    write_forces(case, t, data, keep=t < 3 * PERIOD)
++    write_forces(case, t, data, keep=t >= 3 * PERIOD, fname="forces_0.dat")
++    assert number("simulated", run(POST, case).stdout) == pytest.approx(6.0, abs=0.01)
++
++
++def test_half_written_last_line_of_a_running_case_is_ignored(tmp_path):
++    case = make_case(tmp_path / "case")
++    f = case / "postProcessing" / "forces_total" / "0" / "forces.dat"
++    f.write_text(f.read_text() + "%.10g\t((9 9 0) (0 0 0)) ((0 0 9) (0 0 0" % (6.01 * PERIOD))
++    assert number("simulated", run(POST, case).stdout) == pytest.approx(6.0, abs=0.001)
++
++
++def test_a_running_case_is_cut_at_the_time_every_force_file_has_reached(tmp_path):
++    case = make_case(tmp_path / "case")
++    f = case / "postProcessing" / "forces_blade3" / "0" / "forces.dat"
++    f.write_text("\n".join(f.read_text().splitlines()[:-NSTEP // 2]) + "\n")
++    assert number("simulated", run(POST, case).stdout) == pytest.approx(5.5, abs=0.01)
++
++
++def test_metadata_that_does_not_match_the_prescribed_pitch_is_refused(tmp_path):
++    case = make_case(tmp_path / "case")
++    f = case / "case_meta.txt"
++    f.write_text(f.read_text().replace("ecc_mm = 14.0", "ecc_mm = 15.0"))
++    p = run(POST, case, ok=False)
++    assert p.returncode != 0 and "pitch0_deg" in p.stderr
++
++
++def test_missing_blade_forces_are_an_error_not_an_orbital_only_power(tmp_path):
++    case = make_case(tmp_path / "case")
++    shutil.rmtree(case / "postProcessing" / "forces_blade2")
++    p = run(POST, case, ok=False)
++    assert p.returncode != 0 and "forces_blade2" in p.stderr
++
++
++def test_csv_history_carries_the_input_power(tmp_path):
++    csv = tmp_path / "history.csv"
++    run(POST, make_case(tmp_path / "case"), "--csv", csv)
++    d = np.genfromtxt(csv, delimiter=",", names=True)
++    assert "P_W" in d.dtype.names
++    orbital, pitching = expected_power()
++    assert np.mean(d["P_W"][-2 * NSTEP:]) == pytest.approx(orbital + pitching, abs=0.5)
++
++
++@pytest.fixture(scope="module")
++def analysed(tmp_path_factory):
++    root = tmp_path_factory.mktemp("project")
++    here = root / "cfd" / "results" / "cyclo2d_og_prod"
++    here.mkdir(parents=True)
++    shutil.copy(RESULTS / "cyclo2d_og_prod" / "analyse_v18.py", here)
++    skip = shutil.ignore_patterns("__pycache__")
++    shutil.copytree(ROOT / "tools" / "cfd", root / "tools" / "cfd", ignore=skip)
++    shutil.copytree(ROOT / "tools" / "cyclo", root / "tools" / "cyclo", ignore=skip)
++    make_case(here, revs=12)
++    medium = make_case(root / "cfd" / "results" / "cyclo2d_og_medium", revs=8, force=1.1, cells=446224)
++    run(here / "analyse_v18.py", "--medium", medium, "--b0", root / "none")
++    return json.loads((here / "summary_v18.json").read_text())
++
++
++def test_analysis_per_revolution_power_is_the_input_power(analysed):
++    orbital, pitching = expected_power()
++    p = analysed["coarse"]["per_rev_P"]
++    assert len(p) == 12 and p[-1] == pytest.approx(orbital + pitching, abs=0.5)
++
++
++def test_shorter_medium_run_does_not_replace_the_converged_baseline(analysed):
++    assert analysed["band"]["source"] == "coarse"
++    assert analysed["band"]["T2D"] == pytest.approx(analysed["coarse"]["T"])
++
++
++def test_uncertainty_on_the_coarse_baseline_uses_the_coarse_grid_index(analysed):
++    r, ea = analysed["gci"]["r"], analysed["gci"]["T"]["e_a"]
++    coarse_index = 3.0 * ea * r ** 2 / (r ** 2 - 1)
++    stat = analysed["coarse"]["U_stat_T"]
++    assert analysed["band"]["U_num_T"] == pytest.approx(math.hypot(coarse_index, stat), rel=1e-6)
++
++
++def test_audit_1880_prints_the_input_power():
++    out = run(ROOT / "cfd" / "rerun" / "audit_1880.py").stdout
++    powers = [float(x) for x in re.findall(r"revs \d+-\d+: T [\d.]+ P ([\d.]+)", out)]
++    assert any(abs(p - 209.95) < 0.2 for p in powers) and any(abs(p - 115.09) < 0.2 for p in powers), powers

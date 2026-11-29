@@ -1,0 +1,160 @@
+page,location,quantity,report_value,recomputed_value,status,source_or_method
+5,margins,"main bearing C, C0 (61804-2RS1)",4.03 / 2.32 kN,4.03 / 2.32 kN,OK,SKF distributor data
+44,ref 16,bearing catalogue ratings,"C 4.03, C0 2.32 kN",same,OK,SKF distributor data
+5,margins,bearing speed limit,(implicit),13 000 rpm > 2505,OK,SKF distributor data
+5,margins,L10 at peak load,10 050 h,"10 050 h at 53.8 N, 2490 rpm, belt 100 N (project method)",OK,hand; r15
+5,margins,s0 'at peak load',5.01,6.6 at that peak; 5.01 belongs to 70.9 N + belt 130 N,INCONSISTENT,A05-012
+5,margins,L10 margin,20x,20.1x peak; 8.8x design case; 7.8x as built,INCONSISTENT,A05-012
+5,margins,s0 margin,3.3x,3.34x,OK,5.01/1.5
+11,2.2 row 6,L10 / s0,10 050 h / 5.01,two load cases,INCONSISTENT,A05-012
+27,7.2,L10 / s0,10 050 h / 5.01,two load cases,INCONSISTENT,A05-012
+30,conclusion,L10,10 050 h,4 400 h in the s0 load case,INCONSISTENT,A05-012
+31,8,L10 / s0,10 050 h / 5.01,two load cases,INCONSISTENT,A05-012
+39,readiness,L10,10 050 h,case-dependent,INCONSISTENT,A05-012
+49,F9,L10 / s0,10 050 h / 5.01,two load cases,INCONSISTENT,A05-012
+5,margins,shaft FOS at peak,3.06,3.06 with project loads; 2.11 as built (1.73-2.34),WRONG,"r11, r15; A05-013"
+5,margins,shaft FOS margin,+53 %,+53 % arithmetic; +5 % as built (-13 to +17 %),WRONG,A05-013
+27,7.2,shaft stress at peak,49 MPa,48.97 MPa (project load),OK,31.862 x 53.79/35
+27,7.2,shaft stress at '60 N',65 MPa,64.6 MPa at 70.9 N; 54.6 at 60 N,INCONSISTENT,A05-013
+27,7.2,shaft FOS at design load,3.72 vs 240,3.72 at 70.9 N (2.32 vs 150),INCONSISTENT,A05-013
+11,2.2 row 3,shaft FOS,3.06,2.1 as built,WRONG,A05-013
+38,readiness,shaft FOS,3.06,2.1 as built,WRONG,A05-013
+49,F9,shaft FOS vs 240 at peak,4.90,4.90 (project load),OK,240/48.97
+6,margins,strut Euler SF,2.25,3.55 on v21.1; 1.90 by the report's own scaling,WRONG,r07; A05-022
+6,margins,strut SF margin,+12.5 %,+77 % on v21.1 geometry,WRONG,r07
+27,7.2,strut Euler SF,2.25,3.55,WRONG,r07
+30,conclusion,strut Euler SF,2.25,3.55,WRONG,r07
+49,F13,strut Euler SF,2.25,3.55,WRONG,r07
+27,7.2,strut Euler load v19 basis,3.32 x 0.68,reproduced,OK,frame_opt4.json; hand
+6,margins,vibration separation,10.2 %,not established; stored roots break the eigenvalue bound,WRONG,"r02, r04; A05-001"
+6,margins,vibration margin-of-margin,+2.0 %,"arithmetic right, base value wrong",WRONG,A05-001
+6,margins,10.2 % arithmetic from stored modes,10.2 %,"10.21 % (92.026 vs 83.50 Hz, linear interpolation 2490-2515)",OK,JSON
+49,F8,denominator convention,relative to excitation,"convention not stated: 10.2 % of excitation, 9.3 % of the mode frequency",UNSUPPORTED,JSON
+49,F8,forward whirl 7.5 N/um,92.0 Hz,"107.0 Hz (same inputs, exact Coriolis)",WRONG,r04
+49,F8,backward whirl 7.5 N/um (stored),134.9 Hz,"97.8 Hz (same inputs, exact Coriolis)",WRONG,r04
+49,F8,"2P separation, project inputs + exact solver",10.2 %,17.1 % (not a usable value),WRONG,r04
+49,F8,"2P separation, CAD masses, 7.5 N/um, project formulation",10.2 %,3.0 %,WRONG,r14 C
+49,F8,"2P separation, CAD masses, 15 N/um",>= 10 %,8.3 %,WRONG,r14 C
+49,F8,"2P separation, CAD masses, 30 N/um",>= 10 %,11.2 %,OK,r14 C
+49,F8,"2P separation, as-built seat stiffness",>= 10 %,"0 % (crossing) without linkage, 0-5.5 % over sensitivities; 5.2 % with linkage (0 % with skin-and-foam inertia)",WRONG,r14 D; r20
+49,F8,"2P separation with linkage, project inputs",>= 10 %,"13.5 % at 7.5, 19.2 % at 15 N/um (5.4-17 % with the CG-offset distribution)",UNSUPPORTED,"r19, r20"
+49,F8,frame-4P separation,11.4 %,"10.0 % same model, as-built struts",WRONG,r05; A05-006
+49,F8,frame mode,186 Hz,183.7 Hz; shell 186 (179-199),WRONG,"r05, r08"
+15,item 1,worst 4P separation,12.3 %,10.0 %; 12.3 % is 188.3 Hz at 2515 rpm,WRONG,A05-006
+15,item 1,spider mode moved 30 % away at 2284 rpm,30 %,from v16/v17 Coriolis runs; not reproducible here,NOT_CHECKABLE,FEA Part 3
+6,margins,band 2455-2505 rpm,2480 +/- 25,2455-2505,OK,arithmetic
+6,margins,bracket,7.5-30 N/um,seats about 4.1 and 12.9 N/um,WRONG,r08; A05-003
+26,7.1,bracket,7.5-15 N/um calibrated,conflicts with 7.5-30; not calibrated,INCONSISTENT,A05-003
+7,open items,vibration 'verified',verified,not verified,UNSUPPORTED,"A05-001, A05-020"
+39,open items,vibration 'verified',verified,not verified,UNSUPPORTED,A05-001
+11,2.2 row 5,vibration margin,10.2 %,not established,WRONG,A05-001
+30,conclusion,vibration margin,10.2 %,not established,WRONG,A05-001
+26,7.1,as-built rotating mass in the modal model,216.4 g,206.3 g,WRONG,r11; A05-002
+5,summary,CAD rotating mass,216.4 g,216.4 g in CSV,OK,CSV
+6,margins,"3P separation, project JSON",not checked,0.5 % at 2505 rpm,WRONG,A05-005
+6,margins,"6P separation, project JSON",not checked,0.0 % in band,WRONG,A05-005
+6,margins,"8P separation, project JSON",not checked,0.0 % in band,WRONG,A05-005
+6,margins,motor 5.5P (225-230 Hz),not checked,"shell frame: 186 and 256 Hz nearest, 12 %",UNSUPPORTED,r08
+6,margins,drive torsion,not checked,100-400 Hz order of magnitude,NOT_CHECKABLE,A05-029
+30,Fig 15 caption,from every excitation,>= 10 %,false,WRONG,A05-005
+30,Fig 15 left,safe window plot,2275-2525,pre-plug model with spurious roots,WRONG,A05-019
+30,Fig 15 left,13 N line,2375 rpm,stale 2400 rpm study,WRONG,A05-019
+6,reason 2,10 N speeds outside resonance,well below rated,0.1-5.3 % separation in window_v21.json,INCONSISTENT,A05-018
+41,BT-8,2100 rpm dwell,planned,1.8 % in project window,INCONSISTENT,A05-018
+41,next phase,2750 rpm proof,passes 2P briefly,"0.4 % from 2P, 1.4 % from frame; plans say 2740 and 2604 rpm",WRONG,A05-017
+15,item 3,mean linkage force 2290 rpm,31.6 N,31.6046 N reproduced; 39.5 N with CAD parts,WRONG,r09
+15,item 3,mean linkage force 2480 rpm,37 N,37.07 N reproduced; 46.3 N as built (58.8 real shell),WRONG,r09
+26,7.1,linkage force,31.6 / 37 N,39.5 / 46.3 N,WRONG,r09
+26,7.1,60 N design force covers the peak,60 N,70.4 N scaled < 77.0 N as-built peak,WRONG,r09
+49,F8,pre-set with project inputs,12.42 mm,12.422 mm,OK,r12
+49,F8,pre-set with CAD linkage,12.42 mm,12.03 mm (11.50-12.44),WRONG,r12
+20,Fig 7,"e_eff from 12.4, project inputs",13.97 mm,13.973 mm,OK,r12
+20,Fig 7,e_eff from 12.4/12.42 as built,14 mm,14.54 mm,WRONG,r12
+20,Fig 7,rated thrust unchanged,unchanged,-0.1 % LOM-1 / -0.4 % CFD slope,INCONSISTENT,coupled_thrust.json
+20,Fig 7,-25 % compliance e_eff,13.51 mm,13.510 mm,OK,r12
+20,Fig 7,-25 % compliance T/W,2.465 / 2.578,below 2.5 with the report's slope; not in text,INCONSISTENT,A05-011
+20,Fig 7,+25 % compliance e_eff,14.52 mm,14.516 mm (project F),OK,r12
+6,margins,"limit speed +25 %, project inputs",2980 rpm,2989 rpm as built; 2980 is the 2400 rpm study,INCONSISTENT,r12; A05-010
+6,margins,"limit speed +25 %, CAD linkage",2980 rpm,2675 rpm,WRONG,r12; A05-008
+6,margins,fold rule,2728 rpm,2728 rpm,OK,1.1 x 2480
+6,margins,fold margin arithmetic,+9.2 %,+9.24 % from 2980,OK,arithmetic
+6,margins,fold margin as built,+9.2 %,-1.9 %,WRONG,r12
+49,F8,limit speed ratio,1.20 x rated,1.2016 from 2980,OK,arithmetic
+49,F8,"limit speed nominal, project inputs",3346 rpm,3342 rpm,OK,"r12, scan difference"
+49,F8,"limit speed nominal, CAD linkage",3346 rpm,2991 rpm,WRONG,r12
+30,Fig 15 right,speed on the figure,"rated 2490, 2739","2480, 2728",INCONSISTENT,A05-010
+41,BT-6,trim window,14.0-14.5 mm,"stored 12.4 mm gives 13.97, as-built 14.54: both outside",INCONSISTENT,r12
+41,BT-1,stop range,12.0-12.9 mm,required 11.5-12.4 mm,WRONG,r12
+20,Fig 7,compliance,0.0426 mm/N,0.041576 + 0.001 reproduced; about 0.039 corrected,WRONG,"r11, r12"
+20,Fig 7,"compliance, pin artefact",included,-0.00213 mm/N,WRONG,r11
+20,Fig 7,thrust counter-shift,omitted,0.22-0.28 mm,WRONG,r12
+20,6,loop gain at 14 mm,(stable),"0.21-0.33, stable below fold",OK,r12
+22,6.1,slot range 10-16 mm,10-16,covers all pre-sets; adjuster does not,OK,CAD source
+22,6.1,direction unchanged,unchanged,about 1.7 deg from aero transverse reaction,WRONG,r10; A05-025
+22,6.1,top pitch sensitivity,45.7 deg at 14 mm,45.71 deg,OK,r12
+27,7.2,frame compliance at rods,0.008 mm/N,0.00811 reproduced (v20); about 0.009 as built,WRONG,"r05, r12"
+27,7.2,pad tilt,0.21 deg,0.26 deg at 100 N on v21.1,WRONG,r08
+27,7.2,plate / pad / strut stress,11 / 25 / 25 MPa,v20 values; pad about 52 MPa at 130 N,WRONG,A05-023
+26,7.1,pad layered-solid method,0.28 deg at 130 N,"0.298 shell, 0.265 beam",OK,"r07, r08"
+26,7.1,plate tilt stiffness,674 N m/rad,"690 shell, 713 beam",OK,"r06, r08"
+26,7.1,bearing + frame 12.5 / 11.8 N/um,v21 frame,"v20 frame, reproduced",WRONG,r05
+26,7.1,beam check vs hand,0.3 %,1.424 vs 1.420 mm = 0.28 %,OK,FEA_report_v16.md:14
+26,7.1,reactions vs balance,2 %,1.4 % v19; 4.7 % v21.1,WRONG,"r01, r11"
+26,7.1,Campbell run speed,"2480 rpm, 25 steps","2400-2600 grid, eigen-solution",WRONG,A05-021
+29,Fig 13,cage run speed,2480 rpm,2490 rpm,INCONSISTENT,image title
+29,Fig 13,crank-pin stubs,omitted,plotted model has O2 pins at 1163 MPa,WRONG,cage_v21_1_stats.json
+26,7.1,torque taken at pulley,locked,motor and belt torsion omitted,UNSUPPORTED,A05-029
+26,7.1,CFRP tube modulus,110 GPa,about 90 GPa typical roll-wrapped,UNSUPPORTED,A05-024
+26,7.1,bolted at both plates,six rigid points,"184.1 Hz clamped, 138.2 Hz pinned: spans 4P; joint conflicts with strut foot",UNSUPPORTED,r16; A05-027
+26,7.1,bearing stiffness fit to C0,calibrated,1704 vs 2320 N,UNSUPPORTED,A05-026
+36,Fig 20,bearing span,70 mm,270.5 to 340.5 = 70,OK,CAD source
+36,Fig 20,"cartridge L, OD",77 / 35,77 / 35,OK,CAD source
+36,Fig 20,riser,32.8 mm,32.8 mm,OK,CAD source
+36,Fig 20,shaft,20 x 17.5,20 x 17.5,OK,CAD source
+36,Fig 20,inner spacer,not shown,required by the assembly plan; mass not booked,WRONG,A05-016
+34,assembly,G6.3 per spider,0.024 g at 110 mm,0.024 g,OK,6.3/omega x 216.4 g
+34,assembly,design unbalance,none,"160 g mm, 10.7 N, 30 x G6.3",WRONG,A05-014
+34,assembly,blade match 0.02 g,+/-0.02 g,consistent with G6.3; risk register says 0.2 g,INCONSISTENT,risk R20
+34,assembly,balance point on pivot,free,8-27 g of ballast,WRONG,A05-015
+34,assembly,axial play,0.1-0.2 mm,no spacer in CAD,INCONSISTENT,A05-016
+15,item 3,bearing move 20 to 70 mm helps life,yes,yes,OK,statics
+15,item 2,rotor torque for shaft,1.32 / 1.64 N m,low by the pitch work (A01-001),WRONG,"A01-001, A02-001, A06-001"
+11,2.2,turntable torque for bearing / steering,average about 0,see A01-002 / A02-002 / A06-002,WRONG,not re-derived
+52,S2,shaft 15 x 13 at 60 N,116.3 MPa,116.32 MPa,OK,r01
+52,S2,rotor shift,0.081 mm/N,"0.0812, of which 0.0067 is pin artefact",WRONG,r01
+52,S4,frame compliance v19,0.268 / 0.0047,stored values match; method uncalibrated,OK,template_results.json
+52,S8,6802 L10,1737 / 844 / 370 h,1737 / 844 / 370 h,OK,ISO 281 hand
+52,S8,6802 s0,3.6 / 2.8 / 2.1,3.59 / 2.82 / 2.14,OK,hand
+52,S9,Campbell v19,63 / 13 / 2.3 %,all roots violate the bound,WRONG,r02
+52,S10,v19 pre-set and fold,11.3 mm / 2630 / 2350,consistent with stored method run,OK,post_final method
+54,FEA method,static parser,Passed,static replica agrees to six digits,OK,r01
+54,FEA method,modal method,Passed,fails,WRONG,r02
+54,FEA meshes,cage node count,549,549 base nodes (v19 deck),OK,deck
+5,margins,"main bearing L10, as-built peak",10 050 h,3 900 h (2 500-6 100); 9 700 h at the cubic-mean load,WRONG,r15; A05-012
+5,margins,"main bearing s0, as-built peak",5.01,4.80 (4.2-5.6); pass kept,WRONG,r15; A05-012
+31,8 component table,L10 in the Bearings row,10 050 h,case-dependent; 3 900 h as built,INCONSISTENT,r15; A05-012
+27,7.2,"shaft stress, vector statics with project loads",49 MPa,49.2 MPa with CFD moment (42.9 without),OK,r15
+27,7.2,"shaft stress, as built",49 MPa,70.9 MPa (64-87),WRONG,r15; A05-013
+27,7.2,shaft torsion plus bending,bending governs,2.5 MPa shear at 1.64 N m; under 1 % on von Mises,OK,hand; r15
+27,7.2,shaft rotating-bending fatigue,150 MPa screen,"fully reversed, 1.5e5 cycles/h; no S-N data for the tube",NOT_CHECKABLE,needs tube coupon
+11,2.2 row 6,MR84ZZ life and static factor,ball-bearing rod eyes,"L10 >= 10 600 h, s0 >= 2.3",OK,r15; catalogue ratings
+11,2.2 row 6,684ZZ life and static factor,ball-bearing rod eyes,"L10 >= 92 600 h, s0 >= 4.9",OK,r15; catalogue ratings
+11,2.2 row 6,684ZZ oscillation at 41 Hz,not stated,69 deg total swing; fretting life not covered by ISO 281,NOT_CHECKABLE,needs wear rig
+31,8,turntable 6800 static factor,not stated,s0 2.2-3.8,OK,r15
+33,manufacturing,shaft-bearing fit,20 -0.005/-0.025,"0.025 clearance to 0.005 interference, bonded, untested on CFRP",UNSUPPORTED,A05-030
+34,assembly,preload against axial play,preload (0.1-0.2 mm play),all rings bonded: no preload possible as written,INCONSISTENT,A05-030
+27,7.2,hub bond shear,bonded,0.93 / 1.34 MPa at 77 N,OK,r17; A05-031
+27,7.2,hub peel into foam-core spider,not checked,0.70 / 1.27 MPa reversed,NOT_CHECKABLE,needs core allowable; A05-031
+34,assembly,pulley bond under torque,bonded and pinned,0.19 MPa shear,OK,hand
+34,assembly,pulley cross-pin in thin tube,bonded and pinned,pin diameter not specified,NOT_CHECKABLE,needs drawing
+26,7.1,mounting at both plates is necessary,bolted at both plates,"upper only 28.6 Hz, lower only 16.6 Hz: necessary",OK,r16
+51,K7,"linkage loads at 2290 rpm, v19 inputs",31.6 / 45.5 N,31.60 / 45.48 N,OK,r09
+51,K7,linkage loads at 2490 rpm,37 / 54 N,46.7 / 77.7 N with CAD v21.1 parts,WRONG,r09; A05-007
+49,F8,"whirl, independent lumped model",92.0 Hz forward below 134.8 Hz backward,"91.4 backward, 100.3 forward at 7.5 N/um (CAD masses)",WRONG,r17
+49,F8,"2P separation, CAD masses plus linkage, 7.5 N/um",10.2 %,9.2 % (5.0 % with skin-and-foam inertia),WRONG,"r20, r21"
+49,F8,"2P separation, CAD masses plus linkage, 15 N/um",>= 10 %,14.5 % (10.4 %),OK,r21
+52,S9,1P separation with linkage coupling,>= 63 %,2.5-54 %,UNSUPPORTED,"r20, r21; A05-004"
+9,specification,rated speed inside the vibration window,>= 10 % window,not established,WRONG,A05-001
+22,6.1,governor band justified by as-built Campbell,design_margin_study 9.8,withdrawn,WRONG,A05-001
+15,method table,rotor modes with gyroscopic effects,method valid,Coriolis step violates the eigenvalue bound,WRONG,r02; A05-001
+26,7.1,reactions without spin against equilibrium,261.7 N,261.7 N,OK,r17

@@ -1,0 +1,398 @@
+page,location,quantity,report_value,recomputed_value,status,source_or_method
+4,Opening paragraph,T/W low edge as the edge of the modelled band,2.642,2.642 with the offset trimmed; 2.465-2.578 untrimmed at -25 % compliance (shown only in Figure 7),INCONSISTENT,A08-002; coupled_thrust.json
+4,Evidence paragraph,bearing-stiffness test,BT tap test,no such test ID; BT-5b is the frame and cage tap test,INCONSISTENT,A08-016
+5,Margins table,mass limit for T/W 2.625,508.5 g,"508.49 g, so 508.4 rounded against the design",INCONSISTENT,A08-065; 13.09/(2.625 x 9.80665)
+5,Margins table,headroom to 2.625 on CAD mass,3.4 g,"3.39 g, so 3.3 rounded down",INCONSISTENT,A08-065
+5,Margins table,"module mass against the 2.625 floor, as specified",505.1 g pass,"at least 510.6 g with the specified spacer (2.614), before ballast and balance mass",WRONG,"A08-005, A08-003, A08-007"
+5,Margins table,mass limit for T/W 2.5,533.9 g,533.92 g,OK,13.09/(2.5 x 9.80665)
+5,Margins table,headroom to T/W 2.5,28.8 g,28.82 g on CAD mass; at least 41 g of ballast if blades are balanced as printed,INCONSISTENT,A08-003
+6,Margins table,blade spar static FOS,2.28,"2.2758, so 2.27 under the stated rounding rule",INCONSISTENT,blade_v211_plug20.json; A08-073
+6,Margins table,blade spar root stress,44.7 MPa,quoted from the final FEA; not re-solved,NOT_CHECKABLE,FEA_template_tables.md
+6,Margins table,blade spar fatigue FOS,5.05,"5.048, so 5.04 rounded down",INCONSISTENT,blade_v211_plug20.json; A08-073
+6,Margins table,blade spar margins,+14 % / +236 %,"+13.8 %, so +13 % rounded down; +236 %",WRONG,A08-073
+6,Margins table,blade skin FOS,3.75,"scaled value, not re-solved",NOT_CHECKABLE,design_margin_study.md 9.3
+6,Margins table,blade skin margin,+88 %,"+87.5 %, so +87 % rounded down",INCONSISTENT,A08-073
+6,Margins table,upper spider boss worst case,2.61,55.31 x 1.037 = 57.4 MPa gives 2.615,OK,arithmetic on the quoted JSON stresses
+6,Margins table,lower spider boss worst case,3.32,"3.34 on the quoted load; that load omits crank, pin and rod-end mass (about 2.3 at the 193 N peak)",INCONSISTENT,A08-008 downstream
+6,Margins table,spider boss bonded values,4.4 / 4.9,4.48 / 4.94,OK,arithmetic on quoted stresses
+6,Margins table,spider margins,+66 % / +30 %,+66 % / +30.5 %,OK,arithmetic
+6,Margins table,crank arm FOS,>= 4.2,4.22 at the 0.1th percentile,OK,crank_v211.json
+6,Margins table,crank 0.25 mm from the pin,2.47,not in the JSON; quoted in the write-up,NOT_CHECKABLE,FEA_template_tables.md
+6,Margins table,crank pin-exit edge,1.63,"1.6288, so 1.62 rounded down",INCONSISTENT,crank_v211.json; A08-073
+6,Margins table,crank margins,+180 % / +64 % / +8.6 %,"+180 % / +64 % / +8.58 %, so +8.5 rounded down",INCONSISTENT,A08-073
+6,Margins table,eccentric pin FOS,3.46,"computed for a pin bonded in a bore, not the clamped slot joint",UNSUPPORTED,A08-011
+6,Margins table,crank pin FOS,2.95,"2.9465, so 2.94 rounded down",INCONSISTENT,crank_v211.json; A08-073
+6,Margins table,turntable insert FOS,1.86,"computed for a bore, not a slot with a set screw",UNSUPPORTED,A08-011
+6,Margins table,rod Euler buckling FOS,2.96,1.36 with the project's QI modulus of 50 GPa on the same load; 1.85 on the final FEA rod force,WRONG,A08-004
+6,Margins table,rod margin,+48 %,-32 %,WRONG,A08-004
+6,Margins table,strut Euler FOS,2.25,"scaled FEA value, not re-solved",NOT_CHECKABLE,design_margin_study.md 9.3
+6,Margins table,vibration margin,10.2 % over 2455-2505 rpm,10.2 % at 2505 rpm (92.0 Hz against 83.5 Hz),OK,"campbell_v211_asbuilt.json, interpolated"
+6,Margins table,vibration margin over limit,+2.0 %,+2.0 %,OK,arithmetic
+6,Margins table,fold limit rule,2728 rpm,2728 rpm,OK,1.1 x 2480
+6,Margins table,fold speed at +25 % compliance,2980 rpm,2996 rpm with the team's equation and force curve (0.5 % apart),OK,audit_ballast_coupling.py
+6,Margins table,fold margin,+9.2 %,+9.24 %,OK,arithmetic
+6,Build-ready reason 1,solid count,83,83,OK,STEP MANIFOLD_SOLID_BREP count
+6,Build-ready reason 1,drawing count,nine,nine sheets,OK,drawing folder
+6,Build-ready reason 1,every part defined in CAD,every part,"spacer, pin nut, coupler, holes and retention are absent",WRONG,"A08-005, A08-011, A08-044, A08-046"
+6,Build-ready reason 1,dimensioned for manufacture,nine dimensioned drawings,3 of 14 critical tolerances shown; no plate holes,WRONG,A08-026
+6,Build-ready reason 1,collision check,no collisions in any position,moving pairs only; static solids overlap,UNSUPPORTED,A08-044
+6,Build-ready reason 1,orderable from India,yes,"seven lines priced as imports, belt has no listing, four tube sizes have no source",WRONG,"A08-024, A08-025"
+6,Build-ready reason 1,number of imports,three,at least four plus the belt; seven carry import landing in the BOM,WRONG,A08-024
+6,Build-ready reason 1,import lead time,2-3 weeks,1-2 weeks + customs and 2-4 weeks [HYP] in the plan; no quote,UNSUPPORTED,manufacturing_assembly_plan.md 9.1
+6,Build-ready reason 1,prototype cost,"Rs 85,239","Rs 85,408 on the cited prices",WRONG,A08-055
+6,Build-ready reason 2,wall-resolved against wall-function,within 5 %,"13.01 against 12.40 N, 4.9 %",OK,arithmetic
+6,Build-ready reason 2,10 N speed range,1976-2191 rpm,1976.1-2190.5 in the team's JSON,OK,coupled_thrust.json; aero basis owned by other auditors
+6,Build-ready reason 3,every part meets its target,yes,pitch rods fail as drawn; pivot bushings over p v limit,WRONG,"A08-004, A08-008"
+6,Uncertainty 1,low-edge thrust margin,+30.8 %,+30.9 % (floating-point truncation in pctt),WRONG,A08-073
+6,Uncertainty 1,verification runs,results on 14 Nov,1880 rpm done 21 Nov; GCI still open,WRONG,A08-027
+6,Uncertainty 2,pre-set and working offset,12.4 / 14 mm,12.42 gives 14.0 at nominal compliance; 13.51 at -25 %,INCONSISTENT,A08-002
+6,Uncertainty 2,governor cap,2480 rpm,"set point 2480, band top 2505",INCONSISTENT,design_point.json
+6,Uncertainty 3,central phase current,25.5 A,25.51 A on the printed power; power itself omits pitching work,INCONSISTENT,arithmetic; coordinator-verified CFD power finding
+6,Uncertainty 3,share of 10 s rating,62 %,61.6 %,OK,25.51/41.4
+6,Uncertainty 3,over the 60 % proxy,2.7 %,2.7 %,OK,25.51/24.84
+6,Uncertainty 3,high-edge margin,+5.2 %,"5.16 %, so 5.1 rounded down",INCONSISTENT,A08-073
+6,Open items,same list as register,same list,"register also has R1, R25, R36, R39, R42, R44 open",WRONG,A08-028
+6,"Open items, motor",status,pending BT-11,team estimate 85-135 C straddles the 100 C limit and is not disclosed,UNSUPPORTED,A08-018
+6,"Open items, motor",timing of BT-11,gate before the first spin,"plan: before flight-length runs, gates P9; scheduled weeks 2-4",INCONSISTENT,A08-018
+6,"Open items, motor",shroud mass,+2-3 g,"[HYP], no design",NOT_CHECKABLE,FEA_template_tables.md
+6,"Open items, motor",V3115 mass delta,+32.6 g,111.2 - 78.6 = 32.6 like for like,OK,component_selection.md
+6,"Open items, motor",module with V3115,534 g,537.7 g,WRONG,A08-001; also verified by the coordinator
+6,"Open items, motor",T/W with V3115,2.52 / 2.80,2.482 / 2.759,WRONG,A08-001; also verified by the coordinator
+6,"Open items, motor",speed cap,24.1 A (2400 rpm),"2417 rpm; 24.3 A on the printed power, 28.5 A with the pitching work",WRONG,A08-001; A06-005
+6,"Open items, thrust",band,13.09-16.10 N,matches design_point.json; physics owned by the aero auditors,OK,design_point.json
+6,"Open items, thrust",closing test,BT-7,exists with Gate A; its 15 % model check passes below 12.38 N,INCONSISTENT,A08-037
+6,"Open items, CFD",closing date,14 Nov,"passed; 1880 rpm done 21 Nov, GCI open",WRONG,A08-027
+6,"Open items, CFD",allowance,5 % / 8.1 %,owned by the CFD auditor,NOT_CHECKABLE,other area
+7,"Open items, vibration",margin and band,"10.2 %, 2455-2505 rpm",10.2 %,OK,final Campbell JSON
+7,"Open items, vibration",closing test,BT tap test; BT-6,plus or minus 10 % modal gate passes -0.8 % separation,WRONG,A08-016
+7,"Open items, crank","edge, 0.25 mm and arm values",1.63 / 2.47 / 4.2,1.62 / not stored / 4.22,INCONSISTENT,crank_v211.json
+7,"Open items, crank",coupon,1e6 cycles at 35 N,6.7 h equivalent at about service load; no centrifugal load,UNSUPPORTED,A08-019
+7,"Open items, steering",RSS budget,1.14 deg,sqrt(0.54^2 + 1.0^2) = 1.14,OK,hand
+7,"Open items, steering",worst budget,2.11 deg,not re-derived,NOT_CHECKABLE,kinematics auditor
+7,"Open items, steering",uncalibrated band,-5 to +22 deg,quoted from kinematics report,NOT_CHECKABLE,kinematics auditor
+7,"Open items, steering",closing test,BT-8,passes 5 deg residual and 5 % slope error,WRONG,A08-037
+7,"Open items, T/W target",shortfall,3.9 %,"3.93 %, so 4.0 rounded against the design",INCONSISTENT,A08-073
+7,"Open items, T/W target",official margin,+5.6 %,"+5.68 %, rounded down",OK,arithmetic
+7,"Open items, T/W target",closing test,BT-7 narrows the band,no 2.75 criterion; needs 13.63 N,UNSUPPORTED,A08-037
+7,"Open items, firmware",limits,2480 +/- 25 rpm; current limit,BT-11 holds 31.7 A against a 31.41 A trip; input or phase basis undefined,INCONSISTENT,A08-040
+7,"Open items, firmware",closing test,"bench before BT-6, BT-5b log",BT-4 and BT-5b exist,OK,build_test_plan.md
+7,"Open items, composites",closing test,four coupon types,"no tube, rod, twist or crank-joint coupon",UNSUPPORTED,A08-043
+7,"Open items, pre-set",predicted pre-set,12.4 mm,14.0 - 0.0426 x 37.1 = 12.42,OK,hand
+7,"Open items, pre-set",closing test,BT-6 trim,static test cannot load the shaft; pin clamp not buildable; window too wide,WRONG,"A08-014, A08-011, A08-017"
+7,"Open items, masses",motor mass,76.0 g; 78.6 g listed,78.6 g with leads on two retailer pages,OK,"web, notes.md"
+7,"Open items, masses",gearmotor mass,"not published, about 11 g assumed",11 g published on the #5200 specifications page,WRONG,A08-063
+7,"Open items, masses",closing test,BT-2,"exists, but its hard limit is stale",INCONSISTENT,A08-020
+7,Stage 2 bullet,mass,505.1 g,505.05 g row sum on CAD scope,OK,audit_bom.py
+7,Stage 2 bullet,T/W,2.937,2.937 on CAD scope,OK,arithmetic
+7,Stage 2 bullets,"thrust, speed and power comparisons","5.6-5.8 N, 5300 rpm, 12 %",owned by the aero and evolution auditors,NOT_CHECKABLE,other area
+11,Assumption 2,refined Stage 1 thrust,5.6-5.8 N,not re-run,NOT_CHECKABLE,other area
+11,Assumption 3,figure of merit,0.50,not re-run,NOT_CHECKABLE,other area
+11,Assumption 4,electrical power,451.8 W,343.4/(0.95 x 0.80) = 451.8; shaft power omits pitching work,INCONSISTENT,arithmetic; coordinator-verified CFD power finding
+11,Assumption 5,mass evolution,239 to 505.1 g,505.1 on CAD scope; as-built range to 513.6 not reported,INCONSISTENT,A08-006
+11,Question 1,2D thrust,13.0 N,13.01 in the result files,OK,cfd audit_1880.txt reproduction
+11,Question 2,pitch range,+45.7 / -27.1,+45.705 / -27.127,OK,own four-bar
+11,Question 2,transmission angle,74.8-144 deg,74.81-143.95,OK,"hand, d = 96 and 124 mm"
+11,Question 2,first harmonic,35.5 deg,not re-run,NOT_CHECKABLE,kinematics auditor
+11,Question 2,rod length adjustment,adjustable ends,one-piece bonded strip,WRONG,A08-023
+11,Question 3,FEA run speed,2480 rpm,2490 rpm,WRONG,A08-065; final_checks_v21_1.py:34
+11,Question 3,shaft FOS,3.06,not re-solved,NOT_CHECKABLE,FEA auditor
+11,Question 4,motors compared,six,five in the trade table plus V3115,OK,component_selection.md
+11,Question 4,actuator margin,2.1x,about 1x,WRONG,coordinator-verified finding of auditors 01/02/06
+11,Question 5,balance,G6.3,needs about 2.0 g of correction for unequal pins,INCONSISTENT,A08-007
+11,Question 5,blade match,0.02 g,BT-5a and R20 use 0.2 g,INCONSISTENT,A08-021
+11,Question 6,L10 and s0,10 050 h / 5.01,not re-derived,NOT_CHECKABLE,bearing auditor
+11,Question 6,greased pivot bushings,adequate,"p v 0.93-1.01 from centrifugal load alone, up to 1.21 with rod loads, against 0.68",WRONG,A08-008
+11,Question 6,closing test,wear rig BT-3,"that rig tests bushings, not main bearings",WRONG,A08-065
+12,Manufacturability,parts available in India,yes,several imports and unquoted sizes,WRONG,"A08-024, A08-025"
+12,Manufacturability,first-module labour,45 h,16+6+5+2+10+6 = 45,OK,manufacturing_assembly_plan.md
+15,Workflow table,every CAD solid has a BOM line,yes,50 CAD lines and 83 solids match,OK,audit_bom.py
+15,Workflow table,every specified part has a CAD solid,implied,spacer and several fittings absent,WRONG,A08-005
+21,Section 6 table,rod-end trim,+/-1 mm adjustable,none in the design,WRONG,A08-023
+31,Section 8,motor in Indian stock,yes,4 units at Electropi on 22 Nov,OK,"web, notes.md"
+31,Section 8,bench supply,at least 35 A,test plan requires 40 A,INCONSISTENT,A08-065
+33,Figure 16,governor cap,2490 +/- 25 rpm,2480 +/- 25 rpm,WRONG,A08-032
+33,Figure 16,rotor speed,2490 rpm,2480 rpm,WRONG,A08-032
+33,Figure 16,motor speed,13 695 rpm,13 640 rpm,WRONG,A08-032
+33,Figure 16,motor torques,0.255 / 0.317 N m,0.253 / 0.314 N m on the printed power,WRONG,A08-032
+33,Figure 16,reduction,5.5:1,88/16 = 5.5,OK,arithmetic
+33,Figure 16,turntable reduction,4.53:1,68/15 = 4.533,OK,arithmetic
+33,Figure 16,ESC mass and rating,"5.7 g, 55 A",4.7 + 1.0 g; 55 A,OK,maker page
+33,Figure 16,gearmotor mass,about 11 g,11 g,OK,Pololu #5200 specifications
+33,"DFMA, Blade",ply weight,"93 g/m2, two plies",consistent with BOM and drawing 02,OK,project files
+33,"DFMA, Blade",post-cure,60 C,"feasible for RT-cure epoxy; BOM hardener ambiguous, XPS borderline",INCONSISTENT,A08-070
+33,"DFMA, Blade",profile tolerance,0.2 mm,not on drawing 02,UNSUPPORTED,A08-026
+33,"DFMA, Blade",spar position,0.1 mm,not on drawing 02,UNSUPPORTED,A08-026
+33,"DFMA, Blade",mass match,0.02 g,0.2 g in BT-5a,INCONSISTENT,A08-021
+33,"DFMA, Blade",balance point,pivot +/-0.3 mm,needs at least 41 g of unbooked ballast as written,WRONG,A08-003
+33,"DFMA, Frame",fastening,standoffs and struts bolted,struts and upper ends bonded,WRONG,A08-052
+33,"DFMA, Frame",standoff match,0.05 mm,consistent with the plan; not on a drawing,UNSUPPORTED,A08-026
+33,"DFMA, Frame",plate parallelism,0.2 mm,consistent with I-6; not on drawing 07,UNSUPPORTED,A08-026
+33,"DFMA, Shaft",tube size,20 x 17.5,matches STEP,OK,step_inventory.py
+33,"DFMA, Shaft",cartridge length,77 mm,77 mm,OK,STEP
+33,"DFMA, Shaft",journal fit,-0.005/-0.025,-5 to +25 um against the bearing bore; not on drawing 04,UNSUPPORTED,A08-026
+33,"DFMA, Shaft",seat coaxiality,0.01 over 70 mm,on drawing 08 (0.49 arcmin); H7 slip alone allows 0.036,INCONSISTENT,A08-048
+33,"DFMA, Shaft",one set-up,both seats,"straight bore, feasible",OK,drawing 08
+33,"DFMA, Shaft",supplier,TNT Ecomp (quote),no quote on file; 20 x 18 is the stock size,UNSUPPORTED,A08-025
+33,"DFMA, Hub",pivot circle,110 +/-0.05 mm,not on drawing 03; up to 0.19 deg of pitch,UNSUPPORTED,A08-026
+33,"DFMA, Hub",spider coaxiality,0.05 mm,not on drawing; lower spider is off the shaft,UNSUPPORTED,"A08-026, A08-047"
+33,"DFMA, Hub",bushing source,igus India,"priced part is 8 x 10 x 7, CAD needs 8 x 11 x 8",WRONG,A08-009
+33,"DFMA, Hub",CNC lead time,1-2 weeks,5-7 days on page 39,INCONSISTENT,A08-058
+34,"DFMA, Pitch mechanism",slot range,10-16 mm,10-16 mm,OK,"drawing 06, STEP"
+34,"DFMA, Pitch mechanism",gear centre distance,33.2 mm,0.8 x (68+15)/2 = 33.2,OK,hand
+34,"DFMA, Pitch mechanism",centre offset,+0.05/+0.10,backlash 0.036-0.073 mm before tooth thinning,OK,2 da tan 20
+34,"DFMA, Pitch mechanism",bearing seat,19 M7,on drawing; with k6 both rings can be tight,INCONSISTENT,A08-048
+34,"DFMA, Pitch mechanism",printed process,PA-CF gear,0.2 mm nozzle unsupported for this filament,WRONG,A08-050
+34,"DFMA, Pitch mechanism",pinion on the gearmotor shaft,yes,"separate extension, zero engagement, no coupler",WRONG,A08-046
+34,"DFMA, Pitch mechanism",driver imported,yes,DRV8838 stocked in India,WRONG,A08-024
+34,"DFMA, Linkages",rod form,"CFRP tubes, 1.5 mm wall",6 x 1.5 mm QI plate strips,WRONG,A08-004; drawing 05
+34,"DFMA, Linkages",crank tolerance,25 +/-0.02 mm,up to 0.063 deg of pitch; not on drawing,UNSUPPORTED,audit_mechanics.py G; A08-026
+34,"DFMA, Linkages",rod tolerance,115.08 +/-0.05,on drawing; up to 0.195 deg of pitch,OK,audit_mechanics.py G
+34,"DFMA, Linkages",pitch per rod length,0.1 mm = 0.27 deg,"0.271 mean, 0.389 worst",INCONSISTENT,A08-036
+34,"DFMA, Linkages",bearings local,yes,MR84ZZ priced as an import,INCONSISTENT,A08-024
+34,Assembly,six sub-assemblies,SA1-SA6,present in the plan,OK,manufacturing_assembly_plan.md
+34,Assembly,top-down final assembly,yes,feasible with cartridge before pulley,OK,STEP clearances
+34,Steps that need care,spar through both bushings,slide,impossible with blade on spar and both spiders bonded,WRONG,A08-012
+34,Steps that need care,eye-bearing stack,stack in order,m6 pin interferes 4-20 um; spacers must be 2.0 mm,WRONG,"A08-048, A08-051"
+34,Steps that need care,bearing preload,0.1-0.2 mm axial play,play is not preload; no axial location,INCONSISTENT,"A08-052, A08-045"
+34,Steps that need care,each has a jig or gauge,yes,no clamp for the pre-set,UNSUPPORTED,A08-011
+34,Acceptance,pitch at four angles,+45.7 / -27.1,+39.88 / -23.37 at the assembled pre-set,WRONG,A08-036
+34,Acceptance,pitch tolerance,0.5 deg,"1 deg at Gate B; stack 0.94 worst, 0.41 RSS",INCONSISTENT,A08-036
+34,Acceptance,run-out,0.1 mm,matches I-6,OK,manufacturing_assembly_plan.md
+34,Acceptance,G6.3 total,5.2 g mm implied,5.249 g mm,OK,216.4 x 24.26e-3
+34,Acceptance,"G6.3 per spider, simple half",0.024 g at 110 mm,0.0239 g,OK,arithmetic
+34,Acceptance,"G6.3 per spider, overhung allocation",0.024 g,0.0103 g,WRONG,A08-033
+35,Figure 17,exploded view,part set,"no spacer, nuts, coupler or retention",INCONSISTENT,A08-005
+35,Figure 18,SA1,"weigh to 0.01 g, CG to 25 %",matches the plan; ballast not booked,INCONSISTENT,A08-003
+35,Figure 18,SA2 order,"hubs bonded, then blades",infeasible,WRONG,A08-012
+35,Figure 18,SA4 contents,"cartridge, bearings, four standoffs",match,OK,manufacturing_assembly_plan.md
+35,Figure 18,flow after SA4,to Final,skips SA5 and SA6,WRONG,A08-012
+35,Figure 18,checks,+45.70 / -27.13,wrong setting for the assembled module,WRONG,A08-036
+35,Figure 18,pre-set,12.4 mm,12.42 nominal,OK,hand
+36,Figure 19,pulley before upper plate,step 2 before step 4,cartridge cannot pass the pulley,WRONG,A08-012
+36,Figure 20,bearing centres,70 mm,270.5 and 340.5,OK,STEP
+36,Figure 20,cartridge,"OD 35, L 77",matches,OK,STEP
+36,Figure 20,riser,32.8 mm,289.6-322.4,OK,STEP
+36,Figure 20,upper plate,0.3/14/0.3,14.6 mm solid,OK,STEP
+37,DFMA prose,one spider program,yes,plan states it,OK,manufacturing_assembly_plan.md 2.2
+37,DFMA prose,both plates from one panel,yes,"two core thicknesses, two panels",WRONG,A08-052
+37,DFMA prose,"identical blades, spars, cranks, rods",yes,identical; pins differ by 1.48 g,INCONSISTENT,A08-007
+37,DFMA prose,rod sensitivity,2.7 deg/mm mean,2.710,OK,own four-bar
+37,DFMA prose,rod jig,0.05 mm,on drawing 05,OK,drawing
+37,DFMA prose,tight tolerances kept,on functional features,mostly absent from drawings,UNSUPPORTED,A08-026
+37,DFMA prose,hardened pins,diameter 4,BOM and drawing,OK,drawing 05
+37,DFMA prose,threaded crank pins cannot walk out,yes,"plain flush pins, 1.5 mm short",WRONG,A08-010
+37,DFMA prose,8 mm greased bushings,lower risk,over p v limit; catalogue part is 7 mm,WRONG,"A08-008, A08-009"
+37,DFMA prose,frame comes apart,bolted standoffs,lower plate only,WRONG,A08-052
+37,Mass paragraph,actuator saving,-6.7 g,18.0 - 11.3 = 6.7,OK,ledger
+37,Mass paragraph,smaller hubs,saving,upper hub went back to OD 27,WRONG,A08-052
+37,Mass paragraph,titanium screws,saving,in the fastener allowance,OK,mass_ledger_v19.md
+37,Mass paragraph,"final mass, CAD scope",505.1 g,505.05 g,OK,audit_bom.py
+37,Cost paragraph,prototype column sum,"Rs 85,239","85,239 as booked",OK,audit_bom.py
+37,Cost paragraph,batch column sum,"Rs 47,538","47,538 as booked",OK,audit_bom.py
+37,Cost paragraph,prototype at cited prices,"Rs 85,239","85,408",WRONG,A08-055
+37,Cost paragraph,batch at cited prices,"Rs 47,538","46,969",WRONG,A08-055
+37,Cost paragraph,scope,prototype cost,"excludes Rs 3,041 packs and Rs 22,125 equipment",INCONSISTENT,A08-056
+37,Figure 21 cost,Rotor and blades,"15,640 / 7,856","sums match; corrected 15,760 / 7,880",WRONG,A08-055
+37,Figure 21 cost,Frame,"14,342 / 6,802",same,OK,audit_bom.py
+37,Figure 21 cost,Consumables,"12,308 / 2,522",same,OK,audit_bom.py
+37,Figure 21 cost,Tooling,"8,000 / 3,800",same; amortisation as declared,OK,audit_bom.py
+37,Figure 21 cost,Drivetrain,"7,304 / 6,150",same; batch motor price has no source,OK,audit_bom.py
+37,Figure 21 cost,Pitch mechanism,"6,368 / 2,308",same,OK,audit_bom.py
+37,Figure 21 cost,Import duty and freight,"5,754 / 4,057","40 % basis reproduced; corrected 5,803 / 3,762",WRONG,A08-055
+37,Figure 21 cost,Bearings,"5,279 / 4,479","corrected batch 4,425",WRONG,A08-055
+37,Figure 21 cost,Actuator,"4,848 / 4,758","corrected batch 4,514",WRONG,A08-055
+37,Figure 21 cost,Electronics and wiring,"3,796 / 3,606",same,OK,audit_bom.py
+37,Figure 21 cost,Fasteners and adhesive,"1,600 / 1,200",same,OK,audit_bom.py
+37,Figure 21 cost,caption,prototype only,plots prototype and batch,INCONSISTENT,A08-056
+37,Figure 21 mass,main bearings,+21.2,36.0 - 14.8,OK,BOM columns
+37,Figure 21 mass,actuator swap,-6.7,-6.70,OK,BOM columns
+37,Figure 21 mass,motor standoffs,+5.6,+5.57 on an unrealistic tube model,OK,BOM columns; see A08-035
+37,Figure 21 mass,cartridge,+4.6,+4.65,OK,BOM columns
+37,Figure 21 mass,88T pulley,+4.5,+4.55,OK,BOM columns
+37,Figure 21 mass,main shaft,+3.3,+3.26,OK,BOM columns
+37,Figure 21 mass,other,-4.8,closes to 505.1,OK,BOM columns
+37,Figure 21 mass,CAD history v16 to v21,"457, 459, 461, 466, 468, 477","457.3, 458.8, 460.9, 465.5, 468.4, 477.4",OK,reports and BOM columns
+37,Figure 21 mass,v15,707 g,quoted history,NOT_CHECKABLE,cad_v16_report.md
+37,Package table,drawings submitted,"yes, 9",present but not manufacturable,INCONSISTENT,A08-026
+38,Package table,BOM submitted,yes,present,OK,file
+38,Package table,manufacturing notes,yes,present but stale,INCONSISTENT,A08-020
+38,Package table,risk count,42,44,WRONG,A08-022
+38,Package table,critical before,10,10,OK,audit_docs.py
+38,Package table,critical after,0,0,OK,audit_docs.py
+38,"Readiness, thrust",central,+46 %,+45.5 %,INCONSISTENT,page 5; other auditor's value
+38,"Readiness, T/W",CAD-scope values,2.937 / 2.642,same,OK,arithmetic
+38,"Readiness, T/W",unconditional pass at low edge,yes,2.465-2.578 untrimmed at -25 % compliance (Figure 7),INCONSISTENT,A08-002
+38,"Readiness, stress",every FOS meets target,yes,rods fail; bushing over limit,WRONG,"A08-004, A08-008"
+39,"Readiness, motor",margins acceptable,predicted yes,team's thermal estimate straddles the limit,UNSUPPORTED,A08-018
+39,"Readiness, motor",throttle,81.6 %,not re-derived,NOT_CHECKABLE,powertrain auditor
+39,"Readiness, motor",ESC share,47 %,46.5 %,OK,arithmetic
+39,"Readiness, motor",belt safety factor,1.96,"1.976, printed 1.97 elsewhere",WRONG,A08-065
+39,"Readiness, motor",actuator,2.1x,about 1x,WRONG,coordinator-verified finding
+39,"Readiness, materials",motor in Indian stock,yes,"confirmed, 4 units",OK,web
+39,"Readiness, materials",three imports in 2-3 weeks,yes,more imports; belt has no listing,WRONG,A08-024; belt also coordinator-verified
+39,"Readiness, materials",standard bearings local,yes,61804 on request; MR84ZZ import-priced,WRONG,A08-024
+39,"Readiness, fabrication",team work,45 h,45 h,OK,plan sum
+39,"Readiness, fabrication",time to build,45 h plus 5-7 days CNC,"8 weeks to build, 17 weeks to validate",WRONG,A08-058
+39,Readiness statement,each open item has a closing test,yes,several tests cannot close their items,UNSUPPORTED,"A08-014, A08-016, A08-019, A08-037, A08-043"
+39,Open items,copy against page 6-7,same list,"11 rows, identical cell by cell",OK,audit_docs.py
+40,Open items,rows continued from page 39,same as page 7,identical; same findings apply,OK,audit_docs.py
+40,Top-8 heading,risk count,34,44,WRONG,A08-022
+40,Top-8 table,ranking,"R2,R1,R4,R27,R15,R17,R21,R24","R2,R39,R1,R4,R27,R15,R17,R21",WRONG,A08-022
+40,"Top-8, R2",L x S,16 to 9,16 to 9,OK,register
+40,"Top-8, R2",motor speed,13 695 rpm,13 640 rpm,WRONG,A08-032
+40,"Top-8, R1",L x S,20 to 8,arithmetic OK; severity reduction unjustified,INCONSISTENT,A08-061
+40,"Top-8, R1",lever total,-13.1 g,-13.13 g from CAD deltas,OK,cad_v21_1_report.md 4b
+40,"Top-8, R1",architecture change,707 to 437 g,"436.7 g, then 457.3 g after FEA fixes",INCONSISTENT,A08-020
+40,"Top-8, R1",margin,3.3 g,3.39 on CAD scope; none with the specified spacer,WRONG,A08-005
+40,"Top-8, R4",L x S,16 to 6,16 to 6,OK,register
+40,"Top-8, R4",run status,results 14 Nov,passed,WRONG,A08-027
+40,"Top-8, R27",L x S,16 to 6,16 to 6,OK,register
+40,"Top-8, R27",mass not published,yes,11 g published,WRONG,A08-063
+40,"Top-8, R15",L x S and boss values,12 to 6; 6.7 / 3.3,match the register,OK,register
+40,"Top-8, R17",L x S and band,12 to 6; 13.09-16.10,match,OK,register and JSON
+40,"Top-8, R21",L x S,12 to 6,match,OK,register
+40,"Top-8, R24",L x S,12 to 6,"match, but tied ninth",INCONSISTENT,A08-022
+40,Test table,every pass criterion printed,claimed,34 cells in the two tables are cut,WRONG,A08-071
+40,BT-1,release drawings and orders,week -2 to 0,drawings not releasable,UNSUPPORTED,A08-026
+40,BT-2,goal mass,505.1 g,CAD scope only,INCONSISTENT,A08-005
+40,BT-2,hard mass,513 g,508.4 g (513 gives T/W 2.601),WRONG,A08-020
+40,BT-4,rig natural frequency,8-11 Hz,"suitable below 41.3 Hz, but no series spring is defined",UNSUPPORTED,A08-038
+40,BT-4,1P transmissibility,0.04-0.08 in the plan,0.039-0.076,OK,1/(r^2 - 1)
+40,BT-4,calibration,0.5 % FS,"0.49 N, 4.9 % of 10 N against a 2 % need",WRONG,A08-037
+40,BT-4,angle error,1 deg,coarser than needed for a 1.14 deg budget,INCONSISTENT,A08-037
+40,BT-4,governor band,25 rpm,matches design point,OK,design_point.json
+40,BT-3,boss load,2 x load,load basis low; lower boss about 193 N peak,WRONG,A08-008
+41,BT-11,temperature limits,"case 80, winding 100 C",team estimate straddles them,INCONSISTENT,A08-018
+41,BT-11,high-edge block,31.7 A in the plan,"31.41 A on the final point, equal to the trip",WRONG,A08-040
+41,BT-11b,belt side load,77 N in the plan,1.25 x 59.9 = 74.9 plus geometry,OK,hand
+41,BT-11b,wear limit,0.02 mm,"defined, no bearing data to compare",NOT_CHECKABLE,judgement
+41,BT-5a,matched,matched,0.2 g in the plan against 0.02 g,WRONG,A08-021
+41,BT-5b,pitch tolerance,1 deg,0.5 deg in section 9,INCONSISTENT,A08-036
+41,BT-5b,pitch targets,45.70/-27.13 and 39.87/-23.37,reproduced,OK,own four-bar
+41,BT-5b,hard mass,508.4 g,consistent with T/W 2.625,OK,arithmetic
+41,BT-5b,balance before spin,G6.3,needs rated speed before the spin gate,INCONSISTENT,A08-034
+41,BT-6,blades at e = 0,no pitch,slot cannot reach it; constant 5.41 deg,WRONG,A08-013
+41,BT-6,offset window,14.0-14.5 mm,lower limit 14.0; upper limit to be re-derived from current and corrected power,WRONG,A08-017
+41,BT-6,top pitch at window ends,45.7-47.7 deg,45.70-47.67,OK,own four-bar
+41,BT-7,zero-pitch tare,zero pitch,not possible with this hardware,WRONG,A08-013
+41,BT-7,Gate A thrust need,A1 and A2,12.383 N for 2.5 at 505.1 g,OK,arithmetic
+41,BT-8,24 points,15 deg steps,24,OK,arithmetic
+41,BT-8,trim replaced,ccx:ecc-for-thrust -0.7 deg,internal token; the report starts at 9 deg,WRONG,A08-020
+41,BT-8,test at 2100 rpm,2100 rpm,inside the plan's no-dwell region,INCONSISTENT,A08-015
+41,BT-9,endurance,6 x 5 min,30 min,OK,arithmetic
+41,BT-10,duration,weeks 14-17,17 weeks total,OK,Gantt
+41,Test table,phase arithmetic,P0-P10,gate dates consistent; weigh and coupon phases overlap build,INCONSISTENT,A08-058
+41,Next phase,run-up steps,100 rpm,"250 rpm to 2000, then 100",WRONG,A08-015
+41,Next phase,proof speed,2750 rpm,rule 2728; plan 2740; manufacturing plan 2604,INCONSISTENT,A08-015
+41,Next phase,passes 2P crossing,briefly,"2P crossing 2766 rpm at soft support, 0.56 % away",WRONG,A08-015
+41,Next phase,governor held off,with offset trim,plan allows overspeed only at e = 0 with a trip,WRONG,A08-015
+41,Next phase,"proof with pitch, structure",not stated,"spar 1.87, struts 1.83, crank edge 1.34 at 2750",WRONG,A08-015
+41,Next phase,fold against proof,implicit,2980 above 2750 at the nominal pre-set,OK,team fold value
+41,Next phase,proof current with pitch,not stated,"31.1 A central, 38.4 A high edge, throttle over 90 %",INCONSISTENT,A08-015
+41,Next phase,long-lead list,four items,"omits bearings, plug tube, DP490, special tubes",INCONSISTENT,A08-024
+43,Figure 25 parts list,50 rows and quantities,as drawn,match the CSV,OK,drawing 09 against mass CSV
+44,Reference 14,link for #5200,product/5198/specs,product/5200/specs,WRONG,A08-063
+48,Evidence introduction,date of checks,12 Nov,cited files are dated 13 Nov,WRONG,A08-064
+49,Evidence F3,row sum,505.05 g,505.05 g,OK,audit_bom.py
+49,Evidence F3,STEP bodies,83,83,OK,step_inventory.py
+49,Evidence F3,T/W arithmetic,2.937 / 2.642,same,OK,arithmetic
+49,Evidence F3,headroom,3.39 g,3.39 g on CAD scope,OK,arithmetic
+49,Evidence F3,target shortfall,-4.0 %,"-3.93 %, -4.0 rounded against the design; pages 7, 12, 40 print 3.9",OK,arithmetic; A08-073
+49,Evidence F3,scan catches other T/W values,any report file,BOM total row quotes 2.938 / 2.643,WRONG,A08-064
+49,Evidence F4,column sums,"85,239 / 47,538",reproduced,OK,audit_bom.py
+49,Evidence F4,cost verified,Yes,arithmetic only; four price errors,WRONG,"A08-055, A08-064"
+49,Evidence F5,phase currents,25.51 / 31.41 A,reproduced on the printed power,OK,P/(w eta Kt) + 1
+49,Evidence F5,percentages,61.6 / 75.9 %,61.6 / 75.9,OK,arithmetic
+49,Evidence F6,belt safety factors,1.976 / 1.593,reproduced from 0.500 N m,OK,arithmetic
+49,Evidence F6,belt product,12 mm 130T,no listing,UNSUPPORTED,coordinator-verified; BOM row 51
+49,Evidence F7,boss FOS arithmetic,2.62 / 4.94 / 3.34,reproduced from quoted stresses,OK,arithmetic
+49,Evidence F8,vibration arithmetic,10.2 %,reproduced from the JSON,OK,final Campbell JSON
+49,Evidence F8,re-run result,asserted,"text match, not a re-run",UNSUPPORTED,A08-064
+49,Evidence F9,bearing life,10 050 h / 5.01,not re-derived,NOT_CHECKABLE,bearing auditor
+49,Evidence F9,shaft at design load,3.72,against 240 MPa; 2.33 against 150 MPa,INCONSISTENT,A08-065
+49,Evidence F10,pitch at both settings,45.705/-27.127; 39.874/-23.372,45.705/-27.127; 39.88/-23.37,OK,own four-bar
+49,Evidence F10,zero collisions,all sweeps,moving pairs only,UNSUPPORTED,A08-044
+49,"Evidence, F11",firmware row,absent,deleted by the Not-yet filter,WRONG,A08-029
+49,Evidence F12,status,"running, results 14 Nov","1880 done 21 Nov, GCI open",WRONG,A08-027
+49,Evidence F13,spar 150/65.9 and 300/65.9,2.28 / 4.55,2.276 / 4.552,OK,"arithmetic, rounded to nearest"
+49,Evidence F13,rod Euler,2.96,1.36,WRONG,A08-004
+49,Evidence F13,rods described as 1.5 mm wall,wall,1.5 mm solid strip,WRONG,A08-004
+49,"Evidence, after F15",F16 and F17,absent,deleted by the Not-yet filter,WRONG,A08-029
+project,BOM,"line arithmetic, quantity x unit, 66 rows, both columns",as booked,no line error,OK,audit_bom.py
+project,BOM,"mass columns v19, v20, v21, v21.1 and delta",TOTAL row,all reproduce,OK,audit_bom.py
+project,BOM,rotating mass,216.4 g,216.41 g,OK,audit_bom.py
+project,BOM,five modules,"2,37,690","237,690 as booked; 234,845 corrected",WRONG,A08-055
+project,BOM,USD rate,94.03,"13 Nov close 94.20, 0.2 % different",OK,"web, notes.md"
+project,BOM,GBP and SGD rates,124.46 / 74.62,not found for the date; SGD dated July,NOT_CHECKABLE,notes.md
+project,BOM,"foreign-currency conversions, 9 lines",as booked,all reproduce within rounding,OK,audit_bom.py
+project,BOM,import landing basis,"14,385 / 10,143","14,387 / 10,145",OK,audit_bom.py
+project,BOM,import landing 40 %,[HYP],no consignment or freight quote,NOT_CHECKABLE,A08-056
+project,BOM,V2812 price,"4,604","4,604.36 listed",OK,web
+project,BOM,BLITZ E55 price,US$33.99,"list 33.99, reduced to 28.89 on 22 Nov",OK,web
+project,BOM,Pololu #5200 single price,US$32.45,32.45,OK,web
+project,BOM,Pololu #5200 five-off,none confirmed,29.85,WRONG,A08-055
+project,BOM,SKF 61804 single price,"1,545 incl. GST","1,546",OK,web
+project,BOM,SKF 61804 batch price,"1,312","1,545 incl. GST",WRONG,A08-055
+project,BOM,SKF 61800 price,581 each,"pack of five at 2,906",INCONSISTENT,A08-056
+project,BOM,MR84ZZ single price,GBP 2.98,2.98 ex VAT,OK,web
+project,BOM,MR84ZZ batch price,GBP 2.98,1.94 at 20+,WRONG,A08-055
+project,BOM,684ZZ price,31 incl. GST,22 on 22 Nov (19 + GST),OK,web; price movement only
+project,BOM,DragonPlate tube price,US$4.58,5.87; 4.58 is the 100+ break,WRONG,A08-055
+project,BOM,DP490 price,GBP 39.15,39.15 in the search snippet; page refused the fetch,OK,web
+project,BOM,set screw pack,4 booked,"two-pack minimum, 656",INCONSISTENT,A08-056
+project,BOM,jam nut source,4 booked,"UK listing has a 1,000 minimum",INCONSISTENT,A08-056
+project,BOM,motor standoff,30 mm faced to 32.8,impossible; pre-order item,WRONG,A08-035
+project,BOM,Loctite 648,735,809 on 22 Nov,OK,web; price movement only
+project,BOM,stroboscope,"9,191","about 9,191",OK,web
+project,BOM,iglidur price,SGD 1.02,seller refused the fetch,NOT_CHECKABLE,notes.md
+project,BOM,"made-part, panel, tube and consumable prices",[HYP],no quote exists,NOT_CHECKABLE,notes.md
+project,Budget,total,"2,42,900","2,51,287",WRONG,A08-057
+project,Budget,rig subtotal with contingency,"about 50,000","49,986",OK,experimental_testing_plan.md
+project,Mass ledger,subsystem and change sums,505.1 / +27.66,reproduced,OK,hand
+project,Mass ledger,as-built range,505-514 g,"505.1-513.6, T/W down to 2.598",OK,"arithmetic; not in the report, A08-006"
+project,DFMA file,BOM summary sums,"505.1 g / 85,239 / 47,538",all ten groups add up,OK,hand
+project,Manufacturing plan,make/buy masses and pieces,505.1 g / 83,reproduced,OK,hand
+project,Manufacturing plan,1 g mismatch at 110 mm,7.4 N,7.42 N,OK,m r w^2
+project,Manufacturing plan,balance detection,0.5 N at the cell,19-36 times G6.3,WRONG,A08-034
+project,Manufacturing plan,belt length,130T at C 74.5,260.05 mm,OK,hand
+project,Manufacturing plan,crank pin press fit m6,press,"-12 to +8 um, a transition fit",WRONG,A08-048
+project,Manufacturing plan,bushing clearance,0.025-0.10,0.025-0.119,WRONG,A08-048
+project,Manufacturing plan,iglidur J dry limit,0.34 MPa m/s,0.34,OK,igus data
+project,Manufacturing plan,grease factor,about 2,2 for permanent grease,OK,igus p v page
+project,Manufacturing plan,bushing speed limit,1.1 m/s oscillating,0.42 m/s used,OK,igus data
+project,Manufacturing plan,bushing surface pressure,35 MPa limit,2.8-3.0 MPa peak,OK,hand
+project,Risk register,"L x S, 44 rows before and after",as printed,no arithmetic error,OK,audit_docs.py
+project,Risk register,bands before,10/20/13/1,10/20/13/1,OK,audit_docs.py
+project,Risk register,bands residual,0/0/14/30,0/0/14/30,OK,audit_docs.py
+project,Risk register,R11 floor thrust,12.9 N,13.00 N,WRONG,A08-020
+project,Risk register,R12 fragment energy,10.7 / 12.9 J,10.7 / 12.95,OK,hand
+project,Risk register,R12 centrifugal load,195 / 236 N,194.5 / 235.5,OK,hand
+project,Risk register,R15 cycle rate,0.60e6 per hour,0.598e6,OK,hand
+project,Risk register,R43 trim settings,12.81 / 12.41 / 12.01,12.82 / 12.42 / 12.03,OK,hand
+project,Risk register,R44 fallbacks,M2; higher rpm,neither exists,WRONG,A08-023
+project,Test plan,spar pull,708 N,3 x 236,OK,hand
+project,Test plan,plug coupon stress,67 MPa,1.5 x 44.7,OK,hand
+project,Test plan,witness energy,26 J,2 x 12.9,OK,hand
+project,Test plan,actuator holding test,2 x 0.164 N m,0.87 kg cm at the gearmotor; load basis disputed,INCONSISTENT,coordinator-verified actuator finding
+project,Test plan,gate week arithmetic,"17 weeks, 3 May 2027",17 weeks from 4 Jan 2027,OK,hand
+10,Figure 2,v19 mass against Figure 21,476.7 g,465.5 g in the CAD column and Figure 21,INCONSISTENT,A02-026; audit_bom.py
+12,Requirements table,margin over the team target,+6.7 %,+6.8 % (floating-point truncation),WRONG,A08-073
+12,Requirements table,shortfall at the low edge,3.9 %,4.0 % rounded against the design,INCONSISTENT,A08-073
+20,"Figure 7, lower panel",untrimmed T/W at -25 % compliance,2.465 / 2.578,matches coupled_thrust.json,OK,page image; project JSON
+20,Section 6,pitch at 14 mm,+45.7 / -27.1,+45.705 / -27.127,OK,own four-bar
+26,Section 7.1,final FEA run speed,2480 rpm,2490 rpm,WRONG,A08-065; final_checks_v21_1.py:34
+26,Section 7.1,modulus used for the rods,CFRP tube 110 GPa,50 GPa for the routed QI strip,WRONG,A08-004
+26,Section 7.1,frame joint,bolted at both plates,bonded at the upper plate,INCONSISTENT,A08-052
+32,Motor margin,high-edge headroom,+5.2 %,"5.16, so 5.1 rounded down",INCONSISTENT,A08-073
+34,"DFMA, Linkages",retainer,bearings bonded (Loctite 638 in the plan),not recommended by the maker on plastics,INCONSISTENT,A08-049
+38,"Readiness, thrust",low edge,+31 %,+30.9 %,INCONSISTENT,A08-073
+40,Top-8 footnote,coverage of the register,44 risks,seven failure modes have no row,INCONSISTENT,A08-062
+44,Reference list,motor torques and speed,0.255 / 0.317 N m at 13 695 rpm,0.253 / 0.314 at 13 640 on the printed power,WRONG,A08-032
+44,Reference 15,belt safety factors,1.96 / 1.57,1.97 / 1.59 as evidence F6,WRONG,A08-065
+12,Pitch control,crank-to-spar joint,bonded and pinned,"no pin, analysis or coupon",UNSUPPORTED,A08-072
+50,Evidence table continued,rows F16 and F17,absent,"present in evidence_matrix.md, filtered out",WRONG,A08-029
+project,Pivot bushings,"centrifugal load alone, lower bushing",about 98 N per bushing,141-154 N,WRONG,A08-008; audit_bushing_bound.py
+42,Figure 23,slot range and gear centre,10-16 mm; 33.2 mm,10-16; 33.2,OK,drawing 06 image
+42,Figure 23,accepted offset at 2480 rpm,14.0-14.5 mm,lower limit 14.0; upper limit to be re-derived,WRONG,A08-017
+42,Figure 23,pin clamp,M4 thin nut,no room under or over the web,WRONG,A08-011
+project,Rods,basis of the 2.96,"Pcr 330 N, SF 8.3 for a 6 x 2 rod",328 N at E 110 GPa,OK,FEA_template_tables.md:114; confirms the modulus in A08-004

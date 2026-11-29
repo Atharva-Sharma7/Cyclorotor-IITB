@@ -1,0 +1,12 @@
+== same-revolution comparisons (restarts from rev 12)
+rev 13     dtcheck T 13.095 vs prod20 13.069: +0.20 %;  P 212.35 vs 213.01: -0.31 %  (steps 4373 vs 2237)
+rev 13     outer6  T 13.136 vs prod20 13.069: +0.51 %;  P 211.86 vs 213.01: -0.54 %  (steps 2239 vs 2237)
+rev 14     dtcheck T 13.251 vs prod20 13.249: +0.02 %;  P 214.44 vs 216.06: -0.75 %  (steps 4389 vs 2260)
+rev 14     outer6  T 13.183 vs prod20 13.249: -0.50 %;  P 214.09 vs 216.06: -0.91 %  (steps 2256 vs 2260)
+revs 13-14 dtcheck T 13.173 vs prod20 13.159: +0.11 %;  P 213.40 vs 214.54: -0.53 %  (steps 8762 vs 4497)
+revs 13-14 outer6  T 13.159 vs prod20 13.159: -0.00 %;  P 212.97 vs 214.54: -0.73 %  (steps 4495 vs 4497)
+old definition, dtcheck rev 14 vs re-run revs 11-12: T +1.66 %, P +2.00 %
+old definition, outer6 rev 14 vs re-run revs 11-12: T +1.14 %, P +1.83 %
+statistics, prod20 revs 13-20: standard error of the 8 revolution means T 0.25 %, P 0.31 %
+U_num thrust = RSS(stat 0.25, grid alone 1.56, time step 0.11, outer 0.00) = 1.58 %
+U_num power = RSS(stat 0.31, grid alone 32.30, time step 0.53, outer 0.73) = 32.31 %

@@ -1,0 +1,21 @@
+== per-revolution thrust T (N) / power P (W), time-weighted
+gridcheck revs 1-8  T 2.447 12.123 10.620 11.240 12.006 12.669 12.725 12.811
+                    P 11.71 156.35 167.44 165.21 178.93 190.98 198.09 201.76
+            steps/rev 910 2315 3123 3422 3435 3448 3450 3464
+medium    revs 1-8  T 2.436 12.813 11.417 10.866 11.937 12.110 12.554 13.041
+                    P 11.63 160.10 181.02 173.94 196.05 198.92 211.49 208.42
+            steps/rev 921 2647 3225 3473 3447 3532 3456 3577
+rerun     revs 1-8  T 2.447 12.014 10.785 11.313 12.010 12.630 12.859 12.864
+                    P 11.73 156.49 169.88 165.40 177.76 193.24 200.68 203.84
+            steps/rev 751 1469 1971 2158 2180 2191 2198 2208
+
+== revs 7-8   cells: gridcheck 248194, medium 446224; r = 1.3409
+gridcheck  T 12.768 N  P 199.93 W  steps/rev 3457  thrust direction 5.38 deg from +x
+medium     T 12.797 N  P 209.96 W  steps/rev 3516  thrust direction 7.47 deg from +x
+re-run     T 12.861 N  P 202.26 W  steps/rev 2203  thrust direction 5.75 deg from +x
+time step: gridcheck / medium steps per rev = 0.983 (1 = same mean step)
+grid only T: medium   12.797  gridcheck   12.768  medium vs gridcheck +0.23 %  GCI(fine)  0.87 %  on the production mesh (x r^2)  1.56 %  extrapolated 12.834
+grid only P: medium  209.957  gridcheck  199.925  medium vs gridcheck +5.02 %  GCI(fine) 17.97 %  on the production mesh (x r^2) 32.30 %  extrapolated 222.530
+time step only (production mesh): gridcheck vs re-run  T -0.72 %  P -1.15 %
+both (the 25 Nov comparison, medium vs re-run): T -0.49 %  P +3.81 %
+drift of the gridcheck rev 7 -> 8: T +0.68 %  P +1.86 %
