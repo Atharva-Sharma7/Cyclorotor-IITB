@@ -38,6 +38,28 @@ The production mesh run at the medium step (`og_gridcheck`) separates grid and t
 - rpm scaling check: the production re-run at 2284 rpm scaled to 2495 rpm (thrust × n², power × n³) gives 15.54 N and 274.1 W, within 0.5 % (axial thrust) and 0.4 % (power) of `og_2495`.
 - The OF-2 difference (−4.2 %) is larger than the unmeasured effect of 8 against 6 MPI ranks (expected well under 1 %), so it is read as a real, small wind effect.
 
+**Two-code check of OF-1, the descent-like case (29 Nov).** Source: branch `fluent-wind-v21_3` at 62304a2, `fluent/wind/4m/COMPARISON.md`. The Fluent run was set up to match OF-1:
+- wind along +x;
+- inlet/outlet split across +x;
+- 2-revolution ramp;
+- inlet k 0.1239 and ω 918.1.
+
+| Run | Axial thrust, revs 11-12 (2D) | Against own hover | Force direction | Behaviour |
+|---|---|---|---|---|
+| Fluent, matched | 9.72 N | −38.0 % (hover 15.676 N) | −22° to +36° | Oscillating; last revolution +62 % |
+| OpenFOAM OF-1 | 8.98 N | −42.4 % | −20° to +41° | Oscillating |
+
+- **Agreement:** on the same set-up the two codes agree on a large, oscillating thrust loss.
+- **Fluent case 4 (T4):** a second flow state. Its set-up differs in four ways:
+  - wind exactly along the thrust axis (11.5° from OF-1's +x);
+  - 1-revolution ramp;
+  - inlet turbulence of 1 % with viscosity ratio 10;
+  - Fluent's default starting field.
+
+  There the wake rolls up into a vortex pair about 1 m ahead of the rotor. Thrust is +3 % at revs 11-12 and +27.2 % at revs 16-17, still rising. Which of the four differences selects the state was not tested.
+- **Boundary conditions:** this session compared the set-ups on 29 Nov. The two codes' boundary conditions act the same on the upwind half: none of OF-1's 58 upwind faces has outflow, so OpenFOAM's `freestreamVelocity` holds the inflow there as Fluent's velocity inlet does. The inlet-half static pressure is about 8.9 Pa in OF-1, 13.7 Pa in the matched run and 15.5 Pa in case 4. These follow each run's thrust and do not explain the difference.
+- **For the report:** descent-like 4 m/s, V/v_h ≈ 0.36. The lead value is −38 to −42 % (two codes); the state is sensitive to set-up, up to +27 %. It is the 2D analogue of the vortex-ring state. Even at −42 %, T/W stays at about 1.5-1.6 (2.628 and 2.82 × 0.58: a 2D relative change applied to the whole vehicle). The drive check keeps case 4's 515 W, the higher power.
+
 **Numerical uncertainty, v21.3 update (29 Nov; `unum_v21_3.txt`).** The 25 Nov U_num (thrust 4.86 %, power 24.2 %; `docs/research/CFD_results_v18.md` §4) is recomputed with the v21.3 runs:
 - statistics: standard error of the 8 revolution means of `og_prod20` revs 13-20, thrust 0.25 %, power 0.31 % (was 0.47 / 0.79 %, last 4 revs of the re-run);
 - grid alone: two-grid index on the production mesh from `og_gridcheck` against `og_medium`, revs 7-8, thrust 1.56 %, power 32.3 % (the 25 Nov line, 4.40 / 24.1 %, mixed grid and time step);
