@@ -107,7 +107,7 @@ Process tolerances: profile ±0.2 mm; spar position relative to the profile ±0.
 | XFM-0810-08 in spider | Ø10 | bore 10.1 | bonded, flange on the spider face | flange and stop rings carry the end load |
 | Spar in XFM-0810-08 (running) | Ø8 | spar 8 h9 after sorting | **greased** at assembly and every session | p·v inside the greased iglidur X rating at 8 mm length |
 | Spar stops on spar | Ø8.04 / Ø10 × 1.2 | 0.1 mm gap to the bushing faces; 0.2 mm total end play | Loctite 638, blade held at mid-play in jig F5 | keeps the rod tilt below 0.06° |
-| Crank on spar | Ø8.05 | bond gap 0.025 + Ø1.5 ISO 8734 m6 cross-pin, radial through ring and both spar walls at crank mid-thickness | structural epoxy cured in gauge F8, then drill Ø1.5 H7 and press the pin | the pin is the second load path behind the bond (FE: static FOS 2.38 or more, fatigue 3.29 against 1.5) |
+| Crank on spar | Ø8.05 | bond gap 0.025 + Ø1.5 ISO 8734 m6 cross-pin, radial through ring and both spar walls at crank mid-thickness | structural epoxy cured in gauge F8, then drill Ø1.5 H7 and press the pin | the pin is the second load path behind the bond (FE, 12 mm crank: static FOS 2.54, fatigue 3.29, against 1.5) |
 | Crank pin in crank | Ø4 | H7 / m6 (p6 allowed), 0.5 × 45° chamfer at the bore exit on the pin face | Loctite 648 | positive retention |
 | 684ZZ on crank pin | Ø4 | pin h6 / bore, transition; two bonded 6061 retainers with 0.1 mm play | Loctite 641 + 638 on the retainers | no groove in the loaded span |
 | 684ZZ / MR84ZZ outer rings in rod eyes | Ø9 / Ø8 | H7 reamed in the CFRP bosses | Loctite 638 | load fixed relative to the rod |
