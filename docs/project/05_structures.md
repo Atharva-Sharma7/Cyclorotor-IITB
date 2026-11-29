@@ -13,7 +13,7 @@
 |---|---|---|---|---|
 | Crank, 7075 (bore edge at the crank pin) | fatigue, FE, converged | 1.85 / 1.80 | 1.5 | meets |
 | Crank-spar cross-pin joint, bond not credited (12 mm crank) | static, FE fine mesh, loads scaled to the 12 mm crank mass | spar bearing 2.63 / **2.54**; pin 2.99 / 2.89; crank wall bearing 4.94 / 4.77; spar shear-out 4.63 / 4.34 | 1.5 | meets |
-| Cross-pin hole in the 12 mm crank ring, after a bond failure | fatigue, bearing-load FE, whole joint load through the pin | 3.43 / **3.29** | 1.5 | meets |
+| Cross-pin hole in the 12 mm crank ring, after a bond failure | fatigue, bearing-load FE, whole joint load through the pin, statics from the 12 mm crank mass | 3.42 / **3.29** | 1.5 | meets |
 | Crank-spar bond | share of the joint load while the bond holds | the pin carries 3.3-3.5 % | — | the pin is the second load path |
 | Eccentric pin, clamped | fatigue, FE, converged | above the collar 3.25 / 2.88; shank 5.86 / 5.54 | 1.5 | meets |
 | Turntable insert, 6061 | fatigue, FE, edge-refined | 2.32 / 2.07 (lower estimate on the sharp edge; R0.5 added on drawing 06) | 1.5 | meets |
