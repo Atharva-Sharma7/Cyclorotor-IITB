@@ -58,7 +58,7 @@ INCLUDE = [
 ]
 EXCLUDE_NAMES = ["CHANGES.md", "*.ps1", "stage_a.py", "switch_to_A_e14.cmd", "live_view.py", "*.bak", "*.pyc", "*.dwl", "*.dwl2", "*.tmp", "~$*", "Thumbs.db", "desktop.ini",
                  "*.inp", "*.frd", "*.sta", "*.cvg", "*.12d", "*.rout", "spooles.out"]
-EXCLUDE_DIRS = {"__pycache__", ".pytest_cache", "decks", "ref_audit05", "cyclo2d_og_rod1135"}
+EXCLUDE_DIRS = {"__pycache__", ".pytest_cache", "decks", "ref_audit05", "cyclo2d_og_rod1135", "snaps_rev12", "snaps_rev15"}
 
 
 def wanted(p: Path) -> bool:
@@ -180,6 +180,75 @@ def scan(folder: Path) -> list[str]:
     return hits
 
 
+README_REPO_EDITS = [   # stage2-final README -> README of the clean submission branch (only files that branch contains)
+    ("                         design_point_v21_3.json, CHANGES.md (every design change with its checks), checks/\n",
+     "                         design_point_v21_3.json, checks/ (BOM generator, balance check)\n"),
+    ("  v21_1/, v21_2/         earlier module releases (sources and exports)\n", ""),
+    ("  showcase/              quad-cyclocopter showcase model (4 modules)\n", ""),
+    ("  results/, runs/, parts/   Fluent hover and design-study results\n",
+     "  results/, parts/, case/, mesh/, udf/   Fluent hover and design-study results, set-up, meshes, pitch-law UDF\n"),
+    ("  render/                render package and the homepage animation script\n",
+     "  render/                the homepage animation scripts\n"
+     "  verify_stage2.py       re-checks every headline number from the files in this repository\n"),
+    ("  report/                Stage 2 report sources, evidence links, drive and 3D-CFD notes\n",
+     "  report/                evidence links, drive-margin and 3D-CFD notes\n"),
+    ("  research/              research notes, BOM, manufacturing and assembly plan, CFD and FE records\n",
+     "  research/              bill of materials, manufacturing and assembly plan\n"),
+    ("  competition/           the official Stage 2 template and the Stage 1 submission\n", ""),
+    ("autocad_mcp/, openfoam_mcp/   automation servers that drive AutoCAD (COM) and OpenFOAM (WSL) from scripts\n", ""),
+    ("archive/                 earlier CAD generations (v13-v21) and team working notes, kept for history\n", ""),
+    ("- design changes and their checks: [cad/v21_3/CHANGES.md](cad/v21_3/CHANGES.md);\n", ""),
+    ("| Step | How | Needs |\n|---|---|---|\n",
+     "| Step | How | Needs |\n|---|---|---|\n"
+     "| **Re-check every headline number** | `pip install -r requirements.txt`, then `python tools/verify_stage2.py --tests` | Python 3 |\n"),
+    ("- **Code** (Python, AutoLISP, scripts, case set-ups, automation servers): [MIT License](LICENSE).",
+     "- **Code** (Python, AutoLISP, scripts, case set-ups): [MIT License](LICENSE)."),
+]
+LINK = re.compile(r"\]\(([^)\s]+)\)|<img[^>]*src=\"([^\"]+)\"")
+
+
+def check_links(folder: Path) -> list[str]:
+    bad = []
+    for md in folder.rglob("*.md"):
+        for m in LINK.finditer(md.read_text(encoding="utf-8", errors="ignore")):
+            t = m.group(1) or m.group(2)
+            if re.match(r"^(https?:|mailto:|#)", t):
+                continue
+            t = re.sub(r"[#?].*$", "", t)
+            t = re.sub(r":\d+$", "", t)
+            if t and not (md.parent / t).exists():
+                bad.append(f"{md.relative_to(folder).as_posix()} -> {t}")
+    return bad
+
+
+def build_repo(out: Path) -> bool:
+    """Write the clean submission branch tree to OUT (same files as 3_Project_Files, homepage README)."""
+    if out.exists():
+        shutil.rmtree(out)
+    out.mkdir(parents=True)
+    for q in collect():
+        dst = out / q.relative_to(ROOT)
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        copy_clean(q, dst)
+    readme = (ROOT / "README.md").read_text(encoding="utf-8").replace("\r\n", "\n")
+    for a, b in README_REPO_EDITS:
+        if a not in readme:
+            raise SystemExit("README edit not found: " + a[:60])
+        readme = readme.replace(a, b)
+    (out / "README.md").write_text(readme, encoding="utf-8")
+    (out / "requirements.txt").write_text(REQUIREMENTS, encoding="utf-8")
+    (out / ".gitignore").write_text("__pycache__/\n*.pyc\n.pytest_cache/\nsubmission/\n", encoding="utf-8")
+    shutil.copy2(ROOT / ".gitattributes", out / ".gitattributes")
+    hits, bad = scan(out), check_links(out)
+    n = sum(1 for q in out.rglob("*") if q.is_file())
+    print(f"clean repo tree: {out} ({n} files)")
+    for h in hits[:20]:
+        print("  tool-name:", h)
+    for b in bad[:40]:
+        print("  broken link:", b)
+    return not hits and not bad
+
+
 def build(pptx: Path, docx: Path) -> Path:
     stage = OUT / "stage"
     if stage.exists():
@@ -234,12 +303,17 @@ def main() -> int:
     ap.add_argument("--report", type=Path)
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--files-from", type=Path, help="tracked-file list from git ls-files, if git cannot run here")
+    ap.add_argument("--repo-out", type=Path, help="write the clean submission-branch tree here instead of a zip")
     a = ap.parse_args()
     global FILES_FROM
     FILES_FROM = a.files_from
     files = collect()
     raw = sum(q.stat().st_size for q in files)
     print(f"{len(files)} files, {raw / 1e6:.1f} MB raw")
+    if a.repo_out:
+        ok = build_repo(a.repo_out)
+        print("CLEAN REPO", "OK" if ok else "HAS PROBLEMS")
+        return 0 if ok else 1
     if a.dry_run:
         by = {}
         for q in files:

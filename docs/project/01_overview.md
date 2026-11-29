@@ -29,7 +29,7 @@ CycloDrone-M2 is a single cyclorotor propulsion module: a rotor whose four blade
 
 ## 1.3 How the work is organised
 
-1. **CAD** (`cad/v21_3/`) is the single source of geometry. Every analysis takes its dimensions from it, and every design change is recorded with its checks in `cad/v21_3/CHANGES.md`.
+1. **CAD** (`cad/v21_3/`) is the single source of geometry. Every analysis takes its dimensions from it, and every design change is rebuilt from source and re-checked.
 2. **Aerodynamics** (`cfd/`, `fluent/`) gives thrust, power and loads, verified by a grid, time-step and statistics study and by a second, independent code.
 3. **Structures** (`tools/fea/`) checks the parts on the main load path against the CFD loads and the linkage inertia loads.
 4. **Drive, control and manufacturing** close the loop: maker ratings, actuator and governor response, fits, jigs, assembly and cost.

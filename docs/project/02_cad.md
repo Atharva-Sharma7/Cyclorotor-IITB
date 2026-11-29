@@ -11,7 +11,6 @@ The module is generated, not drawn: `cad/v21_3/cyclorotor_v21_3.lsp` is an AutoL
 | Mass breakdown | `cad/v21_3/cyclorotor_v21_3_mass_breakdown.csv` (530.8 g module, 232.4 g rotating) |
 | Design point | `cad/v21_3/design_point_v21_3.json` |
 | Drawings | `cad/drawings/CycloDrone-M2_RevV21.3/` sheets 01-09, from `cyclorotor_v21_3_drawings.lsp` |
-| Change log | `cad/v21_3/CHANGES.md` |
 
 Commands: `CY211` builds the module; `(c211:rebuild-moving theta)` rebuilds the moving parts at a rotor angle; `CY211MASS` writes the mass CSV.
 
@@ -43,4 +42,4 @@ Commands: `CY211` builds the module; `(c211:rebuild-moving theta)` rebuilds the 
 | 19 | crank ring 12 mm wide (1.95 mm wall beside the cross-pin hole), cross-pin ISO 8734 Ø1.5 × 12 |
 | 18 | R0.5 internal radius on the turntable insert |
 
-Each item in `CHANGES.md` gives the problem, the fix, the parameters, the AutoCAD checks and the mass change.
+Every item was rebuilt from the script and passed the checks of section 2.2 before it was accepted.
