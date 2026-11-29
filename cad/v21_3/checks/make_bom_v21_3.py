@@ -1,4 +1,4 @@
-"""BOM v21.3 = BOM v21.1 + CAD v21.3 masses + the parts and changes of checklist items 1-12 (27 Nov 2026).
+"""BOM v21.3 = BOM v21.1 + CAD v21.3 masses + the parts and changes of checklist items 1-18 (27-29 Nov 2026).
 
 Reads  docs/research/BOM_v21_1.csv and cad/v21_3/cyclorotor_v21_3_mass_breakdown.csv
 Writes docs/research/BOM_v21_3.csv (v21.1 file left unchanged).
@@ -18,8 +18,11 @@ rows = list(csv.DictReader(open(SRC, encoding="utf-8")))
 cols = list(rows[0].keys()) + ["mass_v21_3_cad_g", "v21_3_change"]
 
 mass = {}
+MODULE = ""
 for ln in open(MASS, encoding="utf-8"):
     p = ln.strip().split(",")
+    if len(p) >= 2 and p[0] == "MODULE_TOTAL_g":
+        MODULE = p[1]
     if len(p) >= 2 and p[0] not in ("part", "") and not p[0].endswith("_g"):
         try:
             mass[p[0]] = float(p[1])
@@ -71,7 +74,9 @@ CHANGES = {
     "MotorPadRoot": dict(v21_3_change="Item 6: M2.5 clamp-bolt hole at 30 deg"),
     "ServoPinion_m0.8_15T_7075": dict(v21_3_change="Item 1: hub to 1.5 mm above the gearbox face, Ø3 D bore, M2 set screw"),
     "VectorServo_Pololu5200": dict(v21_3_change="Item 1: gearbox through the lower-plate window, face flush with the plate top"),
-    "Crank": dict(v21_3_change="Item 12: Ø4 H7 pin hole cut"),
+    "Crank": dict(v21_3_change="Item 12: Ø4 H7 pin hole cut; item 17: Ø1.5 H7 cross-pin hole, drilled through crank and spar after the bond cures"),
+    "Spar": dict(v21_3_change="Item 17: Ø1.5 H7 cross-pin hole; item 17b: runs 3 mm below the crank face (5.25 mm from the pin axis to the spar end)"),
+    "TurntableInsert_6061": dict(v21_3_change="Item 18: internal radius R0.5 at the boss base and the web-to-disc junctions (drawing 06)"),
 }
 
 NEW = [
@@ -85,6 +90,7 @@ NEW = [
     ("SparStop", "SparStop_Lo_1..4, SparStop_Up_1..4", "8", "6061-T6 ring 8.04 / 10 x 1.2", "AL", "CNC turned; bonded on the spar (set mid-play in the jig)", "Y", "make", "Local CNC", "Item 5"),
     ("PinRetainer", "PinRetainer_Lo_1..4, PinRetainer_Up_1..4", "8", "6061-T6 collar 4.04 / 5.6 x 1", "AL", "CNC turned; bonded (Loctite 638)", "Y", "make", "Local CNC", "Item 10"),
     ("StandoffPlug", "StandoffPlug_90 / _210 / _330", "3", "6061-T6 plug Ø4.96 x 5, M3 tapped through", "AL", "CNC turned; bonded flush in the standoff bottom", "N", "make", "Local CNC", "Item 6 (vehicle interface)"),
+    ("CrossPin", "CrossPin_1..4", "4", "Hardened steel dowel ISO 8734 Ø1.5 x 10 m6", "STEEL", "Buy; pressed through crank ring and spar after the bond cures", "Y", "buy", "Moglix / local fastener store", "Item 17 (crank-spar cross-pin, second load path behind the bond)"),
     ("Fasteners_v21_3", "-", "1", "4 x M2.5 x 20 + nuts (cartridge), 4 x M3 x 25 (motor), 2 x M2 potted inserts + 2 x M2 x 6 (cradle), 1 x M2 set screw (pinion)", "-", "Buy", "N", "buy", "Moglix / local", "Items 1, 2, 6: not in the CAD mass; covered by the inserts/fasteners lines of the estimated build items"),
 ]
 
@@ -132,6 +138,8 @@ for pid, cname, qty, matl, cmat, proc, rot, mb, sup, why in NEW:
         r["mass_v21_3_cad_g"] = f"{mass[cname]:.2f}"
     elif pid in ("SparStop", "PinRetainer"):
         r["mass_v21_3_cad_g"] = f"{mass[pid + '_Lo'] + mass[pid + '_Up']:.2f}"
+    elif pid == "CrossPin":
+        r["mass_v21_3_cad_g"] = f"{mass.get('CrossPin', 0.0):.2f}"
     elif pid == "StandoffPlug":
         r["mass_v21_3_cad_g"] = f"{sum(v for k, v in mass.items() if k.startswith('StandoffPlug_')):.2f}"
     out.append(r)
@@ -149,10 +157,10 @@ tot_b = sum(num(r["total_inr_batch5_per_module"]) or 0.0 for r in out)
 unq = [r["part_id"] for r in out if r["cost_basis_or_source"] == "to quote"]
 total = {c: "" for c in cols}
 total.update(category="TOTAL", part_id="module", cad_v21_1_solid_name="CAD v21.3 + purchased",
-             mass_v21_3_cad_g="525.6",
+             mass_v21_3_cad_g=MODULE,
              total_inr_proto=f"{tot_p:.0f}", total_inr_batch5_per_module=f"{tot_b:.0f}",
              notes_status=f"Costs exclude {len(unq)} lines still to quote: {', '.join(unq)}. "
-                          f"Mass: CAD MODULE_TOTAL from cyclorotor_v21_3_mass_breakdown.csv (expected build about 535.4 g)")
+                          f"Mass: CAD MODULE_TOTAL from cyclorotor_v21_3_mass_breakdown.csv (expected build 536.5 g, cad/v21_3/design_point_v21_3.json)")
 out.append(total)
 
 with open(OUT, "w", encoding="utf-8", newline="") as f:
