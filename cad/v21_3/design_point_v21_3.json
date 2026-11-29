@@ -4,20 +4,20 @@
  "mass_g": 536.5,
  "T_rated_N": 14.84,
  "T_lit_band_N": [
-  13.37,
-  16.39
+  13.69,
+  16.04
  ],
- "TW_rated": 2.820,
- "TW_lit_low": 2.541,
+ "TW_rated": 2.82,
+ "TW_lit_low": 2.601,
  "static_preset_mm": 11.3,
  "source": {
   "rpm_rated": "v21.2 change package: governed 2495 +/- 10 rpm (cad/v21_2/CHANGES.md); thrust and T/W quoted at the lowest governed speed, 2485 rpm",
   "mass_g": "expected build 534.0 g (cad/v21_2/checks/fixes_2026_11_25.py section 4: CAD 524.2 g basis, the 2.02 g unequal-pin balance masses dropped) + CAD v21.3 change +1.4 g (cad/v21_3/CHANGES.md items 1-12) + 0.3 g correction masses for the rod-stack couple (cad/v21_3/checks/balance_v21_3.py: 14.96 g mm per spider plane = 0.14 g at r 110 each) + item 17 cross-pins +0.5 g and item 17b spar extension +0.33 g (cad/v21_3/CHANGES.md, 28-29 Nov) = 536.53 g",
-  "T_rated_N": "v21.2 chain (cad/v21_2/checks/values_v21_2.py: 2480-rpm design point x (2485/2480)^2 x trim 0.9984, U_T 4.86 %) with its 2D anchor moved from summary_v18 T2D 13.01 N (revs 11-12, still drifting) to the settled prod20 mean 13.239 N (revs 13-20, time-weighted; openfoam-fea-v21_3 cfd/results/cyclo2d_og_prod20/revs_9_20.txt, 82d01d7): factor 13.239/13.01 = 1.0176. Exact 14.842 N central at 2485 rpm, rounded down. Was 14.58 N on the v18 anchor.",
-  "T_lit_band_N": "same chain and factor: exact 13.376 / 16.398 N, rounded down (was 13.14 / 16.11 N)",
+  "T_rated_N": "v21.2 chain (cad/v21_2/checks/values_v21_2.py: 2480-rpm design point x (2485/2480)^2 x trim 0.9984, U_T: see T_lit_band_N) with its 2D anchor moved from summary_v18 T2D 13.01 N (revs 11-12, still drifting) to the settled prod20 mean 13.239 N (revs 13-20, time-weighted; openfoam-fea-v21_3 cfd/results/cyclo2d_og_prod20/revs_9_20.txt, 82d01d7): factor 13.239/13.01 = 1.0176. Exact 14.842 N central at 2485 rpm, rounded down. Was 14.58 N on the v18 anchor.",
+  "T_lit_band_N": "same chain and anchor factor, with the thrust numerical uncertainty U_T = 2.6 % in place of 4.86 %: openfoam-fea-v21_3 c557f3a cfd/results/unum_v21_3.txt gives 1.58 % (statistics 0.25 %, grid 1.56 %, time step 0.11 %, outer 0.00 %), but its grid index rests on revs 7-8 that still drift, so the conservative 2.6 % (old time-step and outer lines kept) is used. Exact 13.693 / 16.044 N, rounded down / down. With 1.58 % it would be 13.83 / 15.88 N.",
   "TW_rated": "14.84 / (0.53653 x 9.80665) = 2.8204, rounded down",
-  "TW_lit_low": "13.37 / (0.53653 x 9.80665) = 2.5411, rounded down",
+  "TW_lit_low": "13.69 / (0.53653 x 9.80665) = 2.6019, rounded down",
   "static_preset_mm": "cad/v21_3/CHANGES.md item 8: 11.0-11.6 from tools/fea/rerun_2026_11_26/limit_speed, nominal 11.3, trimmed on the rig",
-  "power_note": "Power moves with the same anchor: prod20 revs 13-20 2D power 215.16 W vs 210.0 W (+2.46 %), so the 411 W central shaft power at 2495 rpm becomes about 421 W and the 586 W high edge about 600 W. Report section 8 must use the same basis."
+  "power_note": "Power moves with the same anchor: prod20 revs 13-20 2D power 215.16 W vs 210.0 W (+2.46 %), so the 411 W central shaft power at 2495 rpm becomes about 421 W and the 586 W high edge about 600 W. Report section 8 must use the same basis. Power grid effect: the production mesh reads about 5 % low against the medium mesh (unum_v21_3.txt), which the 8.1 % power allowance does not cover; section 8 adds +5 % at the high edge: about 630 W, motor about 112 % of the peak."
  }
 }
