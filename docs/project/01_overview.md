@@ -2,6 +2,10 @@
 
 CycloDrone-M2 is a single cyclorotor propulsion module: a rotor whose four blades travel round the shaft axis while each blade pitches once per revolution. The periodic pitch turns the rotor into a thrust producer whose direction is set by a mechanical eccentric, so the module can point its thrust anywhere in the plane of rotation without tilting.
 
+<p align="center"><img src="../media/cyclorotor_kinematics.gif" alt="Top view: blade pitch from the four-bar and 360° thrust vectoring by the eccentric turntable" width="460"></p>
+
+*Top view, end-on to the shaft: first the rotor turns with the eccentric fixed (the pitch schedule), then the turntable carries the eccentric round a full turn, which turns the thrust through 360°. Kinematics from the CAD four-bar ([`tools/render/make_rotor_gif.py`](../../tools/render/make_rotor_gif.py)).*
+
 ## 1.1 Architecture
 
 | Sub-system | Design | Why |

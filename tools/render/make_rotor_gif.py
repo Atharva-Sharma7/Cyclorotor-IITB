@@ -1,6 +1,6 @@
 """Animated top view of the CycloDrone-M2 cyclorotor for the repository homepage.
 
-Kinematics come from render/v21_1_flight/kin211.py, the Python port of the CAD four-bar
+Kinematics come from tools/flight/kin211.py, the Python port of the CAD four-bar
 (c211:blade-state), so blade pitch, cranks and rods move exactly as in the CAD model.
 Part 1: the rotor turns with the eccentric fixed (pitch schedule +45.7 / -27.1 deg at e 14 mm).
 Part 2: the turntable carries the eccentric round a full turn (thrust vectoring).
@@ -18,7 +18,7 @@ from matplotlib.patches import Circle, Polygon
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "render" / "v21_1_flight"))
+sys.path.insert(0, str(ROOT / "tools" / "flight"))
 import kin211 as k  # noqa: E402
 
 OUT = ROOT / "docs" / "media" / "cyclorotor_kinematics.gif"
