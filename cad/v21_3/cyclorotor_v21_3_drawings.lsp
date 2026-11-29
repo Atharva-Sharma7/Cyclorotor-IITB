@@ -392,6 +392,12 @@
   (c211d:txt 190 215 "SECTION F-F through the slot (cut faces only)" 3.5)
   (c211d:txt 30 84 "Gear rim m 0.8, 68T, PA-CF printed; pinion m 0.8 15T 7075-T6 hard-anodised (centres 33.2)." 3.0)
   (c211d:txt 30 77 "Insert 6061-T6: 6800 seat 19 M7, spigot clearance 10.6, slot 4 F7 from e = 10 to 16." 3.0)
+  ;; v21.3 item 18 (29 Nov): internal radius asked for by the insert FE (RESULTS_v21_3.md, insert row: 2.07 at the
+  ;; unfilleted boss-base edge, a lower estimate); drawn as a callout, not modelled in the solid (+0.01 g)
+  (c211d:txt 30 70 "Internal radius R0.5 at the boss base (boss to disc top) and at the web-to-disc junctions." 3.0)
+  (c211d:label v2 (list (- (car C211_ECC_SLOT) C211_INS_BOSS_R 6.5) (+ ttz C211_TT_T 3.0)) "R0.5")
+  (c211d:line (c211d:L v2 (list (- (car C211_ECC_SLOT) C211_INS_BOSS_R 2.6) (+ ttz C211_TT_T 2.8)))
+              (c211d:L v2 (list (- (car C211_ECC_SLOT) C211_INS_BOSS_R) (+ ttz C211_TT_T))) "C211_DWG_DIM" 7)
   (c211d:txt 30 126 "ECCENTRIC PIN: turned, hardened; collar 7 x 1.5 on the boss (boss 4 high); M3 tail" 2.6)
   (c211d:txt 30 121 "into a DIN 562 M3 square nut captive in a 5.7 x 2 channel under the insert web;" 2.6)
   (c211d:txt 30 116 "tighten the pin to about 0.6 N.m (preload about 1.2 kN)." 2.6)

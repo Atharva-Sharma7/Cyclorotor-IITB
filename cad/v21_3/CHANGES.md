@@ -684,3 +684,9 @@ The expected build is about 535.4 g, giving **low-edge T/W 2.503** and central 2
 | ROTATING | 227.7 g | 228.0 g |
 
 **Still to do:** Atharv's cross-pin FE uses the extended spar (5.25 mm end distance from the pin axis). Drawing sheet 05/spar detail shows the 3 mm extension at the next re-plot.
+
+## Checklist item 18: R0.5 internal radius on the turntable insert (29 Nov 2026)
+
+**Source.** Insert FE (`openfoam-fea-v21_3`, `tools/fea/rerun_2026_11_26/RESULTS_v21_3.md`, insert row and §3): the insert meets 1.5 at 2.32 / 2.07 on the edge-refined mesh, read 0.5 mm from the unfilleted edge where the boss stands on the disc. The factor rises with each refinement, so it is a lower estimate. The FE asks drawing 06 for an internal radius (R0.5) at the boss base and at the web-to-disc junctions.
+
+**Change.** Drawing 06 only: a note ("Internal radius R0.5 at the boss base (boss to disc top) and at the web-to-disc junctions") and an R0.5 callout with a leader at the boss-base edge in section F-F. Not modelled in the solid: a 0.5 mm concave radius adds about 0.01 g and only fills internal corners, so masses, clearances and the STEP are unchanged. The FE value (2.07, lower estimate on the sharp edge) stands and is conservative for the radiused part.
