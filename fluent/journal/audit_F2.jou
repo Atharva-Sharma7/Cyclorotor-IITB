@@ -1,0 +1,16 @@
+; audit_F2.jou - READ ONLY: units of the F2 force / moment reports. No iterations, nothing saved back to the case.
+; Run from fluent\case_post. GUI: File > Read > Case & Data ; Setup > Reference Values ; Reports > Forces
+/file/set-batch-options no yes yes no
+/file/start-transcript "F2_audit.trn"
+/file/read-case-data "../case/F2_end.cas.h5"
+(display "AUDIT-REF density ")(display (rpgetvar 'reference-density))(newline)
+(display "AUDIT-REF velocity ")(display (rpgetvar 'reference-velocity))(newline)
+(display "AUDIT-REF area ")(display (rpgetvar 'reference-area))(newline)
+(display "AUDIT-REF length ")(display (rpgetvar 'reference-length))(newline)
+/solve/report-definitions/list-properties mz-tot
+/solve/report-definitions/list-properties fx-tot
+/report/forces/wall-forces yes 1 0 no
+/report/forces/wall-forces yes 0 1 no
+/report/forces/wall-moments yes 0 0 0 0 1 no
+/file/stop-transcript
+/exit yes

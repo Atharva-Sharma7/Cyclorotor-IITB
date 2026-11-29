@@ -1,0 +1,13 @@
+﻿Check,Criterion,F2,Verdict
+Pitch motion,< 0.05 deg error,0.000000 deg max over 7201 rows,PASS
+Settling,T and P change < 1 % for 3 revs,"T 1.9, 2.0, 1.0; P 3.3, 3.4, 1.6 %",FAIL
+Run length,>= 12 revolutions,9.00,FAIL
+Blade periodicity,spread within 2 %,1.52 %,PASS
+y+ (last instant only),"about 1, max < 5","mean 1.18, max 4.48",PASS
+Direction,90 +/- 10 deg,81.2 deg,PASS
+Force noise,no large step-to-step jumps,0.15 N rms,PASS
+Inner-iteration convergence,force change < 0.1 % within a step,not recorded,NOT CHECKED
+Mass imbalance at interfaces,negligible,not recorded,NOT CHECKED
+Same-rpm code comparison (F1),within 5 %,F1 not run,NOT CHECKED
+Mesh independence (F3),GCI < 5 %,not run,NOT CHECKED
+Time-step independence (F4),< 2 %,not run,NOT CHECKED

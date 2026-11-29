@@ -1,0 +1,23 @@
+{
+ "tag": "F1",
+ "mesh": "..\\mesh\\cyclo2d_e14.msh",
+ "restart": null,
+ "libudf": null,
+ "rpm": 2284.0,
+ "ramp": 1,
+ "deg": 1,
+ "ecc": 0.014,
+ "iters": 8,
+ "steps": 4500,
+ "parts": 6,
+ "session": 3,
+ "part_steps": [
+  750,
+  750,
+  750,
+  750,
+  750,
+  750
+ ],
+ "chord": 0.07
+}

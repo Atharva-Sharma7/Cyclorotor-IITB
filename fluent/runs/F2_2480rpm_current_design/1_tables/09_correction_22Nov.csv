@@ -1,0 +1,8 @@
+﻿Quantity,Wrong value reported,Corrected
+Torque N m,1.357,0.831
+Power Mz x Omega W,352,215.8
+Pitch power W,39,42.9
+Figure of merit,0.46,0.758
+Power vs OpenFOAM,+54 %,-5.7 %
+Peak pivot moment N m,0.85,0.34
+Design thrust 14.55 N,met,"14.47 N central, 0.6 % below; run not settled"

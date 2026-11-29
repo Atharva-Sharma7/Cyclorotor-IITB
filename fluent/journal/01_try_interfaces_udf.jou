@@ -1,0 +1,14 @@
+; 01_try_interfaces_udf.jou - on the quick TEST mesh: create the 5 mesh interfaces, check, compile + load the UDF
+/file/set-batch-options no yes yes no
+/file/start-transcript "01_try.trn"
+/file/read-case "../mesh/test_left.msh"
+; GUI: Setup > Mesh Interfaces > Auto Create (one-to-one pairing of all interface zones) -> 5 interfaces
+/define/mesh-interfaces/create mi yes
+/define/mesh-interfaces/list
+/mesh/check
+; GUI: Parameters & Customization > User Defined Functions > Compiled > Add source > Build > Load
+/define/user-defined/use-built-in-compiler? yes
+/define/user-defined/compiled-functions compile "libudf" yes "cyclo_motion.c" "" ""
+/define/user-defined/compiled-functions load "libudf"
+/file/stop-transcript
+/exit yes

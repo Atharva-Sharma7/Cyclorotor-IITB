@@ -1,0 +1,70 @@
+part,v21_1_g,v21_3_g,change_g,count_v21_1,count_v21_3,material_v21_1,material_v21_3,status
+BearingSpacer,0.00,6.36,+6.36,,1,,AL,new
+CrankPin,7.30,10.85,+3.55,4,4,STEEL,STEEL,changed
+Rod,8.63,10.55,+1.92,4,4,CFRP,CFRP,changed
+GearmotorCradle,0.00,1.78,+1.78,,1,,PACF,new
+CartridgeLowerLug,0.00,1.53,+1.53,,1,,AL,new
+ShaftPulley_2MGT_88T,12.45,11.17,-1.28,1,1,PACF,PACF,changed
+PivotBushing,5.04,3.93,-1.11,8,8,POLY,IGLIDUR_X,changed
+TurntableSpigot,3.44,2.34,-1.10,1,1,AL,AL,changed
+ServoOutputShaft,0.98,0.19,-0.79,1,1,STEEL,SERVO,changed
+Crank,14.01,13.38,-0.63,4,4,AL7075,AL7075,changed
+StrutCollar,5.11,5.69,+0.58,1,1,AL,AL,changed
+EccStop_SetScrew_M3x12,0.00,0.50,+0.50,,1,,STAINLESS,new
+EccStop_SetScrew_M3x10,0.41,0.00,-0.41,1,,STAINLESS,,removed
+AxialRing_Upper,0.00,0.40,+0.40,,1,,AL,new
+SparStop_Lo,0.00,0.36,+0.36,,4,,AL,new
+SparStop_Up,0.00,0.36,+0.36,,4,,AL,new
+EccentricPin,2.81,3.17,+0.36,1,1,STEEL,STEEL,changed
+EccPinNut_DIN562_M3,0.00,0.33,+0.33,,1,,STEEL,new
+AxialRing_Lower,0.00,0.27,+0.27,,1,,AL,new
+ServoPinion_m08_15T,1.27,1.50,+0.23,1,1,AL7075,AL7075,changed
+BearingCartridge,26.59,26.39,-0.20,1,1,AL,AL,changed
+VectorServo_Pololu5200,11.30,11.11,-0.19,1,1,SERVO,SERVO,changed
+StandoffPlug_210,0.00,0.19,+0.19,,1,,AL,new
+StandoffPlug_330,0.00,0.19,+0.19,,1,,AL,new
+StandoffPlug_90,0.00,0.19,+0.19,,1,,AL,new
+Strut_210,2.75,2.58,-0.17,1,1,CFRP,CFRP,changed
+Strut_330,2.75,2.58,-0.17,1,1,CFRP,CFRP,changed
+Strut_90,2.75,2.58,-0.17,1,1,CFRP,CFRP,changed
+UpperSidePlate,16.86,16.71,-0.15,1,1,SANDWICH,SANDWICH,changed
+LowerSpider,9.53,9.66,+0.13,1,1,SANDWICH_SP,SANDWICH_SP,changed
+UpperSpider,9.53,9.66,+0.13,1,1,SANDWICH_SP,SANDWICH_SP,changed
+PinRetainer_Lo,0.00,0.13,+0.13,,4,,AL,new
+PinRetainer_Up,0.00,0.13,+0.13,,4,,AL,new
+LowerSidePlate,18.11,18.21,+0.10,1,1,SANDWICH_LO,SANDWICH_LO,changed
+MotorPad,3.86,3.80,-0.06,1,1,SANDWICH_PAD,SANDWICH_PAD,changed
+MotorPadRoot,5.50,5.44,-0.06,1,1,SANDWICH_PADROOT,SANDWICH_PADROOT,changed
+BossDoubler,1.22,1.27,+0.05,4,4,CFRP,CFRP,changed
+StrutFoot_210,1.68,1.70,+0.02,1,1,AL,AL,changed
+StrutFoot_330,1.68,1.70,+0.02,1,1,AL,AL,changed
+StrutFoot_90,1.68,1.70,+0.02,1,1,AL,AL,changed
+Standoff_210,4.78,4.80,+0.02,1,1,CFRP,CFRP,changed
+Standoff_330,4.78,4.80,+0.02,1,1,CFRP,CFRP,changed
+Standoff_90,4.78,4.80,+0.02,1,1,CFRP,CFRP,changed
+TurntableInsert_6061,5.93,5.91,-0.02,1,1,AL,AL,changed
+Blade,58.01,58.01,+0.00,4,4,BLADE,BLADE,same
+EccStop_JamNut_M3,0.29,0.29,+0.00,1,1,STAINLESS,STAINLESS,same
+LowerHub,4.13,4.13,+0.00,1,1,AL,AL,same
+MainBearing_61804,36.00,36.00,+0.00,2,2,BRG61804,BRG61804,same
+MainShaft,41.54,41.54,+0.00,1,1,CFRP,CFRP,same
+MotorPulley_2MGT_16T_hubless,2.41,2.41,+0.00,1,1,AL,AL,same
+MotorStandoff,5.57,5.57,+0.00,4,4,AL,AL,same
+Motor_V2812_KV925,76.00,76.00,+0.00,1,1,MOTOR,MOTOR,same
+RodBrg684,4.00,4.00,+0.00,4,4,BRG_684,BRG_684,same
+RodBrgMR84,2.20,2.20,+0.00,4,4,BRG_MR84,BRG_MR84,same
+Spar,32.26,32.26,+0.00,4,4,CFRP,CFRP,same
+SparRootPlug,2.43,2.43,+0.00,4,4,CFRP,CFRP,same
+TurntableBearing_6800,5.00,5.00,+0.00,1,1,BRG6800,BRG6800,same
+UpperHub,4.13,4.13,+0.00,1,1,AL,AL,same
+VectorTurntable_Gear_m08_68T,5.07,5.07,+0.00,1,1,PACF,PACF,same
+GEOMETRIC_g,476.6,490.0,,,,,,total row
+MODULE_TOTAL_g,505.1,525.6,,,,,,total row
+PURCHASED_g,28.5,35.7,,,,,,total row
+ROTATING_g,216.4,227.2,,,,,,total row
+purchased:ESC_BLITZ_E55,5.7,5.7,,,,,,total row
+purchased:Fasteners_adhesive,11.5,11.5,,,,,,total row
+purchased:Gates_2MGT_12mm_130T,4.3,4.3,,,,,,total row
+purchased:Hall_index,1.0,1.0,,,,,,total row
+purchased:Panel_film_adhesive,,7.2,,,,,,total row
+purchased:Wiring,6.0,6.0,,,,,,total row

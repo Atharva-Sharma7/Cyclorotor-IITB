@@ -1,0 +1,17 @@
+; 02_discover.jou - outlet prompts (no changes saved)
+/file/set-batch-options no no yes no
+/file/read-case "../mesh/test_left.msh"
+(display "@@@OUT")
+/define/boundary-conditions/set/pressure-outlet outer ()
+turb-intensity
+1
+turb-viscosity-ratio
+10
+q
+/define/boundary-conditions/set/pressure-outlet outer ()
+gauge-pressure
+0
+q
+/file/write-case "outlet_test.cas.h5"
+(display "@@@END")
+/exit yes
