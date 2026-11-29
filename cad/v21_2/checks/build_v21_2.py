@@ -11,7 +11,7 @@ Z0 = 274.0                              # top face of the lower main bearing in 
 film = FILM*A_FACES
 
 # LISP
-s = (R/"cyclorotor_v21_1.lsp").read_bytes().decode("ascii"); nl = "\r\n" if "\r\n" in s else "\n"; s = s.replace("\r\n", "\n")
+s = (R/"cad/v21_1/cyclorotor_v21_1.lsp").read_bytes().decode("ascii"); nl = "\r\n" if "\r\n" in s else "\n"; s = s.replace("\r\n", "\n")
 def sub(old, new):
     global s
     assert s.count(old) == 1, old
@@ -41,7 +41,7 @@ sub("(defun c211:zbelt ()",
     "(defun c211:zbelt ()")
 sub("'(\"Gates_2MGT_12mm_130T\" 4.3) '(\"Hall_index\" 1.0)))",
     f"'(\"Gates_2MGT_12mm_130T\" 4.3) '(\"Hall_index\" 1.0)\n                      '(\"Panel_film_adhesive\" {film:.2f})))")
-sub("Techfest/cyclorotor_v21_1.lsp", "Techfest/cad/v21_2/cyclorotor_v21_2.lsp")
+sub("Techfest/cad/v21_1/cyclorotor_v21_1.lsp", "Techfest/cad/v21_2/cyclorotor_v21_2.lsp")
 sub("Techfest/cad/cyclorotor_v21_1_mass_breakdown.csv", "Techfest/cad/v21_2/cyclorotor_v21_2_mass_breakdown.csv")
 sub("cyclorotor_v21_1.lsp loaded", "cyclorotor_v21_2.lsp loaded")
 (O/"cyclorotor_v21_2.lsp").write_bytes(s.replace("\n", nl).encode("ascii"))

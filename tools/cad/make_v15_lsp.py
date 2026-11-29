@@ -7,8 +7,8 @@ Design basis: docs/research/design_recommendation.md (baseline A2, 2026-11-07).
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-SRC = ROOT / "cyclorotor.lsp"
-DST = ROOT / "cyclorotor_v15.lsp"
+SRC = ROOT / "archive/cad_history/cyclorotor.lsp"
+DST = ROOT / "archive/cad_history/cyclorotor_v15.lsp"
 
 PATCHES = [
     # ---- header ----

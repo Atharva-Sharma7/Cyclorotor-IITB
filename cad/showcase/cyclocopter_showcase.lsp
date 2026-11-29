@@ -1,46 +1,36 @@
 ;;; ===========================================================================
-;;; CYCLOCOPTER_V21_1.LSP  -  quad-cyclocopter built from four verified v21.1
-;;; cyclorotor modules (CycloDrone-M2 Rev v21.1, Techfest 2026). AutoCAD Mech 2027.
+;;; CYCLOCOPTER_SHOWCASE.LSP  -  presentation quad-cyclocopter built from four
+;;; verified v18 cyclorotor modules (CycloProp, Techfest 2026). AutoCAD Mech 2027.
 ;;; ===========================================================================
-;;; Derived from cyclocopter_showcase.lsp (4 x v18, kept unchanged for history).
-;;; The competition deliverable is the single module (cyclorotor_v21_1.lsp).
-;;; This file builds the drone geometry, checks it and exports the data that the
-;;; flight simulation (tools/flight/) and the cloud render package need.
+;;; KINEMATIC VISUALISATION AND PACKAGING STUDY, NOT A FLIGHT SIMULATION.
+;;; The competition deliverable is the single module (cyclorotor_v18.lsp).
 ;;;
 ;;; Body frame: X forward, Y left (port), Z up, origin at the rotor-axis height
 ;;; between the four modules. Units mm / g / deg. Rotor axes are parallel to Y.
-;;; Module geometry is NOT redrawn: (c211:build 0.0) is run once and its 77
-;;; solids (83 from rev 6) are copied into block definitions that separate what moves:
-;;;   CCX_MOD_FRAME   plates, pad, standoffs, struts, cartridge, bearings, motor
-;;;                   stack, servo (static)
-;;;   CCX_TURNTABLE   gear turntable + Al insert + eccentric pin + M3 stop (rotates with vectoring)
-;;;   CCX_CAGE        spiders, hubs, shaft, 88T pulley, bushings, doublers (rotate with theta)
-;;;   CCX_BLADE_1..4  blade + spar + spar root plug + crank + crank pin (orbits and pitches)
-;;;   CCX_ROD         one rod + its 684ZZ and MR84ZZ eye bearings (4 instances per module)
-;;; A pose only transforms block references.
+;;; Module geometry is NOT redrawn: (c18:build 0.0) is run once and its 51
+;;; solids are copied into block definitions that separate what moves:
+;;;   CCX_MOD_FRAME   plates, standoffs, cartridge, bearings, motor, servo (static)
+;;;   CCX_TURNTABLE   gear turntable + eccentric pin (rotates with vectoring)
+;;;   CCX_CAGE        spiders, hubs, shaft, pulley, bushings (rotates with theta)
+;;;   CCX_BLADE_1..4  blade + spar + crank + crank pin (orbits and pitches)
+;;;   CCX_ROD         one rod (4 instances per module at the 4 rod levels)
+;;; Every frame of the animation only transforms block references.
 ;;;
-;;; v21.1 airframe change: the drive-end struts land on the outboard standoff
-;;; tops, where the v18 outboard ladder beam was bolted. The outboard beam now
-;;; sits on Al spacer posts on the 210/330 deg strut feet (CCX_POST_H), clear
-;;; of the struts (checked by ccx:check).
-;;;
-;;; COMMANDS: CCX_BUILD  CCX_POSE  CCX_EXPLODE  (CCX_CHECK, CCX_STEP, CCX_EXPORT
-;;;           in tools/showcase/v21_1/ccx_checks.lsp)
-;;; Files: this file (core), tools/showcase/v21_1/ccx_airframe.lsp (airframe,
-;;;        build, pose), tools/showcase/v21_1/ccx_checks.lsp (mass, checks,
-;;;        STEP, mass-property / mesh / pose exports)
+;;; COMMANDS: CCX_BUILD  CCX_POSE  CCX_EXPLODE  CCX_DEMO  (CCX_CHECK, CCX_LAYOUT,
+;;;           CCX_STILLS, CCX_STEP in tools/showcase/ccx_checks.lsp)
+;;; Files: this file (core), tools/showcase/ccx_airframe.lsp (airframe, build,
+;;;        pose), tools/showcase/ccx_checks.lsp, tools/showcase/ccx_anim.lsp
 ;;; ===========================================================================
 (vl-load-com)
 (setq *ccx-root* "C:/Users/athar/OneDrive/Desktop/Techfest/")
-(if (not c211:build) (load (strcat *ccx-root* "cyclorotor_v21_1.lsp")))
+(if (not c18:build) (load (strcat *ccx-root* "archive/cad_history/cyclorotor_v18.lsp")))
 
 ;;; ------------------------------ CONFIGURATION ------------------------------
 (setq CCX_XF 190.0            ; module centres at x = +-XF (front / aft)
       CCX_YC 320.0            ; module centres (rotor mid-span) at y = +-YC (left / right)
-      CCX_ZMID (+ C211_BLADE_GAP (/ C211_SPAN 2.0))   ; module z of the rotor mid-span (129)
+      CCX_ZMID (+ C18_BLADE_GAP (/ C18_SPAN 2.0))   ; module z of the rotor mid-span (129)
       CCX_ZBEAM -90.0         ; ladder-frame plane = z of the module plate pads at 210/330 deg
-      CCX_PAD_R C211_STANDOFF_R                      ; 180: plate pad radius (bolt circle)
-      CCX_POST_H 6.0  CCX_POST_R 4.0                ; v21.1: Al spacer post on each outboard strut foot (210/330 deg)
+      CCX_PAD_R C18_STANDOFF_R                      ; 180: plate pad radius (bolt circle)
       CCX_BEAM 16.0  CCX_BEAM_T 1.0                 ; square CFRP tube, longitudinal ladder beams
       CCX_XB_RO 7.0  CCX_XB_RI 6.0                  ; round CFRP cross beams dia 14 x 1
       CCX_FT_RO 8.0  CCX_FT_RI 7.0                  ; fuselage cross tubes dia 16 x 1
@@ -50,16 +40,13 @@
       CCX_SKID_Y 300.0        ; skid track half-width
       CCX_SKID_RO 6.0  CCX_SKID_RI 5.0  CCX_LEG_RO 5.0  CCX_LEG_RI 4.0
       CCX_BATT '(155.0 48.0 40.0)                   ; 6S 4000 mAh class LiPo envelope
-      ;; deg: thrust direction = eccentric angle + offset. +0.5 = 2D URANS B0 two-revolution average
-      ;; (kinematics_vectoring_report.md 4.2; bracket -5..+22 deg, a test-stand calibration item)
-      CCX_THRUST_OFFSET 0.5
-      ;; v21.1 design point (docs/research/design_point.json, final): central thrust at the rated speed,
-      ;; T ~ rpm^2 and P ~ rpm^3 from the production CFD band [CFD/CALC]
-      CCX_T_RATED 14.68  CCX_RPM_RATED 2490.0  CCX_P_RATED 347.6)
+      CCX_THRUST_OFFSET -0.7  ; deg: thrust direction = eccentric angle + offset (CFD B0, e 14, see ccx:ecc-for-thrust)
+      CCX_T12_RPM 2290.0      ; rotor rpm for 12 N per module (CFD-scaled, e = 14) [CFD/CALC]
+      CCX_T_MAX 12.0)         ; rated module thrust used for margins (N)
 
 ;; purchased / electronics masses carried by envelopes (g). UNVERIFIED catalogue classes.
 (setq CCX_ITEM_G '(("BATTERY" . 560.0) ("FC" . 32.0) ("PDB" . 20.0) ("RX" . 10.0) ("GPS" . 32.0)
-                   ("ESC" . 0.0)))   ; the BLITZ E55 (5.7 g) is already inside the v21.1 module purchased mass
+                   ("ESC" . 0.0)))   ; ESC mass (10 g each) is already inside the v18 module purchased mass
 (setq CCX_ADDERS '(("Wiring_connectors_not_modelled" . 40.0) ("Frame_joints_fasteners" . 60.0)))   ; [HYP]
 (setq CCX_RHO_AF '(("CFRP" . 1550.0) ("AL" . 2700.0) ("RUBBER" . 1100.0) ("CABLE" . 2400.0)))   ; kg/m3; CABLE = 12 AWG silicone wire 30 g/m
 
@@ -83,14 +70,11 @@
     ("CCX_Rubber"            (24 24 24)    0.05 "rubber feet")
     ("CCX_Arrow"             (255 140 0)   0.30 "thrust arrow (visualisation only)")
     ("CCX_Concrete"          (120 118 112) 0.05 "concrete apron (scene only)")))
-;; v21.1 material key -> showcase material (every key of C211_MATERIALS; ccx:matmap-check lists gaps)
+;; v18 material key -> showcase material
 (setq CCX_MATMAP '(("BLADE" . "CCX_Blade_foam_carbon") ("CFRP" . "CCX_CFRP_twill") ("SANDWICH" . "CCX_CFRP_sandwich")
-                   ("SANDWICH_SP" . "CCX_CFRP_sandwich") ("SANDWICH_LO" . "CCX_CFRP_sandwich") ("SANDWICH_PAD" . "CCX_CFRP_sandwich")
-                   ("SANDWICH_PADROOT" . "CCX_CFRP_sandwich") ("AL" . "CCX_Al6061_brushed") ("AL7075" . "CCX_Al7075_brushed")
-                   ("STEEL" . "CCX_Steel") ("BRASS" . "CCX_Steel") ("STAINLESS" . "CCX_Steel") ("PACF" . "CCX_PA-CF_matte") ("POLY" . "CCX_Polymer_bushing")
-                   ("MOTOR" . "CCX_Motor_anodised") ("SERVO" . "CCX_Servo")
-                   ("BRG61804" . "CCX_Steel") ("BRG6800" . "CCX_Steel") ("BRG_MR84" . "CCX_Steel") ("BRG_684" . "CCX_Steel")))
-(defun ccx:matmap-check () (vl-remove-if '(lambda (k) (assoc k CCX_MATMAP)) C211_MATERIALS))
+                   ("SANDWICH_SP" . "CCX_CFRP_sandwich") ("AL" . "CCX_Al6061_brushed") ("AL7075" . "CCX_Al7075_brushed")
+                   ("STEEL" . "CCX_Steel") ("PACF" . "CCX_PA-CF_matte") ("POLY" . "CCX_Polymer_bushing")
+                   ("MOTOR" . "CCX_Motor_anodised") ("SERVO" . "CCX_Servo")))
 
 ;;; ------------------------------ STATE --------------------------------------
 ;;; *ccx-refs*  (ref key part home dv)  home = placement 4x4, dv = explode direction
@@ -124,8 +108,8 @@
   (+ (* (car a) (- (* (cadr b) (caddr c)) (* (caddr b) (cadr c)))) (- (* (cadr a) (- (* (car b) (caddr c)) (* (caddr b) (car c)))))
      (* (caddr a) (- (* (car b) (cadr c)) (* (cadr b) (car c))))))
 (defun ccx:tm (m) (vlax-tmatrix m))
-(defun ccx:doc () (if (not *c211-doc*) (c211:init)) *c211-doc*)
-(defun ccx:ms () (vla-get-ModelSpace (ccx:doc)))   ; always the real model space (block builders rebind *c211-ms*)
+(defun ccx:doc () (if (not *c18-doc*) (c18:init)) *c18-doc*)
+(defun ccx:ms () (vla-get-ModelSpace (ccx:doc)))   ; always the real model space (block builders rebind *c18-ms*)
 (defun ccx:sub (a b) ; boolean subtract; inside block definitions vla-Boolean leaves the tool solid behind, so delete it
   (vla-Boolean a 2 b) (vl-catch-all-apply 'vla-Delete (list b)) a)
 
@@ -153,9 +137,7 @@
         o (mapcar '- c (mapcar '(lambda (row) (* (caddr row) CCX_ZMID)) r)))
   (ccx:mfrom r o))
 (defun ccx:spin-axis (key) ; body-frame unit vector of the rotor angular velocity (CW about +z_mod -> -z_mod)
-  ;; an angular velocity is a pseudovector: a mirrored placement (det R = -1) flips it, so the
-  ;; mirrored aft modules turn opposite to their front partners (v18 showcase omitted det R here)
-  (mapcar '(lambda (row) (* (ccx:mod-sign key) (- (caddr row)))) (ccx:mod-R key)))
+  (mapcar '(lambda (row) (- (caddr row))) (ccx:mod-R key)))
 
 ;;; thrust-direction mapping (ONE function, sign convention stated):
 ;;;  * in the module frame the CFD (B0, e = 14, 1880 rpm) puts the thrust at
@@ -174,8 +156,7 @@
 (defun ccx:thrust-dir (key ecc / tau v) ; body unit vector of the thrust for an eccentric angle
   (setq tau (ccx:rad (+ ecc CCX_THRUST_OFFSET)) v (list (cos tau) (sin tau) 0.0))
   (mapcar '(lambda (row) (apply '+ (mapcar '* row v))) (ccx:mod-R key)))
-(defun ccx:rpm-for-thrust (tn) (* CCX_RPM_RATED (sqrt (/ tn CCX_T_RATED))))   ; T ~ rpm^2 anchored at 14.68 N / 2490 rpm
-(defun ccx:shaft-power (rpm) (* CCX_P_RATED (expt (/ rpm CCX_RPM_RATED) 3)))     ; P ~ rpm^3 anchored at 347.6 W / 2490 rpm
+(defun ccx:rpm-for-thrust (tn) (* CCX_T12_RPM (sqrt (/ tn 12.0))))   ; T ~ rpm^2 anchored at 12 N / 2290 rpm
 
 ;;; ------------------------------ MATERIALS ----------------------------------
 (defun ccx:rgb32 (c) (+ -1040187392 (* (car c) 65536) (* (cadr c) 256) (caddr c)))   ; 0xC2RRGGBB as signed 32-bit
@@ -202,11 +183,11 @@
                          (setq out (cons (list "MODEL" (vla-get-Handle o) (vla-get-Material o)) out))))
   out)
 
-;;; ------------------------------ BLOCKS FROM THE V21.1 MODULE ---------------
+;;; ------------------------------ BLOCKS FROM THE V17 MODULE -----------------
 (defun ccx:layer (nm col) (if (not (tblsearch "LAYER" nm)) (vla-put-Color (vla-Add (vla-get-Layers (ccx:doc)) nm) col)) nm)
 (defun ccx:solids->block (name recs m4 matkey / bdef arr i copied)
   ;; copy the solids of RECS (c17 records) into a new block definition, apply the
-  ;; canonicalising transform m4 inside the block, attach materials by v21.1 key
+  ;; canonicalising transform m4 inside the block, attach materials by v18 key
   ;; CopyObjects does not return the copies in input order, so layer and material are
   ;; set on the ORIGINALS first (the copies inherit them); the transform is common to the group.
   (setq bdef (vla-Add (vla-get-Blocks (ccx:doc)) (vlax-3d-point '(0.0 0.0 0.0)) name)
@@ -217,58 +198,34 @@
   (setq copied (vlax-safearray->list (vlax-variant-value (vla-CopyObjects (ccx:doc) arr bdef))))
   (foreach o copied (if m4 (vla-TransformBy o (ccx:tm m4))))
   bdef)
-(defun ccx:recs (pat) (vl-remove-if-not '(lambda (r) (wcmatch (cadr r) pat)) *c211-objs*))
-(defun ccx:v3 (v) (vlax-safearray->list (vlax-variant-value v)))
-(defun ccx:solid-props (o)
-  ;; -> (volume_mm3 centroid (Ixx Iyy Izz) (Pxy Pyz Pzx)) about the origin of the owner's frame, unit density (mm^5)
-  (list (vla-get-Volume o) (ccx:v3 (vla-get-Centroid o)) (ccx:v3 (vla-get-MomentOfInertia o)) (ccx:v3 (vla-get-ProductOfInertia o))))
-(setq CCX_BLOCK_PATS
-  (list (cons "CCX_MOD_FRAME" (strcat "UpperSidePlate,LowerSidePlate,MotorPad,MotorPadRoot,StrutCollar,StrutFoot_*,Strut_*,BearingCartridge,"
-                                      "MainBearing_*,MotorStandoff_*,Motor_*,MotorPulley_*,TurntableSpigot,TurntableBearing_*,"
-                                      "VectorServo_*,ServoPinion*,ServoOutputShaft,Standoff_*"))
-        (cons "CCX_TURNTABLE" "VectorTurntable_Gear*,TurntableInsert_*,EccentricPin,EccStop_*")   ; rev 5: M3 stop turns with the insert
-        (cons "CCX_CAGE" "LowerSpider,UpperSpider,LowerHub,UpperHub,MainShaft,ShaftPulley_*,PivotBushing_*,BossDoubler_*")
-        (cons "CCX_BLADE" "Blade_#,Spar_#,SparRootPlug_#,Crank_#,CrankPin_#")   ; rev 6: root plug pitches with the spar
-        (cons "CCX_ROD" "Rod_#,RodBrg684_#,RodBrgMR84_#")))
-(defun ccx:block-of-part (nm / out)
-  ;; block family of a v21.1 part name (nil = matched by no pattern)
-  (foreach bp CCX_BLOCK_PATS (if (and (not out) (wcmatch nm (cdr bp))) (setq out (car bp)))) out)
-(defun ccx:make-module-blocks (/ st p al q e a0 j zc n miss)
+(defun ccx:recs (pat) (vl-remove-if-not '(lambda (r) (wcmatch (cadr r) pat)) *c18-objs*))
+(defun ccx:make-module-blocks (/ st p al q e a0 j zc)
   ;; run the verified build at rotor 0 / eccentric 0, then split it into blocks
-  (setq C211_ECC_ANG 0.0)
-  (setq n (c211:build 0.0) *ccx-module-solids* n)
-  ;; rev 4 = 77 solids, rev 5 (eccentric stop) = 79, rev 6 (spar root plugs) = 83; every solid must land in a block
-  (if (< n 77) (progn (princ (strcat "\nv21.1 build gave " (itoa n) " solids, expected 77 or more")) (exit)))
-  ;; every one of the 77 solids must belong to a block family, so a renamed part cannot go missing
-  (setq miss (vl-remove-if '(lambda (r) (ccx:block-of-part (cadr r))) *c211-objs*))
-  (if miss (progn (princ (strcat "\nparts in no block: " (vl-prin1-to-string (mapcar 'cadr miss)))) (exit)))
+  (setq C18_ECC_ANG 0.0)
+  (c18:build 0.0)
+  (if (/= (length *c18-objs*) 51) (progn (princ "\nv18 build did not give 51 solids") (exit)))
   (ccx:layer "CCX_MODULE" 251)
-  ;; record module parts for the mass table (volume from the originals) and, for the flight
-  ;; simulation, every solid's mass properties in the MODULE frame:
-  ;; *ccx-modprops* = ((name key density_kg_m3 moving volume centroid moments products) ...)
-  (setq *ccx-parts* nil *ccx-modprops* nil)
-  (foreach r *c211-objs*
-    (setq *ccx-parts* (cons (list (cadr r) (caddr r) (vla-get-Volume (car r)) "module") *ccx-parts*))
-    (setq *ccx-modprops* (cons (append (list (cadr r) (caddr r) (cdr (assoc (caddr r) C211_RHO)) (cadddr r)) (ccx:solid-props (car r)))
-                               *ccx-modprops*)))
-  (ccx:solids->block "CCX_MOD_FRAME" (ccx:recs (cdr (assoc "CCX_MOD_FRAME" CCX_BLOCK_PATS))) nil nil)
-  (ccx:solids->block "CCX_TURNTABLE" (ccx:recs (cdr (assoc "CCX_TURNTABLE" CCX_BLOCK_PATS))) nil nil)
-  (ccx:solids->block "CCX_CAGE" (ccx:recs (cdr (assoc "CCX_CAGE" CCX_BLOCK_PATS))) nil nil)
-  (setq e (c211:E) j 0)
-  (repeat C211_N
-    (setq st (c211:blade-state 0.0 j) p (cadr st) al (caddr st) q (nth 4 st))
+  ;; record module parts for the mass table (volume from the originals)
+  (setq *ccx-parts* nil)
+  (foreach r *c18-objs* (setq *ccx-parts* (cons (list (cadr r) (caddr r) (vla-get-Volume (car r)) "module") *ccx-parts*)))
+  (ccx:solids->block "CCX_MOD_FRAME"
+    (ccx:recs "UpperSidePlate,LowerSidePlate,BearingCartridge,MainBearing_*,Motor_*,MotorPulley_*,TurntableSpigot,TurntableBearing_*,VectorServo_*,ServoPinion,ServoOutputShaft,Standoff_*") nil nil)
+  (ccx:solids->block "CCX_TURNTABLE" (ccx:recs "VectorTurntable_Gear,EccentricPin") nil nil)
+  (ccx:solids->block "CCX_CAGE" (ccx:recs "LowerSpider,UpperSpider,LowerHub,UpperHub,MainShaft,ShaftPulley_*,PivotBushing_*") nil nil)
+  (setq e (c18:E) j 0)
+  (repeat C18_N
+    (setq st (c18:blade-state 0.0 j) p (cadr st) al (caddr st) q (nth 4 st))
     ;; canonical blade j: pivot at the origin, chord (= crank) along +X
     (ccx:solids->block (strcat "CCX_BLADE_" (itoa (1+ j)))
-      (ccx:recs (strcat "Blade_" (itoa (1+ j)) ",Spar_" (itoa (1+ j)) ",SparRootPlug_" (itoa (1+ j)) ",Crank_" (itoa (1+ j)) ",CrankPin_" (itoa (1+ j))))
+      (ccx:recs (strcat "Blade_" (itoa (1+ j)) ",Spar_" (itoa (1+ j)) ",Crank_" (itoa (1+ j)) ",CrankPin_" (itoa (1+ j))))
       (ccx:mmul (ccx:mrotz (- al)) (ccx:mtrans (- (car p)) (- (cadr p)) 0.0)) nil)
     (if (= j 0)
       (progn (setq a0 (angle q e))
-        ;; canonical rod: crank-pin eye at the origin, rod along +X, at the j = 0 rod level;
-        ;; its two eye bearings travel with it (684ZZ at the crank pin, MR84ZZ at the eccentric pin)
-        (ccx:solids->block "CCX_ROD" (ccx:recs "Rod_1,RodBrg684_1,RodBrgMR84_1") (ccx:mmul (ccx:mrotz (- a0)) (ccx:mtrans (- (car q)) (- (cadr q)) 0.0)) nil)))
+        ;; canonical rod: crank-pin eye at the origin, rod along +X, at the j = 0 rod level
+        (ccx:solids->block "CCX_ROD" (ccx:recs "Rod_1") (ccx:mmul (ccx:mrotz (- a0)) (ccx:mtrans (- (car q)) (- (cadr q)) 0.0)) nil)))
     (setq j (1+ j)))
   ;; the originals are no longer needed (everything lives in blocks now)
-  (c211:clear '(lambda (r) T))
+  (c18:clear '(lambda (r) T))
   (ccx:arrow-block)
   T)
 (defun ccx:arrow-block (/ bdef shaft cone)
@@ -286,21 +243,22 @@
 ;;; ------------------------------ KINEMATIC POSES IN THE MODULE FRAME --------
 (defun ccx:module-part-poses (theta ecc / out e j st p al q)
   ;; -> ((part . 4x4) ...) for one module at rotor angle theta (rad) and eccentric angle ecc (deg)
-  ;; blade pitch comes from the validated v21.1 four-bar solver (c211:blade-state), never from a fit
-  (setq C211_ECC_ANG ecc e (c211:E) j 0
+  ;; blade pitch comes from the validated v18 four-bar solver (c18:blade-state), never from a fit
+  (setq C18_ECC_ANG ecc e (c18:E) j 0
         out (list (cons "FRAME" (ccx:ident)) (cons "TT" (ccx:mrotz (ccx:rad ecc))) (cons "CAGE" (ccx:mrotz theta))))
-  (repeat C211_N
-    (setq st (c211:blade-state theta j) p (cadr st) al (caddr st) q (nth 4 st))
+  (repeat C18_N
+    (setq st (c18:blade-state theta j) p (cadr st) al (caddr st) q (nth 4 st))
     (setq out (cons (cons (strcat "BLADE_" (itoa (1+ j))) (ccx:mmul (ccx:mtrans (car p) (cadr p) 0.0) (ccx:mrotz al))) out))
     (setq out (cons (cons (strcat "ROD_" (itoa (1+ j)))
-                          (ccx:mmul (ccx:mtrans (car q) (cadr q) (- (* j C211_ROD_PITCH))) (ccx:mrotz (angle q e)))) out))
+                          (ccx:mmul (ccx:mtrans (car q) (cadr q) (- (* j C18_ROD_PITCH))) (ccx:mrotz (angle q e)))) out))
     (setq j (1+ j)))
-  (setq C211_ECC_ANG 0.0)
+  (setq C18_ECC_ANG 0.0)
   out)
 (defun ccx:part-block (part) (cond ((= part "FRAME") "CCX_MOD_FRAME") ((= part "TT") "CCX_TURNTABLE") ((= part "CAGE") "CCX_CAGE")
                                    ((wcmatch part "BLADE_#") (strcat "CCX_" part)) ((wcmatch part "ROD_#") "CCX_ROD")))
 
-(load (strcat *ccx-root* "tools/showcase/v21_1/ccx_airframe.lsp"))
-(if (findfile (strcat *ccx-root* "tools/showcase/v21_1/ccx_checks.lsp")) (load (strcat *ccx-root* "tools/showcase/v21_1/ccx_checks.lsp")))
-(princ "\ncyclocopter_v21_1.lsp loaded: CCX_BUILD, CCX_POSE, CCX_EXPLODE (+ CCX_CHECK, CCX_STEP, CCX_EXPORT)")
+(load (strcat *ccx-root* "tools/showcase/ccx_airframe.lsp"))
+(if (findfile (strcat *ccx-root* "tools/showcase/ccx_checks.lsp")) (load (strcat *ccx-root* "tools/showcase/ccx_checks.lsp")))
+(if (findfile (strcat *ccx-root* "tools/showcase/ccx_anim.lsp")) (load (strcat *ccx-root* "tools/showcase/ccx_anim.lsp")))
+(princ "\ncyclocopter_showcase.lsp loaded: CCX_BUILD, CCX_POSE, CCX_EXPLODE, CCX_DEMO (+ CCX_CHECK, CCX_LAYOUT, CCX_STILLS, CCX_STEP)")
 (princ)

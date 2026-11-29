@@ -55,10 +55,10 @@ def render(fps, build):
         p.unlink()
     if build:
         print(ACAD.autocad_new_drawing())
-        print(ACAD.autocad_load_lisp(str(ROOT / "cyclocopter_showcase.lsp")))
+        print(ACAD.autocad_load_lisp(str(ROOT / "cad/showcase/cyclocopter_showcase.lsp")))
         lisp('(list "ok" (ccx:build))', 1800)
     else:
-        lisp('(if (not ccx:render-frames) (load "%scyclocopter_showcase.lsp"))(list "ok" (length *ccx-refs*))' % LISP_DIR, 600)
+        lisp('(if (not ccx:render-frames) (load "%scad/showcase/cyclocopter_showcase.lsp"))(list "ok" (length *ccx-refs*))' % LISP_DIR, 600)
     t0 = time.time()
     lisp('(ccx:render-frames "%s" %d CCX_T_START CCX_T_END)' % (FRAMES.as_posix() + "/", fps), 4 * 3600)
     print("rendered in %.0f s" % (time.time() - t0))

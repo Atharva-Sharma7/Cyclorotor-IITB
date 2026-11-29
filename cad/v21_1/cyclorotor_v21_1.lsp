@@ -916,7 +916,7 @@
 
 
 ;;; ------------------------------ V17 ADDITIONS ------------------------------
-(setq *c211-source* "C:/Users/athar/OneDrive/Desktop/Techfest/cyclorotor_v21_1.lsp")
+(setq *c211-source* "C:/Users/athar/OneDrive/Desktop/Techfest/cad/v21_1/cyclorotor_v21_1.lsp")
 (defun c211:source-symbols (path pat / f ln i c instr tok out n)
   ;; Every token matching PAT that the CODE of the file reads: comments (";" to
   ;; end of line, outside strings) and string literals are skipped, so a

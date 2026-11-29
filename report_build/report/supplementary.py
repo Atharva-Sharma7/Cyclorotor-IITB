@@ -21,7 +21,7 @@ REPORT_PDF = "CycloProp_Stage2_TM-68617291604_VAYU_CRAFT.pdf"
 SPEC = [
     (REPO, ["cad/cyclorotor_v21_1.stp", "cad/cyclorotor_v21_1.dwg", "cad/cyclorotor_v21_1.SAT",
             "cad/cyclorotor_v21_1_mass_breakdown.csv", "cad/v21_2/**/*",
-            "cyclorotor_v21_1.lsp", "cyclorotor_v21_1_drawings.lsp", "cyclorotor_v21_1_figures.lsp"], ""),
+            "cad/v21_1/cyclorotor_v21_1.lsp", "cad/v21_1/cyclorotor_v21_1_drawings.lsp", "cad/v21_1/cyclorotor_v21_1_figures.lsp"], ""),
     (REPO, ["docs/report/figures/drawings/CycloDrone-M2_RevV21.1_*.png"], ""),
     (REPO, ["cfd/results/**/*", "cfd/og_checks/**/*", "tools/cfd/**/*"], ""),
     (REPO, ["tools/cyclo/**/*", "tools/tests/**/*", "tools/fea/*.py", "tools/fea/runs/**/*", "requirements.txt"], ""),
@@ -29,7 +29,7 @@ SPEC = [
                                            "aerodynamic_findings.md", "stage1_vs_stage2.md", "BOM_v21_1.csv",
                                            "risk_register.md", "build_test_plan.md")]
      + ["docs/research/figures/fea_template/**/*"], ""),
-    (REPO, ["Grand Challenge CycloProp Advanced UAV Propulsion Challenge_TM-68617291604.docx"], "stage1/"),
+    (REPO, ["docs/competition/Grand Challenge CycloProp Advanced UAV Propulsion Challenge_TM-68617291604.docx"], "stage1/"),
     (ROOT, ["facts.py", "SOURCES.md", "figs/*.py", "report/*.py", "tools/*.ps1", "data/forces/*", "figures/*.png"],
      "report_build/"),
 ]

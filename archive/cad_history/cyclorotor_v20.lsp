@@ -733,7 +733,7 @@
 
 
 ;;; ------------------------------ V17 ADDITIONS ------------------------------
-(setq *c20-source* "C:/Users/athar/OneDrive/Desktop/Techfest/cyclorotor_v20.lsp")
+(setq *c20-source* "C:/Users/athar/OneDrive/Desktop/Techfest/archive/cad_history/cyclorotor_v20.lsp")
 (defun c20:source-symbols (path pat / f ln i c instr tok out n)
   ;; Every token matching PAT that the CODE of the file reads: comments (";" to
   ;; end of line, outside strings) and string literals are skipped, so a
