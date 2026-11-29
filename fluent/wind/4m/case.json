@@ -1,0 +1,22 @@
+{
+ "case": "4m",
+ "name": "xw4p_match",
+ "meaning": "T4 matched to OpenFOAM OF-1 (xw4p): wind +x, ramp 2, OF turbulence",
+ "wind_m_s": 4.0,
+ "wind_angle_deg_from_x": 0.0,
+ "wind_vector_m_s": [
+  4.0,
+  0.0
+ ],
+ "along_t_m_s": 3.9201,
+ "along_n_m_s": -0.7954,
+ "rpm": 2495,
+ "deg_per_step": 1,
+ "iters": 8,
+ "steps": 4680,
+ "ramp_revs": 2,
+ "inlet_Tu_pct": 7.185,
+ "inlet_visc_ratio": 8.997,
+ "revs_averaged": "11-12",
+ "mesh": "cyclo2d_e14_wind.msh"
+}
