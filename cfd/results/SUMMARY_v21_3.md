@@ -37,3 +37,9 @@ The production mesh run at the medium step (`og_gridcheck`) separates grid and t
 - Two-code hover check: `og_2495` 15.61 N against Fluent WIND0_HOVER 15.676 N, −0.4 %.
 - rpm scaling check: the production re-run at 2284 rpm scaled to 2495 rpm (thrust × n², power × n³) gives 15.54 N and 274.1 W, within 0.5 % (axial thrust) and 0.4 % (power) of `og_2495`.
 - The OF-2 difference (−4.2 %) is larger than the unmeasured effect of 8 against 6 MPI ranks (expected well under 1 %), so it is read as a real, small wind effect.
+
+**Numerical uncertainty, v21.3 update (29 Nov; `unum_v21_3.txt`).** The 25 Nov U_num (thrust 4.86 %, power 24.2 %; `docs/research/CFD_results_v18.md` §4) is recomputed with the v21.3 runs:
+- statistics: standard error of the 8 revolution means of `og_prod20` revs 13-20, thrust 0.25 %, power 0.31 % (was 0.47 / 0.79 %, last 4 revs of the re-run);
+- grid alone: two-grid index on the production mesh from `og_gridcheck` against `og_medium`, revs 7-8, thrust 1.56 %, power 32.3 % (the 25 Nov line, 4.40 / 24.1 %, mixed grid and time step);
+- time step and outer iterations, now at the same revolutions: `og_dtcheck` and `og_outer6` revs 13-14 against `og_prod20` revs 13-14, thrust +0.11 % and 0.00 %, power −0.53 % and −0.73 %. The 25 Nov lines (1.66 / 1.14 % thrust) compared rev 14 with revs 11-12, so they mostly measured the drift that `og_prod20` has now shown.
+- **U_num = RSS: thrust 1.58 %, power 32.3 %.** The thrust index rests on a drifting window (revs 7-8: the grid difference is −1.3 % at rev 7 and +1.8 % at rev 8), so 1.6 % is what two grids allow. The power result means the production mesh reads about 5 % low against the medium mesh; the index (Fs = 3, p = 2 assumed) is conservative, but the 8.1 % power allowance in the band does not cover the measured grid effect.
