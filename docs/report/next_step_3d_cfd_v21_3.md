@@ -1,6 +1,6 @@
 # Next step: 3D CFD of the rotor (plan and cost, 29 Nov 2026)
 
-Drop-in text for the report's "next steps" / CFD limitations. Every figure below is an estimate from runs already made; nothing here is a computed 3D result.
+Plan and cost estimate for the next CFD step. The figures are estimates scaled from the 2D runs already made.
 
 ## Why
 
