@@ -1,28 +1,35 @@
 # Wind case 4: T4
 
-tailwind: +V t. Wind vector [3.9201, 0.7954] m/s (11.47° from +x); 2495 rpm, 1°/step × 8 iterations, revolutions 11–12 averaged. Files: `forces.csv` (per step), `summary.json`, `../../results/WIND4_T4_summary.json`.
+tailwind: +V t. Wind vector [3.9201, 0.7954] m/s (11.47° from +x); 2495 rpm, 1°/step × 8 iterations, revolutions 16–17 averaged. Files: `forces.csv` (per step), `summary.json`, `../../results/WIND4_T4_summary.json`.
 
 | Quantity | Value |
 |---|---|
-| Force along t (axial, thrust) | 16.191 N (2D × 0.25 m) |
-| Force along n (lateral) | -3.016 N |
-| Resultant, angle from t | 16.469 N, -10.55° |
-| Axial force per step: mean / min / max / RMS | 16.19 / 5.79 / 26.22 / 5.72 N |
-| 3D thrust (× 0.95; band × 0.90–1.00) | **15.38 N** (14.57–16.19 N); above 10 N |
-| Torque about the rotor axis | 0.8582 N·m |
-| Aero power / blade pitching power | 224.2 W / 37.8 W (2D) |
-| Shaft power, 3D ((aero + pitching) × 1.35 ÷ 0.9) | 393 W |
-| Last-revolution thrust change | +7.69 % |
-| Against hover (WIND0_HOVER_summary.json, 2495 rpm): axial / aero power | +3.3 % / -1.4 % |
+| Force along t (axial, thrust) | 19.937 N (2D × 0.25 m) |
+| Force along n (lateral) | +2.182 N |
+| Resultant, angle from t | 20.056 N, +6.25° |
+| Axial force per step: mean / min / max / RMS | 19.94 / 7.42 / 32.38 / 6.48 N |
+| 3D thrust (× 0.95; band × 0.90–1.00) | **18.94 N** (17.94–19.94 N); above 10 N |
+| Torque about the rotor axis | 1.1331 N·m |
+| Aero power / blade pitching power | 296.0 W / 47.4 W (2D) |
+| Shaft power, 3D ((aero + pitching) × 1.35 ÷ 0.9) | 515 W |
+| Last-revolution change: axial (thrust) / resultant abs(F) | **+2.21 %** / +2.91 % |
 
-Mean force per blade over the last revolution (revolution 12; 2D × 0.25 m):
+Per-revolution means, last 5 revolutions (2D × 0.25 m):
+
+| Revolution | 13 | 14 | 15 | 16 | 17 |
+|---|---|---|---|---|---|
+| Axial (thrust), N | 18.09 | 18.75 | 19.15 | 19.72 | 20.15 |
+| Lateral, N | -1.82 | -0.92 | +0.46 | +1.52 | +2.85 |
+| Against hover (WIND0_HOVER_summary.json, 2495 rpm): axial / aero power | +27.2 % / +30.2 % |
+
+Mean force per blade over the last revolution (revolution 17; 2D × 0.25 m):
 
 | Blade | Fx (N) | Fy (N) | Along t (N) | Along n (N) | Magnitude (N) |
 |---|---|---|---|---|---|
-| 1 | 4.270 | 0.360 | 4.256 | -0.496 | 4.285 |
-| 2 | 4.214 | 0.141 | 4.158 | -0.699 | 4.216 |
-| 3 | 4.385 | 0.594 | 4.416 | -0.290 | 4.425 |
-| 4 | 4.436 | 0.021 | 4.351 | -0.862 | 4.436 |
+| 1 | 4.810 | 1.742 | 5.061 | +0.751 | 5.116 |
+| 2 | 4.979 | 1.522 | 5.182 | +0.502 | 5.206 |
+| 3 | 4.976 | 2.168 | 5.308 | +1.135 | 5.428 |
+| 4 | 4.932 | 1.844 | 5.200 | +0.826 | 5.265 |
 
 ![thrust per revolution](thrust_per_rev.png)
 
