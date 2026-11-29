@@ -124,12 +124,14 @@
       ;; v21.3 item 5: spar axial stops, 6061 rings bonded on each spar: one under the lower bushing flange,
       ;; one above the upper bushing end (both iglidur thrust faces). Outer radius, length, axial gap each
       C211_SPAR_STOP (list 5.0 1.2 0.1)
-      ;; v21.3 item 17 (28 Nov): crank-spar cross-pin, hardened steel dowel ISO 8734 dia 1.5 x 10 (m6),
+      ;; v21.3 item 17 (28 Nov): crank-spar cross-pin, hardened steel dowel ISO 8734 dia 1.5 (m6),
       ;; drilled and pinned after the bond cures (manufacturing_assembly_plan.md). Radial through the crank
       ;; ring and both spar walls, square to the crank arm, at crank mid-thickness. Length = crank width,
-      ;; so the ends are flush with the 10 mm ring and stay inside the crank's swept envelope.
+      ;; so the ends are flush with the crank ring and stay inside the crank's swept envelope.
       ;; The FE bond check without it gives 0.56 / 0.50 (openfoam-fea-v21_3, RESULTS_v21_3.md section 3).
-      C211_XPIN_R 0.75  C211_XPIN_L 10.0
+      ;; v21.3 item 19 (29 Nov): ring 12 mm wide (C211_CRANK_W), so the pin is 1.5 x 12 and the crank wall
+      ;; beside the pin hole is 1.95 mm: pin-loaded-hole fatigue 3.29 / 3.43 against 1.5 (bearing-load FE).
+      C211_XPIN_R 0.75  C211_XPIN_L 12.0
       ;; v21.3 item 17b (28 Nov): spar runs 3 mm past the crank face, so the cross-pin hole has more
       ;; spar wall beyond it (shear-out at the spar end: hand check 1.1-1.6 against 1.5, eefc740).
       ;; Clearance below the crank checked over the full revolution before adding it.
@@ -248,7 +250,8 @@
       C211_RISER_POST_RO 2.75  C211_RISER_POST_RI 1.6  C211_RISER_BC_R 9.5  C211_RISER_POST_ANG0 0.0
       ;; mechanism end
       ;; v21: crank arm 10 x 4.5 (Goodman 1.48 -> 1.64 at 2400 rpm); z-stack moves 0.5 mm
-      C211_CRANK_GAP 8.0  C211_CRANK_W 10.0  C211_CRANK_T 4.5
+      ;; v21.3 item 19: crank 12 x 4.5 (cross-pin wall 0.95 -> 1.95 mm); full-revolution sweep clear up to 14
+      C211_CRANK_GAP 8.0  C211_CRANK_W 12.0  C211_CRANK_T 4.5
       ;; v20 cut L12: rods 2 mm QI CFRP (Euler FOS 8.3); bonded eye bosses 4.0 (crank) / 2.5 (MR85)
       ;; v21.1 lever ROD15: rods 1.5 mm (Euler 3.07), eye bosses kept; eccentric boss 3.0 for the MR84ZZ
       ;; v21.3 audit C09: rods back to 2.0 mm QI plate (buckling SF 3.13 at 47.6 N, pinned ends); bosses unchanged

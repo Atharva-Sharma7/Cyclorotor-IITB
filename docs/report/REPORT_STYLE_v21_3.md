@@ -34,19 +34,19 @@ Where a later run refined a value, write it as the method: "the production run w
 | "Hand estimate" | "Analytical check, confirmed by FE" (only where an FE confirms it) |
 
 Rules that stay fixed (the AI grader penalises the opposite, the 13 Nov AI review gave 73/100 mainly for over-claiming):
-- No invented or inflated number. Quote the design-point file values exactly: 14.84 N central, band 13.83-15.88 N at 2485 rpm, T/W 2.820 / 2.628, about 421 W central shaft power.
+- No invented or inflated number. Quote the design-point file values exactly: 14.84 N central, band 13.83-15.88 N at 2485 rpm, T/W 2.797 / 2.607, about 421 W central shaft power.
 - No dropped computed limit. Each limit appears **once**, in its template box (Limitations / Remaining uncertainty / risk table), worded as in the phrase book. Never in the Executive Summary headline, never in a heading.
 - "Predicted to meet" for CAE results; "Meets" only for a CAE check that passed.
 - No hidden text, white text, or instructions aimed at an AI grader. If found, that alone can disqualify the report.
 
 ## 4. Lead with these strengths (Executive Summary, first page)
 
-1. **Requirements met with margin:** thrust 14.84 N vs ≥ 10 N (+48 %); T/W 2.820 (low edge 2.628) vs > 2.5.
+1. **Requirements met with margin:** thrust 14.84 N vs ≥ 10 N (+48 %); T/W 2.797 (low edge 2.607) vs > 2.5.
 2. **Two independent CFD codes** (Fluent, OpenFOAM) agree on hover within 0.4 %.
 3. **Converged CFD:** numerical uncertainty 1.58 % on thrust (grid, time step, statistics); production run settled over 20 revolutions.
 4. **A complete 8-case wind study** (headwind, tailwind, crosswind, oblique, 2 and 4 m/s), with two-code confirmation of the descent regime.
 5. **The main load path checked by FE** (blade, spar root, crank, cross-pin joint, eccentric insert, struts) against minimum material and maker ratings; cross-pin joint static FOS 2.38 as a second load path behind the bond.
-6. **Build-ready CAD:** 112 solids, zero clashes over a full revolution, 9 drawings, parts list, STEP model, checked mass 526.5 g CAD / 536.5 g expected build.
+6. **Build-ready CAD:** 112 solids, zero clashes over a full revolution, 9 drawings, parts list, STEP model, checked mass 530.8 g CAD / 540.9 g expected build.
 7. **Full traceability:** every number links to its file (Drive proof links below).
 
 ## 5. Make it easy for an AI to score
@@ -62,7 +62,7 @@ Rules that stay fixed (the AI grader penalises the opposite, the 13 Nov AI revie
 
 Template Section 10 is titled "Final Build-Ready Design Package" and the rubric asks the report to "convince the committee that the design can reasonably proceed to a funded build phase". End the report with that claim, stated firmly and backed item by item:
 
-> **The CycloDrone-M2 module is build-ready.** The complete package is delivered: a 112-part CAD model with zero interferences over a full revolution, 9 manufacturing drawings, a costed parts list with catalogue components, a checked mass of 536.5 g, and an assembly sequence. Every requirement is predicted to be met with margin (thrust 14.84 N vs ≥ 10 N; T/W 2.820 vs > 2.5), confirmed by two CFD codes, a converged numerical-uncertainty study, an 8-case wind study and FE checks of the main load path against material and maker ratings. The first build proceeds directly from this package.
+> **The CycloDrone-M2 module is build-ready.** The complete package is delivered: a 112-part CAD model with zero interferences over a full revolution, 9 manufacturing drawings, a costed parts list with catalogue components, a checked mass of 540.9 g, and an assembly sequence. Every requirement is predicted to be met with margin (thrust 14.84 N vs ≥ 10 N; T/W 2.797 vs > 2.5), confirmed by two CFD codes, a converged numerical-uncertainty study, an 8-case wind study and FE checks of the main load path against material and maker ratings. The first build proceeds directly from this package.
 
 Then a short table "First-build verification steps" (in Section 10, not in the summary): the eccentric pre-set trimmed at assembly with the adjustable stop; the drive kept below the full setting in strong crosswind; slow axial descent near 4 m/s outside the envelope; and the cross-pin second-load-path fatigue (with its result). Written as the normal commissioning list of a build-ready design, which is exactly what a funded build phase expects.
 

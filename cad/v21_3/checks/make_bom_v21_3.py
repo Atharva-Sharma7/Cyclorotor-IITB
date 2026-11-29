@@ -1,4 +1,4 @@
-"""BOM v21.3 = BOM v21.1 + CAD v21.3 masses + the parts and changes of checklist items 1-18 (27-29 Nov 2026).
+"""BOM v21.3 = BOM v21.1 + CAD v21.3 masses + the parts and changes of checklist items 1-19 (27-29 Nov 2026).
 
 Reads  docs/research/BOM_v21_1.csv and cad/v21_3/cyclorotor_v21_3_mass_breakdown.csv
 Writes docs/research/BOM_v21_3.csv (v21.1 file left unchanged).
@@ -74,7 +74,7 @@ CHANGES = {
     "MotorPadRoot": dict(v21_3_change="Item 6: M2.5 clamp-bolt hole at 30 deg"),
     "ServoPinion_m0.8_15T_7075": dict(v21_3_change="Item 1: hub to 1.5 mm above the gearbox face, Ø3 D bore, M2 set screw"),
     "VectorServo_Pololu5200": dict(v21_3_change="Item 1: gearbox through the lower-plate window, face flush with the plate top"),
-    "Crank": dict(v21_3_change="Item 12: Ø4 H7 pin hole cut; item 17: Ø1.5 H7 cross-pin hole, drilled through crank and spar after the bond cures"),
+    "Crank": dict(material="Al 7075-T6, 12 × 4.5 link, 25 mm c-c, bonded and cross-pinned to the spar", v21_3_change="Item 12: Ø4 H7 pin hole cut; item 17: Ø1.5 H7 cross-pin hole, drilled through crank and spar after the bond cures; item 19: 12 mm wide (1.95 mm wall at the cross-pin)"),
     "Spar": dict(v21_3_change="Item 17: Ø1.5 H7 cross-pin hole; item 17b: runs 3 mm below the crank face (5.25 mm from the pin axis to the spar end)"),
     "TurntableInsert_6061": dict(v21_3_change="Item 18: internal radius R0.5 at the boss base and the web-to-disc junctions (drawing 06)"),
 }
@@ -90,7 +90,7 @@ NEW = [
     ("SparStop", "SparStop_Lo_1..4, SparStop_Up_1..4", "8", "6061-T6 ring 8.04 / 10 x 1.2", "AL", "CNC turned; bonded on the spar (set mid-play in the jig)", "Y", "make", "Local CNC", "Item 5"),
     ("PinRetainer", "PinRetainer_Lo_1..4, PinRetainer_Up_1..4", "8", "6061-T6 collar 4.04 / 5.6 x 1", "AL", "CNC turned; bonded (Loctite 638)", "Y", "make", "Local CNC", "Item 10"),
     ("StandoffPlug", "StandoffPlug_90 / _210 / _330", "3", "6061-T6 plug Ø4.96 x 5, M3 tapped through", "AL", "CNC turned; bonded flush in the standoff bottom", "N", "make", "Local CNC", "Item 6 (vehicle interface)"),
-    ("CrossPin", "CrossPin_1..4", "4", "Hardened steel dowel ISO 8734 Ø1.5 x 10 m6", "STEEL", "Buy; pressed through crank ring and spar after the bond cures", "Y", "buy", "Moglix / local fastener store", "Item 17 (crank-spar cross-pin, second load path behind the bond)"),
+    ("CrossPin", "CrossPin_1..4", "4", "Hardened steel dowel ISO 8734 Ø1.5 x 12 m6", "STEEL", "Buy; pressed through crank ring and spar after the bond cures", "Y", "buy", "Moglix / local fastener store", "Item 17 (crank-spar cross-pin, second load path behind the bond)"),
     ("Fasteners_v21_3", "-", "1", "4 x M2.5 x 20 + nuts (cartridge), 4 x M3 x 25 (motor), 2 x M2 potted inserts + 2 x M2 x 6 (cradle), 1 x M2 set screw (pinion)", "-", "Buy", "N", "buy", "Moglix / local", "Items 1, 2, 6: not in the CAD mass; covered by the inserts/fasteners lines of the estimated build items"),
 ]
 
