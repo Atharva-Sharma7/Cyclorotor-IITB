@@ -7,7 +7,7 @@ Use these as the "click here" proof links in the report's Evidence columns. Ever
 
 **Project repository (all sources, CAD, CFD, FE, scripts):** https://github.com/Atharva-Sharma7/Cyclorotor-IITB
 - Put it in the report in three places: the Executive Summary (one line, "Full project repository: click here"), Section 4 (methodology and workflow: "every model is generated from source in the repository"), and Section 11 (references, data traceability and design integrity, together with the Drive evidence pack).
-- The repository's `main` (its default branch) is the clean submission version, one commit by the team, so the plain URL above opens its homepage. The earlier `main` is kept as the branch `main-pre-stage2`.
+- The repository's `main` (its default branch) is the clean submission version by the team, so the plain URL above opens its homepage. The earlier `main` is kept as the branch `main-pre-stage2`.
 - The repository is private today. Before submission it must be made public, or the judges added as viewers, otherwise the link shows a 404.
 
 ## Design point (report Sections 1 and 3)
