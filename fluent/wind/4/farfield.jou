@@ -1,0 +1,30 @@
+/file/set-batch-options no yes yes no
+/file/start-transcript "farfield.trn"
+; 29-11-2026: wide view of the whole domain (far circle r 2.2 m) for case 4 at the last snapshot (revolution 17):
+; does the rotor wake (towards -t) reach the velocity-inlet half? GUI: Graphics > Contours / Vectors, View > Camera.
+/file/read-case-data "snap4.cas.h5"
+/display/set/picture/driver png
+/display/set/picture/use-window-resolution? no
+/display/set/picture/x-resolution 1600
+/display/set/picture/y-resolution 1600
+/display/set/contours/filled-contours? yes
+/display/set/contours/node-values? yes
+/views/camera/target 0 0 0
+/views/camera/position 0 0 8
+/views/camera/up-vector 0 1 0
+/views/camera/field 4.6 4.6
+/display/contour velocity-magnitude 0 12
+/display/save-picture "farfield/snap4_velocity_0-12.png"
+/display/contour x-velocity -12 12
+/display/save-picture "farfield/snap4_x-velocity.png"
+/display/contour pressure , ,
+/display/save-picture "farfield/snap4_pressure.png"
+/display/vector velocity velocity-magnitude , , 0.15 40
+/display/save-picture "farfield/snap4_vectors.png"
+; mean static pressure and velocity on the inlet and outlet halves (Report > Surface Integrals, area-weighted)
+/report/surface-integrals/area-weighted-avg inlet outlet () pressure no
+/report/surface-integrals/area-weighted-avg inlet outlet () x-velocity no
+/report/surface-integrals/mass-flow-rate inlet outlet () no
+(display "FARFIELD-COMPLETE")
+/file/stop-transcript
+/exit yes
