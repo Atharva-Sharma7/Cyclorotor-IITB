@@ -8,11 +8,11 @@ The full plan is `docs/research/manufacturing_assembly_plan.md` (revision 4, CAD
 |---|---|---|
 | Composite, made in house (blades, spiders, side plates, motor pad) | 14 | 122.8 g |
 | CFRP tube and strip, bought and cut (spars, shaft, standoffs, rods, struts) | 19 | 109.2 g |
-| Machined metal (cranks, hubs, cartridge, insert, pins, rings) | 42 | 93.6 g |
+| Machined metal (cranks, hubs, cartridge, insert, pins, rings) | 42 | 97.8 g |
 | PA-CF printed (turntable gear, shaft pulley, gearmotor cradle) | 3 | 18.0 g |
-| Bought, used as supplied (motor, gearmotor, bearings, bushings, fasteners) | 34 | 147.2 g |
+| Bought, used as supplied (motor, gearmotor, bearings, bushings, fasteners) | 34 | 147.3 g |
 | Purchased, not modelled (ESC, wiring, belt, adhesive) | 5 items | 35.7 g |
-| **Module** | **112 solids** | **526.5 g** |
+| **Module** | **112 solids** | **530.8 g** |
 
 ## 7.2 What the plan covers
 
@@ -22,7 +22,7 @@ The full plan is `docs/research/manufacturing_assembly_plan.md` (revision 4, CAD
 - **Assembly sequence:** six sub-assemblies, then final assembly top-down, with a pitch check against the CAD (+45.70° / −27.13°).
 - **Balancing:** ISO 21940-11 G6.3 at 2505 rpm (0.025 g per spider plane at r 110), two-plane influence-coefficient method.
 - **Commissioning:** motor bench test, modal tap test, eccentric compliance pull test and pre-set trim, then the spin programme.
-- **Mass headroom:** T/W stays above 2.5 at the 13.83 N low edge up to a 564 g build, 27.6 g above the expected build.
+- **Mass headroom:** T/W stays above 2.5 at the 13.83 N low edge up to a 564 g build, 23.2 g above the expected build.
 
 ## 7.3 Cost and schedule
 

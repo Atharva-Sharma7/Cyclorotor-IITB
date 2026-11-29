@@ -8,7 +8,7 @@ The module is generated, not drawn: `cad/v21_3/cyclorotor_v21_3.lsp` is an AutoL
 |---|---|
 | Native drawing | `cad/v21_3/cyclorotor_v21_3.dwg` |
 | Neutral exchange | `cad/v21_3/cyclorotor_v21_3.stp` (115 bodies), `.SAT` |
-| Mass breakdown | `cad/v21_3/cyclorotor_v21_3_mass_breakdown.csv` (526.5 g module, 228.0 g rotating) |
+| Mass breakdown | `cad/v21_3/cyclorotor_v21_3_mass_breakdown.csv` (530.8 g module, 232.4 g rotating) |
 | Design point | `cad/v21_3/design_point_v21_3.json` |
 | Drawings | `cad/drawings/CycloDrone-M2_RevV21.3/` sheets 01-09, from `cyclorotor_v21_3_drawings.lsp` |
 | Change log | `cad/v21_3/CHANGES.md` |
@@ -40,6 +40,7 @@ Commands: `CY211` builds the module; `(c211:rebuild-moving theta)` rebuilds the 
 | 8, 9 | eccentric pre-set 11.0-11.6 mm, adjustable stop covering e 10.0-16.0 mm |
 | 10-12 | equal crank pins with bonded retainers; catalogue igus XFM-0810-08 bushings; crank-pin hole cut |
 | 17, 17b | Ø1.5 cross-pin through crank and spar (second load path behind the bond); spar runs 3 mm past the crank |
+| 19 | crank ring 12 mm wide (1.95 mm wall beside the cross-pin hole), cross-pin ISO 8734 Ø1.5 × 12 |
 | 18 | R0.5 internal radius on the turntable insert |
 
 Each item in `CHANGES.md` gives the problem, the fix, the parameters, the AutoCAD checks and the mass change.

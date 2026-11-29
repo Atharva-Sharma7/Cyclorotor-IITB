@@ -22,10 +22,10 @@ CycloDrone-M2 is a single cyclorotor propulsion module: a rotor whose four blade
 | Quantity | Value | Source |
 |---|---|---|
 | Thrust at 2485 rpm (lowest governed speed) | 14.84 N, band 13.83-15.88 N | `cad/v21_3/design_point_v21_3.json` |
-| Thrust-to-weight | 2.820 central, 2.628 low edge | same |
-| Mass | 526.5 g CAD; 536.5 g expected build | `cad/v21_3/cyclorotor_v21_3_mass_breakdown.csv` |
+| Thrust-to-weight | 2.797 central, 2.607 low edge | same |
+| Mass | 530.8 g CAD; 540.9 g expected build | `cad/v21_3/cyclorotor_v21_3_mass_breakdown.csv` |
 | Shaft power | about 421 W central at 2495 rpm | production CFD, power factor 1.35, 10 % losses |
-| Rotating mass | 228.0 g | CAD |
+| Rotating mass | 232.4 g | CAD |
 
 ## 1.3 How the work is organised
 

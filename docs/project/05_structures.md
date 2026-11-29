@@ -12,7 +12,8 @@
 | Component | Check | Factor (design / bound) | Target | Result |
 |---|---|---|---|---|
 | Crank, 7075 (bore edge at the crank pin) | fatigue, FE, converged | 1.85 / 1.80 | 1.5 | meets |
-| Crank-spar cross-pin joint, bond not credited | static, FE fine mesh | crank wall bearing 2.48 / **2.38**; pin 3.08 / 2.96; spar bearing 2.71 / 2.60; spar shear-out 4.77 / 4.44 | 1.5 | meets; at least 2.07 with the pin carrying the whole joint load |
+| Crank-spar cross-pin joint, bond not credited (12 mm crank) | static, FE fine mesh, loads scaled to the 12 mm crank mass | spar bearing 2.63 / **2.54**; pin 2.99 / 2.89; crank wall bearing 4.94 / 4.77; spar shear-out 4.63 / 4.34 | 1.5 | meets |
+| Cross-pin hole in the 12 mm crank ring, after a bond failure | fatigue, bearing-load FE, whole joint load through the pin | 3.43 / **3.29** | 1.5 | meets |
 | Crank-spar bond | share of the joint load while the bond holds | the pin carries 3.3-3.5 % | — | the pin is the second load path |
 | Eccentric pin, clamped | fatigue, FE, converged | above the collar 3.25 / 2.88; shank 5.86 / 5.54 | 1.5 | meets |
 | Turntable insert, 6061 | fatigue, FE, edge-refined | 2.32 / 2.07 (lower estimate on the sharp edge; R0.5 added on drawing 06) | 1.5 | meets |
@@ -27,7 +28,6 @@ These are listed in the build-phase plan (`docs/research/manufacturing_assembly_
 | Item | Status | Build-phase step |
 |---|---|---|
 | Crank pin at the press-fit exit | meets at Kf 1 (2.88 / 2.74); depends on a fretting factor with no handbook value | slip-fit option on drawing 05; inspection I-9 |
-| Cross-pin joint in fatigue after a bond failure | static meets (2.38); fatigue estimate 0.9-2.3 against 1.5; pin-contact FE model running | contact-model result; 12 mm crank ring pre-checked in CAD as the fallback |
 | Rotor modes | Python modal model; CalculiX cross-check not established | modal tap test before the first spin (I-7c) |
 | Eccentric limit speed | met at nominal compliance; at +25 % compliance 2618-2718 rpm against 2756 needed | compliance pull test and pre-set trim (I-7c) |
 | Blade spar at the lower pivot bushing | audit estimate 1.68 against 2.0; FE not run | first item of the next FE batch |

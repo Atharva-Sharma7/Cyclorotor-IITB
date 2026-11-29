@@ -15,18 +15,18 @@
 - **Notes:** "Four blades, pitching once per revolution, driven by a four-bar from a single eccentric. Everything you see moves exactly as the CAD model does."
 
 ### 2. "Every requirement is met with margin"
-- **Big numbers:** **14.84 N** thrust (target ≥ 10 N, **+48 %**) · **T/W 2.820** (low edge 2.628; target > 2.5, **+13 %**) · **360°** vectoring
+- **Big numbers:** **14.84 N** thrust (target ≥ 10 N, **+48 %**) · **T/W 2.797** (low edge 2.607; target > 2.5, **+12 %**) · **360°** vectoring
 - **Chart (clustered bar):** Requirement vs achieved
 
   | | Target | Achieved (central) | Achieved (low edge) |
   |---|---|---|---|
   | Thrust (N) | 10 | 14.84 | 13.83 |
-  | T/W | 2.5 | 2.820 | 2.628 |
+  | T/W | 2.5 | 2.797 | 2.607 |
 - **Footer:** Evidence: design_point_v21_3.json
 
 ### 3. "One compact module: rotor, linkage, vectoring and drive"
 - **Visual:** `cad/drawings/CycloDrone-M2_RevV21.3/CycloDrone-M2_RevV21.3_01_general_arrangement.png` (crop to the views)
-- **Spec column:** 4 blades NACA 0015, chord 70, span 250, R 110 mm · 2495 ± 10 rpm governed · 526.5 g CAD / 536.5 g build · V2812 KV925 + Gates 2MGT 5.5 : 1 belt · Pololu #5200 vectoring · CFRP shaft on SKF 61804 pair
+- **Spec column:** 4 blades NACA 0015, chord 70, span 250, R 110 mm · 2495 ± 10 rpm governed · 530.8 g CAD / 540.9 g build · V2812 KV925 + Gates 2MGT 5.5 : 1 belt · Pololu #5200 vectoring · CFRP shaft on SKF 61804 pair
 - **Notes:** walk the load path rotor → shaft → cartridge → frame → 6 × M3 vehicle interface.
 
 ### 4. "A four-bar turns one eccentric into the whole pitch schedule"
@@ -94,7 +94,8 @@
 
   | Part | Factor | Target |
   |---|---|---|
-  | Cross-pin joint (crank wall bearing) | 2.38 | 1.5 |
+  | Cross-pin hole, fatigue after a bond failure (12 mm ring) | 3.29 | 1.5 |
+  | Cross-pin joint, static (spar bearing) | 2.54 | 1.5 |
   | Eccentric pin (clamped) | 2.88 | 1.5 |
   | Turntable insert | 2.07 | 1.5 |
   | Crank bore edge | 1.80 | 1.5 |
@@ -115,7 +116,7 @@
 - **Notes:** the CAD is generated from source, so every number is reproducible.
 
 ### 13. "Designed to be built: few unique parts, simple processes"
-- **Chart (pie or donut, mass by class, g):** composite made in house 122.8 · CFRP tube and strip 109.2 · machined metal 93.6 · PA-CF printed 18.0 · bought as supplied 147.2 · purchased not modelled 35.7 (total 526.5)
+- **Chart (pie or donut, mass by class, g):** composite made in house 122.8 · CFRP tube and strip 109.2 · machined metal 97.8 · PA-CF printed 18.0 · bought as supplied 147.3 · purchased not modelled 35.7 (total 530.8)
 - **Text:** identical blades, spars, cranks, rods; both spiders from one CNC program; ISO 286 fits; jigs for rod length (±0.05 mm) and crank angle
 - **Footer:** Evidence: manufacturing_assembly_plan.md, BOM_v21_3.csv
 
@@ -124,14 +125,14 @@
 - **Chart (Gantt, weeks 1-5):** W1 orders + CNC RFQ + prints + mould · W2-3 panels, blades, machined parts, sub-assemblies · W4 bench test, final assembly, tap test, balancing · W5 spin programme and thrust measurements
 - **Notes:** long-lead items (belt, gearmotor, bearings, ESC, motor) ordered in week 1.
 
-### 15. "27.6 g of weight headroom before T/W reaches 2.5"
+### 15. "23 g of weight headroom before T/W reaches 2.5"
 - **Chart (line, T/W vs build mass):**
 
-  | Mass (g) | 500 | 520 | 536.5 | 550 | 564 | 580 |
+  | Mass (g) | 500 | 520 | 540.9 | 550 | 564 | 580 |
   |---|---|---|---|---|---|---|
-  | T/W central | 3.027 | 2.910 | 2.821 | 2.751 | 2.683 | 2.609 |
-  | T/W low edge | 2.821 | 2.712 | 2.629 | 2.564 | 2.500 | 2.431 |
-- Draw a horizontal line at 2.5 and a marker at 536.5 g (expected build).
+  | T/W central | 3.027 | 2.910 | 2.797 | 2.751 | 2.683 | 2.609 |
+  | T/W low edge | 2.821 | 2.712 | 2.607 | 2.564 | 2.500 | 2.431 |
+- Draw a horizontal line at 2.5 and a marker at 540.9 g (expected build).
 
 ### 16. "Build-ready, traceable and reproducible"
 - **Text:** "The CycloDrone-M2 module is build-ready: complete CAD, drawings, costed BOM and assembly plan, every requirement predicted to be met with margin, confirmed by two CFD codes, a converged uncertainty study, an 8-case wind study and FE of the main load path."

@@ -19,7 +19,7 @@
 | Requirement | Challenge target | CycloDrone-M2 (Stage 2) | Margin |
 |---|---|---|---|
 | Thrust | ≥ 10 N | **14.84 N** (band 13.83-15.88 N) at 2485 rpm | **+48 %** |
-| Thrust-to-weight | > 2.5 | **2.820** (low edge 2.628) | **+13 %** |
+| Thrust-to-weight | > 2.5 | **2.797** (low edge 2.607) | **+12 %** |
 | Rotor type | cyclorotor with blade-pitch variation | 4-blade cyclorotor, four-bar pitch linkage | — |
 | Thrust vectoring | required | **360°** eccentric turntable, closed-loop gearmotor | — |
 | Design outcome | build-ready, CAE-supported | 112-part CAD, 9 drawings, BOM, assembly plan, CFD + FE | — |
@@ -29,7 +29,7 @@
 | Rotor | 4 blades, NACA 0015, chord 70 mm, span 250 mm, pivot radius 110 mm |
 | Speed | 2495 ± 10 rpm, governed (watchdog 2515 rpm) |
 | Pitch schedule | +45.70° / −27.13° at a 14 mm eccentric (crank 25 mm, rod 115.08 mm) |
-| Mass | 526.5 g CAD, **536.5 g expected build**; T/W stays above 2.5 up to 564 g |
+| Mass | 530.8 g CAD, **540.9 g expected build**; T/W stays above 2.5 up to 564 g |
 | Shaft power | about 421 W central at 2495 rpm |
 | Drive | T-Motor V2812 KV925 → Gates 2MGT 12 mm belt, 16T/88T (5.5 : 1), iFlight BLITZ E55 ESC |
 | Vectoring | Pololu #5200 380:1 gearmotor + encoder, m 0.8 68T/15T turntable gear (4.53 : 1) |
@@ -44,7 +44,7 @@ Every number above is traceable to a file: see [Evidence and traceability](#evid
 | CAD | Parametric AutoLISP model in AutoCAD Mechanical 2027, rebuilt from source; full-revolution collision sweep at 8 turntable angles | **112 solids, 0 overlaps, 0 collisions** | [docs/project/02_cad.md](docs/project/02_cad.md) |
 | Aerodynamics | 2D URANS CFD in **two independent codes**: OpenFOAM 14 and Ansys Fluent 2026 R1 | Hover thrust agrees within **0.4 %**; numerical uncertainty **1.58 %** (thrust) | [docs/project/03_cfd.md](docs/project/03_cfd.md) |
 | Wind study | 8 Fluent wind cases (2 and 4 m/s; head, tail, cross, oblique), 2 OpenFOAM cases and a matched two-code check | Thrust in wind mapped round the full circle; descent regime confirmed by both codes | [docs/project/04_wind_study.md](docs/project/04_wind_study.md) |
-| Structures | Gmsh + CalculiX FE of the crank, cross-pin joint, eccentric insert and frame joints; hand checks against material and maker ratings | Cross-pin joint static FOS **2.38**; insert **2.07**; spar root **2.02** (target 1.5) | [docs/project/05_structures.md](docs/project/05_structures.md) |
+| Structures | Gmsh + CalculiX FE of the crank, cross-pin joint, eccentric insert and frame joints; hand checks against material and maker ratings | Cross-pin joint fatigue **3.29**, static **2.54**; insert **2.07**; spar root **2.02** (target 1.5) | [docs/project/05_structures.md](docs/project/05_structures.md) |
 | Drive and control | Drive checked against maker ratings at every CFD operating point; vectoring and speed-governor time simulations | Hover at 75 % of the motor's peak current; 90° vectoring step to 90 % in 0.87 s | [docs/project/06_drive_and_control.md](docs/project/06_drive_and_control.md) |
 | Manufacturing | DFMA review, fits, jigs, assembly sequence, balancing to ISO 21940-11 G6.3, costed BOM | Rs 90,347 for the first module; 5-week build plan | [docs/project/07_manufacturing.md](docs/project/07_manufacturing.md) |
 
