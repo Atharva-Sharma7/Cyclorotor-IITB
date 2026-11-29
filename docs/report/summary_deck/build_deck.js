@@ -55,6 +55,23 @@ function imgSize(p) {
   if (b.slice(0, 3).toString() === "GIF") return { w: b.readUInt16LE(6), h: b.readUInt16LE(8) };
   throw new Error("unknown image type " + p);
 }
+// A number and its unit or % never break across lines: the space becomes U+00A0 (check_deck.py, check "nbsp").
+const NBSP_RE = /(\d) (?=(?:%|N|g|mm|rpm|s|A|W|MPa|m\/s)(?![A-Za-z]))/g;
+const nbsp = (s) => (typeof s === "string" ? s.replace(NBSP_RE, "$1 ") : s);
+// Every slide applies nbsp() to its text runs, chart series names, category labels and chart/axis titles.
+function withNbsp(slide) {
+  const addText = slide.addText.bind(slide);
+  slide.addText = (text, opts) =>
+    addText(Array.isArray(text) ? text.map((run) => Object.assign({}, run, { text: nbsp(run.text) })) : nbsp(text), opts);
+  const addChart = slide.addChart.bind(slide);
+  slide.addChart = (type, data, opts) => {
+    const series = data.map((d) => Object.assign({}, d, { name: nbsp(d.name) }, d.labels ? { labels: d.labels.map(nbsp) } : {}));
+    const o = Object.assign({}, opts);
+    for (const k of ["title", "catAxisTitle", "valAxisTitle"]) if (o[k]) o[k] = nbsp(o[k]);
+    return addChart(type, series, o);
+  };
+  return slide;
+}
 function fitImage(slide, file, x, y, w, h, opts = {}) {
   const s = imgSize(A(file));
   const r = Math.min(w / s.w, h / s.h);
@@ -122,7 +139,7 @@ pres.defineSlideMaster({
   slideNumber: { x: 12.4, y: 6.98, w: 0.45, h: 0.32, fontSize: 10, color: HEX.muted, align: "right" },
 });
 
-const S = (section, master = "CONTENT") => pres.addSlide({ masterName: master, sectionTitle: section });
+const S = (section, master = "CONTENT") => withNbsp(pres.addSlide({ masterName: master, sectionTitle: section }));
 
 // ===== 1. Title
 pres.addSection({ title: "Opening" });
@@ -233,8 +250,8 @@ pres.addSection({ title: "Aerodynamics" });
 s = S("Aerodynamics");
 s.addText("Two independent CFD codes agree within 0.4 %", { placeholder: "title" });
 bigNumber(s, 0.5, 1.45, 4.2, "−0.4 %", "OpenFOAM 15.61 N vs Fluent 15.68 N, hover at 2495 rpm, 2D", HEX.green, "two-code number");
-const th = (t) => ({ text: t, options: { bold: true, color: HEX.text, fill: { color: HEX.card } } });
-const td = (t) => ({ text: t, options: { color: HEX.text } });
+const th = (t) => ({ text: nbsp(t), options: { bold: true, color: HEX.text, fill: { color: HEX.card } } });
+const td = (t) => ({ text: nbsp(t), options: { color: HEX.text } });
 s.addTable([
   [th(""), th("OpenFOAM 14"), th("Ansys Fluent 2026 R1")],
   [td("Model"), td("2D URANS, k-ω SST"), td("2D URANS, k-ω SST")],
