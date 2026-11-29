@@ -156,6 +156,24 @@ TEXT_SUFFIXES = {".py", ".json", ".md", ".txt", ".csv", ".cmd", ".jou", ".sh", "
 RENAME = [(b"CYCLOROTOR_CLAUDE", b"CYCLOROTOR")]     # a laptop folder name that appears in recorded paths
 SCAN = re.compile(r"claude|anthropic|chatgpt|openai|copilot|gemini|\bfable\b|\bopus\b|\bsonnet\b|\bLLM\b|\bMCP\b|ai grader",
                   re.I)
+# access keys, tokens, private keys and passwords written into URLs: never shipped
+KEYS = re.compile(
+    r"(?<![A-Z0-9])(?:AKIA|ASIA)[0-9A-Z]{16}(?![A-Z0-9])"
+    r"|(?<![A-Za-z0-9_])gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{40,}|glpat-[A-Za-z0-9_\-]{20,}"
+    r"|(?<![A-Za-z0-9_\-])sk-(?:ant-|proj-)?[A-Za-z0-9_\-]{20,}"
+    r"|AIza[0-9A-Za-z_\-]{35}|GOCSPX-[A-Za-z0-9_\-]{20,}|ya29\.[0-9A-Za-z_\-]{20,}"
+    r"|xox[abposr]-[0-9A-Za-z\-]{10,}|(?<![A-Za-z0-9_])hf_[A-Za-z0-9]{30,}|(?<![A-Za-z0-9_])npm_[A-Za-z0-9]{36}"
+    r"|-----BEGIN (?:[A-Z0-9]+ )*PRIVATE KEY"
+    r"|[A-Za-z][A-Za-z0-9+.\-]{1,10}://[^\s/:@'\"<>(){}]{1,64}:[^\s/@'\"<>(){}]{3,128}@[A-Za-z0-9.\-]+")
+KEY_FILES = re.compile(r"(^|/)\.env($|\.)|\.(pem|key|p12|pfx|ppk)$|(^|/)id_(rsa|dsa|ecdsa|ed25519)|"
+                       r"(^|/)(\.git-credentials|\.netrc|_netrc|\.npmrc|\.pypirc)$|credentials[^/]*\.json$|"
+                       r"client_secret[^/]*\.json$|settings\.local\.json$", re.I)
+KEY_SUFFIXES = TEXT_SUFFIXES | {".toml", ".yaml", ".yml", ".ini", ".cfg", ".conf", ".bat", ".ps1", ".scm", ".html",
+                                ".xml", ".ipynb", ".env"}
+IGNORE = "__pycache__/\n*.pyc\n.pytest_cache/\nsubmission/\n" \
+         "# keys and local credentials are never committed\n" \
+         ".env\n.env.*\n*.pem\n*.key\n*.p12\n*.pfx\nid_rsa*\nid_ed25519*\n.git-credentials\n.netrc\n" \
+         "credentials*.json\nclient_secret*.json\n"
 
 
 def copy_clean(src: Path, dst: Path) -> None:
@@ -170,13 +188,34 @@ def copy_clean(src: Path, dst: Path) -> None:
 
 
 def scan(folder: Path) -> list[str]:
+    """Lines with tool names, keys or tokens (shown hidden), and key or credential files."""
     hits = []
     for q in folder.rglob("*"):
-        if q.is_file() and q.suffix.lower() in TEXT_SUFFIXES and q.stat().st_size < 50_000_000:
+        if not q.is_file():
+            continue
+        rel = q.relative_to(folder).as_posix()
+        if KEY_FILES.search(rel):
+            hits.append(f"{rel}: key or credential file")
+        suffix = q.suffix.lower()
+        if suffix in KEY_SUFFIXES and q.stat().st_size < 50_000_000:
             txt = q.read_text(encoding="utf-8", errors="ignore")
             for i, line in enumerate(txt.splitlines(), 1):
-                if SCAN.search(line):
-                    hits.append(f"{q.relative_to(folder).as_posix()}:{i}: {line.strip()[:120]}")
+                if KEYS.search(line):
+                    hits.append(f"{rel}:{i}: key or token: {KEYS.sub('<hidden>', line.strip())[:120]}")
+                elif suffix in TEXT_SUFFIXES and SCAN.search(line):
+                    hits.append(f"{rel}:{i}: {line.strip()[:120]}")
+    return hits
+
+
+def scan_office(path: Path) -> list[str]:
+    """Keys or tokens inside a .docx or .pptx (its XML parts)."""
+    hits = []
+    with zipfile.ZipFile(path) as z:
+        for name in z.namelist():
+            if name.endswith((".xml", ".rels")):
+                txt = z.read(name).decode("utf-8", errors="ignore")
+                if KEYS.search(txt):
+                    hits.append(f"{path.name}!{name}: key or token")
     return hits
 
 
@@ -237,13 +276,13 @@ def build_repo(out: Path) -> bool:
         readme = readme.replace(a, b)
     (out / "README.md").write_text(readme, encoding="utf-8")
     (out / "requirements.txt").write_text(REQUIREMENTS, encoding="utf-8")
-    (out / ".gitignore").write_text("__pycache__/\n*.pyc\n.pytest_cache/\nsubmission/\n", encoding="utf-8")
+    (out / ".gitignore").write_text(IGNORE, encoding="utf-8")
     shutil.copy2(ROOT / ".gitattributes", out / ".gitattributes")
     hits, bad = scan(out), check_links(out)
     n = sum(1 for q in out.rglob("*") if q.is_file())
     print(f"clean repo tree: {out} ({n} files)")
     for h in hits[:20]:
-        print("  tool-name:", h)
+        print("  scan:", h)
     for b in bad[:40]:
         print("  broken link:", b)
     return not hits and not bad
@@ -263,9 +302,9 @@ def build(pptx: Path, docx: Path) -> Path:
         copy_clean(q, dst)
     (det / "README.md").write_text(README, encoding="utf-8")
     (det / "requirements.txt").write_text(REQUIREMENTS, encoding="utf-8")
-    hits = scan(det)
+    hits = scan(det) + scan_office(stage / TOP_PPTX) + scan_office(stage / TOP_DOCX)
     if hits:
-        print("tool-name scan found", len(hits), "lines; first ones:")
+        print("scan found", len(hits), "lines (tool names, keys or credential files); first ones:")
         for h in hits[:20]:
             print("  " + h)
         raise SystemExit("build stopped: clean these lines first")
