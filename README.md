@@ -4,6 +4,8 @@
 
 **Team VAYU CRAFT (TM-68617291604) · IIT Bombay PUSHPAK Grand Challenge 2026 · CycloProp Advanced UAV Propulsion Challenge, Stage 2**
 
+[![Code: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE) [![Design: CC BY 4.0](https://img.shields.io/badge/design-CC%20BY%204.0-lightgrey.svg)](LICENSE-DESIGN.md)
+
 <img src="docs/media/cyclorotor_3d.gif" alt="CycloDrone-M2 cyclorotor in 3D: four blades rotating about the shaft, each pitching through the four-bar linkage" width="612">
 
 *The four blades sweep round the shaft and each pitches once per revolution (+45.7° / −27.1°), driven by cranks and rods from a common eccentric. Blade motion comes from the same four-bar kinematics as the CAD model ([`tools/render/make_rotor_3d_gif.py`](tools/render/make_rotor_3d_gif.py)). How the eccentric vectors the thrust through 360°: [top-view animation](docs/project/01_overview.md).*
@@ -113,3 +115,9 @@ Software: Windows 10/11, AutoCAD Mechanical 2027, Python 3.13, WSL2 Ubuntu 24.04
 **VAYU CRAFT**: Atharva Sharma (CAD, integration), Atharv Kshatriya (OpenFOAM, FE, report), Akshat (Fluent, design studies), Pritesh (Fluent wind cases), Jeet Gondaliya (Fluent wind cases).
 
 *Stage 2 is a design-and-analysis submission: every figure here is a computed (CAE) result.*
+
+## License
+
+- **Code** (Python, AutoLISP, scripts, case set-ups, MCP servers): [MIT License](LICENSE).
+- **Design and documentation** (CAD, drawings, CFD/FE results, docs, animations): [CC BY 4.0](LICENSE-DESIGN.md). Reuse is welcome with credit to *CycloDrone-M2, Team VAYU CRAFT*.
+- The competition's official report template and cited third-party material stay with their owners (see [LICENSE-DESIGN.md](LICENSE-DESIGN.md)).
