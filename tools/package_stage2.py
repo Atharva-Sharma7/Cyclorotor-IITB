@@ -1,0 +1,217 @@
+"""Build the CycloDrone-M2 Stage 2 submission zip (under 1 GB).
+
+Layout of the zip (what a judge sees on opening it):
+
+    CycloDrone-M2_VAYU_CRAFT_Stage2.zip
+    ├── 1_CycloDrone-M2_Summary.pptx
+    ├── 2_CycloDrone-M2_Stage2_Report.docx
+    └── 3_Project_Files/            the project, in the repository's own folder layout, so every script runs as-is
+        ├── README.md               what is where, how to re-verify, how to re-run
+        ├── requirements.txt
+        ├── tools/verify_stage2.py  re-checks every headline number from the files in this folder
+        └── cad/ cfd/ fluent/ tools/ docs/ ...
+
+Usage (from the repository root, branch stage2-final):
+
+    python tools/package_stage2.py --pptx <summary.pptx> --report <report.docx>          # build
+    python tools/package_stage2.py --dry-run                                              # sizes only
+
+From WSL on a Windows worktree, where git cannot read the checkout, pass the tracked-file list made on
+Windows: `git ls-files > files.txt`, then add `--files-from files.txt`.
+
+Copies only; the repository is never changed. The zip is written to submission/ and then re-opened
+from a clean extract to check its layout and run tools/verify_stage2.py inside it.
+"""
+from __future__ import annotations
+
+import argparse
+import fnmatch
+import shutil
+import subprocess
+import sys
+import zipfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "submission"
+ZIP_NAME = "CycloDrone-M2_VAYU_CRAFT_Stage2.zip"
+TOP_PPTX = "1_CycloDrone-M2_Summary.pptx"
+TOP_DOCX = "2_CycloDrone-M2_Stage2_Report.docx"
+DETAILS = "3_Project_Files"
+LIMIT = 1_000_000_000
+
+# repository paths (files or folders) shipped in 3_Project_Files
+INCLUDE = [
+    "requirements.txt", "LICENSE", "LICENSE-DESIGN.md",
+    "docs/project", "docs/media",
+    "docs/report/EVIDENCE_LINKS.md", "docs/report/drive_margin_wind_v21_3.md", "docs/report/next_step_3d_cfd_v21_3.md",
+    "docs/research/BOM_v21_3.csv", "docs/research/manufacturing_assembly_plan.md",
+    "cad/v21_3", "cad/drawings/CycloDrone-M2_RevV21.3",
+    "cfd/results", "cfd/farm", "cfd/og_prod", "cfd/og_medium", "cfd/og_gridcheck", "cfd/og_checks", "cfd/og_2495",
+    "cfd/og_2495_xw4p", "cfd/og_2495_xw4m", "cfd/rerun_v21_3",
+    "fluent/README.md", "fluent/case", "fluent/journal", "fluent/mesh", "fluent/udf", "fluent/scripts", "fluent/results",
+    "fluent/wind", "fluent/parts",
+    "tools/verify_stage2.py", "tools/cfd", "tools/cyclo", "tools/flight", "tools/tests",
+    "tools/render/make_rotor_gif.py", "tools/render/make_rotor_3d_gif.py",
+    "tools/fea/rerun_2026_11_26",
+]
+EXCLUDE_NAMES = ["CHANGES.md", "*.bak", "*.pyc", "*.dwl", "*.dwl2", "*.tmp", "~$*", "Thumbs.db", "desktop.ini",
+                 "*.inp", "*.frd", "*.sta", "*.cvg", "*.12d", "*.rout", "spooles.out"]
+EXCLUDE_DIRS = {"__pycache__", ".pytest_cache", "decks"}
+
+
+def wanted(p: Path) -> bool:
+    if any(part in EXCLUDE_DIRS for part in p.parts):
+        return False
+    return not any(fnmatch.fnmatch(p.name, pat) for pat in EXCLUDE_NAMES)
+
+
+FILES_FROM: Path | None = None
+
+
+def tracked() -> set[str]:
+    if FILES_FROM:                       # list from `git ls-files` (e.g. made on Windows for a WSL run)
+        return set(FILES_FROM.read_text(encoding="utf-8").splitlines())
+    # -c safe.directory: this repository only, for this one read-only command (WSL reading a Windows checkout)
+    out = subprocess.run(["git", "-c", f"safe.directory={ROOT.as_posix()}", "ls-files"], cwd=ROOT,
+                         capture_output=True, text=True, check=True).stdout
+    return set(out.splitlines())
+
+
+def collect() -> list[Path]:
+    files, git_files = [], tracked()
+    for inc in INCLUDE:
+        src = ROOT / inc
+        cands = [src] if src.is_file() else sorted(q for q in src.rglob("*") if q.is_file()) if src.exists() else []
+        if not cands:
+            print(f"  missing: {inc}")
+        for q in cands:
+            rel = q.relative_to(ROOT).as_posix()
+            if rel in git_files and wanted(q.relative_to(ROOT)):
+                files.append(q)
+    return sorted(set(files))
+
+
+README = """# CycloDrone-M2: project files and verification (Team VAYU CRAFT, Stage 2)
+
+This folder is the CycloDrone-M2 project in the layout of its repository, so every script runs from here as it is.
+The summary presentation and the Stage 2 report sit next to this folder in the zip.
+
+## Re-verify the headline numbers (about 10 seconds)
+
+```
+pip install -r requirements.txt
+python tools/verify_stage2.py --tests
+```
+
+`tools/verify_stage2.py` recomputes each number quoted in the report from the data in this folder and prints PASS or FAIL:
+T/W from thrust and mass, the requirements, the settled production-CFD thrust, the numerical-uncertainty budget,
+the design-point thrust chain, the two-code hover check, all nine Fluent wind cases, the CAD and BOM mass sums,
+the pitch schedule from the four-bar linkage, and (with `--tests`) the unit tests.
+
+## What is where
+
+| Folder | Contents |
+|---|---|
+| `docs/project/` | **Start here**: the engineering explanation (overview, CAD, CFD, wind study, structures, drive and control, manufacturing) |
+| `docs/media/` | rotor animations (3D, and top view with thrust vectoring) |
+| `docs/report/EVIDENCE_LINKS.md` | links to the public evidence pack and the full Fluent case and data files on Google Drive |
+| `cad/v21_3/` | parametric CAD source (`cyclorotor_v21_3.lsp`), native and STEP models, mass breakdown, design point, check and BOM scripts |
+| `cad/drawings/CycloDrone-M2_RevV21.3/` | the 9 manufacturing drawings (PDF, PNG, DWG) |
+| `cfd/results/` | OpenFOAM force histories and per-revolution tables (production run, grid, time-step and iteration studies, uncertainty) |
+| `cfd/farm/`, `cfd/og_*` | OpenFOAM case set-ups, run scripts and the result packs of the hover reference and wind cases |
+| `fluent/` | Fluent case set-ups, journals, UDF (pitch law), meshes, hover and design-study results, and the wind study (`fluent/wind/`) |
+| `tools/fea/rerun_2026_11_26/` | FE model builders, load sets, post-processing and results (`RESULTS_v21_3.md`) |
+| `tools/cfd/`, `tools/cyclo/`, `tools/flight/`, `tools/tests/` | CFD case generator, kinematics and sizing models, 6-DOF flight model, unit tests |
+| `docs/research/` | bill of materials and the manufacturing and assembly plan |
+
+## Re-running the analyses
+
+| Analysis | How | Software |
+|---|---|---|
+| CAD and its checks | in AutoCAD: `(load "cad/v21_3/cyclorotor_v21_3.lsp")`, `CY211`, `(c211:check 10)` | AutoCAD Mechanical 2027 |
+| OpenFOAM cases | `bash cfd/farm/farm.sh run <case>` with a pack from `cfd/farm/cases/` (see `cfd/farm/TEAM_STEPS.md`) | WSL2 / Linux, OpenFOAM 14 |
+| Fluent wind case | open the case folder in `fluent/wind/<n>/` and run `RUN.cmd` (5 parts, restartable) | Ansys Fluent 2026 R1 (Student) |
+| FE models | the builder scripts in `tools/fea/rerun_2026_11_26/` regenerate the CalculiX decks (left out of this zip for size; about 300 MB) | Gmsh, CalculiX 2.23 |
+| BOM | `python cad/v21_3/checks/make_bom_v21_3.py` | Python 3 |
+
+Large solver files (Fluent case/data, about 450 MB per case; OpenFOAM meshes and time folders) are on Google Drive,
+linked from `docs/report/EVIDENCE_LINKS.md` and from each wind-case `summary.md`.
+
+Licences: code MIT (`LICENSE`), design and documentation CC BY 4.0 (`LICENSE-DESIGN.md`).
+"""
+
+
+def build(pptx: Path, docx: Path) -> Path:
+    stage = OUT / "stage"
+    if stage.exists():
+        shutil.rmtree(stage)
+    det = stage / DETAILS
+    det.mkdir(parents=True)
+    shutil.copy2(pptx, stage / TOP_PPTX)
+    shutil.copy2(docx, stage / TOP_DOCX)
+    for q in collect():
+        dst = det / q.relative_to(ROOT)
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(q, dst)
+    (det / "README.md").write_text(README, encoding="utf-8")
+    z = OUT / ZIP_NAME
+    if z.exists():
+        z.unlink()
+    with zipfile.ZipFile(z, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as zf:
+        for q in sorted(stage.rglob("*")):
+            if q.is_file():
+                zf.write(q, q.relative_to(stage).as_posix())
+    shutil.rmtree(stage)
+    return z
+
+
+def self_test(z: Path) -> bool:
+    size = z.stat().st_size
+    print(f"zip: {z} ({size / 1e6:.1f} MB, limit 1000 MB)")
+    with zipfile.ZipFile(z) as zf:
+        top = sorted({n.split("/")[0] for n in zf.namelist()})
+        print("top level:", top)
+        ok = top == sorted([TOP_PPTX, TOP_DOCX, DETAILS]) and size < LIMIT
+        ext = OUT / "clean_extract"
+        if ext.exists():
+            shutil.rmtree(ext)
+        zf.extractall(ext)
+    r = subprocess.run([sys.executable, "tools/verify_stage2.py"], cwd=ext / DETAILS, capture_output=True, text=True)
+    print(r.stdout.strip().splitlines()[-1] if r.stdout else r.stderr[-400:])
+    shutil.rmtree(ext)
+    return ok and r.returncode == 0
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--pptx", type=Path)
+    ap.add_argument("--report", type=Path)
+    ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--files-from", type=Path, help="tracked-file list from git ls-files, if git cannot run here")
+    a = ap.parse_args()
+    global FILES_FROM
+    FILES_FROM = a.files_from
+    files = collect()
+    raw = sum(q.stat().st_size for q in files)
+    print(f"{len(files)} files, {raw / 1e6:.1f} MB raw")
+    if a.dry_run:
+        by = {}
+        for q in files:
+            k = "/".join(q.relative_to(ROOT).parts[:2])
+            by[k] = by.get(k, 0) + q.stat().st_size
+        for k, v in sorted(by.items(), key=lambda kv: -kv[1])[:20]:
+            print(f"  {v / 1e6:8.1f} MB  {k}")
+        return 0
+    if not (a.pptx and a.report):
+        print("give --pptx and --report (or --dry-run)")
+        return 2
+    OUT.mkdir(exist_ok=True)
+    z = build(a.pptx, a.report)
+    ok = self_test(z)
+    print("SELF-TEST", "PASSED" if ok else "FAILED")
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
