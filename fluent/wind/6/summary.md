@@ -28,7 +28,7 @@ Mean force per blade over the last revolution (revolution 12; 2D × 0.25 m):
 
 ![residuals](residuals.png)
 
-Contours: `contours/` (pressure, velocity magnitude and velocity vectors at 90/180/270/360° of the last revolution) from `snap1-4`, made by `make_contours.py`. Case/data files are not in git: kept on Jeet’s laptop (E:windWIND*), Drive link _to be added_.
+Contours: `contours/` (pressure, velocity magnitude and velocity vectors at 90/180/270/360° of the last revolution) from `snap1-4`, made by `make_contours.py`. Case/data files are not in git: zipped as `WIND6_Cm4_cas_dat.zip` (part01-05, snap1-4 and the starting case; about 429 MB) in the team Google Drive folder: https://drive.google.com/drive/folders/122kH1_QCXV4WYXpoAfKWSpZTUkG0SF8_ . The originals are also kept on Jeet’s laptop in `E:\wind\WIND6_Cm4\`.
 
 ## Settling check and C+4 / C−4 comparison (Jeet, 29 Nov 2026)
 
