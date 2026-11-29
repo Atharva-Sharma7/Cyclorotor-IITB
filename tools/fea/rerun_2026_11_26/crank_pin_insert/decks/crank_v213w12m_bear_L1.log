@@ -1,0 +1,1206 @@
+
+************************************************************
+
+CalculiX Version 2.21, Copyright(C) 1998-2023 Guido Dhondt
+CalculiX comes with ABSOLUTELY NO WARRANTY. This is free
+software, and you are welcome to redistribute it under
+certain conditions, see gpl.htm
+
+************************************************************
+
+You are using an executable made on Sat Jul 29 10:52:01 CEST 2023
+ Decascading the MPC's
+
+ Determining the structure of the matrix:
+ Using up to 6 cpu(s) for setting up the structure of the matrix.
+ number of equations
+ 128112
+ number of nonzero lower triangular matrix elements
+ 4755687
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Using up to 6 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 6 cpu(s) for spooles.
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Decascading the MPC's
+
+ Determining the structure of the matrix:
+ Using up to 6 cpu(s) for setting up the structure of the matrix.
+ number of equations
+ 128112
+ number of nonzero lower triangular matrix elements
+ 4755687
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Using up to 6 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 6 cpu(s) for spooles.
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Decascading the MPC's
+
+ Determining the structure of the matrix:
+ Using up to 6 cpu(s) for setting up the structure of the matrix.
+ number of equations
+ 128112
+ number of nonzero lower triangular matrix elements
+ 4755687
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Using up to 6 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 6 cpu(s) for spooles.
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Decascading the MPC's
+
+ Determining the structure of the matrix:
+ Using up to 6 cpu(s) for setting up the structure of the matrix.
+ number of equations
+ 128112
+ number of nonzero lower triangular matrix elements
+ 4755687
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Using up to 6 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 6 cpu(s) for spooles.
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Decascading the MPC's
+
+ Determining the structure of the matrix:
+ Using up to 6 cpu(s) for setting up the structure of the matrix.
+ number of equations
+ 128112
+ number of nonzero lower triangular matrix elements
+ 4755687
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Using up to 6 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 6 cpu(s) for spooles.
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Decascading the MPC's
+
+ Determining the structure of the matrix:
+ Using up to 6 cpu(s) for setting up the structure of the matrix.
+ number of equations
+ 128112
+ number of nonzero lower triangular matrix elements
+ 4755687
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Using up to 6 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 6 cpu(s) for spooles.
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Decascading the MPC's
+
+ Determining the structure of the matrix:
+ Using up to 6 cpu(s) for setting up the structure of the matrix.
+ number of equations
+ 128112
+ number of nonzero lower triangular matrix elements
+ 4755687
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Using up to 6 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 6 cpu(s) for spooles.
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Decascading the MPC's
+
+ Determining the structure of the matrix:
+ Using up to 6 cpu(s) for setting up the structure of the matrix.
+ number of equations
+ 128112
+ number of nonzero lower triangular matrix elements
+ 4755687
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Using up to 6 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 6 cpu(s) for spooles.
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Decascading the MPC's
+
+ Determining the structure of the matrix:
+ Using up to 6 cpu(s) for setting up the structure of the matrix.
+ number of equations
+ 128112
+ number of nonzero lower triangular matrix elements
+ 4755687
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Using up to 6 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 6 cpu(s) for spooles.
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Decascading the MPC's
+
+ Determining the structure of the matrix:
+ Using up to 6 cpu(s) for setting up the structure of the matrix.
+ number of equations
+ 128112
+ number of nonzero lower triangular matrix elements
+ 4755687
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Using up to 6 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 6 cpu(s) for spooles.
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Decascading the MPC's
+
+ Determining the structure of the matrix:
+ Using up to 6 cpu(s) for setting up the structure of the matrix.
+ number of equations
+ 128112
+ number of nonzero lower triangular matrix elements
+ 4755687
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Using up to 6 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 6 cpu(s) for spooles.
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Decascading the MPC's
+
+ Determining the structure of the matrix:
+ Using up to 6 cpu(s) for setting up the structure of the matrix.
+ number of equations
+ 128112
+ number of nonzero lower triangular matrix elements
+ 4755687
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Using up to 6 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 6 cpu(s) for spooles.
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Decascading the MPC's
+
+ Determining the structure of the matrix:
+ Using up to 6 cpu(s) for setting up the structure of the matrix.
+ number of equations
+ 128112
+ number of nonzero lower triangular matrix elements
+ 4755687
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Using up to 6 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 6 cpu(s) for spooles.
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Decascading the MPC's
+
+ Determining the structure of the matrix:
+ Using up to 6 cpu(s) for setting up the structure of the matrix.
+ number of equations
+ 128112
+ number of nonzero lower triangular matrix elements
+ 4755687
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Using up to 6 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 6 cpu(s) for spooles.
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Decascading the MPC's
+
+ Determining the structure of the matrix:
+ Using up to 6 cpu(s) for setting up the structure of the matrix.
+ number of equations
+ 128112
+ number of nonzero lower triangular matrix elements
+ 4755687
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Using up to 6 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 6 cpu(s) for spooles.
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Decascading the MPC's
+
+ Determining the structure of the matrix:
+ Using up to 6 cpu(s) for setting up the structure of the matrix.
+ number of equations
+ 128112
+ number of nonzero lower triangular matrix elements
+ 4755687
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Using up to 6 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 6 cpu(s) for spooles.
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Decascading the MPC's
+
+ Determining the structure of the matrix:
+ Using up to 6 cpu(s) for setting up the structure of the matrix.
+ number of equations
+ 128112
+ number of nonzero lower triangular matrix elements
+ 4755687
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Using up to 6 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 6 cpu(s) for spooles.
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Decascading the MPC's
+
+ Determining the structure of the matrix:
+ Using up to 6 cpu(s) for setting up the structure of the matrix.
+ number of equations
+ 128112
+ number of nonzero lower triangular matrix elements
+ 4755687
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Using up to 6 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 6 cpu(s) for spooles.
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Decascading the MPC's
+
+ Determining the structure of the matrix:
+ Using up to 6 cpu(s) for setting up the structure of the matrix.
+ number of equations
+ 128112
+ number of nonzero lower triangular matrix elements
+ 4755687
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Using up to 6 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 6 cpu(s) for spooles.
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Decascading the MPC's
+
+ Determining the structure of the matrix:
+ Using up to 6 cpu(s) for setting up the structure of the matrix.
+ number of equations
+ 128112
+ number of nonzero lower triangular matrix elements
+ 4755687
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Using up to 6 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 6 cpu(s) for spooles.
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Decascading the MPC's
+
+ Determining the structure of the matrix:
+ Using up to 6 cpu(s) for setting up the structure of the matrix.
+ number of equations
+ 128112
+ number of nonzero lower triangular matrix elements
+ 4755687
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Using up to 6 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 6 cpu(s) for spooles.
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Decascading the MPC's
+
+ Determining the structure of the matrix:
+ Using up to 6 cpu(s) for setting up the structure of the matrix.
+ number of equations
+ 128112
+ number of nonzero lower triangular matrix elements
+ 4755687
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Using up to 6 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 6 cpu(s) for spooles.
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Decascading the MPC's
+
+ Determining the structure of the matrix:
+ Using up to 6 cpu(s) for setting up the structure of the matrix.
+ number of equations
+ 128112
+ number of nonzero lower triangular matrix elements
+ 4755687
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Using up to 6 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 6 cpu(s) for spooles.
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Decascading the MPC's
+
+ Determining the structure of the matrix:
+ Using up to 6 cpu(s) for setting up the structure of the matrix.
+ number of equations
+ 128112
+ number of nonzero lower triangular matrix elements
+ 4755687
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Using up to 6 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 6 cpu(s) for spooles.
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Decascading the MPC's
+
+ Determining the structure of the matrix:
+ Using up to 6 cpu(s) for setting up the structure of the matrix.
+ number of equations
+ 128112
+ number of nonzero lower triangular matrix elements
+ 4755687
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Using up to 6 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 6 cpu(s) for spooles.
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Decascading the MPC's
+
+ Determining the structure of the matrix:
+ Using up to 6 cpu(s) for setting up the structure of the matrix.
+ number of equations
+ 128112
+ number of nonzero lower triangular matrix elements
+ 4755687
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Using up to 6 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 6 cpu(s) for spooles.
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Decascading the MPC's
+
+ Determining the structure of the matrix:
+ Using up to 6 cpu(s) for setting up the structure of the matrix.
+ number of equations
+ 128112
+ number of nonzero lower triangular matrix elements
+ 4755687
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Using up to 6 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 6 cpu(s) for spooles.
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Decascading the MPC's
+
+ Determining the structure of the matrix:
+ Using up to 6 cpu(s) for setting up the structure of the matrix.
+ number of equations
+ 128112
+ number of nonzero lower triangular matrix elements
+ 4755687
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Using up to 6 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 6 cpu(s) for spooles.
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Decascading the MPC's
+
+ Determining the structure of the matrix:
+ Using up to 6 cpu(s) for setting up the structure of the matrix.
+ number of equations
+ 128112
+ number of nonzero lower triangular matrix elements
+ 4755687
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Using up to 6 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 6 cpu(s) for spooles.
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Decascading the MPC's
+
+ Determining the structure of the matrix:
+ Using up to 6 cpu(s) for setting up the structure of the matrix.
+ number of equations
+ 128112
+ number of nonzero lower triangular matrix elements
+ 4755687
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Using up to 6 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 6 cpu(s) for spooles.
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Decascading the MPC's
+
+ Determining the structure of the matrix:
+ Using up to 6 cpu(s) for setting up the structure of the matrix.
+ number of equations
+ 128112
+ number of nonzero lower triangular matrix elements
+ 4755687
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Using up to 6 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 6 cpu(s) for spooles.
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Decascading the MPC's
+
+ Determining the structure of the matrix:
+ Using up to 6 cpu(s) for setting up the structure of the matrix.
+ number of equations
+ 128112
+ number of nonzero lower triangular matrix elements
+ 4755687
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Using up to 6 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 6 cpu(s) for spooles.
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Decascading the MPC's
+
+ Determining the structure of the matrix:
+ Using up to 6 cpu(s) for setting up the structure of the matrix.
+ number of equations
+ 128112
+ number of nonzero lower triangular matrix elements
+ 4755687
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Using up to 6 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 6 cpu(s) for spooles.
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Decascading the MPC's
+
+ Determining the structure of the matrix:
+ Using up to 6 cpu(s) for setting up the structure of the matrix.
+ number of equations
+ 128112
+ number of nonzero lower triangular matrix elements
+ 4755687
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Using up to 6 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 6 cpu(s) for spooles.
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Decascading the MPC's
+
+ Determining the structure of the matrix:
+ Using up to 6 cpu(s) for setting up the structure of the matrix.
+ number of equations
+ 128112
+ number of nonzero lower triangular matrix elements
+ 4755687
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Using up to 6 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 6 cpu(s) for spooles.
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Decascading the MPC's
+
+ Determining the structure of the matrix:
+ Using up to 6 cpu(s) for setting up the structure of the matrix.
+ number of equations
+ 128112
+ number of nonzero lower triangular matrix elements
+ 4755687
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Using up to 6 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 6 cpu(s) for spooles.
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Decascading the MPC's
+
+ Determining the structure of the matrix:
+ Using up to 6 cpu(s) for setting up the structure of the matrix.
+ number of equations
+ 128112
+ number of nonzero lower triangular matrix elements
+ 4755687
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Using up to 6 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 6 cpu(s) for spooles.
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Decascading the MPC's
+
+ Determining the structure of the matrix:
+ Using up to 6 cpu(s) for setting up the structure of the matrix.
+ number of equations
+ 128112
+ number of nonzero lower triangular matrix elements
+ 4755687
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Using up to 6 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 6 cpu(s) for spooles.
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Decascading the MPC's
+
+ Determining the structure of the matrix:
+ Using up to 6 cpu(s) for setting up the structure of the matrix.
+ number of equations
+ 128112
+ number of nonzero lower triangular matrix elements
+ 4755687
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Using up to 6 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 6 cpu(s) for spooles.
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Decascading the MPC's
+
+ Determining the structure of the matrix:
+ Using up to 6 cpu(s) for setting up the structure of the matrix.
+ number of equations
+ 128112
+ number of nonzero lower triangular matrix elements
+ 4755687
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Using up to 6 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 6 cpu(s) for spooles.
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Decascading the MPC's
+
+ Determining the structure of the matrix:
+ Using up to 6 cpu(s) for setting up the structure of the matrix.
+ number of equations
+ 128112
+ number of nonzero lower triangular matrix elements
+ 4755687
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Using up to 6 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 6 cpu(s) for spooles.
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Decascading the MPC's
+
+ Determining the structure of the matrix:
+ Using up to 6 cpu(s) for setting up the structure of the matrix.
+ number of equations
+ 128112
+ number of nonzero lower triangular matrix elements
+ 4755687
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Using up to 6 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 6 cpu(s) for spooles.
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Decascading the MPC's
+
+ Determining the structure of the matrix:
+ Using up to 6 cpu(s) for setting up the structure of the matrix.
+ number of equations
+ 128112
+ number of nonzero lower triangular matrix elements
+ 4755687
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Using up to 6 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 6 cpu(s) for spooles.
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Decascading the MPC's
+
+ Determining the structure of the matrix:
+ Using up to 6 cpu(s) for setting up the structure of the matrix.
+ number of equations
+ 128112
+ number of nonzero lower triangular matrix elements
+ 4755687
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Using up to 6 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 6 cpu(s) for spooles.
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Decascading the MPC's
+
+ Determining the structure of the matrix:
+ Using up to 6 cpu(s) for setting up the structure of the matrix.
+ number of equations
+ 128112
+ number of nonzero lower triangular matrix elements
+ 4755687
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Using up to 6 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 6 cpu(s) for spooles.
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Decascading the MPC's
+
+ Determining the structure of the matrix:
+ Using up to 6 cpu(s) for setting up the structure of the matrix.
+ number of equations
+ 128112
+ number of nonzero lower triangular matrix elements
+ 4755687
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Using up to 6 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 6 cpu(s) for spooles.
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Decascading the MPC's
+
+ Determining the structure of the matrix:
+ Using up to 6 cpu(s) for setting up the structure of the matrix.
+ number of equations
+ 128112
+ number of nonzero lower triangular matrix elements
+ 4755687
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Using up to 6 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 6 cpu(s) for spooles.
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Decascading the MPC's
+
+ Determining the structure of the matrix:
+ Using up to 6 cpu(s) for setting up the structure of the matrix.
+ number of equations
+ 128112
+ number of nonzero lower triangular matrix elements
+ 4755687
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Using up to 6 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 6 cpu(s) for spooles.
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Decascading the MPC's
+
+ Determining the structure of the matrix:
+ Using up to 6 cpu(s) for setting up the structure of the matrix.
+ number of equations
+ 128112
+ number of nonzero lower triangular matrix elements
+ 4755687
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Using up to 6 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 6 cpu(s) for spooles.
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Decascading the MPC's
+
+ Determining the structure of the matrix:
+ Using up to 6 cpu(s) for setting up the structure of the matrix.
+ number of equations
+ 128112
+ number of nonzero lower triangular matrix elements
+ 4755687
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Using up to 6 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 6 cpu(s) for spooles.
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+
+  The numbers below are estimated upper bounds
+
+  number of:
+
+   nodes:        46295
+   elements:        26305
+   one-dimensional elements:            0
+   two-dimensional elements:            0
+   integration points per element:            4
+   degrees of freedom per node:            3
+   layers per element:            1
+
+   distributed facial loads:            0
+   distributed volumetric loads:          100
+   concentrated loads:     13273110
+   single point constraints:         2694
+   multiple point constraints:         2695
+   terms in all multiple point constraints:        10777
+   tie constraints:            0
+   dependent nodes tied by cyclic constraints:            0
+   dependent nodes in pre-tension constraints:            0
+
+   sets:            5
+   terms in all sets:        81608
+
+   materials:            2
+   constants per material and temperature:            2
+   temperature points per material:            1
+   plastic data points per material:            0
+
+   orientations:            0
+   amplitudes:          101
+   data points in all amplitudes:          101
+   print requests:          100
+   transformations:            1
+   property cards:            0
+
+
+ STEP            1
+
+ Static analysis was selected
+
+
+ STEP            2
+
+ Static analysis was selected
+
+
+ STEP            3
+
+ Static analysis was selected
+
+
+ STEP            4
+
+ Static analysis was selected
+
+
+ STEP            5
+
+ Static analysis was selected
+
+
+ STEP            6
+
+ Static analysis was selected
+
+
+ STEP            7
+
+ Static analysis was selected
+
+
+ STEP            8
+
+ Static analysis was selected
+
+
+ STEP            9
+
+ Static analysis was selected
+
+
+ STEP           10
+
+ Static analysis was selected
+
+
+ STEP           11
+
+ Static analysis was selected
+
+
+ STEP           12
+
+ Static analysis was selected
+
+
+ STEP           13
+
+ Static analysis was selected
+
+
+ STEP           14
+
+ Static analysis was selected
+
+
+ STEP           15
+
+ Static analysis was selected
+
+
+ STEP           16
+
+ Static analysis was selected
+
+
+ STEP           17
+
+ Static analysis was selected
+
+
+ STEP           18
+
+ Static analysis was selected
+
+
+ STEP           19
+
+ Static analysis was selected
+
+
+ STEP           20
+
+ Static analysis was selected
+
+
+ STEP           21
+
+ Static analysis was selected
+
+
+ STEP           22
+
+ Static analysis was selected
+
+
+ STEP           23
+
+ Static analysis was selected
+
+
+ STEP           24
+
+ Static analysis was selected
+
+
+ STEP           25
+
+ Static analysis was selected
+
+
+ STEP           26
+
+ Static analysis was selected
+
+
+ STEP           27
+
+ Static analysis was selected
+
+
+ STEP           28
+
+ Static analysis was selected
+
+
+ STEP           29
+
+ Static analysis was selected
+
+
+ STEP           30
+
+ Static analysis was selected
+
+
+ STEP           31
+
+ Static analysis was selected
+
+
+ STEP           32
+
+ Static analysis was selected
+
+
+ STEP           33
+
+ Static analysis was selected
+
+
+ STEP           34
+
+ Static analysis was selected
+
+
+ STEP           35
+
+ Static analysis was selected
+
+
+ STEP           36
+
+ Static analysis was selected
+
+
+ STEP           37
+
+ Static analysis was selected
+
+
+ STEP           38
+
+ Static analysis was selected
+
+
+ STEP           39
+
+ Static analysis was selected
+
+
+ STEP           40
+
+ Static analysis was selected
+
+
+ STEP           41
+
+ Static analysis was selected
+
+
+ STEP           42
+
+ Static analysis was selected
+
+
+ STEP           43
+
+ Static analysis was selected
+
+
+ STEP           44
+
+ Static analysis was selected
+
+
+ STEP           45
+
+ Static analysis was selected
+
+
+ STEP           46
+
+ Static analysis was selected
+
+
+ STEP           47
+
+ Static analysis was selected
+
+
+ STEP           48
+
+ Static analysis was selected
+
+
+ STEP           49
+
+ Static analysis was selected
+
+
+ STEP           50
+
+ Static analysis was selected
+
+
+ Job finished
+
+________________________________________
+
+Total CalculiX Time: 278.532213
+________________________________________

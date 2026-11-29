@@ -1,8 +1,8 @@
 # CalculiX results for CAD v21.3 (task A1), 27 Nov 2026
 
-**Status: the A1 runs are done (27 Nov 2026, 22:30 IST); the cross-pin of CAD items 17 / 17b was added on 29 Nov (§3a).** Still open: the items marked "not established (FE open)" in §2, and the fatigue read-out of the cross-pin joint after a bond failure (contact model `crank_v213x_keyc_L1`, running on 29 Nov, §3a). Every number here names its file.
+**Status: the A1 runs are done (27 Nov 2026, 22:30 IST); the cross-pin of CAD items 17 / 17b and the 12 mm crank of item 19 were added on 29 Nov (§3a).** Still open: the items marked "not established (FE open)" in §2. Every number here names its file.
 
-Geometry is CAD v21.3 as built in AutoCAD on 27 Nov 2026 (branch `cad-v21_3`, `cad/v21_3/CHANGES.md`, items 1-12 and 16; §3a adds items 17 and 17b). Loads are the 26 Nov v21.3 load set (`loads/LOADS.md`): 115.08 mm rods, 16.13 g blade, 2505 rpm.
+Geometry is CAD v21.3 as built in AutoCAD on 27 Nov 2026 (branch `cad-v21_3`, `cad/v21_3/CHANGES.md`, items 1-12 and 16; §3a adds items 17, 17b and 19). Loads are the 26 Nov v21.3 load set (`loads/LOADS.md`): 115.08 mm rods, 16.13 g blade, 2505 rpm. The crank of §3 is the 10 mm crank as analysed on 27 Nov. CAD item 19 (29 Nov) widens it to 12 mm (R6 ends) and only adds section around both bores, so the §3 crank values are conservative for it (not re-run; its own inertia rises by 1.05 g, a few per cent of the crank load).
 - **Design case:** `SF16_e14_n2505_mu0.09_a1`.
 - **Bound:** the lowest factor over all 10 written cases.
 
@@ -49,10 +49,10 @@ FOS is the critical-plane Goodman factor at the read-out point (at least 0.5 mm 
 
 | Component | Critical load case | Max stress | Max deflection | FOS (target) | Status |
 |---|---|---|---|---|---|
-| Crank, 7075, as drawn (H7/p6 pin, 20 µm) | Design case, blade 4 (longest lever); bound case e 14.4, a 1.25 | Bore edge, inboard, 0.3-0.5 mm above the chamfer: σa 17.9, σm 232 MPa (press-fit mean) | 0.404 mm, blade-4 pin end | 1.85 / 1.80 (1.5) | **Meets**, converged (L1-L2 for the press fit; L1-L3 slip fit 2.04 / 1.84) |
+| Crank, 7075 (H7/p6 pin, 20 µm), 10 mm wide as analysed; conservative for the 12 mm crank of item 19 | Design case, blade 4 (longest lever); bound case e 14.4, a 1.25 | Bore edge, inboard, 0.3-0.5 mm above the chamfer: σa 17.9, σm 232 MPa (press-fit mean) | 0.404 mm, blade-4 pin end | 1.85 / 1.80 (1.5) | **Meets**, converged (L1-L2 for the press fit; L1-L3 slip fit 2.04 / 1.84) |
 | Crank pin, hardened steel Ø4 | As above | At the bore exit: σa 124, σm 187 MPa (p6) | as above | 2.88 / 2.74 with Kf = 1 (1.5) | **Not established (FE open)**: meets only if the fretting factor at the press-fit exit is at most 1.9 (2.4 with a slip fit); no handbook value found |
 | Crank-spar bond, CFRP spar in the Ø8.1 bore, 4.5 mm | Worst instant of the revolution | Area-weighted mean shear 9.00 / 9.96 MPa | | 0.56 / 0.50 on the 5 MPa epoxy allowable (1.0) | **Not met on its own, so not credited.** The boss + 10 mm hub variant gives 0.84 / 0.77, still short. The Ø1.5 cross-pin (next row) carries the joint without the bond; while the bond holds it keeps 96-97 % of the load (§3a) |
-| Crank-spar cross-pin, Ø1.5 × 10 hardened dowel (CAD items 17 / 17b), bond not credited | Bound case e 14.4, blade 4, az 170-180° (largest pin load) | Crank wall bearing 211 MPa, pin shear 170 MPa, spar bearing 260 MPa (L2) | | Crank wall bearing 2.48 / 2.38; pin 3.08 / 2.96; spar bearing 2.71 / 2.60; spar shear-out 4.77 / 4.44 (1.5; static, against minimum ratings and typical published values) | **Meets in static strength**, L1 → L2 −4.4 %, not within 3 %; with the pin carrying the whole joint load (hand statics) still 2.07 or more. Fatigue after a bond failure: **not established** (estimate 0.9-2.3 against 1.5); the pin-to-hole contact model runs on 29 Nov (§3a) |
+| Crank-spar cross-pin, Ø1.5 × 12 hardened dowel in the 12 mm crank (CAD items 17 / 17b / 19), bond not credited | Bound case e 14.4, blade 4: static at the largest pin load (az 170-180°), fatigue over the whole revolution | Static: spar bearing 266 MPa, pin shear 174 MPa, crank wall bearing 105 MPa. Fatigue, pulled crank wall 0.65 mm from the hole: σa 32.1, σm 36.1 MPa | | Static: spar bearing 2.63 / 2.54; pin 2.99 / 2.89; crank wall bearing 4.94 / 4.77; spar shear-out 4.63 / 4.34. Fatigue after a bond failure: 3.42 / 3.29 (1.5) | **Meets** (static and fatigue). Static: the key model of §3a (L2, 10 mm crank) scaled by the 12 mm joint loads (+2.4-2.9 %) and wall thickness; with the pin carrying the whole joint load, 2.29 or more. Fatigue: bearing-load FE on the 12 mm crank (L1; the same model moves 1.1-1.2 % from L1 to L2) |
 | Eccentric pin, clamped (Ø7 × 1.5 collar, M3 tail, 1.2 kN) | Preload + design case, pre-set 11.0 mm, along-slot force through the stop | Above the collar: σa 127, σm 124 MPa. Shank: σa 31, σm 164 MPa | 0.16 mm, pin top | Above the collar 3.25 / 2.88; shank 5.86 / 5.54; thread tail 17 without a thread Kf (1.5) | **Meets**, converged L1-L2 (3 %) |
 | Insert, 6061 (4 mm boss, web, disc) | Preload + design case, pre-set 11.0 mm (the lowest of the three) | Inside the disc, 0.5 mm from the unfilleted edge where the boss stands on it: σa 27.7, σm 43.4 MPa (edge-refined mesh L3e) | 0.16 mm at the pin top (assembly) | 2.32 / 2.07 (1.5) | **Meets.** With the edge resolved the factor rises with each refinement (2.07 → 2.19 → 2.32 as the local element shrinks 1.0 → 0.36 → 0.18 mm), so 2.32 / 2.07 is a lower estimate; +6 % at the last step, not yet within 3 %. R0.5 on drawing 06 (CAD item 18, `cad-v21_3` decef8f); 2.07 is the sharp-edge lower estimate |
 | Eccentric limit speed (CalculiX confirmation) | +25 % compliance, pre-set re-trimmed to e_eff 14.0-14.4 mm at 2495 rpm | | | 2618-2718 rpm, against 2756 rpm needed | **Not met** at +25 % compliance. At nominal compliance it is met at 15 and 30 N/µm; at 7.5 N/µm it is missed by 30 rpm with the 14.4 trim. The CalculiX cage compliance confirms the Python value within 0.07 %. The FE pin and insert compliance lowers every limit by 3-5 rpm. The pre-set is trimmed on the rig (drawing 06) |
@@ -139,9 +139,9 @@ On L2 the boss raises the bore-edge factor by 20 % at 0.5 mm (2.49 against 2.07)
 - The crank meets 1.5 without the boss (1.85 / 1.80 as drawn), so item 13 is not needed for the crank.
 - The hub (item 14) lowers the bond's mean shear by a third, but the bond stays at 0.84 / 0.77 of the allowable. The bond needs the cross-pin or a qualified allowable either way; the hub is worth drawing only together with that.
 
-## 3a. Cross-pin through the crank and the spar (CAD v21.3 items 17 / 17b; L1 and L2 done, contact model running)
+## 3a. Cross-pin through the crank and the spar (CAD v21.3 items 17 / 17b / 19)
 
-**Why.** As drawn, the 4.5 mm crank-spar bond reaches only 0.56 / 0.50 of the 5 MPa epoxy allowable (§3). CAD v21.3 item 17 adds a hardened Ø1.5 × 10 dowel pin (ISO 8734 m6) across the crank and the spar, at the crank's mid-height (z = −17.25 mm). Item 17b extends the spar 3 mm below the crank, to z = −22.5 mm. That leaves 5.25 mm of spar between the hole centre and the spar end (2.25 mm before).
+**Why.** As drawn, the 4.5 mm crank-spar bond reaches only 0.56 / 0.50 of the 5 MPa epoxy allowable (§3). CAD v21.3 item 17 adds a hardened Ø1.5 × 10 dowel pin (ISO 8734 m6) across the crank and the spar, at the crank's mid-height (z = −17.25 mm). Item 17b extends the spar 3 mm below the crank, to z = −22.5 mm. That leaves 5.25 mm of spar between the hole centre and the spar end (2.25 mm before). Item 19 then widens the crank from 10 to 12 mm (R6 ends) with a Ø1.5 × 12 pin (ends flush), so the crank wall beside the pin is 1.95 mm instead of 0.95 mm: the fatigue check below set it.
 
 **Models** (`crank_pin_insert/build_crank_xpin.py`). The §3 crank, crank pin and spar with the cross-pin and the 17b extension added, blade 4:
 - **(a) `bonded`:** the spar is bonded in the bore as in §3, and the cross-pin is bonded in its holes. It shows how the joint load divides while the bond holds (load sharing only).
@@ -173,7 +173,7 @@ On L2 the boss raises the bore-edge factor by 20 % at 0.5 mm (2.49 against 2.07)
 
 The two spar values are typical published values, not properties of our tube. The spar is a custom roll-wrap of unknown layup, pinned without clamp-up, so its strength may be lower.
 
-**Model (b), key, L1** (blade 4; `post_xpin_key.json`):
+**Model (b), key, L1, 10 mm crank** (blade 4; `post_xpin_key.json`):
 
 | Instant | Bound A, per plane | FE shear, per plane | Pin | Crank wall bearing | Spar bearing | Spar shear-out, edge / centre |
 |---|---|---|---|---|---|---|
@@ -188,7 +188,7 @@ The two spar values are typical published values, not properties of our tube. Th
 - **Check:** the piece of pin across the spar's hollow should carry no load. It carries 0.9-1.8 N net, against about 290 N through the pin (under 0.7 %).
 - **Lowest factor: 2.49** (crank wall bearing, bound case), against 1.5.
 
-**Model (b), key, L2** (165,377 nodes, iterative solver, 4.9 h; `post_xpin_key.json`):
+**Model (b), key, L2, 10 mm crank** (165,377 nodes, iterative solver, 4.9 h; `post_xpin_key.json`):
 
 | Instant | Bound A, per plane | FE shear, per plane | Pin | Crank wall bearing | Spar bearing | Spar shear-out, edge / centre |
 |---|---|---|---|---|---|---|
@@ -208,21 +208,41 @@ The two spar values are typical published values, not properties of our tube. Th
 - The bond keeps the rest, so its §3 values stand (0.56 / 0.50 of 5 MPa as drawn).
 - The pin is the back-up. It takes the load once the bond lets go, which is what model (b) checks.
 
-**Not covered: fatigue of the key-mode joint.**
-- **Why it matters:** the criteria above are static. Once the bond has let go, the pin load cycles once per revolution. For blade 4 (`xpin_statics.py`, bound A), V per plane runs from 48 to 318 N in the design case and from 53 to 332 N in the bound case: R ≈ 0.15, with the load direction turning through 60-80°. Its x-part follows Tz, with R 0.13 (design) and 0.18 (bound).
-- **Where:** the 7075 crank wall beside the bore, 0.95 mm thick and 4.5 mm tall, with the Ø1.5 hole. The Tz couple pulls one wall (y < 0) in −x, so the two ligaments beside its hole carry tension.
-- **FE net section** (`crank_pin_insert/xpin_netsection.py` → `post_xpin_netsection_crank_v213x_key_L1.json`): the ligaments (|x| < 0.25 mm, 2.87 mm²) carry 102 N at the bound instant, a mean of 35 MPa. The pin's x-force on that wall is 258 N; the rest goes round the end of the ring.
-- **Goodman estimate:** take a net-section Kt of 3, typical for a pin-loaded hole, and the project's values (Se 133.3, Su 572 MPa, as in §3; R 0.18).
-  - On the FE split (35 MPa mean): about 2.3.
-  - If all 258 N crossed the ligaments (90 MPa): about 0.9.
-- **Why the FE cannot decide:** the pin is bonded in its holes, so part of its load enters the wall through the far side of the hole, where a real pin lifts off. For the same reason, the FE's local peaks sit on the far side of the hole: 242 MPa at 0.25 mm and 162 MPa at 0.5 mm, bound instant. They are not used.
-- Fatigue of the key mode is therefore **not established**: somewhere between about 0.9 and 2.3, against 1.5, depending on how the pin load splits between the ligaments and the ring end. A pin-to-hole contact FE model settles it.
-- With the bond intact, the pin carries 3.5 % of the load, about 30 times less, and none of this applies.
+**Fatigue after a bond failure (key mode).**
+- **Why it matters:** the static criteria above use single load instants. Once the bond has let go, the pin load cycles once per revolution. For blade 4 (bound A), V per plane runs from 48 to 318 N in the design case and from 53 to 332 N in the bound case: R ≈ 0.15, and its direction turns through about 80°.
+- **Model** (`crank_pin_insert/build_crank_bear.py`; a lug analysis by FE):
+  - the crank with its bonded crank pin and the two Ø1.5 holes empty;
+  - the pin's load on each wall is a one-sided cosine bearing pressure p0 cos(φ − φF), |φ − φF| ≤ 90°, normal to the hole surface (a close-fitting pin);
+  - the two wall forces are equal and opposite and carry the whole joint couple (Tz, Mx) at each instant, with their actual lever arms (bound A). The bore carries the net forces;
+  - the bore is a frictionless radial support (cylindrical transform, with the hole rims excluded). One bore node at the far end of the ring holds the tangential and axial directions; its reaction stays at 6 N or less, against wall forces of up to 275 N;
+  - both cases are swept over the revolution every 15°, plus the largest and smallest pin load (50-51 linear load steps);
+  - the joint statics use the 12 mm crank's own mass, centroid and inertia: 4.39 g, against 3.34 g for the 10 mm crank.
+- **Read-out** (`crank_pin_insert/xpin_fatigue.py`): critical-plane Goodman over the swept instants (Se 133.3, Su 572 MPa, as in §3), at crank nodes 0.5 mm or more from the hole and from the crank's top and bottom faces. The edges of those faces at the bore are where the support ends.
+- **Results, 12 mm crank (item 19)** (`post_xpin_fatigue_crank_v213w12m_bear_L1.json`, 43,602 nodes):
 
-**Verdict.**
-- **Static strength:** with the bond not credited, the Ø1.5 cross-pin with the 17b spar extension carries the crank-spar joint. Every factor is 2.38 or more on L2 (2.49 on L1; 2.07 or more even with the pin carrying the whole joint load), against minimum ratings or typical published values (target 1.5). This closes the §2 bond row for static strength.
-- **Fatigue after a bond failure:** not established (estimate 0.9-2.3 against 1.5, depending on how the pin load splits between the ligaments and the ring end). Next step: a pin-to-hole contact FE model.
-- **Normal operation:** with the bond intact, the pin carries about 3.5 % of the joint load, so normal operation is unaffected.
+| Read-out, pulled wall (y < 0) | Design | Bound |
+|---|---|---|
+| 0.5 mm or more from the hole and the faces | **3.42** | **3.29** (σa 32.1, σm 36.1 MPa) |
+| 0.5 mm or more from the hole only (point 0.29 mm from the top face) | 3.12 | 2.92 |
+| 0.25 mm or more from the hole (not read) | 2.80 | 2.75 |
+
+  The other wall, in compression on average, is at 5.1 / 5.3. The governing point is on the pulled wall, 0.65 mm from the hole and 0.87 mm below the crank's top face.
+- **10 mm crank as first drawn** (same model; `post_xpin_fatigue_crank_v213_bear_L1.json` and `post_xpin_fatigue_crank_v213_bear_L2_it.json`), design / bound:
+  - L1 (36,379 nodes): 1.558 / 1.502;
+  - L2 (74,591 nodes): 1.540 / 1.485.
+
+  This result set the 12 mm crank of item 19.
+- **Mesh:** from L1 to L2 the 10 mm read-out moves by 1.1-1.2 %, which is converged (§8). The 12 mm read-out is on L1, with the same mesh rules.
+- **Fretting:** no knock-down is applied at the pin hole. Halving the fatigue strength (Se 66.7 MPa) would still leave the 12 mm crank at 1.8 or more.
+- **Not used:** a model with the pin in frictionless contact in its holes (`build_crank_xpin.py keyc`) did not engage the pin. The pin carried about 2 % of the joint load and weak stabilising springs carried the rest, so its results are not used.
+
+**Verdict (12 mm crank, item 19).**
+- **Static strength:** with the bond not credited, the Ø1.5 × 12 cross-pin with the 17b spar extension carries the crank-spar joint. The lowest factor is **2.54** (spar bearing, bound case), against minimum ratings or typical published values (target 1.5).
+  - Basis: the key model of this section (L2, 10 mm crank), scaled by the 12 mm joint loads (+2.4 % bound, +2.9 % design) and wall thickness.
+  - With the pin carrying the whole joint load, it is 2.29 or more.
+  - This closes the §2 bond row for static strength.
+- **Fatigue after a bond failure:** **3.29** (bound) / **3.42** (design), against 1.5: meets.
+- **Normal operation:** with the bond intact, the pin carries about 3.5 % of the joint load.
 
 ## 4. Clamped eccentric pin and insert (L1 and L2 done)
 
@@ -417,16 +437,17 @@ Factors are design / bound at the stated read-out distance; "change" is the last
 | Insert body, d ≥ 1.0 mm, edge-refined (L2 / L2e / L3e) | 3.46 / 3.10 | 3.58 / 3.20 | 3.67 / 3.28 | +2.5 % | converged |
 | Insert preload, shank force per unit case (L1 / L2 / L3e) | 597.3 N | 594.0 N | 593.7 N | −0.05 % | converged |
 | Strut bond shear at 0.1 mm from the end | 19.7 MPa | 20.0 MPa | 20.0 MPa | 0 % | converged (§7) |
-| Cross-pin, crank wall bearing, key model (§3a) | 2.59 / 2.49 | 2.48 / 2.38 | | −4.2 / −4.4 % | not within 3 %: the pin's share rises 87 → 91 % of bound A; bound A itself gives 2.16 / bound B 2.07 |
+| Cross-pin, crank wall bearing, key model, 10 mm crank (§3a) | 2.59 / 2.49 | 2.48 / 2.38 | | −4.2 / −4.4 % | not within 3 %: the pin's share rises 87 → 91 % of bound A; bound A itself gives 2.16 / bound B 2.07 |
 | Cross-pin, pin shear, key model | 3.22 / 3.09 | 3.08 / 2.96 | | −4.3 / −4.2 % | as above; bound A 2.68 |
 | Cross-pin, net-section force in the pulled crank wall (bound) | 101.8 N | 102.2 N | | +0.4 % | converged |
 | Cross-pin share of the joint shear while bonded (model a) | 3.2-3.7 % | 3.3-3.5 % | | | small on both meshes |
+| Cross-pin fatigue, pulled crank wall, bearing-load model, 10 mm crank, 0.5 mm or more from the hole and the faces | 1.558 / 1.502 | 1.540 / 1.485 | | −1.2 / −1.1 % | converged |
 
 Mesh levels (local size = mean tetrahedron edge within 1 mm of the governing point, read from the decks):
 - crank: 47k / 106k / 194k nodes, notch size 0.24 / 0.12 / 0.06 mm (`decks/crank_v213_L*.json`); local size 0.44 / 0.28 / 0.19 mm;
 - insert: 87k / 183k / 413k nodes (L3 built, not run), local size 1.2 / 1.0 / 0.87 mm; edge-refined `L2e` / `L3e` 197k / 265k nodes, local size 0.36 / 0.18 mm (`decks/insert213_e110_L*.json`, §4);
 - strut: smallest element at the bond ends 0.010 / 0.005 / 0.0025 mm;
-- cross-pin (§3a): 66,460 / 165,377 nodes (key), 63,760 / 160,335 (bonded), elements of 0.20 / 0.12 mm at the pin (`decks/crank_v213x_*_L*.json`).
+- cross-pin (§3a): 66,460 / 165,377 nodes (key), 63,760 / 160,335 (bonded), elements of 0.20 / 0.12 mm at the pin (`decks/crank_v213x_*_L*.json`); bearing-load model 36,379 / 74,591 nodes for the 10 mm crank and 43,602 (L1) for the 12 mm crank, elements of 0.20 / 0.12 mm at the hole (`decks/crank_v213*_bear_L*.json`).
 
 ## 9. Files and raw data
 
@@ -435,12 +456,13 @@ Mesh levels (local size = mean tetrahedron edge within 1 mm of the governing poi
 - **Cross-pin (§3a), 29 Nov:**
   - In git: the four decks `crank_v213x_{key,bonded}_L{1,2}.inp`, their logs, `.time` files and JSONs, the post-processing JSONs, and the scripts.
   - Outside git: the `.frd` / `.dat` output. The originals are in WSL under `~/fea_v21_3/run/crank_pin_insert/decks/`. The L1 and key-L2 `.frd` are also on D: under `D:\Atharv Documents\CycloProp\fe_raw_v21_3\rerun_2026_11_26\crank_pin_insert\decks\` (moved off C: on 29 Nov, SHA-256 checked).
-  - The contact-model deck `crank_v213x_keyc_L1.inp` (55 MB) is not in git: `python build_crank_xpin.py keyc L1` rebuilds it (mesh-identical, checked).
+  - The bearing-load model: `build_crank_bear.py`, `xpin_fatigue.py`, the deck JSONs, logs, `.time` files and `post_xpin_fatigue_*.json` are in git. Its decks (93-192 MB) are not: `python build_crank_bear.py L1 --crank-w 12` (and `L1`, `L2` for the 10 mm crank) rebuilds them.
+  - The contact-model deck `crank_v213x_keyc_L1.inp` (55 MB) is not in git: `python build_crank_xpin.py keyc L1` rebuilds it (mesh-identical, checked). That model is kept for the record, not used.
 - **Built but not run, not in git:** the insert L3 deck, the pre-tension L2 decks and the v21.2 crank decks. `build_insert_v213.py` and `build_crank.py` rebuild them (mesh-identical: checked on `crank_v213_L1`).
 
 ## 10. Limitations
 
 - Typical (not A/B-basis) strengths at 50 % reliability, as in the 26 Nov hand checks (`crank_pin_insert/README.md` §2.3).
-- Cross-pin (§3a): the capacities are minimum ratings (pin) or typical published values (7075 bearing, CFRP), not properties of our parts. In the key model the pin is bonded in its holes. That suits the section forces of the static check, but not the local stresses at the holes, so fatigue after a bond failure waits for the contact model.
+- Cross-pin (§3a): the capacities are minimum ratings (pin) or typical published values (7075 bearing, CFRP), not properties of our parts. The static check uses the key model's section forces (pin bonded in its holes), scaled to the 12 mm crank. The fatigue check prescribes the pin load as a cosine bearing pressure carrying the whole joint couple, with a frictionless radial bore support. No fretting knock-down is applied at the pin hole; with half the fatigue strength the 12 mm crank is at 1.8 or more.
 - Linear models: the bonded and clamped joints are modelled as neither slipping nor separating. The hand margins for that are in CHANGES.md item 3, and the FE checks gapping under the collar and the nut.
 - The CAD and the drawings have no internal fillets. Values on sharp re-entrant edges are singular and are not read; read-outs are at 0.25 / 0.5 / 1.0 mm from them.

@@ -13,8 +13,9 @@
                                               one side of each hole as a real pin does. For the fatigue read-out of
                                               the key mode (xpin_fatigue.py): each case is swept over the revolution
                                               (every 30 deg, plus its largest and smallest pin load), one load step
-                                              per instant. The pin's free axial slide and spin are held by four weak
-                                              springs (K_SPRING) to the crank wall; contact is frictionless.
+                                              per instant. Contact is frictionless; weak springs (K_SPRING, together
+                                              under 1 N against ~300 N) hold the pin to the crank wall and the crank
+                                              to the spar in x, y, z, so neither drifts when contacts open.
 
 Geometry: build_crank.py variant v213 (crank as drawn, crank pin bonded in its bore), plus
   - the cross-pin, hardened steel dowel ISO 8734 dia 1.5 x 10 (m6), along y (square to the crank arm, which is +x),
@@ -80,10 +81,11 @@ def instants():
     return out
 
 
-def instants_sweep(step_deg=SWEEP_DEG):
+def instants_sweep(step_deg=SWEEP_DEG, mp=None):
     """keyc: per case, every step_deg of the revolution plus the largest and smallest bound-A pin load (instants
-    within 3 deg of one already taken are dropped), in azimuth order so that each step starts near the last."""
-    mp = XS.mass_props()
+    within 3 deg of one already taken are dropped), in azimuth order so that each step starts near the last.
+    mp: crank and pin mass properties for the joint statics (default xpin_statics.mass_props(), the 10 mm crank)."""
+    mp = XS.mass_props() if mp is None else mp
     out = []
     for case in CASES_KEY:
         az, J = XS.joint_loads(case, BLADE, mp)
@@ -243,6 +245,14 @@ def build(model, level):
         els["ECRANK"] = (els["ECRANK"][0], nid[allconn["ECRANK"]])
         dup_info = dict(n_duplicated=int(len(dup)), z_range=[float(X[dup, 2].min()), float(X[dup, 2].max())])
         if model == "keyc":
+            # 29 Nov, try 3: with the pin in contact too, the crank is held by frictionless contact alone and drifts
+            # off when contacts open inside an iteration (try 2 diverged at its second step). Weak springs crank ->
+            # spar at six bore points (away from the pin holes) hold it, in x, y and z.
+            for th in (0.0, 120.0, 240.0):
+                for zz in (zb + 0.75, zt - 0.75):
+                    tgt = np.array([C.SPAR_BORE_R * math.cos(math.radians(th)), C.SPAR_BORE_R * math.sin(math.radians(th)), zz])
+                    j = int(np.linalg.norm(X[dup] - tgt, axis=1).argmin())
+                    springs.append(dict(kind="bore", a=int(nid[dup[j]]), b=int(nid[new[j]]), at=X[dup[j]].tolist()))
             # the cross-pin leaves its holes too: crank and spar get their own copies of the hole-surface nodes (the
             # hole rims on the bore, shared by all three, get one copy each); the pin keeps the original nodes
             nx = np.unique(allconn["EXPIN"])
@@ -263,7 +273,7 @@ def build(model, level):
                     for sgn in (1.0, -1.0):
                         tgt = np.array([0.0, sgn * 4.6, Z0 + XPIN_R])
                         j = int(np.linalg.norm(X[d_] - tgt, axis=1).argmin())
-                        springs.append(dict(pin=int(nid[d_[j]]), wall=int(nid[new_[j]]), at=X[d_[j]].tolist()))
+                        springs.append(dict(kind="pin", a=int(nid[d_[j]]), b=int(nid[new_[j]]), at=X[d_[j]].tolist()))
     else:
         els = {k: (e, nid[allconn[k]]) for k, (e, c) in els.items()}
 
@@ -392,12 +402,20 @@ def build(model, level):
                   "%g,1.e-3" % K_CONTACT,
                   "*CONTACT PAIR,INTERACTION=SIXPIN,TYPE=SURFACE TO SURFACE", "SXHOLEC,SXPINC",
                   "*CONTACT PAIR,INTERACTION=SIXPIN,TYPE=SURFACE TO SURFACE", "SXHOLES,SXPINS"]
+            # weak springs (K_SPRING each, coincident node pairs): pin -> crank wall in x, y, z at the top of each hole
+            # (axial slide, spin, drift), crank -> spar in x, y, z at six bore points; together well under 1 N
+            # against a joint load of about 300 N
             e0 = 1 + max(int(e.max()) for e, c in els.values())
-            for k, (dof, ss) in enumerate(((2, "EXSPRY"), (1, "EXSPRX"))):
-                L.append("*ELEMENT,TYPE=SPRING2,ELSET=%s" % ss)
-                L += ["%d,%d,%d" % (e0 + 10 * k + j, s["pin"], s["wall"]) for j, s in enumerate(springs)]
-                # the constant needs a decimal point: CalculiX 2.21 stops on "10" ("*SPRING card without data")
-                L += ["*SPRING,ELSET=%s" % ss, "%d,%d" % (dof, dof), "%.1f" % K_SPRING]
+            k = 0
+            for kind in ("pin", "bore"):
+                prs = [s for s in springs if s["kind"] == kind]
+                for dof in (1, 2, 3):
+                    ss = "E%sSPR%d" % ("X" if kind == "pin" else "B", dof)
+                    L.append("*ELEMENT,TYPE=SPRING2,ELSET=%s" % ss)
+                    L += ["%d,%d,%d" % (e0 + 100 * k + j, s["a"], s["b"]) for j, s in enumerate(prs)]
+                    # the constant needs a decimal point: CalculiX 2.21 stops on "10" ("*SPRING card without data")
+                    L += ["*SPRING,ELSET=%s" % ss, "%d,%d" % (dof, dof), "%.1f" % K_SPRING]
+                    k += 1
         ud = {n: (k, p) for n, d_, k, p, i in unit}
         for ins in (instants_sweep() if model == "keyc" else instants()):
             az, co = P.crank_coeffs(ins["case"], BLADE)
