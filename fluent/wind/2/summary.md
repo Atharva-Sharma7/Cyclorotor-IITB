@@ -38,4 +38,4 @@ Mean force per blade over the last revolution (revolution 12; 2D × 0.25 m):
 
 ![residuals](residuals.png)
 
-Contours: `contours/` (pressure, velocity magnitude and velocity vectors at 90/180/270/360° of the last revolution) from `snap1-4`, made by `make_contours.py`. Case/data files are not in git: link _to be added_.
+Contours: `contours/` (pressure, velocity magnitude and velocity vectors at 90/180/270/360° of the last revolution) from `snap1-4`, made by `make_contours.py`. Case/data files are not in git: zipped as `WIND2_H4_cas_dat.zip` (part01-05, snap1-4 and the starting case; about 450 MB) in the Google Drive folder "CycloDrone wind Fluent - Pritesh": https://drive.google.com/drive/folders/1cg18i4_0CdXA1sZQrWHnr93gicQM-a5O . The originals are also kept on Pritesh’s SSD in `F:\wind\WIND2_H4\`.
