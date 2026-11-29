@@ -330,7 +330,7 @@
   (c211d:da v1 p q 14 nil)
   (c211d:dd v1 p (+ C211_SPAR_RO 0.05) 120.0 10)
   (c211d:dd v1 q C211_PIN_R 60.0 10)
-  (c211d:txt 30 260 "CRANK (7075-T6, 10 x 4.5), plan; joint to the 8 x 6.4 spar BONDED AND PINNED" 3.5)
+  (c211d:txt 30 260 (strcat "CRANK (7075-T6, " (rtos C211_CRANK_W 2 0) " x " (rtos C211_CRANK_T 2 1) "), plan; joint to the 8 x 6.4 spar BONDED AND PINNED") 3.5)
   (setq v2 (c211d:view 'VERT b1 (car p) (cadr p) zc 40 185 1))
   (c211d:sec v2 "Crank_1,CrankPin_1,CrossPin_1" 7)
   ;; spar lower end only (cut walls), broken off 8 above the crank so the 140 mm tube stays off the plan view
@@ -345,15 +345,15 @@
   (c211d:dv v2 (list C211_SPAR_RO (- zc C211_SPAR_EXT)) (list C211_SPAR_RO zc) 8 nil)
   (c211d:dv v2 (list C211_SPAR_RO (- zc C211_SPAR_EXT)) (list C211_SPAR_RO (+ zc (/ C211_CRANK_T 2.0))) 16 nil)
   (c211d:txt 100 165 "CRANK, section along arm (spar end and cross-pin shown)" 3.5)
-  (c211d:txt 130 196 "CROSS-PIN (x4): hardened steel dowel ISO 8734 dia 1.5 x 10 m6, radial through the crank ring" 3.0)
+  (c211d:txt 130 196 (strcat "CROSS-PIN (x4): hardened steel dowel ISO 8734 dia 1.5 x " (rtos C211_XPIN_L 2 0) " m6, radial through the crank ring") 3.0)
   (c211d:txt 130 190 "and both spar walls, square to the crank arm, at crank mid-thickness. Hole dia 1.5 H7, drilled" 3.0)
-  (c211d:txt 130 184 "through crank and spar together after the bond cures. Ends flush with the 10 mm ring." 3.0)
+  (c211d:txt 130 184 (strcat "through crank and spar together after the bond cures. Ends flush with the " (rtos C211_CRANK_W 2 0) " mm ring.") 3.0)
   (c211d:txt 130 178 (strcat "SPAR runs " (rtos C211_SPAR_EXT 2 1) " below the crank face: "
                              (rtos (+ C211_SPAR_EXT (/ C211_CRANK_T 2.0)) 2 2) " from the cross-pin axis to the spar end.") 3.0)
   ;; rev 6 (FEA final-geometry section): pin-bore exit and spar root plug, 0 g / +0.6 g per blade
   (c211d:txt 130 240 "CRANK PIN BORE (x4): dia 4 H7 (4.000-4.012) in the 7075 crank; hardened dia 4 m6/p6" 3.0)
   (c211d:txt 130 234 "dowel pressed in with Loctite 648. 0.5 x 45 deg chamfer at the bore exit on the PIN SIDE" 3.0)
-  (c211d:txt 130 228 "only (lower face, towards the rods). Bore-edge check: FE re-run pending (26 Nov hand check)." 3.0)
+  (c211d:txt 130 228 "only (lower face, towards the rods). Bore-edge fatigue checked by FE: factor 1.80 or more against 1.5." 3.0)
   (c211d:txt 130 222 "All 4 crank pins equal, 27.5 long (z -42.5..-15); retainers: 2 x 6061 collars 4.04/5.6 x 1 per pin, bonded." 3.0)
   (c211d:txt 130 215 "SPAR ROOT PLUG (x4): pultruded CFRP tube dia 6.35 h9 / 4.0 x 20, bonded inside the" 3.0)
   (c211d:txt 130 209 "8 x 6.4 spar flush with the BLADE-ROOT face (z 4-24, inside the blade); gap 0.025-0.04," 3.0)

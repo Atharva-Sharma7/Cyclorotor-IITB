@@ -3,7 +3,7 @@
 Date: 2026-11-29, revision 4. Covers the final Stage 2 design, CAD v21.3 (`cad/v21_3/`, `cad/v21_3/design_point_v21_3.json`).
 
 **Design point and main parts:**
-- 112 solids; CAD module **526.5 g** (geometric 490.8 g + 35.7 g of purchased items), rotating 228.0 g; expected build **536.5 g**; governed **2495 ± 10 rpm** (watchdog 2515 rpm); thrust 14.84 N central (band 13.83-15.88 N) at 2485 rpm; T/W 2.820 / 2.628.
+- 112 solids; CAD module **530.8 g** (geometric 495.1 g + 35.7 g of purchased items), rotating 232.4 g; expected build **540.9 g**; governed **2495 ± 10 rpm** (watchdog 2515 rpm); thrust 14.84 N central (band 13.83-15.88 N) at 2485 rpm; T/W 2.797 / 2.607.
 - Shaft: CFRP 20 × 17.5 on two SKF 61804-2RS1 bearings at 70 mm span, located axially by two 6061 rings between the upper spider and the pulley.
 - Drive: T-Motor V2812 KV925 on 4 Al M3 standoffs, iFlight BLITZ E55 ESC, Gates 2MGT 12 mm 130T belt on an 88T PA-CF / hubless 16T 7075 pulley pair (5.5 : 1).
 - Vectoring: Pololu #5200 380:1 gearmotor with encoder and DRV8838, in a bonded PA-CF cradle through the lower-plate tab, driving a 68T m 0.8 turntable gear through a 15T 7075 pinion (4.53 : 1).
@@ -22,11 +22,11 @@ Date: 2026-11-29, revision 4. Covers the final Stage 2 design, CAD v21.3 (`cad/v
 |---|---|---|---|---|
 | Composite, made in house | blade, 2 spiders, 2 side plates, motor pad, pad root, boss doubler | 14 | 122.8 | team, vacuum bag in the college lab; CNC routing outsourced |
 | CFRP tube/strip, bought and cut | spar, shaft, standoff, rod, strut, spar root plug | 19 | 109.2 | team (cut, bond); rods CNC-routed |
-| Machined metal | crank, 2 hubs, cartridge, cartridge lower lug, spigot, turntable insert, strut collar, strut foot, hubless 16T pulley, bearing spacer, 2 axial rings, spar stops, pin retainers, standoff plugs, eccentric pin, crank pins | 42 | 93.6 | outsourced CNC (Karkhana.io or a local VMC/lathe shop); pins and rings on the college lathe |
+| Machined metal | crank, 2 hubs, cartridge, cartridge lower lug, spigot, turntable insert, strut collar, strut foot, hubless 16T pulley, bearing spacer, 2 axial rings, spar stops, pin retainers, standoff plugs, eccentric pin, crank pins | 42 | 97.8 | outsourced CNC (Karkhana.io or a local VMC/lathe shop); pins and rings on the college lathe |
 | PA-CF FDM | turntable 68T, shaft pulley 88T, gearmotor cradle | 3 | 18.0 | in-house Bambu printer or print service |
-| Bought, used as supplied | motor, gearmotor, 61804 × 2, 6800, 684ZZ × 4, MR84ZZ × 4, XFM-0810-08 × 8, motor standoffs × 4, 15T pinion, cross-pins × 4, stop screw, jam nut, DIN 562 nut | 34 | 147.2 | catalogue |
+| Bought, used as supplied | motor, gearmotor, 61804 × 2, 6800, 684ZZ × 4, MR84ZZ × 4, XFM-0810-08 × 8, motor standoffs × 4, 15T pinion, cross-pins × 4, stop screw, jam nut, DIN 562 nut | 34 | 147.3 | catalogue |
 | Purchased, not modelled | ESC, wiring, belt, fasteners and adhesive, hall index, panel film adhesive | 5 items | 35.7 | catalogue |
-| **Total** | | **112 solids + purchased** | **526.5** | |
+| **Total** | | **112 solids + purchased** | **530.8** | |
 
 Few unique made parts, on purpose:
 - both spiders come from one CNC program;
@@ -73,7 +73,7 @@ Process tolerances: profile ±0.2 mm; spar position relative to the profile ±0.
 ### 2.4 Machined metal parts (outsourced CNC unless noted)
 | Part | Material | Process | Critical features |
 |---|---|---|---|
-| Crank_1..4 | 7075-T6, 5 mm plate | VMC-mill 4-up to 10 × 4.5; deburr; edge radius 0.3 | spar bore 8.05 +0.02/0; crank-pin hole Ø4 H7; centre distance 25.00 ±0.02; Ø1.5 H7 cross hole drilled at assembly through crank and spar |
+| Crank_1..4 | 7075-T6, 5 mm plate | VMC-mill 4-up to 12 × 4.5; deburr; edge radius 0.3 | spar bore 8.05 +0.02/0; crank-pin hole Ø4 H7; centre distance 25.00 ±0.02; Ø1.5 H7 cross hole drilled at assembly through crank and spar |
 | UpperHub, LowerHub | 6061-T6 bar | lathe; OD 27 | bore 20.1 ±0.02; face square to the bore within 0.02 |
 | BearingCartridge | 6061-T6 bar | lathe: L 77, OD 35 lands / relief OD 34; both 61804 seats in one set-up, centres 70; 1 mm internal lip under the upper seat; 3-lug flange at r 26.5 | Ø32 H7; seat coaxiality ≤ 0.01 over 70 mm |
 | CartridgeLowerLug | 6061-T6 | lathe + mill: ring bore 35.1, wall 1.5, lug to r 26.5, 2.5 thick; Ø2.7 bolt hole | slides on the lower land; bonded + M2.5 clamp bolt |
@@ -107,7 +107,7 @@ Process tolerances: profile ±0.2 mm; spar position relative to the profile ±0.
 | XFM-0810-08 in spider | Ø10 | bore 10.1 | bonded, flange on the spider face | flange and stop rings carry the end load |
 | Spar in XFM-0810-08 (running) | Ø8 | spar 8 h9 after sorting | **greased** at assembly and every session | p·v inside the greased iglidur X rating at 8 mm length |
 | Spar stops on spar | Ø8.04 / Ø10 × 1.2 | 0.1 mm gap to the bushing faces; 0.2 mm total end play | Loctite 638, blade held at mid-play in jig F5 | keeps the rod tilt below 0.06° |
-| Crank on spar | Ø8.05 | bond gap 0.025 + Ø1.5 ISO 8734 m6 cross-pin, radial through ring and both spar walls at crank mid-thickness | structural epoxy cured in gauge F8, then drill Ø1.5 H7 and press the pin | the pin is the second load path behind the bond (FE static FOS 2.38) |
+| Crank on spar | Ø8.05 | bond gap 0.025 + Ø1.5 ISO 8734 m6 cross-pin, radial through ring and both spar walls at crank mid-thickness | structural epoxy cured in gauge F8, then drill Ø1.5 H7 and press the pin | the pin is the second load path behind the bond (FE: static FOS 2.38 or more, fatigue 3.29 against 1.5) |
 | Crank pin in crank | Ø4 | H7 / m6 (p6 allowed), 0.5 × 45° chamfer at the bore exit on the pin face | Loctite 648 | positive retention |
 | 684ZZ on crank pin | Ø4 | pin h6 / bore, transition; two bonded 6061 retainers with 0.1 mm play | Loctite 641 + 638 on the retainers | no groove in the loaded span |
 | 684ZZ / MR84ZZ outer rings in rod eyes | Ø9 / Ø8 | H7 reamed in the CFRP bosses | Loctite 638 | load fixed relative to the rod |
@@ -156,7 +156,7 @@ Each sub-assembly (SA) is built and inspected on its own. Final assembly goes to
 
 **SA3 Pitch linkage:**
 1. Coat each crank pin with Loctite 648 and press it into the Ø4 H7 crank hole from the chamfered face. Cure 24 h.
-2. Bond each crank onto its spar end, the spar running 3 mm below the crank face, with gauge F8 setting the crank-to-chord angle. After cure, drill Ø1.5 H7 through crank ring and both spar walls with the F8 drill guide, square to the crank arm at crank mid-thickness, and press in the ISO 8734 Ø1.5 × 10 dowel, flush with the 10 mm ring.
+2. Bond each crank onto its spar end, the spar running 3 mm below the crank face, with gauge F8 setting the crank-to-chord angle. After cure, drill Ø1.5 H7 through crank ring and both spar walls with the F8 drill guide, square to the crank arm at crank mid-thickness, and press in the ISO 8734 Ø1.5 × 12 dowel, flush with the 12 mm ring.
 3. Bond the bearings into the rod eyes in jig F7 (684ZZ crank end, MR84ZZ eccentric end).
 4. Fit each rod's 684ZZ onto its crank pin with Loctite 641, rod 1 on top and each next rod 5 mm lower. Bond the two 6061 retainers each side of the inner ring with 0.1 mm play (Loctite 638).
 
@@ -188,12 +188,12 @@ Each sub-assembly (SA) is built and inspected on its own. Final assembly goes to
 **Labour per module, first build:** blades 16 h; panels 6 h; tubes, rods, standoffs, struts 5 h; prints 2 h; sub-assembly and final assembly 12 h; balancing and checks 6 h; **≈ 47 h**. Later modules ≈ 26 h once the jigs exist.
 
 ## 6. Balancing
-Target **ISO 21940-11 G6.3 minimum, G2.5 desired**, checked at **2505 rpm** (top of the governed band, Ω = 262.3 rad/s). Rotating mass **228.0 g**.
+Target **ISO 21940-11 G6.3 minimum, G2.5 desired**, checked at **2505 rpm** (top of the governed band, Ω = 262.3 rad/s). Rotating mass **232.4 g**.
 
 | Grade | e_per (µm) | U_per total (g·mm) | Per plane (spider) | Equivalent at R = 110 mm per plane |
 |---|---|---|---|---|
-| G6.3 | 24.0 | 5.47 | 2.74 | **0.025 g** |
-| G2.5 | 9.5 | 2.17 | 1.09 | **0.010 g** |
+| G6.3 | 24.0 | 5.58 | 2.79 | **0.025 g** |
+| G2.5 | 9.5 | 2.22 | 1.11 | **0.010 g** |
 
 - **Design balance (CAD, `cad/v21_3/checks/balance_v21_3.py`):** static 1P unbalance **0** (4-fold symmetric, equal crank pins). The rod stack leaves a couple of 14.96 g·mm per spider plane, corrected by **0.14 g per plane at r 110**, booked in the expected build.
 - **Steps:**
@@ -206,7 +206,7 @@ Target **ISO 21940-11 G6.3 minimum, G2.5 desired**, checked at **2505 rpm** (top
 | Id | When | What | Accept |
 |---|---|---|---|
 | I-1 | incoming | tube OD/ID; bearing part numbers (61804-2RS1, 6800, MR84ZZ, 684ZZ, XFM-0810-08); dowel and cross-pin hardness; V2812 shaft and thread; encoder counts; belt width and tooth count | per §3; spars sorted into the h9 band |
-| I-2 | incoming and after making | weigh every part and log it against `cyclorotor_v21_3_mass_breakdown.csv` | CAD 526.5 g, expected build 536.5 g; T/W stays above 2.5 at the 13.83 N low edge up to **564 g** (27.6 g of headroom) |
+| I-2 | incoming and after making | weigh every part and log it against `cyclorotor_v21_3_mass_breakdown.csv` | CAD 530.8 g, expected build 540.9 g; T/W stays above 2.5 at the 13.83 N low edge up to **564 g** (23.2 g of headroom) |
 | I-3 | after each blade | mass, chordwise CG, twist, tap test | ±0.02 g; CG at 25 % c ±0.3 mm; twist < 0.2° |
 | I-4 | after CNC | pivot circle and bore spacing; H7 bores; cartridge seat coaxiality | R 110 ±0.05; go/no-go; ≤ 0.01 |
 | I-5 | after bonding | standoff and strut lengths; rod c-c 115.08 ±0.05; bond fillets; cross-pins flush | per §3 |
@@ -250,7 +250,7 @@ Target **ISO 21940-11 G6.3 minimum, G2.5 desired**, checked at **2505 rpm** (top
 | 2 | Roll-wrapped spars 8 × 6.4 | TNT Ecomp / Indian Robo Store | 2-3 weeks | — |
 | 3 | CFRP tubes 20 × 17.5, 6 × 5, 4.5 × 2.5; plates 0.3, 0.5, 2.0 mm | TNT Ecomp / Carbonmatrix | 3-7 days | — |
 | 3 | CNC parts and panel routing | Karkhana.io / local VMC | 5-7 days from drawing | college lathe for turned parts |
-| 3 | 15T 7075 pinion, Al standoffs, hall sensor + magnets, dowels, ISO 8734 Ø1.5 × 10 cross-pins, DIN 562 M3 nut, fasteners, grease, adhesives | rcmumbai / robu.in / Moglix | 2-5 days | — |
+| 3 | 15T 7075 pinion, Al standoffs, hall sensor + magnets, dowels, ISO 8734 Ø1.5 × 12 cross-pins, DIN 562 M3 nut, fasteners, grease, adhesives | rcmumbai / robu.in / Moglix | 2-5 days | — |
 
 ## 10. Cost summary (from `BOM_v21_3.csv`, INR)
 | Block | Prototype (first module) | Small batch, per module (5 modules) |

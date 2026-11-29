@@ -690,3 +690,26 @@ The expected build is about 535.4 g, giving **low-edge T/W 2.503** and central 2
 **Source.** Insert FE (`openfoam-fea-v21_3`, `tools/fea/rerun_2026_11_26/RESULTS_v21_3.md`, insert row and §3): the insert meets 1.5 at 2.32 / 2.07 on the edge-refined mesh, read 0.5 mm from the unfilleted edge where the boss stands on the disc. The factor rises with each refinement, so it is a lower estimate. The FE asks drawing 06 for an internal radius (R0.5) at the boss base and at the web-to-disc junctions.
 
 **Change.** Drawing 06 only: a note ("Internal radius R0.5 at the boss base (boss to disc top) and at the web-to-disc junctions") and an R0.5 callout with a leader at the boss-base edge in section F-F. Not modelled in the solid: a 0.5 mm concave radius adds about 0.01 g and only fills internal corners, so masses, clearances and the STEP are unchanged. The FE value (2.07, lower estimate on the sharp edge) stands and is conservative for the radiused part.
+
+## Checklist item 19: 12 mm crank ring for the cross-pin (29 Nov 2026)
+
+**Source.** Bearing-load FE of the pin-loaded hole after a bond failure (`openfoam-fea-v21_3`, crank_v213_bear_L1 and crank_v213w12_bear_L1): with the 10 mm ring (0.95 mm wall beside the Ø1.5 hole) the fatigue factor is 1.50 / 1.56 at the project read-out, exactly at the 1.5 target with no fretting allowance. With a 12 mm ring (1.95 mm wall) it is **3.29 / 3.43**.
+
+**Change (parameters `C211_CRANK_W` 10 → 12, `C211_XPIN_L` 10 → 12).** The crank link is 12 mm wide; the cross-pin becomes ISO 8734 Ø1.5 × 12 m6, still flush with the ring. Nothing else moves.
+
+**AutoCAD checks (rebuilt from the script, 112 solids):**
+- Crank, cross-pin and spar against every solid, static: 0.
+- Collision sweep `(c211:check 10)`: 0 (pre-checked also at 14 mm: 0, so 12 mm has at least 1 mm a side).
+- `(c211:stop-check)`, `(c211:param-check)`, `(c211:table-check)`: nil.
+- STEP: 115 solid bodies.
+
+| Quantity | Before (item 18) | After |
+|---|---|---|
+| Crank (4) | 13.34 g | 17.57 g |
+| CrossPin (4) | 0.55 g | 0.67 g |
+| MODULE_TOTAL | 526.5 g | **530.8 g** |
+| ROTATING | 228.0 g | 232.4 g |
+| Expected build | 536.5 g | **540.9 g** |
+| T/W (14.84 / 13.83 N) | 2.820 / 2.628 | **2.797 / 2.607** |
+
+Drawings 05 and 09 re-plotted (crank 12 × 4.5, pin 1.5 × 12, bore-edge note), BOM and assembly plan updated.

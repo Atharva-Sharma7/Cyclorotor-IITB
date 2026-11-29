@@ -13,7 +13,7 @@ Use these as the "click here" proof links in the report's Evidence columns. Ever
 ## Design point (report Sections 1 and 3)
 | Proof | Link |
 |---|---|
-| Thrust 14.84 N (band 13.83-15.88 N), T/W 2.820 / 2.628, expected build 536.5 g, with sources | [design_point_v21_3.json](https://drive.google.com/file/d/1FHcphVrw3ufCzlRLweIP-5z8lVQ7QLbI/view) |
+| Thrust 14.84 N (band 13.83-15.88 N), T/W 2.797 / 2.607, expected build 540.9 g, with sources | [design_point_v21_3.json](https://drive.google.com/file/d/1FHcphVrw3ufCzlRLweIP-5z8lVQ7QLbI/view) |
 
 ## Aerodynamics and CFD (Section 5)
 | Proof | Link |
@@ -52,7 +52,7 @@ Use these as the "click here" proof links in the report's Evidence columns. Ever
 | Proof | Link |
 |---|---|
 | STEP model, 112 solids | [cyclorotor_v21_3.stp](https://drive.google.com/file/d/1ZXGThdhlGR429PL1CoDh11q-f0fOnAeD/view) |
-| Mass breakdown, 526.5 g CAD | [cyclorotor_v21_3_mass_breakdown.csv](https://drive.google.com/file/d/1LDFLpMZwW7J4TA8XVa5voG2Ytluv0Xhp/view) |
+| Mass breakdown, 530.8 g CAD | [cyclorotor_v21_3_mass_breakdown.csv](https://drive.google.com/file/d/1LDFLpMZwW7J4TA8XVa5voG2Ytluv0Xhp/view) |
 | Sheet 01: general arrangement | [01_general_arrangement.pdf](https://drive.google.com/file/d/1zu4575yfFJHR-Qjlp3r4w8FkgG6QKrXs/view) |
 | Sheet 02: blade | [02_blade.pdf](https://drive.google.com/file/d/1vYkJ0A7wvSR8jgEsPcvvpK7Cz7yJeM3U/view) |
 | Sheet 03: spider | [03_spider.pdf](https://drive.google.com/file/d/19sDBh77r19ogdhB0kUHoGfX13OLKSJuH/view) |
