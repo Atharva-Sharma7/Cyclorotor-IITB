@@ -1,18 +1,21 @@
-"""Fatigue of the key mode at the cross-pin hole in the 7075 crank wall (CAD v21.3 item 17), from model keyc.
+"""Fatigue of the key mode at the cross-pin hole in the 7075 crank wall (CAD v21.3 item 17).
 
-  python3 xpin_fatigue.py crank_v213x_keyc_L1 <path to crank_v213x_keyc_L1.frd>
+  python3 xpin_fatigue.py crank_v213_bear_L1 <path to crank_v213_bear_L1.frd>      (bearing-load model, used)
+  python3 xpin_fatigue.py crank_v213x_keyc_L1 <path to its .frd>                    (pin-in-contact model, not used)
 
-Model keyc (build_crank_xpin.py): the crank-spar bond is not credited and the cross-pin sits in its holes in
-frictionless contact, so it bears on one side of each hole as a real pin does. Each case (design, bound) is swept over
-the revolution, one load step per instant (every 30 deg plus its largest and smallest pin load).
+Model bear (build_crank_bear.py): the crank with empty cross-pin holes; the pin carries the whole joint couple as a
+one-sided cosine bearing pressure on each hole; the bore is a frictionless radial support. Each case (design, bound) is
+swept over the revolution, one load step per instant. (Model keyc of build_crank_xpin.py, the pin in frictionless
+contact in its holes, did not engage the pin, so its results are not used.)
 
 Read-only post-processing of a finished run (the .frd stays outside git):
   - the last increment of every step is read from the .frd (displacements; every increment is written);
   - 7075 crank stresses are recovered at the Gauss points from U (post_ccx.recover, linear elastic) and averaged to
     the corner nodes (post_ccx.corner_average), as for the crank in post_ccx.post_crank;
   - per case, the critical-plane Goodman factor over the swept instants (post_ccx.critical_plane, Se and Su of
-    hand_checks.SE["AL7075_bending"], as in section 3 of RESULTS_v21_3.md), at the crank nodes 0.25 / 0.5 mm or more
-    from the hole surface and within 2.0 mm of the pin axis (so at least 0.25 mm from the crank's top and bottom faces);
+    hand_checks.SE["AL7075_bending"], as in section 3 of RESULTS_v21_3.md), at the crank nodes within 2.0 mm of the
+    pin axis and 0.25 mm ("d0.25") or 0.5 mm ("d0.50") or more from the hole surface; "rule" is the project read-out,
+    0.5 mm or more from the hole AND from the crank's top and bottom faces (whose edges at the bore end the support);
   - the net-section force across the ligaments beside the hole (|x| < 0.25 mm) in each wall, as xpin_netsection.py.
 Writes post_xpin_fatigue_<job>.json.
 """
@@ -82,6 +85,9 @@ slab = np.abs(xg[..., 0]) < 0.25
 
 rh = np.hypot(X[:, 0], X[:, 2] - Z0)
 dist = rh - R_PIN
+# distance to the crank's top and bottom faces: their edges at the bore are where the bore support ends (and, in the
+# real joint, where the bore contact ends); the project reads out at least 0.5 mm from every such line ("rule")
+dface = np.minimum(X[:, 2] - C.Z_CRANK_BOT, C.Z_CRANK_TOP - X[:, 2])
 res = dict(job=job, frd=str(frd), Se=SE["Se"], Su=SE["Su"], material="AL7075 (hand_checks.SE['AL7075_bending'])",
            region="crank corner nodes within 2.0 mm of the pin axis, |y| > 3.95", cases={})
 cases = []
@@ -100,20 +106,21 @@ for case in cases:
         A = (w * detJ[sel]).sum() / 0.5
         Fx = [float((S_gp_all[k][..., 0][sel] * w * detJ[sel]).sum() / 0.5) for k in idx]
         rw["net_section"] = dict(A_mm2=float(A), Fx_N=Fx, mean_sxx_MPa=[f / A for f in Fx])
-        for d in (0.25, 0.5):
-            selp = np.nonzero(ok & side & (dist >= d) & (rh <= 2.0))[0]
+        for d, fmin, key in ((0.25, 0.0, "d0.25"), (0.5, 0.0, "d0.50"), (0.5, 0.5, "rule")):
+            selp = np.nonzero(ok & side & (dist >= d) & (rh <= 2.0) & (dface >= fmin))[0]
             St = Sn[idx][:, selp]
             n, sa, sm = P.critical_plane(St, SE["Se"], SE["Su"])
             j = int(n.argmin())
             s1 = np.array([np.linalg.eigvalsh(np.array([[a[0], a[3], a[4]], [a[3], a[1], a[5]], [a[4], a[5], a[2]]]))[-1]
                            for a in St[:, j]])
-            rw["d%.2f" % d] = dict(n_min=float(n[j]), sa=float(sa[j]), sm=float(sm[j]), at=X[selp[j]].tolist(),
-                                   dist_from_hole=float(dist[selp[j]]), s1_over_instants=s1.tolist(), n_points=int(len(selp)))
-        print("%-30s wall %s: net section Fx %6.1f..%6.1f N (mean sxx up to %5.1f MPa) | d>=0.25: n %.2f (sa %.1f, sm %.1f) "
-              "at (%.2f, %.2f, %.2f) | d>=0.50: n %.2f (sa %.1f, sm %.1f) at (%.2f, %.2f, %.2f)" % (
-                  case, wall, min(Fx), max(Fx), max(Fx) / A,
-                  rw["d0.25"]["n_min"], rw["d0.25"]["sa"], rw["d0.25"]["sm"], *rw["d0.25"]["at"],
-                  rw["d0.50"]["n_min"], rw["d0.50"]["sa"], rw["d0.50"]["sm"], *rw["d0.50"]["at"]))
+            rw[key] = dict(n_min=float(n[j]), sa=float(sa[j]), sm=float(sm[j]), at=X[selp[j]].tolist(),
+                           dist_from_hole=float(dist[selp[j]]), dist_from_face=float(dface[selp[j]]),
+                           s1_over_instants=s1.tolist(), n_points=int(len(selp)))
+        print("%-30s wall %s: net section Fx %6.1f..%6.1f N (mean sxx up to %5.1f MPa)" % (case, wall, min(Fx), max(Fx), max(Fx) / A))
+        for key in ("d0.25", "d0.50", "rule"):
+            r_ = rw[key]
+            print("    %-5s n %.3f (sa %.1f, sm %.1f MPa) at (%.2f, %.2f, %.2f), %.2f mm from the hole, %.2f mm from a face" % (
+                key, r_["n_min"], r_["sa"], r_["sm"], *r_["at"], r_["dist_from_hole"], r_["dist_from_face"]))
 out = HERE / ("post_xpin_fatigue_%s.json" % job)
 out.write_text(json.dumps(res, indent=1))
 print("wrote", out.name)
