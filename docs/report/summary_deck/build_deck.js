@@ -178,7 +178,7 @@ s.addChart(pres.charts.BAR, [{ name: "T/W", labels: ["Target", "Achieved, centra
     dataLabelPosition: "outEnd", showLegend: false, showTitle: true, title: "Thrust-to-weight", valAxisMinVal: 0, valAxisMaxVal: 3.2,
     dataLabelFormatCode: "General", catAxisLabelFontSize: 10, objectName: "T/W chart" }));
 evidence(s, [["design_point_v21_3.json", L.dp]]);
-s.addNotes("Both headline requirements are met with margin. Thrust 14.84 N is the central prediction at the governed 2495 rpm (band 13.83-15.88 N); even the low edge of the band, 13.83 N, is well above the 10 N target. Thrust-to-weight 2.797 central and 2.607 at the low edge against the > 2.5 requirement, for the expected build mass of 540.9 g. Vectoring is 360 degrees by rotating the eccentric, with no tilting parts.");
+s.addNotes("Both headline requirements are met with margin. Thrust 14.84 N is the central prediction at 2485 rpm, the low end of the governed 2495 ± 10 rpm (band 13.83-15.88 N); even the low edge of the band, 13.83 N, is well above the 10 N target. Thrust-to-weight 2.797 central and 2.607 at the low edge against the > 2.5 requirement, for the expected build mass of 540.9 g. Vectoring is 360 degrees by rotating the eccentric, with no tilting parts.");
 
 // ===== 3. Module
 s = S("Requirement and design");
@@ -360,20 +360,21 @@ s.addTable([[th("Part"), th("Factor"), th("Target")]].concat(t10.map(([a, b, c])
     fill: { color: HEX.bg }, valign: "middle", rowH: 0.42, objectName: "FE table" });
 s.addText([
   { text: "Next phase", options: { bold: true, color: HEX.orange, breakLine: true } },
-  { text: "Crank pin: 2.74 with Kf 1; meets if the press-fit fretting factor is 1.9 or less", options: { bullet: { indent: 14 }, breakLine: true } },
+  { text: "Crank pin: 2.88 / 2.74 (design / bound) with Kf 1; the design case meets 1.5 if the press-fit fretting factor is 1.9 or less", options: { bullet: { indent: 14 }, breakLine: true } },
   { text: "Blade spar at the lower bushing: analytical estimate 1.68 vs 2.0; FE of that section", options: { bullet: { indent: 14 }, breakLine: true } },
   { text: "Rotor modes: Python modal model with Dunkerley / Rayleigh bounds; FE cross-check", options: { bullet: { indent: 14 }, breakLine: true } },
-  { text: "Eccentric limit speed: met at nominal cage stiffness, not with +25 % compliance; pre-set trimmed on the rig", options: { bullet: { indent: 14 } } },
+  { text: "Eccentric limit speed: met with 15-30 N/µm bearing seats; 30 rpm short with 7.5 N/µm seats and not met with +25 % compliance; pre-set trimmed on the rig", options: { bullet: { indent: 14 } } },
 ], { x: 0.5, y: 4.95, w: 6.3, h: 1.95, fontSize: 11, color: HEX.text, margin: 0, valign: "top", paraSpaceAfter: 2, isTextBox: true, objectName: "next phase list" });
 card(s, 7.05, 1.4, 5.78, 5.3, "Goodman card");
-fitImage(s, "s10_goodman_crank.png", 7.15, 1.5, 5.58, 2.35, { alt: "Goodman factor map of the crank", name: "Goodman crank" });
-s.addText("Crank, Goodman map (10 mm width; conservative for the 12 mm crank)", { x: 7.15, y: 3.87, w: 5.58, h: 0.3, fontSize: 10, color: HEX.muted,
-  align: "center", margin: 0, isTextBox: true, objectName: "crank caption" });
-fitImage(s, "s10_goodman_insert.png", 7.15, 4.2, 5.58, 2.1, { alt: "Goodman factor map of the turntable insert", name: "Goodman insert" });
-s.addText("Turntable insert, Goodman map", { x: 7.15, y: 6.32, w: 5.58, h: 0.3, fontSize: 10, color: HEX.muted,
+// the maps show the design case (the crank map for the slip-fit model); the table quotes the bound case
+fitImage(s, "s10_goodman_crank.png", 7.15, 1.5, 5.58, 2.25, { alt: "Goodman factor map of the crank, slip fit, design case", name: "Goodman crank" });
+s.addText("Crank Goodman map: slip fit, design case (table: as-drawn press fit, bound case)", { x: 7.15, y: 3.8, w: 5.58, h: 0.38, fontSize: 10, color: HEX.muted,
+  align: "center", valign: "top", margin: 0, isTextBox: true, objectName: "crank caption" });
+fitImage(s, "s10_goodman_insert.png", 7.15, 4.22, 5.58, 2.08, { alt: "Goodman factor map of the turntable insert, design case", name: "Goodman insert" });
+s.addText("Turntable insert Goodman map: design case (table: bound case)", { x: 7.15, y: 6.32, w: 5.58, h: 0.3, fontSize: 10, color: HEX.muted,
   align: "center", margin: 0, isTextBox: true, objectName: "insert caption" });
-evidence(s, [["FE results and maps", L.fe]]);
-s.addNotes("Gmsh + CalculiX, two or three mesh levels per part, critical-plane Goodman read 0.5 mm from every singular line, worst of ten instants per revolution. The cross-pin fatigue check after a bond failure uses a bearing-load FE model over the whole revolution: 3.29 bound / 3.42 design against 1.5 with the 12 mm crank. Four items carry a next step: the crank pin's press-fit fretting factor, an FE check of the blade spar at the lower bushing (analytical estimate 1.68 against 2.0), an FE cross-check of the rotor modes, and the eccentric limit speed, which is met at nominal cage stiffness but not with +25 % compliance; the pre-set is trimmed on the rig at first build.");
+evidence(s, [["FE fatigue maps", L.fe]]);
+s.addNotes("Gmsh + CalculiX, two or three mesh levels per part, critical-plane Goodman read 0.5 mm from every singular line, worst of ten instants per revolution. The cross-pin fatigue check after a bond failure uses a bearing-load FE model over the whole revolution: 3.29 bound / 3.42 design against 1.5 with the 12 mm crank. The two Goodman maps show the design case (the crank map for the slip-fit model); the table quotes the bound case for the crank (as-drawn press fit) and the insert. Four items carry a next step: the crank pin's press-fit fretting factor (2.88 / 2.74 with Kf 1; the design case meets 1.5 if that factor is 1.9 or less), an FE check of the blade spar at the lower bushing (analytical estimate 1.68 against 2.0), an FE cross-check of the rotor modes, and the eccentric limit speed (met with 15-30 N/µm bearing seats, 30 rpm short with 7.5 N/µm seats and the 14.4 mm trim, not met with +25 % compliance); the pre-set is trimmed on the rig at first build.");
 
 // ===== 11. Drive
 s = S("Structures and drive");
@@ -393,7 +394,7 @@ s.addText([
   { text: "Limit: at the full setting in a 4 m/s crosswind or oblique wind on the advancing side, the motor would exceed its peak rating (up to 171 %, C+4). The operating envelope holds the setting below full rated speed in such winds.", options: { bullet: { indent: 16 }, color: HEX.muted } },
 ], { x: 8.35, y: 1.5, w: 4.48, h: 5.1, fontSize: 14, color: HEX.text, margin: 0, valign: "top", paraSpaceAfter: 8, isTextBox: true, objectName: "drive notes" });
 evidence(s, [["design point", L.dp], ["evidence pack", L.pack]]);
-s.addNotes("At hover the motor draws 75 % of its 41.4 A peak rating, 79 % with the +5 % grid allowance on power. Wind cases H2, H4, T2, C-4 and O-45 need 26-68 %; the 4 m/s tailwind needs 92 %. The one limit: at the full rated setting, a 4 m/s crosswind or oblique wind on the advancing side (C+4, O+45) needs more than the motor's peak rating (up to 171 %, C+4 with the grid allowance), with thrust far above hover; the operating envelope holds the setting below full rated speed in such winds. Source: docs/report/drive_margin_wind_v21_3.md.");
+s.addNotes("At hover the motor draws 75 % of its 41.4 A peak rating (read as a 10 s rating), 79 % with the +5 % grid allowance on power; the belt factor 1.66 is also at the central power. At the pessimistic edge of the prediction band the motor reaches its peak rating: about 107 % of the 41.4 A peak, 112 % with the +5 % grid allowance. Wind cases H2, H4, T2, C-4 and O-45 need 26-68 %; the 4 m/s tailwind needs 92 %. At the full rated setting, a 4 m/s crosswind or oblique wind on the advancing side (C+4, O+45) needs more than the motor's peak rating (up to 171 %, C+4 with the grid allowance), with thrust far above hover; the operating envelope holds the setting below full rated speed in such winds. Source: docs/report/drive_margin_wind_v21_3.md.");
 
 // ===== 12. CAD
 pres.addSection({ title: "Build" });

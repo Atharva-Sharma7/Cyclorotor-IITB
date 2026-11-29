@@ -41,6 +41,17 @@ async function applyThemeColors(pptxPath, theme) {
     }
     zip.file(part, xml.replace(found[0], () => scheme));
   }
+  // The deck's theme is dark: dk1 is the light text colour and lt1 the dark background. Notes are read on a white
+  // notes pane, so the notes master maps its text (tx1) to lt1 and its background (bg1) to dk1: dark text on light.
+  const notesMasters = Object.keys(zip.files).filter((n) => /^ppt\/notesMasters\/notesMaster\d+\.xml$/.test(n));
+  const notesMap = { bg1: "dk1", tx1: "lt1", bg2: "dk2", tx2: "lt2" };
+  for (const part of notesMasters) {
+    const xml = await zip.file(part).async("string");
+    const out = xml.replace(/<p:clrMap\b[^>]*>/, (tag) =>
+      Object.entries(notesMap).reduce((t, [k, v]) => t.replace(new RegExp(`\\b${k}="\\w+"`), `${k}="${v}"`), tag));
+    if (out === xml) throw new Error(`${part}: no p:clrMap to set`);
+    zip.file(part, out);
+  }
   await saveZip(zip, pptxPath);
 }
 

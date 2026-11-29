@@ -100,6 +100,13 @@ def check_theme(deck, args):
             for val in re.findall(r'srgbClr val="([^"]*)"', deck.zip.read(name).decode("utf-8", "replace")):
                 if not re.fullmatch(r"[0-9A-Fa-f]{6}", val):
                     fails.append(f'{name}: srgbClr val="{val}" is not 6 hex digits')
+    for name in sorted(n for n in deck.zip.namelist() if re.fullmatch(r"ppt/notesMasters/notesMaster\d+\.xml", n)):
+        cmap = re.search(r"<p:clrMap [^>]*>", deck.zip.read(name).decode("utf-8"))
+        got = dict(re.findall(r'(\w+)="(\w+)"', cmap.group(0))) if cmap else {}
+        for key, want in NOTES_CLRMAP.items():
+            if got.get(key) != want:
+                fails.append(f"{name}: clrMap {key}={got.get(key)!r}, expected {want!r} (notes text would be light on "
+                             f"the white notes pane)")
     return fails
 
 
@@ -212,11 +219,14 @@ EXPECT = {
          "2.54", "Eccentric pin (clamped)", "2.88", "Turntable insert", "2.07",
          "Crank bore edge (10 mm width; conservative)", "1.80", "Blade spar root", "2.02", "2.0",
          "Pitch rods, buckling", "3.13", "Next phase",
-         "Crank pin: 2.74 with Kf 1; meets if the press-fit fretting factor is 1.9 or less",
+         "Crank pin: 2.88 / 2.74 (design / bound) with Kf 1; the design case meets 1.5 if the press-fit fretting "
+         "factor is 1.9 or less",
          "Blade spar at the lower bushing: analytical estimate 1.68 vs 2.0; FE of that section",
          "Rotor modes: Python modal model with Dunkerley / Rayleigh bounds; FE cross-check",
-         "Eccentric limit speed: met at nominal cage stiffness, not with +25 % compliance; pre-set trimmed on the rig",
-         "Crank, Goodman map (10 mm width; conservative for the 12 mm crank)"],
+         "Eccentric limit speed: met with 15-30 N/µm bearing seats; 30 rpm short with 7.5 N/µm seats and not met "
+         "with +25 % compliance; pre-set trimmed on the rig",
+         "Crank Goodman map: slip fit, design case (table: as-drawn press fit, bound case)",
+         "Turntable insert Goodman map: design case (table: bound case)", "FE fatigue maps"],
     11: ["The drive runs inside its maker ratings at hover",
          "Vectoring: 90° step to 90 % in 0.87 s (PD control, encoder)",
          "Speed governor holds 2495 rpm within 2.5-4.7 rpm for ±10 % torque steps", "Belt factor 1.66",
@@ -251,33 +261,64 @@ EXPECT = {
          "(10 of 10 pass)"],
 }
 
-# Numbers allowed on the slides (text and charts), by source; integers up to 12 are exempt.
-ALLOWED = {
-    "brief §1 (team ID, year)": [68617291604, 2026],
-    "brief §2": [14.84, 13.83, 2.797, 2.607, 2.5, 48, 360],
-    "brief §3 (NACA 0015, Pololu #5200, SKF 61804)": [15, 70, 250, 110, 2495, 530.8, 540.9, 5.5, 5200, 61804],
-    "brief §4": [45.70, 27.13, 25, 115.08, 14, 30, 60, 90, 120, 150, 165, 180, 210, 240, 270, 300, 330, 345, 360,
-                 45.1, 33.5, 14.3, 3.9, 17.9, 25.8, 27.1, 26.4, 19.3, 10.6, 27.8, 41.6, 45.2],
-    "brief §5 (ASME V&V 20, ISO 21940-11, ISO 286)": [20, 21940, 286],
-    "brief §6": [0.4, 15.61, 15.68, 248194, 247990],
-    "brief §7 (revs 9-20)": [1.58, 0.25, 1.56, 0.11, 13.239, 0.04, 0.5, 13, 14, 15, 16, 17, 18, 19, 20,
-                             12.898, 12.974, 13.021, 13.049, 13.069, 13.249, 13.315, 13.262, 13.369, 13.28, 13.188,
-                             13.183],
-    "brief §8 (O±45)": [11.1, 15.9, 2.2, 27.2, 113.5, 13.1, 50.9, 16.7, 45],
-    "brief §9": [38, 42, 0.36, 1.5],
-    "brief §10": [3.29, 2.54, 2.88, 2.07, 1.80, 2.02, 2.0, 3.13],
-    "brief §11": [75, 79, 26, 68, 92, 41.4, 90, 0.87, 4.7, 1.66, 100],
-    "brief §12": [112, 36, 115],
-    "brief §13": [122.8, 109.2, 97.8, 18.0, 147.3, 35.7, 0.05],
-    "brief §14": [90347, 52646],
-    "brief §15": [500, 520, 550, 564, 580, 3.027, 2.910, 2.751, 2.683, 2.609, 2.821, 2.712, 2.564, 2.431, 23],
-    "design_point_v21_3.json T_lit_band_N (2.6 % alternative)": [2.6],
-    "docs/report/drive_margin_wind_v21_3.md": [171],
-    "tools/fea/rerun_2026_11_26/RESULTS_v21_3.md §2": [2.74, 1.9, 1.68, 25],
-    "cfd/results/SUMMARY_v21_3.md (second flow state, +27 %)": [27],
-    "slide numbers": [13, 14, 15, 16],
-    "plot geometry: ends of the 540.9 g marker segment on slide 15, not a claim": [2.35, 3.05],
+# Chart values by category: (category text, U+00A0 read as a space, or the x value of an XY chart; value).
+EXPECT_PAIRS = {
+    2: [("Target", 10), ("Achieved, central", 14.84), ("Achieved, low edge", 13.83),
+        ("Target", 2.5), ("Achieved, central", 2.797), ("Achieved, low edge", 2.607)],
+    4: list(zip([0, 30, 60, 90, 120, 150, 165, 180, 210, 240, 270, 300, 330, 345, 360],
+                [45.1, 33.5, 14.3, -3.9, -17.9, -25.8, -27.1, -26.4, -19.3, -6.0, 10.6, 27.8, 41.6, 45.2, 45.1])),
+    7: [("Statistics", 0.25), ("Grid", 1.56), ("Time step", 0.11), ("Outer iterations", 0), ("RSS total", 1.58)]
+       + list(zip(range(9, 21), [12.898, 12.974, 13.021, 13.049, 13.069, 13.249, 13.315, 13.262, 13.369, 13.28,
+                                 13.188, 13.183]))
+       + [(rev, 13.239) for rev in range(13, 21)],
+    8: [("H2 · 2 m/s head", -11.1), ("H4 · 4 m/s head", -15.9), ("T2 · 2 m/s tail", 2.2),
+        ("T4 · 4 m/s tail, on the thrust axis", 27.2), ("T4m · 4 m/s tail, matched set-up", -38.0),
+        ("C+4 · 4 m/s cross (+n)", 113.5), ("C−4 · 4 m/s cross (−n)", -13.1), ("O+45 · 4 m/s oblique", 50.9),
+        ("O−45 · 4 m/s oblique", -16.7)],
+    11: [("Hover, central", 75), ("Hover, +5 % grid allowance", 79), ("Wind H2, H4, T2, C−4, O−45: 26-68 %", 68),
+         ("Tailwind T4", 92)],
+    13: [("Composite made in house", 122.8), ("CFRP tube and strip", 109.2), ("Machined metal", 97.8),
+         ("PA-CF printed", 18.0), ("Bought as supplied", 147.3), ("Purchased, not modelled", 35.7)],
+    14: [(label, v) for label, start, weeks in [("W1: orders, CNC RFQ, prints, mould", 0, 1),
+                                                 ("W2-3: panels, blades, machined parts, sub-assemblies", 1, 2),
+                                                 ("W4: bench test, final assembly, tap test, balancing", 3, 1),
+                                                 ("W5: spin programme and thrust measurements", 4, 1)]
+         for v in (start, weeks)],
+    15: list(zip([500, 520, 540.9, 550, 564, 580], [3.027, 2.910, 2.797, 2.751, 2.683, 2.609]))
+        + list(zip([500, 520, 540.9, 550, 564, 580], [2.821, 2.712, 2.607, 2.564, 2.500, 2.431]))
+        + [(m, 2.5) for m in [500, 520, 540.9, 550, 564, 580]] + [(540.9, 2.35), (540.9, 3.05)],
 }
+
+# Numbers a slide (text, charts, notes) may show beyond those in its EXPECT strings and chart pairs, with sources.
+# Signs count; unsigned integers up to 12 are exempt; each slide may also show its own slide number.
+EXTRA = {
+    2: {2485: "design_point_v21_3.json: thrust and T/W quoted at the lowest governed speed, 2485 rpm",
+        2495: "design_point_v21_3.json: governed 2495 ± 10 rpm",
+        15.88: "design_point_v21_3.json T_lit_band_N: band 13.83-15.88 N",
+        540.9: "brief §15: expected build"},
+    4: {360: "brief §4 notes: vectoring through 360°"},
+    7: {13.69: "design_point_v21_3.json T_lit_band_N: band with the conservative 2.6 %",
+        16.04: "design_point_v21_3.json T_lit_band_N: band with the conservative 2.6 %",
+        2.601: "design_point_v21_3.json T_lit_band_N: T/W low edge with the conservative 2.6 %"},
+    8: {11.5: "fluent/wind/4m/COMPARISON.md: matched set-up 11.47° off the thrust axis",
+        -42: "post_OF1_OF2.txt / cfd/results/SUMMARY_v21_3.md: OpenFOAM −42 %"},
+    9: {0.58: "cfd/results/SUMMARY_v21_3.md: T/W x 0.58 at −42 %", 2.607: "brief §2", 2.797: "brief §2"},
+    10: {0.5: "RESULTS_v21_3.md: Goodman read 0.5 mm from every singular line",
+         3.42: "RESULTS_v21_3.md §2: cross-pin fatigue, design case",
+         14.4: "RESULTS_v21_3.md §2: 14.4 mm eccentric trim"},
+    11: {107: "drive_margin_wind_v21_3.md: high-power edge, 107 % of the motor peak",
+         112: "drive_margin_wind_v21_3.md: high-power edge with +5 %, 112 % of the motor peak"},
+}
+
+# Strings the speaker notes must contain (facts the review found missing or wrong, 30 Nov).
+EXPECT_NOTES = {
+    2: ["at 2485 rpm, the low end of the governed 2495 ± 10 rpm"],
+    10: ["2.88 / 2.74 with Kf 1", "15-30 N/µm", "7.5 N/µm"],
+    11: ["about 107 % of the 41.4 A peak", "112 % with the +5 % grid allowance", "up to 171 %"],
+}
+
+# Notes master colour map: notes text dark on the white notes pane (the theme's lt1 is the dark colour).
+NOTES_CLRMAP = {"bg1": "dk1", "tx1": "lt1", "bg2": "dk2", "tx2": "lt2"}
 
 FORBIDDEN = [  # in slide text and notes
     (r"\bflown\b", "Stage 2 is CAE only"),
@@ -285,6 +326,10 @@ FORBIDDEN = [  # in slide text and notes
     (r"[Ee]very part on the main load path passes", "RESULTS_v21_3.md §2 has open items"),
     (r"stays inside its ratings", "not established at a reduced setting"),
     (r"\b(?:measured|tested)\b", "Stage 2 is CAE only"),
+    (r"central prediction at the governed 2495 rpm", "design_point_v21_3.json quotes thrust and T/W at 2485 rpm"),
+    (r"\bThe one limit\b", "the hover high edge also reaches the motor peak rating (drive_margin_wind_v21_3.md)"),
+    (r"met at nominal cage stiffness", "RESULTS_v21_3.md §2: 30 rpm short with 7.5 N/µm seats"),
+    (r"2\.74 with Kf 1; meets if", "the 1.9 limit is 2.88 / 1.5, the design case (RESULTS_v21_3.md §3)"),
 ]
 
 
@@ -312,6 +357,53 @@ def chart_numbers(deck, n):
     return vals
 
 
+def signed_value(tok):
+    """'−38' -> -38.0, '+5' -> 5.0, '248,194' -> 248194.0 (U+2212 and '-' are minus signs)."""
+    return float(tok.rstrip(".,").replace("−", "-").replace("+", "").replace(",", ""))
+
+
+def tokens(text):
+    return [t.rstrip(".,") for t in TOKEN_RE.findall(text)]
+
+
+def category_key(cat):
+    """Chart category as compared with EXPECT_PAIRS: a number for XY / numeric axes, else the text."""
+    cat = cat.replace(NBSP, " ")
+    try:
+        return round(float(cat), 6)
+    except ValueError:
+        return cat
+
+
+def chart_pairs(deck, n):
+    """(category, value) pairs of every series in slide n's charts; blank values are skipped."""
+    pairs = set()
+    pt = r'<c:pt idx="(\d+)">\s*<c:v>(.*?)</c:v>\s*</c:pt>'
+    for xml in deck.charts[n]:
+        for ser in re.findall(r"<c:ser>.*?</c:ser>", xml, flags=re.S):
+            cat = re.search(r"<c:(cat|xVal)>(.*?)</c:\1>", ser, flags=re.S)
+            val = re.search(r"<c:(val|yVal)>(.*?)</c:\1>", ser, flags=re.S)
+            if not (cat and val):
+                continue
+            cats = dict(re.findall(pt, cat.group(2), flags=re.S))
+            for idx, v in re.findall(pt, val.group(2), flags=re.S):
+                if v.strip() and idx in cats:
+                    pairs.add((category_key(html.unescape(cats[idx])), round(float(v), 6)))
+    return pairs
+
+
+def allowed_for(n):
+    """Signed numbers slide n may show: its slide number, its EXPECT strings and values, chart pairs and EXTRA."""
+    vals = {float(n)}
+    for item in EXPECT.get(n, []):
+        vals.update(map(signed_value, tokens(item)) if isinstance(item, str) else [float(item)])
+    for cat, v in EXPECT_PAIRS.get(n, []):
+        vals.add(float(v))
+        vals.update([float(cat)] if isinstance(cat, (int, float)) else map(signed_value, tokens(cat)))
+    vals.update(float(v) for v in EXTRA.get(n, {}))
+    return {round(v, 6) for v in vals}
+
+
 def check_numbers(deck, args):
     fails = []
     for n, items in EXPECT.items():
@@ -322,15 +414,24 @@ def check_numbers(deck, args):
                     fails.append(f'slide {n}: "{item}" missing')
             elif not any(abs(v - item) < 1e-9 for v in nums):
                 fails.append(f"slide {n}: chart value {item} missing")
-    allowed = {round(abs(float(v)), 6) for vals in ALLOWED.values() for v in vals}
+    for n, want in EXPECT_PAIRS.items():
+        got = chart_pairs(deck, n)
+        for cat, v in want:
+            if (category_key(cat) if isinstance(cat, str) else round(float(cat), 6), round(float(v), 6)) not in got:
+                fails.append(f"slide {n}: chart value {v} for {cat!r} missing")
+    for n, items in EXPECT_NOTES.items():
+        for item in items:
+            if item not in deck.notes[n].replace(NBSP, " "):
+                fails.append(f'slide {n} notes: "{item}" missing')
     for n in deck.slides:
-        for tok in TOKEN_RE.findall(shown_text(deck, n)):
-            tok = tok.rstrip(".,")
-            v = abs(float(tok.replace("−", "-").replace(",", "")))
-            if v == int(v) and v <= 12:
+        allowed = allowed_for(n)
+        shown = shown_text(deck, n) + "\n" + deck.notes[n].replace(NBSP, " ")
+        for tok in tokens(shown):
+            v = signed_value(tok)
+            if tok[0] not in "+-−" and v == int(v) and v <= 12:
                 continue
             if round(v, 6) not in allowed:
-                fails.append(f"slide {n}: {tok} is in no source")
+                fails.append(f"slide {n}: {tok} is in no source for this slide")
     return fails
 
 
