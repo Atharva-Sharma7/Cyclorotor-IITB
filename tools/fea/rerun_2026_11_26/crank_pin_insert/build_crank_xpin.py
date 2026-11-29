@@ -8,6 +8,13 @@
                                               the cross-pin is tied in its holes, and each governing instant of the
                                               design and bound cases (blade 4, xpin_statics.py) is one direct load step
                                               (contact is nonlinear, so the unit cases cannot be superposed)
+  python build_crank_xpin.py keyc L1          model (b) with the cross-pin in CONTACT in its holes too (29 Nov 2026):
+                                              the bond is not credited and the pin is no longer tied, so it bears on
+                                              one side of each hole as a real pin does. For the fatigue read-out of
+                                              the key mode (xpin_fatigue.py): each case is swept over the revolution
+                                              (every 30 deg, plus its largest and smallest pin load), one load step
+                                              per instant. The pin's free axial slide and spin are held by four weak
+                                              springs (K_SPRING) to the crank wall; contact is frictionless.
 
 Geometry: build_crank.py variant v213 (crank as drawn, crank pin bonded in its bore), plus
   - the cross-pin, hardened steel dowel ISO 8734 dia 1.5 x 10 (m6), along y (square to the crank arm, which is +x),
@@ -48,6 +55,8 @@ LEVELS = {
 BLADE = 4                                      # longest lever: the largest pin load in every case (xpin_statics.json)
 CASES_KEY = (P.DESIGN, "SF16_e14.4_n2505_mu0.09_a0")   # design case; the case with the largest pin load (bound)
 K_CONTACT = 1.0e6                              # N/mm^3 penalty slope: 5e-5 mm overclosure at 50 MPa
+K_SPRING = 10.0                                # N/mm, keyc: pin-to-wall springs against axial slide and spin
+SWEEP_DEG = 30                                 # keyc: azimuth spacing of the revolution sweep
 
 
 def instants():
@@ -71,9 +80,31 @@ def instants():
     return out
 
 
+def instants_sweep(step_deg=SWEEP_DEG):
+    """keyc: per case, every step_deg of the revolution plus the largest and smallest bound-A pin load (instants
+    within 3 deg of one already taken are dropped), in azimuth order so that each step starts near the last."""
+    mp = XS.mass_props()
+    out = []
+    for case in CASES_KEY:
+        az, J = XS.joint_loads(case, BLADE, mp)
+        az = np.asarray(az)
+        V = np.hypot(np.abs(J["Tz"]), np.abs(J["Mx"])) / (2 * XS.R_SHEAR)
+        picks = [(int(np.abs((az - a + 180.0) % 360.0 - 180.0).argmin()), "az%03d" % a) for a in range(0, 360, step_deg)]
+        for tag, i in (("Vmax", int(V.argmax())), ("Vmin", int(V.argmin()))):
+            near = [k for k, (j, t) in enumerate(picks) if abs((az[i] - az[j] + 180.0) % 360.0 - 180.0) < 3.0]
+            if near:
+                picks[near[0]] = (i, tag)                        # the exact extreme replaces the grid point
+            else:
+                picks.append((i, tag))
+        for i, tag in sorted(picks, key=lambda p: az[p[0]]):
+            out.append(dict(case=case, tag=tag, i=i, az=float(az[i]),
+                            **{k: float(v[i]) for k, v in J.items()}, VA=float(V[i])))
+    return out
+
+
 def build(model, level):
     import gmsh
-    assert model in ("bonded", "key")
+    assert model in ("bonded", "key", "keyc")
     lv = LEVELS[level]
     t0 = time.time()
     zb, zt = C.Z_CRANK_BOT, C.Z_CRANK_TOP
@@ -198,7 +229,8 @@ def build(model, level):
 
     # ------------------------------------------------------------------ model (b): un-bond the bore
     dup_info = None
-    if model == "key":
+    springs = []
+    if model in ("key", "keyc"):
         nc, ns, nx = (np.unique(allconn[k]) for k in ("ECRANK", "ESPAR", "EXPIN"))
         dup = np.setdiff1d(np.intersect1d(nc, ns), nx)      # crank-spar shared nodes not on the cross-pin
         r_d = np.hypot(X[dup, 0], X[dup, 1])
@@ -210,6 +242,28 @@ def build(model, level):
         allconn["ECRANK"] = remap[allconn["ECRANK"]]
         els["ECRANK"] = (els["ECRANK"][0], nid[allconn["ECRANK"]])
         dup_info = dict(n_duplicated=int(len(dup)), z_range=[float(X[dup, 2].min()), float(X[dup, 2].max())])
+        if model == "keyc":
+            # the cross-pin leaves its holes too: crank and spar get their own copies of the hole-surface nodes (the
+            # hole rims on the bore, shared by all three, get one copy each); the pin keeps the original nodes
+            nx = np.unique(allconn["EXPIN"])
+            for k in ("ECRANK", "ESPAR"):
+                d_ = np.intersect1d(np.unique(allconn[k]), nx)
+                rr = np.hypot(X[d_, 0], X[d_, 2] - Z0)
+                assert np.all(np.abs(rr - XPIN_R) < 2e-3), (k, "shares nodes with the pin off the hole", np.abs(rr - XPIN_R).max())
+                new_ = np.arange(len(X), len(X) + len(d_))
+                X = np.vstack([X, X[d_]])
+                nid = np.concatenate([nid, nid.max() + 1 + np.arange(len(d_))])
+                rm = np.arange(len(X)); rm[d_] = new_
+                allconn[k] = rm[allconn[k]]
+                els[k] = (els[k][0], nid[allconn[k]])
+                dup_info["n_hole_" + k] = int(len(d_))
+                if k == "ECRANK":
+                    # weak springs pin -> crank wall at the top of each hole, near the outer face: along y (axial
+                    # slide) and along x (spin about the pin axis; x is tangential at the top of the hole)
+                    for sgn in (1.0, -1.0):
+                        tgt = np.array([0.0, sgn * 4.6, Z0 + XPIN_R])
+                        j = int(np.linalg.norm(X[d_] - tgt, axis=1).argmin())
+                        springs.append(dict(pin=int(nid[d_[j]]), wall=int(nid[new_[j]]), at=X[d_[j]].tolist()))
     else:
         els = {k: (e, nid[allconn[k]]) for k, (e, c) in els.items()}
 
@@ -232,12 +286,21 @@ def build(model, level):
     for k in ("SXPP", "SXPM", "SXQP", "SXQM"):
         assert len(sec[k]) > 10, (k, len(sec[k]))
     contact = {}
-    if model == "key":
+    if model in ("key", "keyc"):
         zin = lambda p: np.all((p[:, :, 2] > zb - 1e-6) & (p[:, :, 2] < zt + 1e-6), axis=1)
         bore = lambda p: on_r(C.SPAR_BORE_R)(p) & zin(p)
         contact["SBOREC"] = C.faces_on(allconn["ECRANK"], X, els["ECRANK"][0], bore)
         contact["SBORES"] = C.faces_on(allconn["ESPAR"], X, els["ESPAR"][0], bore)
         assert contact["SBOREC"] and contact["SBORES"]
+    if model == "keyc":
+        onpin = lambda p: np.all(np.abs(np.hypot(p[:, :, 0], p[:, :, 2] - Z0) - XPIN_R) < 2e-3, axis=1)
+        ring_el, wall_el = r_x > C.SPAR_BORE_R, (r_x > C.SPAR_RI) & (r_x < C.SPAR_BORE_R)
+        contact["SXPINC"] = C.faces_on(c_x[ring_el], X, e_x[ring_el], onpin)      # pin, in the crank wall holes
+        contact["SXPINS"] = C.faces_on(c_x[wall_el], X, e_x[wall_el], onpin)      # pin, in the spar wall holes
+        contact["SXHOLEC"] = C.faces_on(allconn["ECRANK"], X, els["ECRANK"][0], onpin)
+        contact["SXHOLES"] = C.faces_on(allconn["ESPAR"], X, els["ESPAR"][0], onpin)
+        for k in ("SXPINC", "SXPINS", "SXHOLEC", "SXHOLES"):
+            assert len(contact[k]) > 20, (k, len(contact[k]))
 
     # ------------------------------------------------------------------ loads (unit cases, as build_crank.py)
     unit = []
@@ -324,8 +387,19 @@ def build(model, level):
         L += ["*SURFACE INTERACTION,NAME=SIBORE", "*SURFACE BEHAVIOR,PRESSURE-OVERCLOSURE=LINEAR",
               "%g,1.e-3" % K_CONTACT,
               "*CONTACT PAIR,INTERACTION=SIBORE,TYPE=SURFACE TO SURFACE", "SBORES,SBOREC"]
+        if model == "keyc":
+            L += ["*SURFACE INTERACTION,NAME=SIXPIN", "*SURFACE BEHAVIOR,PRESSURE-OVERCLOSURE=LINEAR",
+                  "%g,1.e-3" % K_CONTACT,
+                  "*CONTACT PAIR,INTERACTION=SIXPIN,TYPE=SURFACE TO SURFACE", "SXHOLEC,SXPINC",
+                  "*CONTACT PAIR,INTERACTION=SIXPIN,TYPE=SURFACE TO SURFACE", "SXHOLES,SXPINS"]
+            e0 = 1 + max(int(e.max()) for e, c in els.values())
+            for k, (dof, ss) in enumerate(((2, "EXSPRY"), (1, "EXSPRX"))):
+                L.append("*ELEMENT,TYPE=SPRING2,ELSET=%s" % ss)
+                L += ["%d,%d,%d" % (e0 + 10 * k + j, s["pin"], s["wall"]) for j, s in enumerate(springs)]
+                # the constant needs a decimal point: CalculiX 2.21 stops on "10" ("*SPRING card without data")
+                L += ["*SPRING,ELSET=%s" % ss, "%d,%d" % (dof, dof), "%.1f" % K_SPRING]
         ud = {n: (k, p) for n, d_, k, p, i in unit}
-        for ins in instants():
+        for ins in (instants_sweep() if model == "keyc" else instants()):
             az, co = P.crank_coeffs(ins["case"], BLADE)
             i = ins["i"]
             F = np.zeros((X.shape[0], 3))
@@ -343,7 +417,9 @@ def build(model, level):
                   "*CLOAD,OP=NEW"] + C.cload_lines(nid[used_s], F[used_s])
             L += ["*DLOAD,OP=NEW", "ECP,GRAV,%.9e,%.9f,%.9f,0." % (ga, gx / ga, gy / ga),
                   "ECP,CENTRIF,%.9e,0.,0.,0.,0.,0.,1." % w2]
-            L += ["*NODE FILE", "U", "*EL FILE", "S", "*CONTACT FILE", "CSTR"] + outputs + ["*END STEP"]
+            # keyc: displacements only (stresses are recovered from U by xpin_fatigue.py), to keep the .frd small
+            L += (["*NODE FILE", "U"] + ([] if model == "keyc" else ["*EL FILE", "S"])
+                  + ["*CONTACT FILE", "CSTR"] + outputs + ["*END STEP"])
             steps.append(dict(ins, label=label, coeffs={k: float(v[i]) for k, v in co.items()}))
     C.DECKS.mkdir(parents=True, exist_ok=True)
     (C.DECKS / (job + ".inp")).write_text("\n".join(L) + "\n")
@@ -358,7 +434,8 @@ def build(model, level):
                 unit_cases=[dict(name=n, desc=d, kind=k, info=i) for n, d, k, p, i in unit],
                 unit_scale=dict(acc_mm_s2=C.UNIT_ACC, omega2=C.UNIT_W2, alpha=C.UNIT_ALPHA, delta_mm=C.DELTA_REF),
                 sections={k: len(v) for k, v in sec.items()}, contact={k: len(v) for k, v in contact.items()},
-                k_contact=K_CONTACT if model == "key" else None, duplicated=dup_info, steps=steps,
+                k_contact=K_CONTACT if model in ("key", "keyc") else None, duplicated=dup_info, steps=steps,
+                springs=dict(k=K_SPRING, pairs=springs) if springs else None,
                 n_fix=int(len(nfix)), frame="crank local: spar axis at x=y=0, crank along +x, z = CAD z")
     C.write_json(C.DECKS / (job + ".json"), meta)
     C.MESHES.mkdir(parents=True, exist_ok=True)
@@ -376,7 +453,7 @@ if __name__ == "__main__":
             print("   %-6s V %.4f (OCC %.4f, %+.2e)  min detJ %.3e  mid-node offset %.3f"
                   % (k, v["volume"], v["volume_occ"], v["volume_err_rel"], v["min_detJ"], v["max_midnode_offset_rel"]))
         print("   sections", mt["sections"], "contact", mt["contact"], "duplicated", mt["duplicated"])
-        if mdl == "key":
+        if mdl in ("key", "keyc"):
             for s in mt["steps"]:
                 print("   step %-40s Tz %6.0f Mx %6.0f My %6.0f Fx %6.1f  VA %5.1f N" % (
                     s["label"], s["Tz"], s["Mx"], s["My"], s["Fx"], s["VA"]))
