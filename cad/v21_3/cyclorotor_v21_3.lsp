@@ -130,7 +130,7 @@
       ;; so the ends are flush with the crank ring and stay inside the crank's swept envelope.
       ;; The FE bond check without it gives 0.56 / 0.50 (openfoam-fea-v21_3, RESULTS_v21_3.md section 3).
       ;; v21.3 item 19 (29 Nov): ring 12 mm wide (C211_CRANK_W), so the pin is 1.5 x 12 and the crank wall
-      ;; beside the pin hole is 1.95 mm: pin-loaded-hole fatigue 3.29 / 3.43 against 1.5 (bearing-load FE).
+      ;; beside the pin hole is 1.95 mm: pin-loaded-hole fatigue 3.29 / 3.42 against 1.5 (bearing-load FE).
       C211_XPIN_R 0.75  C211_XPIN_L 12.0
       ;; v21.3 item 17b (28 Nov): spar runs 3 mm past the crank face, so the cross-pin hole has more
       ;; spar wall beyond it (shear-out at the spar end: hand check 1.1-1.6 against 1.5, eefc740).

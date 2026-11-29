@@ -693,7 +693,7 @@ The expected build is about 535.4 g, giving **low-edge T/W 2.503** and central 2
 
 ## Checklist item 19: 12 mm crank ring for the cross-pin (29 Nov 2026)
 
-**Source.** Bearing-load FE of the pin-loaded hole after a bond failure (`openfoam-fea-v21_3`, crank_v213_bear_L1 and crank_v213w12_bear_L1): with the 10 mm ring (0.95 mm wall beside the Ø1.5 hole) the fatigue factor is 1.50 / 1.56 at the project read-out, exactly at the 1.5 target with no fretting allowance. With a 12 mm ring (1.95 mm wall) it is **3.29 / 3.43**.
+**Source.** Bearing-load FE of the pin-loaded hole after a bond failure (`openfoam-fea-v21_3`, crank_v213_bear_L1 and crank_v213w12_bear_L1): with the 10 mm ring (0.95 mm wall beside the Ø1.5 hole) the fatigue factor is 1.50 / 1.56 at the project read-out, exactly at the 1.5 target with no fretting allowance. With a 12 mm ring (1.95 mm wall) it is **3.29 / 3.42** (statics from the 12 mm crank mass).
 
 **Change (parameters `C211_CRANK_W` 10 → 12, `C211_XPIN_L` 10 → 12).** The crank link is 12 mm wide; the cross-pin becomes ISO 8734 Ø1.5 × 12 m6, still flush with the ring. Nothing else moves.
 
