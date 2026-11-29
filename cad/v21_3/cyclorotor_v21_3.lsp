@@ -89,7 +89,7 @@
 ;;;   CY211VECTOR     set eccentric (thrust-vector) angle and rebuild
 ;;;   CY211MASS       print mass report
 ;;;   CY211CSV        write cad/cyclorotor_v21_1_mass_breakdown.csv
-;;; Data functions (for scripts / MCP): (c211:mass) (c211:check step) (c211:pitch-range)
+;;; Data functions (for scripts): (c211:mass) (c211:check step) (c211:pitch-range)
 ;;;   (c211:bbox) (c211:build theta) (c211:param-check) (c211:table-check) (c211:belt)
 ;;;   (c211:eye-check f) (c211:epin) (c211:ecc-ranges) (c211:bridge-trial step)
 ;;;   (c211:write-mass-csv path) (c211:view dir) (c211:pngout path) (c211:stepout path)
