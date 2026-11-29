@@ -46,6 +46,10 @@ const L = {
   s01: "https://drive.google.com/file/d/1zu4575yfFJHR-Qjlp3r4w8FkgG6QKrXs/view",
   s05: "https://drive.google.com/file/d/1SxQK8GqROz7A8a_MPaexL9HR8ike-kJk/view",
   s06: "https://drive.google.com/file/d/1YHAA8xEAxlOD49wGYiZ1jS2hOroNJBXy/view",
+  // GitHub copies on main of files the Drive pack does not hold (Atharva, 30 Nov; open signed out)
+  unum: "https://github.com/Atharva-Sharma7/Cyclorotor-IITB/blob/main/cfd/results/unum_v21_3.txt",
+  drive: "https://github.com/Atharva-Sharma7/Cyclorotor-IITB/blob/main/docs/report/drive_margin_wind_v21_3.md",
+  results: "https://github.com/Atharva-Sharma7/Cyclorotor-IITB/blob/main/tools/fea/rerun_2026_11_26/RESULTS_v21_3.md",
 };
 
 // ---------------------------------------------------------------- helpers
@@ -237,7 +241,7 @@ const steps = [
   ["FE + modal + balancing", "critical-plane Goodman · Campbell / Dunkerley / Rayleigh · ISO 21940-11 balancing"],
   ["Drive and control check", "PD / PI control"],
   ["DFMA + costed BOM", "ISO 286 fits"],
-  ["Build package", "9 drawings · STEP · assembly plan"],
+  ["Build package", "9 drawing sheets · STEP · assembly plan"],
 ];
 const bw = 2.75, bh = 1.0, gx = 0.43, x0 = 0.5, ys = [1.55, 4.15];
 steps.forEach(([head, methods], i) => {
@@ -302,8 +306,8 @@ s.addText([
   { text: "Settled mean (revs 13-20) 13.239 N · drift +0.04 %/rev · affinity-law scaling checked within 0.5 %", options: { color: HEX.text, breakLine: true } },
   { text: "Grid term from two grids; 2.6 % is the conservative alternative. Power: the production mesh reads about 5 % low, so the power band carries +5 %.", options: { color: HEX.muted, fontSize: 11 } },
 ], { x: 0.5, y: 6.2, w: 12.33, h: 0.7, fontSize: 13, margin: 0, valign: "top", isTextBox: true, objectName: "uncertainty notes" });
-evidence(s, [["revs_9_20.txt", L.revs], ["history_prod20.csv", "https://drive.google.com/file/d/12u8poKksPPBXpJnqYaYfXSdC7-Vgk4v0/view"]]);
-s.addNotes("Numerical uncertainty 1.58 % on thrust: statistics, grid, time step and iterations combined by RSS. The production run was extended to 20 revolutions until the drift settled; the settled mean over revolutions 13-20 is used. The grid term comes from two grids, so 1.58 % is what two grids allow; with the conservative 2.6 % the band would be 13.69-16.04 N (T/W low edge 2.601; design_point_v21_3.json). For power, the production mesh reads about 5 % low against the finer mesh, so the power band carries +5 %.");
+evidence(s, [["revs_9_20.txt", L.revs], ["unum_v21_3.txt", L.unum]]);
+s.addNotes("Numerical uncertainty 1.58 % on thrust: statistics, grid, time step and iterations combined by RSS. The production run was extended to 20 revolutions until the drift settled; the settled mean over revolutions 13-20 is used. The grid term comes from two grids, so 1.58 % is what two grids allow; with the conservative 2.6 % the band would be 13.69-16.04 N (T/W low edge 2.580 at 540.9 g). For power, the production mesh reads about 5 % low against the finer mesh, so the power band carries +5 %.");
 
 // ===== 8. Wind study
 s = S("Aerodynamics");
@@ -373,12 +377,12 @@ s.addText("Crank Goodman map: slip fit, design case (table: as-drawn press fit, 
 fitImage(s, "s10_goodman_insert.png", 7.15, 4.22, 5.58, 2.08, { alt: "Goodman factor map of the turntable insert, design case", name: "Goodman insert" });
 s.addText("Turntable insert Goodman map: design case (table: bound case)", { x: 7.15, y: 6.32, w: 5.58, h: 0.3, fontSize: 10, color: HEX.muted,
   align: "center", margin: 0, isTextBox: true, objectName: "insert caption" });
-evidence(s, [["FE fatigue maps", L.fe]]);
+evidence(s, [["FE results (RESULTS_v21_3.md)", L.results], ["FE fatigue maps", L.fe]]);
 s.addNotes("Gmsh + CalculiX, two or three mesh levels per part, critical-plane Goodman read 0.5 mm from every singular line, worst of ten instants per revolution. The cross-pin fatigue check after a bond failure uses a bearing-load FE model over the whole revolution: 3.29 bound / 3.42 design against 1.5 with the 12 mm crank. The two Goodman maps show the design case (the crank map for the slip-fit model); the table quotes the bound case for the crank (as-drawn press fit) and the insert. Four items carry a next step: the crank pin's press-fit fretting factor (2.88 / 2.74 with Kf 1; the design case meets 1.5 if that factor is 1.9 or less), an FE check of the blade spar at the lower bushing (analytical estimate 1.68 against 2.0), an FE cross-check of the rotor modes, and the eccentric limit speed (met with 15-30 N/µm bearing seats, 30 rpm short with 7.5 N/µm seats and the 14.4 mm trim, not met with +25 % compliance); the pre-set is trimmed on the rig at first build.");
 
 // ===== 11. Drive
 s = S("Structures and drive");
-s.addText("The drive runs inside its maker ratings at hover", { placeholder: "title" });
+s.addText("The drive runs inside its maker ratings at the central prediction", { placeholder: "title" });
 card(s, 0.5, 1.4, 7.6, 5.3, "drive chart card");
 // brief order, top to bottom (reversed for the bar chart); values from docs/report/drive_margin_wind_v21_3.md
 const drv = [["Hover, central", 75], ["Hover, +5 % grid allowance", 79], ["Wind H2, H4, T2, C−4, O−45: 26-68 %", 68], ["Tailwind T4", 92]].reverse();
@@ -393,7 +397,7 @@ s.addText([
   { text: "Belt factor 1.66", options: { bullet: { indent: 16 }, breakLine: true } },
   { text: "Limit: at the full setting in a 4 m/s crosswind or oblique wind on the advancing side, the motor would exceed its peak rating (up to 171 %, C+4). The operating envelope holds the setting below full rated speed in such winds.", options: { bullet: { indent: 16 }, color: HEX.muted } },
 ], { x: 8.35, y: 1.5, w: 4.48, h: 5.1, fontSize: 14, color: HEX.text, margin: 0, valign: "top", paraSpaceAfter: 8, isTextBox: true, objectName: "drive notes" });
-evidence(s, [["design point", L.dp], ["evidence pack", L.pack]]);
+evidence(s, [["drive margin (drive_margin_wind_v21_3.md)", L.drive], ["design point", L.dp]]);
 s.addNotes("At hover the motor draws 75 % of its 41.4 A peak rating (read as a 10 s rating), 79 % with the +5 % grid allowance on power; the belt factor 1.66 is also at the central power. At the pessimistic edge of the prediction band the motor reaches its peak rating: about 107 % of the 41.4 A peak, 112 % with the +5 % grid allowance. Wind cases H2, H4, T2, C-4 and O-45 need 26-68 %; the 4 m/s tailwind needs 92 %. At the full rated setting, a 4 m/s crosswind or oblique wind on the advancing side (C+4, O+45) needs more than the motor's peak rating (up to 171 %, C+4 with the grid allowance), with thrust far above hover; the operating envelope holds the setting below full rated speed in such winds. Source: docs/report/drive_margin_wind_v21_3.md.");
 
 // ===== 12. CAD
@@ -411,12 +415,12 @@ s.addText("Sheet 06: turntable and insert", { x: 5.4, y: shY + shH - 0.45, w: 4.
 bigNumber(s, 10.15, shY, 2.7, "0", "collisions at 36 rotor angles × 8 turntable angles", HEX.green, "collisions");
 s.addText([
   { text: "Parametric AutoLISP model", options: { bullet: { indent: 14 }, breakLine: true } },
-  { text: "9 manufacturing drawings", options: { bullet: { indent: 14 }, breakLine: true } },
+  { text: "9 drawing sheets (8 drawings and a parts list)", options: { bullet: { indent: 14 }, breakLine: true } },
   { text: "STEP, 115 bodies", options: { bullet: { indent: 14 }, breakLine: true } },
   { text: "Two-plane balance: static unbalance 0", options: { bullet: { indent: 14 } } },
 ], { x: 10.15, y: shY + 1.75, w: 2.7, h: 2.45, fontSize: 13, color: HEX.text, margin: 0, valign: "top", paraSpaceAfter: 6, isTextBox: true, objectName: "CAD facts" });
 evidence(s, [["STEP model", L.step], ["sheet 05", L.s05], ["sheet 06", L.s06]]);
-s.addNotes("The CAD is generated from source, so every number is reproducible. 112 solids; a collision sweep at 36 rotor angles and 8 turntable angles finds no interference; nine manufacturing drawings; STEP export with 115 bodies.");
+s.addNotes("The CAD is generated from source, so every number is reproducible. 112 solids; a collision sweep at 36 rotor angles and 8 turntable angles finds no interference; nine drawing sheets (eight drawings and a parts list); STEP export with 115 bodies.");
 
 // ===== 13. DFMA
 s = S("Build");

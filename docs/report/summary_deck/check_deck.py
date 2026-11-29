@@ -162,10 +162,14 @@ URL = {  # docs/report/EVIDENCE_LINKS.md on cad-v21_3 (11ed519), every ID checke
     "s01": "https://drive.google.com/file/d/1zu4575yfFJHR-Qjlp3r4w8FkgG6QKrXs/view",
     "s05": "https://drive.google.com/file/d/1SxQK8GqROz7A8a_MPaexL9HR8ike-kJk/view",
     "s06": "https://drive.google.com/file/d/1YHAA8xEAxlOD49wGYiZ1jS2hOroNJBXy/view",
+    # GitHub copies on main for files the Drive pack does not hold (Atharva, 30 Nov; HTTP 200 signed out, 30 Nov)
+    "unum": "https://github.com/Atharva-Sharma7/Cyclorotor-IITB/blob/main/cfd/results/unum_v21_3.txt",
+    "drive": "https://github.com/Atharva-Sharma7/Cyclorotor-IITB/blob/main/docs/report/drive_margin_wind_v21_3.md",
+    "results": "https://github.com/Atharva-Sharma7/Cyclorotor-IITB/blob/main/tools/fea/rerun_2026_11_26/RESULTS_v21_3.md",
 }
 LINKS = {  # the links each slide must carry, and no others
     1: set(), 2: {"dp"}, 3: {"s01", "step"}, 4: {"s05"}, 5: {"index", "repo"}, 6: {"of", "flhover"},
-    7: {"revs", "history"}, 8: {"wind", "cmp"}, 9: {"cmp", "of"}, 10: {"fe"}, 11: {"dp", "pack"},
+    7: {"revs", "unum"}, 8: {"wind", "cmp"}, 9: {"cmp", "of"}, 10: {"results", "fe"}, 11: {"drive", "dp"},
     12: {"step", "s05", "s06"}, 13: {"plan", "bom"}, 14: {"plan", "bom"}, 15: {"dp", "mass"}, 16: {"pack", "repo"},
 }
 EVIDENCE_ROW = range(2, 16)  # result slides carry an "Evidence:" row
@@ -188,7 +192,7 @@ EXPECT = {
         "Pareto front · constrained design optimisation · one-factor-at-a-time study", "digital-mock-up collision sweep",
         "URANS k-ω SST · Grid Convergence Index · RSS uncertainty budget (ASME V&V 20 style)",
         "critical-plane Goodman · Campbell / Dunkerley / Rayleigh · ISO 21940-11 balancing", "PD / PI control",
-        "ISO 286 fits", "9 drawings · STEP · assembly plan", "Two-code CFD", "Build package"],
+        "ISO 286 fits", "9 drawing sheets · STEP · assembly plan", "Two-code CFD", "Build package"],
     6: ["Two independent CFD codes agree within 0.4 %", "−0.4 %",
         "OpenFOAM 15.61 N vs Fluent 15.68 N, hover at 2495 rpm, 2D", "OpenFOAM 14", "Ansys Fluent 2026 R1",
         "2D URANS, k-ω SST", "rotating cage + 4 pitching zones, sliding interfaces", "sliding mesh, pitch law in a UDF",
@@ -227,7 +231,7 @@ EXPECT = {
          "with +25 % compliance; pre-set trimmed on the rig",
          "Crank Goodman map: slip fit, design case (table: as-drawn press fit, bound case)",
          "Turntable insert Goodman map: design case (table: bound case)", "FE fatigue maps"],
-    11: ["The drive runs inside its maker ratings at hover",
+    11: ["The drive runs inside its maker ratings at the central prediction",
          "Vectoring: 90° step to 90 % in 0.87 s (PD control, encoder)",
          "Speed governor holds 2495 rpm within 2.5-4.7 rpm for ±10 % torque steps", "Belt factor 1.66",
          "Limit: at the full setting in a 4 m/s crosswind or oblique wind on the advancing side, the motor would exceed "
@@ -236,7 +240,7 @@ EXPECT = {
          "Hover, central", "Hover, +5 % grid allowance", "Wind H2, H4, T2, C−4, O−45: 26-68 %", "Tailwind T4",
          "Motor current, % of the 41.4 A peak rating (100 % = peak)", 75, 79, 68, 92],
     12: ["112 parts, zero interferences over a full revolution", "collisions at 36 rotor angles × 8 turntable angles",
-         "Parametric AutoLISP model", "9 manufacturing drawings", "STEP, 115 bodies",
+         "Parametric AutoLISP model", "9 drawing sheets (8 drawings and a parts list)", "STEP, 115 bodies",
          "Two-plane balance: static unbalance 0", "Sheet 05: crank, pitch rod and cross-pin",
          "Sheet 06: turntable and insert"],
     13: ["Designed to be built: few unique parts, simple processes", "530.8 g",
@@ -299,7 +303,9 @@ EXTRA = {
     4: {360: "brief §4 notes: vectoring through 360°"},
     7: {13.69: "design_point_v21_3.json T_lit_band_N: band with the conservative 2.6 %",
         16.04: "design_point_v21_3.json T_lit_band_N: band with the conservative 2.6 %",
-        2.601: "design_point_v21_3.json T_lit_band_N: T/W low edge with the conservative 2.6 %"},
+        2.580: "T/W low edge with the conservative 2.6 %: 13.69 N / (540.9 g x 9.80665), rounded down "
+               "(Atharva, 30 Nov; replaces 2.601, which was for an earlier mass)",
+        540.9: "brief §15: expected build"},
     8: {11.5: "fluent/wind/4m/COMPARISON.md: matched set-up 11.47° off the thrust axis",
         -42: "post_OF1_OF2.txt / cfd/results/SUMMARY_v21_3.md: OpenFOAM −42 %"},
     9: {0.58: "cfd/results/SUMMARY_v21_3.md: T/W x 0.58 at −42 %", 2.607: "brief §2", 2.797: "brief §2"},
@@ -313,6 +319,8 @@ EXTRA = {
 # Strings the speaker notes must contain (facts the review found missing or wrong, 30 Nov).
 EXPECT_NOTES = {
     2: ["at 2485 rpm, the low end of the governed 2495 ± 10 rpm"],
+    7: ["T/W low edge 2.580"],
+    12: ["nine drawing sheets (eight drawings and a parts list)"],
     10: ["2.88 / 2.74 with Kf 1", "15-30 N/µm", "7.5 N/µm"],
     11: ["about 107 % of the 41.4 A peak", "112 % with the +5 % grid allowance", "up to 171 %"],
 }
@@ -330,6 +338,7 @@ FORBIDDEN = [  # in slide text and notes
     (r"\bThe one limit\b", "the hover high edge also reaches the motor peak rating (drive_margin_wind_v21_3.md)"),
     (r"met at nominal cage stiffness", "RESULTS_v21_3.md §2: 30 rpm short with 7.5 N/µm seats"),
     (r"2\.74 with Kf 1; meets if", "the 1.9 limit is 2.88 / 1.5, the design case (RESULTS_v21_3.md §3)"),
+    (r"\b(?:9|nine) (?:manufacturing )?drawings\b", "sheet 09 is a parts list: 9 drawing sheets, 8 drawings"),
 ]
 
 
