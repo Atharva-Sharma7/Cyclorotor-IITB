@@ -1,0 +1,126 @@
+B_K7.5   G  5000  dofs 4302  43 s  bound first True all True  |G|/2Om 0.9988  slack 0.08 Hz  rod N [-24. -24. -24. -24.]
+    T01     37.20 Hz     (band 37.17-37.23, share 1.00)  1P  10.1  2P  55.1  3P  70.0  4P  77.5  worst  10.1 % vs 1P
+    WB1     37.28 Hz     (band 37.15-37.41, share 1.00)  1P   9.7  2P  54.8  3P  69.9  4P  77.4  worst   9.7 % vs 1P  <10 %
+    WF1     81.78 Hz     (band 81.72-81.83, share 1.00)  1P  96.0  2P   1.3  3P  34.2  4P  50.7  worst   1.3 % vs 2P  <10 %
+    WB2     96.40 Hz     (band 96.29-96.51, share 1.00)  1P 130.6  2P  15.3  3P  22.3  4P  41.7  worst  15.3 % vs 2P
+    T02    103.35 Hz     (band 103.35-103.35, share 1.00)  1P 147.5  2P  23.8  3P  16.8  4P  37.6  worst  16.8 % vs 3P
+    A01    107.36 Hz     (band 107.31-107.40, share 1.00)  1P 157.3  2P  28.6  3P  13.6  4P  35.2  worst  13.6 % vs 3P
+    D21    141.97 Hz rot (band 141.95-141.99, share 0.95)  1P 240.0  2P  70.0  3P  13.3  4P  14.3  worst  13.3 % vs 3P
+    T03    159.53 Hz     (band 159.49-159.57, share 0.97)  1P 282.2  2P  91.1  3P  27.4  4P   3.7  worst   3.7 % vs 4P  <10 %
+    WB3    160.65 Hz     (band 160.53-160.77, share 1.00)  1P 284.5  2P  92.2  3P  28.2  4P   3.0  worst   3.0 % vs 4P  <10 %
+    D22    160.65 Hz rot (band 160.58-160.73, share 1.00)  1P 285.0  2P  92.5  3P  28.3  4P   3.1  worst   3.1 % vs 4P  <10 %
+    WF2    178.34 Hz     (band 178.12-178.57, share 1.00)  1P 327.7  2P 113.9  3P  42.6  4P   6.9  worst   6.9 % vs 4P  <10 %
+    crossings: T0 4P @611 rpm (40.8 Hz); T0 3P @812 rpm (40.6 Hz); WB 4P @840 rpm (56.0 Hz); WB 3P @1072 rpm (53.6 Hz); WF 4P @1092 rpm (72.8 Hz); T0 2P @1204 rpm (40.1 Hz); WB 2P @1478 rpm (49.3 Hz); WF 3P @1516 rpm (75.8 Hz); A0 4P @1543 rpm (102.9 Hz); A0 4P @1560 rpm (104.0 Hz); WB 4P @1605 rpm (107.0 Hz); WB 3P @2034 rpm (101.7 Hz); T0 3P @2065 rpm (103.3 Hz); A0 3P @2114 rpm (105.7 Hz); T0 1P @2272 rpm (37.9 Hz); WB 1P @2348 rpm (39.1 Hz); T0 4P @2386 rpm (159.1 Hz); WB 4P @2423 rpm (161.5 Hz); WF 2P @2445 rpm (81.5 Hz)
+B_K15    G  5000  dofs 4302  45 s  bound first True all True  |G|/2Om 0.9984  slack 0.08 Hz  rod N [-24. -24. -24. -24.]
+    T01     37.20 Hz     (band 37.17-37.23, share 1.00)  1P  10.1  2P  55.1  3P  70.0  4P  77.5  worst  10.1 % vs 1P
+    WB1     39.35 Hz     (band 39.23-39.48, share 1.00)  1P   4.7  2P  52.3  3P  68.2  4P  76.2  worst   4.7 % vs 1P  <10 %
+    WF1     84.68 Hz     (band 84.62-84.73, share 1.00)  1P 103.0  2P   1.5  3P  31.9  4P  48.9  worst   1.5 % vs 2P  <10 %
+    WB2     96.46 Hz     (band 96.35-96.57, share 1.00)  1P 130.8  2P  15.4  3P  22.3  4P  41.7  worst  15.4 % vs 2P
+    T02    103.35 Hz     (band 103.35-103.35, share 1.00)  1P 147.6  2P  23.8  3P  16.8  4P  37.6  worst  16.8 % vs 3P
+    A01    107.36 Hz     (band 107.31-107.40, share 1.00)  1P 157.3  2P  28.6  3P  13.6  4P  35.2  worst  13.6 % vs 3P
+    D21    141.97 Hz rot (band 141.95-142.00, share 0.94)  1P 240.0  2P  70.0  3P  13.3  4P  14.3  worst  13.3 % vs 3P
+    T03    159.53 Hz     (band 159.49-159.58, share 0.97)  1P 282.2  2P  91.1  3P  27.4  4P   3.7  worst   3.7 % vs 4P  <10 %
+    D22    160.65 Hz rot (band 160.58-160.73, share 1.00)  1P 285.0  2P  92.5  3P  28.3  4P   3.1  worst   3.1 % vs 4P  <10 %
+    WB3    161.96 Hz     (band 161.84-162.08, share 1.00)  1P 287.6  2P  93.8  3P  29.2  4P   2.2  worst   2.2 % vs 4P  <10 %
+    WF2    178.42 Hz     (band 178.19-178.64, share 1.00)  1P 327.9  2P 113.9  3P  42.6  4P   7.0  worst   7.0 % vs 4P  <10 %
+    crossings: T0 4P @611 rpm (40.8 Hz); T0 3P @812 rpm (40.6 Hz); WB 4P @869 rpm (57.9 Hz); WB 3P @1109 rpm (55.5 Hz); WF 4P @1136 rpm (75.7 Hz); T0 2P @1204 rpm (40.1 Hz); WB 2P @1528 rpm (50.9 Hz); A0 4P @1543 rpm (102.9 Hz); A0 4P @1560 rpm (104.0 Hz); WF 3P @1579 rpm (78.9 Hz); WB 4P @1606 rpm (107.1 Hz); WB 3P @2035 rpm (101.8 Hz); T0 3P @2065 rpm (103.3 Hz); A0 3P @2114 rpm (105.7 Hz); T0 1P @2272 rpm (37.9 Hz); T0 4P @2386 rpm (159.1 Hz); WB 1P @2419 rpm (40.3 Hz); WB 4P @2439 rpm (162.6 Hz); WF 2P @2549 rpm (85.0 Hz)
+B_K30    G  5000  dofs 4302  47 s  bound first True all True  |G|/2Om 0.9984  slack 0.08 Hz  rod N [-24. -24. -24. -24.]
+    T01     37.20 Hz     (band 37.17-37.23, share 1.00)  1P  10.1  2P  55.1  3P  70.0  4P  77.5  worst  10.1 % vs 1P
+    WB1     40.47 Hz     (band 40.34-40.60, share 1.00)  1P   2.0  2P  51.0  3P  67.3  4P  75.5  worst   2.0 % vs 1P  <10 %
+    WF1     86.26 Hz     (band 86.20-86.32, share 1.00)  1P 106.8  2P   3.4  3P  30.6  4P  48.0  worst   3.4 % vs 2P  <10 %
+    WB2     96.50 Hz     (band 96.38-96.61, share 1.00)  1P 130.9  2P  15.4  3P  22.2  4P  41.7  worst  15.4 % vs 2P
+    T02    103.35 Hz     (band 103.35-103.36, share 1.00)  1P 147.6  2P  23.8  3P  16.8  4P  37.6  worst  16.8 % vs 3P
+    A01    107.36 Hz     (band 107.31-107.40, share 1.00)  1P 157.3  2P  28.6  3P  13.6  4P  35.2  worst  13.6 % vs 3P
+    D21    141.98 Hz rot (band 141.95-142.00, share 0.94)  1P 240.0  2P  70.0  3P  13.3  4P  14.3  worst  13.3 % vs 3P
+    T03    159.54 Hz     (band 159.49-159.58, share 0.97)  1P 282.2  2P  91.1  3P  27.4  4P   3.7  worst   3.7 % vs 4P  <10 %
+    D22    160.65 Hz rot (band 160.58-160.73, share 1.00)  1P 285.0  2P  92.5  3P  28.3  4P   3.1  worst   3.1 % vs 4P  <10 %
+    WB3    162.70 Hz     (band 162.59-162.82, share 1.00)  1P 289.4  2P  94.7  3P  29.8  4P   1.7  worst   1.7 % vs 4P  <10 %
+    WF2    178.46 Hz     (band 178.23-178.68, share 1.00)  1P 328.0  2P 114.0  3P  42.7  4P   7.0  worst   7.0 % vs 4P  <10 %
+    crossings: T0 4P @611 rpm (40.8 Hz); T0 3P @812 rpm (40.6 Hz); WB 4P @885 rpm (59.0 Hz); WB 3P @1129 rpm (56.5 Hz); WF 4P @1160 rpm (77.4 Hz); T0 2P @1204 rpm (40.1 Hz); A0 4P @1543 rpm (102.9 Hz); WB 2P @1554 rpm (51.8 Hz); A0 4P @1560 rpm (104.0 Hz); WB 4P @1607 rpm (107.1 Hz); WF 3P @1613 rpm (80.7 Hz); WB 3P @2036 rpm (101.8 Hz); T0 3P @2065 rpm (103.3 Hz); A0 3P @2114 rpm (105.7 Hz); T0 1P @2272 rpm (37.9 Hz); T0 4P @2386 rpm (159.1 Hz); WB 4P @2449 rpm (163.3 Hz); WB 1P @2457 rpm (41.0 Hz); WF 2P @2607 rpm (86.9 Hz)
+B_K4.1   G  5000  dofs 4302  45 s  bound first True all True  |G|/2Om 0.9992  slack 0.08 Hz  rod N [-24. -24. -24. -24.]
+    WB1     34.22 Hz     (band 34.10-34.35, share 1.00)  1P  17.1  2P  58.5  3P  72.4  4P  79.3  worst  17.1 % vs 1P
+    T01     37.21 Hz     (band 37.17-37.24, share 1.00)  1P  10.1  2P  55.0  3P  70.0  4P  77.5  worst  10.1 % vs 1P
+    WF1     77.59 Hz     (band 77.54-77.65, share 0.99)  1P  86.0  2P   6.4  3P  37.6  4P  53.2  worst   6.4 % vs 2P  <10 %
+    WB2     96.31 Hz     (band 96.20-96.42, share 1.00)  1P 130.4  2P  15.2  3P  22.4  4P  41.8  worst  15.2 % vs 2P
+    T02    103.35 Hz     (band 103.35-103.35, share 1.00)  1P 147.5  2P  23.8  3P  16.8  4P  37.6  worst  16.8 % vs 3P
+    A01    107.36 Hz     (band 107.31-107.40, share 1.00)  1P 157.3  2P  28.6  3P  13.6  4P  35.2  worst  13.6 % vs 3P
+    D21    141.96 Hz rot (band 141.94-141.99, share 0.95)  1P 240.0  2P  70.0  3P  13.3  4P  14.3  worst  13.3 % vs 3P
+    WB3    158.89 Hz     (band 158.77-159.01, share 1.00)  1P 280.3  2P  90.1  3P  26.8  4P   4.0  worst   4.0 % vs 4P  <10 %
+    T03    159.53 Hz     (band 159.49-159.57, share 0.97)  1P 282.2  2P  91.1  3P  27.4  4P   3.7  worst   3.7 % vs 4P  <10 %
+    D22    160.65 Hz rot (band 160.58-160.73, share 1.00)  1P 285.0  2P  92.5  3P  28.3  4P   3.1  worst   3.1 % vs 4P  <10 %
+    WF2    178.24 Hz     (band 178.01-178.46, share 1.00)  1P 327.5  2P 113.7  3P  42.5  4P   6.9  worst   6.9 % vs 4P  <10 %
+    crossings: T0 4P @611 rpm (40.8 Hz); WB 4P @796 rpm (53.1 Hz); T0 3P @812 rpm (40.6 Hz); WB 3P @1018 rpm (50.9 Hz); WF 4P @1028 rpm (68.5 Hz); T0 2P @1204 rpm (40.1 Hz); WB 2P @1406 rpm (46.9 Hz); WF 3P @1426 rpm (71.3 Hz); A0 4P @1543 rpm (102.9 Hz); A0 4P @1560 rpm (104.0 Hz); WB 4P @1603 rpm (106.9 Hz); WB 3P @2032 rpm (101.6 Hz); T0 3P @2065 rpm (103.3 Hz); A0 3P @2114 rpm (105.7 Hz); WB 1P @2242 rpm (37.4 Hz); T0 1P @2272 rpm (37.9 Hz); WF 2P @2297 rpm (76.6 Hz); T0 4P @2386 rpm (159.1 Hz); WB 4P @2401 rpm (160.1 Hz)
+B_Faud   G  5000  dofs 4302  44 s  bound first True all True  |G|/2Om 0.9988  slack 0.08 Hz  rod N [-24. -24. -24. -24.]
+    WB1     35.88 Hz     (band 35.75-36.00, share 1.00)  1P  13.1  2P  56.5  3P  71.0  4P  78.3  worst  13.1 % vs 1P
+    T01     37.19 Hz     (band 37.16-37.22, share 1.00)  1P  10.1  2P  55.1  3P  70.0  4P  77.5  worst  10.1 % vs 1P
+    WF1     79.60 Hz     (band 79.55-79.65, share 0.97)  1P  90.8  2P   4.0  3P  36.0  4P  52.0  worst   4.0 % vs 2P  <10 %
+    WB2     96.30 Hz     (band 96.19-96.41, share 1.00)  1P 130.4  2P  15.2  3P  22.4  4P  41.8  worst  15.2 % vs 2P
+    T02    103.35 Hz     (band 103.35-103.35, share 1.00)  1P 147.5  2P  23.8  3P  16.8  4P  37.6  worst  16.8 % vs 3P
+    A01    107.36 Hz     (band 107.31-107.40, share 1.00)  1P 157.3  2P  28.6  3P  13.6  4P  35.2  worst  13.6 % vs 3P
+    D21    141.97 Hz rot (band 141.94-141.99, share 0.95)  1P 240.0  2P  70.0  3P  13.3  4P  14.3  worst  13.3 % vs 3P
+    T03    159.53 Hz     (band 159.49-159.57, share 0.97)  1P 282.2  2P  91.1  3P  27.4  4P   3.7  worst   3.7 % vs 4P  <10 %
+    WB3    159.55 Hz     (band 159.43-159.67, share 1.00)  1P 281.9  2P  90.9  3P  27.3  4P   3.6  worst   3.6 % vs 4P  <10 %
+    D22    160.65 Hz rot (band 160.58-160.73, share 1.00)  1P 285.0  2P  92.5  3P  28.3  4P   3.1  worst   3.1 % vs 4P  <10 %
+    WF2    178.22 Hz     (band 178.00-178.45, share 1.00)  1P 327.4  2P 113.7  3P  42.5  4P   6.9  worst   6.9 % vs 4P  <10 %
+    crossings: T0 4P @611 rpm (40.8 Hz); T0 3P @812 rpm (40.6 Hz); WB 4P @819 rpm (54.6 Hz); WB 3P @1046 rpm (52.3 Hz); WF 4P @1060 rpm (70.6 Hz); T0 2P @1204 rpm (40.1 Hz); WB 2P @1444 rpm (48.1 Hz); WF 3P @1470 rpm (73.5 Hz); A0 4P @1543 rpm (102.9 Hz); A0 4P @1560 rpm (104.0 Hz); WB 4P @1603 rpm (106.9 Hz); WB 3P @2032 rpm (101.6 Hz); T0 3P @2065 rpm (103.3 Hz); A0 3P @2114 rpm (105.7 Hz); T0 1P @2272 rpm (37.9 Hz); WB 1P @2299 rpm (38.3 Hz); WF 2P @2368 rpm (78.9 Hz); T0 4P @2386 rpm (159.1 Hz); WB 4P @2409 rpm (160.6 Hz)
+B_K7.5   G  9000  dofs 4302  44 s  bound first True all True  |G|/2Om 0.9991  slack 0.08 Hz  rod N [-24. -24. -24. -24.]
+    WB1     42.88 Hz     (band 42.76-43.00, share 1.00)  1P   2.4  2P  48.1  3P  65.4  4P  74.0  worst   2.4 % vs 1P  <10 %
+    T01     45.50 Hz     (band 45.47-45.52, share 1.00)  1P   8.9  2P  45.0  3P  63.4  4P  72.5  worst   8.9 % vs 1P  <10 %
+    WF1     85.70 Hz     (band 85.64-85.75, share 0.99)  1P 105.4  2P   2.7  3P  31.1  4P  48.3  worst   2.7 % vs 2P  <10 %
+    WB2     99.68 Hz     (band 99.58-99.79, share 1.00)  1P 138.5  2P  19.3  3P  19.7  4P  39.8  worst  19.3 % vs 2P
+    A01    107.15 Hz     (band 107.10-107.20, share 1.00)  1P 156.8  2P  28.4  3P  13.8  4P  35.4  worst  13.8 % vs 3P
+    T02    110.80 Hz     (band 110.79-110.82, share 1.00)  1P 165.4  2P  32.7  3P  10.8  4P  33.1  worst  10.8 % vs 3P
+    D21    157.92 Hz rot (band 157.84-157.99, share 1.00)  1P 278.4  2P  89.2  3P  26.1  4P   4.7  worst   4.7 % vs 4P  <10 %
+    WF2    179.38 Hz     (band 179.16-179.60, share 1.00)  1P 330.2  2P 115.1  3P  43.4  4P   7.5  worst   7.5 % vs 4P  <10 %
+    D22    186.35 Hz rot (band 186.32-186.38, share 0.95)  1P 346.3  2P 123.1  3P  48.8  4P  11.6  worst  11.6 % vs 4P
+    WB3    196.95 Hz     (band 196.77-197.13, share 1.00)  1P 371.3  2P 135.7  3P  57.1  4P  17.8  worst  17.8 % vs 4P
+    crossings: T0 4P @720 rpm (48.0 Hz); WB 4P @897 rpm (59.8 Hz); T0 3P @957 rpm (47.9 Hz); WB 3P @1147 rpm (57.3 Hz); WF 4P @1158 rpm (77.2 Hz); T0 2P @1422 rpm (47.4 Hz); A0 4P @1552 rpm (103.5 Hz); WB 2P @1586 rpm (52.9 Hz); WF 3P @1606 rpm (80.3 Hz); WB 4P @1639 rpm (109.3 Hz); T0 4P @1648 rpm (109.9 Hz); WB 3P @2083 rpm (104.1 Hz); A0 3P @2109 rpm (105.5 Hz); T0 3P @2209 rpm (110.4 Hz); WB 1P @2541 rpm (42.3 Hz); WF 2P @2586 rpm (86.2 Hz); T0 1P @2699 rpm (45.0 Hz)
+B_K15    G  9000  dofs 4302  44 s  bound first True all True  |G|/2Om 0.9986  slack 0.08 Hz  rod N [-24. -24. -24. -24.]
+    T01     45.49 Hz     (band 45.46-45.51, share 1.00)  1P   8.9  2P  45.1  3P  63.4  4P  72.5  worst   8.9 % vs 1P  <10 %
+    WB1     45.50 Hz     (band 45.38-45.62, share 1.00)  1P   8.7  2P  44.9  3P  63.3  4P  72.5  worst   8.7 % vs 1P  <10 %
+    WF1     89.15 Hz     (band 89.09-89.21, share 0.99)  1P 113.7  2P   6.8  3P  28.3  4P  46.2  worst   6.8 % vs 2P  <10 %
+    WB2     99.96 Hz     (band 99.85-100.06, share 1.00)  1P 139.2  2P  19.6  3P  19.5  4P  39.6  worst  19.5 % vs 3P
+    A01    107.15 Hz     (band 107.10-107.20, share 1.00)  1P 156.8  2P  28.4  3P  13.8  4P  35.3  worst  13.8 % vs 3P
+    T02    110.80 Hz     (band 110.79-110.82, share 1.00)  1P 165.4  2P  32.7  3P  10.8  4P  33.1  worst  10.8 % vs 3P
+    D21    157.92 Hz rot (band 157.85-157.99, share 1.00)  1P 278.4  2P  89.2  3P  26.1  4P   4.7  worst   4.7 % vs 4P  <10 %
+    WF2    179.52 Hz     (band 179.30-179.74, share 1.00)  1P 330.5  2P 115.3  3P  43.5  4P   7.6  worst   7.6 % vs 4P  <10 %
+    D22    186.36 Hz rot (band 186.33-186.39, share 0.95)  1P 346.3  2P 123.1  3P  48.8  4P  11.6  worst  11.6 % vs 4P
+    WB3    197.79 Hz     (band 197.61-197.97, share 1.00)  1P 373.3  2P 136.7  3P  57.8  4P  18.3  worst  18.3 % vs 4P
+    crossings: T0 4P @720 rpm (48.0 Hz); WB 4P @933 rpm (62.2 Hz); T0 3P @957 rpm (47.9 Hz); WB 3P @1192 rpm (59.6 Hz); WF 4P @1211 rpm (80.7 Hz); T0 2P @1422 rpm (47.4 Hz); A0 4P @1552 rpm (103.5 Hz); WB 4P @1643 rpm (109.5 Hz); WB 2P @1648 rpm (54.9 Hz); T0 4P @1648 rpm (109.9 Hz); WF 3P @1681 rpm (84.1 Hz); WB 3P @2088 rpm (104.4 Hz); A0 3P @2109 rpm (105.5 Hz); T0 3P @2209 rpm (110.4 Hz); WB 1P @2633 rpm (43.9 Hz); T0 1P @2698 rpm (45.0 Hz); WF 2P @2712 rpm (90.4 Hz)
+B_K30    G  9000  dofs 4302  44 s  bound first True all True  |G|/2Om 0.9986  slack 0.08 Hz  rod N [-24. -24. -24. -24.]
+    T01     45.49 Hz     (band 45.46-45.51, share 1.00)  1P   8.9  2P  45.1  3P  63.4  4P  72.5  worst   8.9 % vs 1P  <10 %
+    WB1     46.93 Hz     (band 46.81-47.04, share 1.00)  1P  12.1  2P  43.2  3P  62.1  4P  71.6  worst  12.1 % vs 1P
+    WF1     91.05 Hz     (band 90.99-91.11, share 1.00)  1P 118.2  2P   9.1  3P  26.8  4P  45.1  worst   9.1 % vs 2P  <10 %
+    WB2    100.12 Hz     (band 100.01-100.22, share 1.00)  1P 139.6  2P  19.8  3P  19.3  4P  39.5  worst  19.3 % vs 3P
+    A01    107.15 Hz     (band 107.10-107.20, share 1.00)  1P 156.8  2P  28.4  3P  13.8  4P  35.3  worst  13.8 % vs 3P
+    T02    110.81 Hz     (band 110.79-110.82, share 1.00)  1P 165.4  2P  32.7  3P  10.8  4P  33.1  worst  10.8 % vs 3P
+    D21    157.92 Hz rot (band 157.85-157.99, share 1.00)  1P 278.4  2P  89.2  3P  26.1  4P   4.7  worst   4.7 % vs 4P  <10 %
+    WF2    179.60 Hz     (band 179.38-179.82, share 1.00)  1P 330.7  2P 115.4  3P  43.6  4P   7.7  worst   7.7 % vs 4P  <10 %
+    D22    186.36 Hz rot (band 186.33-186.40, share 0.95)  1P 346.3  2P 123.2  3P  48.8  4P  11.6  worst  11.6 % vs 4P
+    WB3    198.27 Hz     (band 198.09-198.45, share 1.00)  1P 374.5  2P 137.2  3P  58.2  4P  18.6  worst  18.6 % vs 4P
+    crossings: T0 4P @720 rpm (48.0 Hz); WB 4P @953 rpm (63.5 Hz); T0 3P @957 rpm (47.9 Hz); WB 3P @1217 rpm (60.9 Hz); WF 4P @1241 rpm (82.7 Hz); T0 2P @1422 rpm (47.4 Hz); A0 4P @1552 rpm (103.5 Hz); WB 4P @1645 rpm (109.7 Hz); T0 4P @1648 rpm (109.9 Hz); WB 2P @1681 rpm (56.0 Hz); WF 3P @1723 rpm (86.2 Hz); WB 3P @2091 rpm (104.5 Hz); A0 3P @2109 rpm (105.5 Hz); T0 3P @2209 rpm (110.4 Hz); WB 1P @2682 rpm (44.7 Hz); T0 1P @2699 rpm (45.0 Hz)
+B_K4.1   G  9000  dofs 4302  41 s  bound first True all True  |G|/2Om 0.9995  slack 0.08 Hz  rod N [-24. -24. -24. -24.]
+    WB1     39.09 Hz     (band 38.98-39.21, share 1.00)  1P   5.3  2P  52.7  3P  68.4  4P  76.3  worst   5.3 % vs 1P  <10 %
+    T01     45.49 Hz     (band 45.47-45.51, share 1.00)  1P   8.9  2P  45.1  3P  63.4  4P  72.5  worst   8.9 % vs 1P  <10 %
+    WF1     80.84 Hz     (band 80.79-80.89, share 1.00)  1P  93.8  2P   2.5  3P  35.0  4P  51.2  worst   2.5 % vs 2P  <10 %
+    WB2     99.32 Hz     (band 99.22-99.43, share 1.00)  1P 137.7  2P  18.8  3P  20.0  4P  40.0  worst  18.8 % vs 2P
+    A01    107.15 Hz     (band 107.10-107.20, share 1.00)  1P 156.8  2P  28.4  3P  13.8  4P  35.4  worst  13.8 % vs 3P
+    T02    110.80 Hz     (band 110.79-110.81, share 1.00)  1P 165.4  2P  32.7  3P  10.8  4P  33.1  worst  10.8 % vs 3P
+    D21    157.92 Hz rot (band 157.84-157.99, share 1.00)  1P 278.4  2P  89.2  3P  26.1  4P   4.7  worst   4.7 % vs 4P  <10 %
+    WF2    179.19 Hz     (band 178.97-179.42, share 1.00)  1P 329.7  2P 114.9  3P  43.2  4P   7.4  worst   7.4 % vs 4P  <10 %
+    D22    186.34 Hz rot (band 186.31-186.37, share 0.95)  1P 346.3  2P 123.1  3P  48.8  4P  11.6  worst  11.6 % vs 4P
+    WB3    195.84 Hz     (band 195.66-196.02, share 1.00)  1P 368.6  2P 134.3  3P  56.2  4P  17.2  worst  17.2 % vs 4P
+    crossings: T0 4P @720 rpm (48.0 Hz); WB 4P @844 rpm (56.3 Hz); T0 3P @957 rpm (47.9 Hz); WB 3P @1081 rpm (54.0 Hz); WF 4P @1083 rpm (72.2 Hz); T0 2P @1422 rpm (47.4 Hz); WB 2P @1497 rpm (49.9 Hz); WF 3P @1500 rpm (75.0 Hz); A0 4P @1552 rpm (103.5 Hz); WB 4P @1634 rpm (108.9 Hz); T0 4P @1648 rpm (109.9 Hz); WB 3P @2077 rpm (103.8 Hz); A0 3P @2109 rpm (105.5 Hz); T0 3P @2209 rpm (110.4 Hz); WB 1P @2407 rpm (40.1 Hz); WF 2P @2412 rpm (80.4 Hz); T0 1P @2699 rpm (45.0 Hz)
+B_Faud   G  9000  dofs 4302  42 s  bound first True all True  |G|/2Om 0.9993  slack 0.08 Hz  rod N [-24. -24. -24. -24.]
+    WB1     41.13 Hz     (band 41.02-41.25, share 1.00)  1P   0.4  2P  50.2  3P  66.8  4P  75.1  worst   0.4 % vs 1P  <10 %
+    T01     45.49 Hz     (band 45.47-45.52, share 1.00)  1P   8.9  2P  45.1  3P  63.4  4P  72.5  worst   8.9 % vs 1P  <10 %
+    WF1     83.15 Hz     (band 83.10-83.21, share 1.00)  1P  99.3  2P   0.0  3P  33.1  4P  49.8  worst   0.0 % vs 2P  <10 %
+    WB2     99.37 Hz     (band 99.27-99.48, share 1.00)  1P 137.8  2P  18.9  3P  19.9  4P  40.0  worst  18.9 % vs 2P
+    A01    107.15 Hz     (band 107.10-107.20, share 1.00)  1P 156.8  2P  28.4  3P  13.8  4P  35.4  worst  13.8 % vs 3P
+    T02    110.80 Hz     (band 110.79-110.81, share 1.00)  1P 165.4  2P  32.7  3P  10.8  4P  33.1  worst  10.8 % vs 3P
+    D21    157.92 Hz rot (band 157.84-157.99, share 1.00)  1P 278.4  2P  89.2  3P  26.1  4P   4.7  worst   4.7 % vs 4P  <10 %
+    WF2    179.18 Hz     (band 178.96-179.41, share 1.00)  1P 329.7  2P 114.9  3P  43.2  4P   7.4  worst   7.4 % vs 4P  <10 %
+    D22    186.35 Hz rot (band 186.31-186.38, share 0.95)  1P 346.3  2P 123.1  3P  48.8  4P  11.6  worst  11.6 % vs 4P
+    WB3    196.15 Hz     (band 195.97-196.32, share 1.00)  1P 369.4  2P 134.7  3P  56.5  4P  17.3  worst  17.3 % vs 4P
+    crossings: T0 4P @720 rpm (48.0 Hz); WB 4P @872 rpm (58.1 Hz); T0 3P @957 rpm (47.9 Hz); WB 3P @1115 rpm (55.8 Hz); WF 4P @1120 rpm (74.6 Hz); T0 2P @1422 rpm (47.4 Hz); WB 2P @1544 rpm (51.5 Hz); WF 3P @1552 rpm (77.6 Hz); A0 4P @1552 rpm (103.5 Hz); WB 4P @1635 rpm (109.0 Hz); T0 4P @1648 rpm (109.9 Hz); WB 3P @2077 rpm (103.9 Hz); A0 3P @2109 rpm (105.5 Hz); T0 3P @2209 rpm (110.4 Hz); WB 1P @2479 rpm (41.3 Hz); WF 2P @2495 rpm (83.2 Hz); T0 1P @2699 rpm (45.0 Hz)
+link exit 0

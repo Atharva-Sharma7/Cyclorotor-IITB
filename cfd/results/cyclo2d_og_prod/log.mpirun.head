@@ -1,0 +1,60 @@
+/*---------------------------------------------------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Website:  https://openfoam.org
+    \\  /    A nd           | Version:  14
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+Build  : 14-a4867fc914c1
+Exec   : foamRun -parallel
+Date   : Nov 12 2026
+Time   : 13:35:58
+Host   : "Atharva-Windows"
+PID    : 2800
+I/O    : uncollated
+Case   : /home/atharva/OpenFOAM/atharva-14/run/cyclo2d_prod
+nProcs : 8
+Slaves : 
+7
+(
+"Atharva-Windows.2801"
+"Atharva-Windows.2802"
+"Atharva-Windows.2803"
+"Atharva-Windows.2804"
+"Atharva-Windows.2806"
+"Atharva-Windows.2807"
+"Atharva-Windows.2810"
+)
+
+Pstream initialised with:
+    floatTransfer      : false
+    nProcsSimpleSum    : 0
+    commsType          : nonBlocking
+    polling iterations : 0
+sigFpe : Enabling floating point exception trapping (FOAM_SIGFPE).
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 10)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+Create mesh for time = 0
+
+patchToPatch: Calculating couplings between ...
+    source patch rotorInterface with 560 faces and ...
+    target patch farInterface with 560 faces
+    Source min/average/max coverage = 1/1/1
+    Target min/average/max coverage = 1/1/1
+    Source average openness/error/depth/angle = 1.5500744e-16/2.7904647e-10/1.6146784e-11/2.6669451e-07
+    Source max openness/error/depth/angle = 6.3838923e-16/1.1950012e-09/5.9384727e-11/1.4787793e-06
+    2240 couplings calculated in 0.021975s
+patchToPatch: Calculating couplings between ...
+    source patch bladeDisc1 with 316 faces and ...
+    target patch rotorHole1 with 316 faces
+    Source min/average/max coverage = 1/1/1
+    Target min/average/max coverage = 1/1/1
+    Source average openness/error/depth/angle = 1.2298199e-16/0.00068731064/2.6383143e-05/1.9800057e-07
+    Source max openness/error/depth/angle = 3.9694009e-16/0.0014825267/5.6572903e-05/1.2074183e-06
+    1264 couplings calculated in 0.011417s
+patchToPatch: Calculating couplings between ...
+    source patch bladeDisc2 with 316 faces and ...

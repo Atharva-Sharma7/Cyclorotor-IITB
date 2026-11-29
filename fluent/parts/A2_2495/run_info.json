@@ -1,0 +1,21 @@
+{
+ "tag": "A2_2495",
+ "mesh": null,
+ "restart": "D:\\CYCLOROTOR\\fluent\\parts\\F2ext\\part03",
+ "libudf": "D:\\CYCLOROTOR\\fluent\\parts\\F2ext\\libudf",
+ "rpm": 2495.0,
+ "ramp": 1,
+ "deg": 0.5,
+ "ecc": 0.014,
+ "iters": 12,
+ "steps": 2160,
+ "parts": 3,
+ "session": 4,
+ "wind": 0.0,
+ "part_steps": [
+  720,
+  720,
+  720
+ ],
+ "chord": 0.07
+}

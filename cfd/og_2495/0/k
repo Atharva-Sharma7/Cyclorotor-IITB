@@ -1,0 +1,17 @@
+FoamFile
+{
+    format      ascii;
+    class       volScalarField;
+    location    "0";
+    object      k;
+}
+
+dimensions      [0 2 -2 0 0 0 0];
+internalField   uniform 0.123901;
+boundaryField
+{
+    #includeEtc "caseDicts/setConstraintTypes"
+    outer { type inletOutlet; inletValue uniform 0.123901; value uniform 0.123901; }
+    ".*" { type kqRWallFunction; value uniform 0.123901; }
+    frontAndBack { type empty; }
+}

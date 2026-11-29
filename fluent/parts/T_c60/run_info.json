@@ -1,0 +1,18 @@
+{
+ "tag": "T_c60",
+ "mesh": "..\\mesh\\cyclo2d_e14_c60.msh",
+ "restart": null,
+ "libudf": null,
+ "rpm": 2480,
+ "ramp": 1,
+ "deg": 1,
+ "ecc": 0.014,
+ "iters": 8,
+ "steps": 90,
+ "parts": 1,
+ "session": 4,
+ "part_steps": [
+  90
+ ],
+ "chord": 0.06
+}

@@ -1,0 +1,60 @@
+GAMG:  Solving for p, Initial residual = 0.02110334, Final residual = 0.00014743327, No Iterations 5
+GAMG:  Solving for p, Initial residual = 0.013233395, Final residual = 0.00010006628, No Iterations 4
+time step continuity errors : sum local = 2.4869594e-10, global = 5.2387065e-13
+GAMG:  Solving for p, Initial residual = 0.012125953, Final residual = 9.5149352e-05, No Iterations 4
+GAMG:  Solving for p, Initial residual = 0.0092131953, Final residual = 9.5653759e-08, No Iterations 35
+time step continuity errors : sum local = 2.3772937e-13, global = 5.8348908e-15
+PIMPLE: Iteration 2
+DILUPBiCGStab:  Solving for Ux, Initial residual = 2.660578e-07, Final residual = 9.6152211e-09, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 4.9531919e-07, Final residual = 1.7664857e-09, No Iterations 1
+GAMG:  Solving for p, Initial residual = 0.016347112, Final residual = 0.00014036914, No Iterations 4
+GAMG:  Solving for p, Initial residual = 0.011160593, Final residual = 9.1850472e-05, No Iterations 3
+time step continuity errors : sum local = 2.2849668e-10, global = 1.0977612e-13
+GAMG:  Solving for p, Initial residual = 0.010397221, Final residual = 7.2288934e-05, No Iterations 4
+GAMG:  Solving for p, Initial residual = 0.0086024853, Final residual = 8.4714421e-08, No Iterations 31
+time step continuity errors : sum local = 2.1078813e-13, global = -6.0626101e-15
+PIMPLE: Iteration 3
+DILUPBiCGStab:  Solving for Ux, Initial residual = 3.3966881e-08, Final residual = 1.8659406e-09, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 7.0694438e-08, Final residual = 4.0160103e-09, No Iterations 1
+GAMG:  Solving for p, Initial residual = 0.0097399332, Final residual = 7.267017e-05, No Iterations 3
+GAMG:  Solving for p, Initial residual = 0.0084852211, Final residual = 5.7605278e-05, No Iterations 3
+time step continuity errors : sum local = 1.4339972e-10, global = -1.2146343e-14
+GAMG:  Solving for p, Initial residual = 0.0081836151, Final residual = 4.9986395e-05, No Iterations 3
+GAMG:  Solving for p, Initial residual = 0.0074775801, Final residual = 8.5009271e-08, No Iterations 31
+time step continuity errors : sum local = 2.1172919e-13, global = 5.5791828e-15
+PIMPLE: Iteration 4
+DILUPBiCGStab:  Solving for Ux, Initial residual = 1.5521728e-08, Final residual = 1.0000589e-09, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 3.6576978e-08, Final residual = 2.3804226e-09, No Iterations 1
+GAMG:  Solving for p, Initial residual = 0.0082926108, Final residual = 6.5993667e-05, No Iterations 3
+GAMG:  Solving for p, Initial residual = 0.0077120855, Final residual = 7.0219919e-05, No Iterations 2
+time step continuity errors : sum local = 1.7496209e-10, global = 4.2632614e-14
+GAMG:  Solving for p, Initial residual = 0.0076505308, Final residual = 4.6428986e-05, No Iterations 3
+GAMG:  Solving for p, Initial residual = 0.0071423646, Final residual = 9.1023474e-08, No Iterations 30
+time step continuity errors : sum local = 2.2686245e-13, global = -6.3942188e-15
+PIMPLE: Iteration 5
+DILUPBiCGStab:  Solving for Ux, Initial residual = 1.1809197e-08, Final residual = 9.1375337e-10, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 3.0690969e-08, Final residual = 2.1636719e-09, No Iterations 1
+GAMG:  Solving for p, Initial residual = 0.0078055273, Final residual = 6.8654447e-05, No Iterations 3
+GAMG:  Solving for p, Initial residual = 0.0074102834, Final residual = 7.3487746e-05, No Iterations 2
+time step continuity errors : sum local = 1.8315214e-10, global = -1.1924744e-13
+GAMG:  Solving for p, Initial residual = 0.007274327, Final residual = 4.5500119e-05, No Iterations 3
+GAMG:  Solving for p, Initial residual = 0.0068494677, Final residual = 9.006636e-08, No Iterations 32
+time step continuity errors : sum local = 2.24536e-13, global = 3.2105258e-15
+PIMPLE: Iteration 6
+DILUPBiCGStab:  Solving for Ux, Initial residual = 1.1149603e-08, Final residual = 9.0645729e-10, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 2.8709513e-08, Final residual = 2.1080194e-09, No Iterations 1
+GAMG:  Solving for p, Initial residual = 0.0074849079, Final residual = 6.9887763e-05, No Iterations 3
+GAMG:  Solving for p, Initial residual = 0.0071752854, Final residual = 7.1245643e-05, No Iterations 2
+time step continuity errors : sum local = 1.7758777e-10, global = 9.1893734e-14
+GAMG:  Solving for p, Initial residual = 0.0071887783, Final residual = 4.6415811e-05, No Iterations 3
+GAMG:  Solving for p, Initial residual = 0.0067320298, Final residual = 9.6375862e-08, No Iterations 31
+time step continuity errors : sum local = 2.401368e-13, global = -5.038989e-15, cumulative = -5.1727369e-12
+
+Selecting patchDistMethod meshWave
+DILUPBiCGStab:  Solving for omega, Initial residual = 4.979897e-07, Final residual = 1.1390555e-09, No Iterations 1
+DILUPBiCGStab:  Solving for k, Initial residual = 3.2417937e-05, Final residual = 6.7946535e-09, No Iterations 2
+ExecutionTime = 28088.785 s  ClockTime = 28091 s
+
+End
+
+Finalising parallel run

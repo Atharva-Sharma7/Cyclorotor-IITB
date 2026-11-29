@@ -1,0 +1,8 @@
+# Python 3.11+ . Install with: pip install -r requirements.txt
+numpy>=1.26
+scipy>=1.11
+pandas>=2.0
+matplotlib>=3.8
+pytest>=8
+pillow>=10
+gmsh>=4.11          # only to regenerate the FE meshes (tools/fea/rerun_2026_11_26)

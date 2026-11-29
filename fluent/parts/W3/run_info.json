@@ -1,0 +1,23 @@
+{
+ "tag": "W3",
+ "mesh": "..\\mesh\\cyclo2d_e14_wind.msh",
+ "restart": null,
+ "libudf": null,
+ "rpm": 2480.0,
+ "ramp": 1,
+ "deg": 1,
+ "ecc": 0.014,
+ "iters": 8,
+ "steps": 4500,
+ "parts": 5,
+ "session": 99,
+ "wind": 3.0,
+ "part_steps": [
+  900,
+  900,
+  900,
+  900,
+  900
+ ],
+ "chord": 0.07
+}

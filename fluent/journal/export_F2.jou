@@ -1,0 +1,9 @@
+; export_F2.jou - READ ONLY: export the final F2 flow field for pictures. No iterations, case not saved.
+; Run from fluent\case_post. GUI: File > Export > Solution Data > ASCII
+/file/set-batch-options no yes yes no
+/file/start-transcript "F2_export.trn"
+/file/read-case-data "../case/F2_end.cas.h5"
+/file/export/ascii "F2_walls.csv" blade1-wall blade2-wall blade3-wall blade4-wall shaft () yes pressure y-plus wall-shear q yes
+/file/export/ascii "F2_field.csv" () yes pressure velocity-magnitude x-velocity y-velocity vorticity-mag density viscosity-lam q yes
+/file/stop-transcript
+/exit yes

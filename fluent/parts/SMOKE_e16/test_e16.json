@@ -1,0 +1,85 @@
+{
+ "level": "test",
+ "orient": "left",
+ "nodes": 15448,
+ "cells": 23072,
+ "faces": 36608,
+ "cells_per_zone": {
+  "farfield": 2796,
+  "rotor": 6496,
+  "blade1": 3438,
+  "blade2": 3458,
+  "blade3": 3444,
+  "blade4": 3440
+ },
+ "faces_per_zone": {
+  "int-farfield": 4100,
+  "int-rotor": 9470,
+  "int-blade1": 5389,
+  "int-blade2": 5419,
+  "int-blade3": 5398,
+  "int-blade4": 5392,
+  "outer": 48,
+  "if-far": 140,
+  "if-rotor": 140,
+  "shaft": 24,
+  "if-hole1": 96,
+  "if-hole2": 96,
+  "if-hole3": 96,
+  "if-hole4": 96,
+  "if-disc1": 96,
+  "if-disc2": 96,
+  "if-disc3": 96,
+  "if-disc4": 96,
+  "blade1-wall": 80,
+  "blade2-wall": 80,
+  "blade3-wall": 80,
+  "blade4-wall": 80
+ },
+ "bl_growth": 1.249999999999978,
+ "flipped_cells": 1312,
+ "topology_errors": 0,
+ "N": 4,
+ "R": 0.11,
+ "C": 0.07,
+ "TK": 0.15,
+ "PIV": 0.25,
+ "crank": 0.025,
+ "ecc": 0.016,
+ "rod": 0.11508,
+ "sense": -1.0,
+ "R_SHAFT": 0.0075,
+ "R_BD": 0.06,
+ "R_ROT": 0.178,
+ "RD": 2.2,
+ "pivots": [
+  [
+   0.11,
+   0.0
+  ],
+  [
+   6.735557395310442e-18,
+   0.11
+  ],
+  [
+   -0.11,
+   1.3471114790620885e-17
+  ],
+  [
+   -2.0206672185931326e-17,
+   -0.11
+  ]
+ ],
+ "alpha0_rad": [
+  -0.6355129517142724,
+  0.19167255753473378,
+  1.0273622997315073,
+  -3.2388032528043476
+ ],
+ "pitch0_deg": [
+  53.58779004087092,
+  10.982028595218692,
+  -31.136476194530363,
+  -5.5697570589317
+ ]
+}

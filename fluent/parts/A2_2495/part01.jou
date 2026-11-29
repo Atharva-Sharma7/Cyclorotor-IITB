@@ -1,0 +1,25 @@
+/file/set-batch-options no yes yes no
+/file/start-transcript "part01.trn"
+; GUI: File > Read > Case & Data, then Run Calculation > Calculate
+/file/read-case-data "start.cas.h5"
+; ---- A2 speed switch (see make_a2_runs.py) ----
+/define/user-defined/compiled-functions compile "libudf2" yes "cyclo_motion_switch.c" "" ""
+/define/user-defined/compiled-functions load "libudf2"
+(rp-var-define 'cyclo/t-switch 0.314516124 'real #f)
+(rp-var-define 'cyclo/rpm2 2495.0 'real #f)
+/define/boundary-conditions/set/fluid rotor () mgrid-udf-zmotion-name "rotor_motion::libudf2" q
+/define/boundary-conditions/set/fluid blade1 () mgrid-udf-zmotion-name "blade1_motion::libudf2" q
+/define/boundary-conditions/set/fluid blade2 () mgrid-udf-zmotion-name "blade2_motion::libudf2" q
+/define/boundary-conditions/set/fluid blade3 () mgrid-udf-zmotion-name "blade3_motion::libudf2" q
+/define/boundary-conditions/set/fluid blade4 () mgrid-udf-zmotion-name "blade4_motion::libudf2" q
+/define/user-defined/function-hooks/execute-at-end "pitch_check::libudf2" ""
+/solve/set/time-step 3.340013e-05
+/solve/report-files/edit cyclo-forces file-name "forces_part01.out" q
+; fixed number of iterations per step: a restart rescales residuals, so do not stop on them
+/solve/monitors/residual/convergence-criteria 1e-12 1e-12 1e-12 1e-12 1e-12
+/file/auto-save/data-frequency 0
+/solve/dual-time-iterate 720 12
+/file/write-case-data "part01.cas.h5"
+(display (string-append "PART-01-" "COMPLETE"))
+/file/stop-transcript
+/exit yes

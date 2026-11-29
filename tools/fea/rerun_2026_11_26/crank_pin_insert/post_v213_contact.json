@@ -1,0 +1,119 @@
+{
+ "insert213_e110_L1": {
+  "collar": {
+   "contact_area_mm2": 14.923159570594457,
+   "preload_mean_MPa": -74.28323023095882,
+   "worst_tension_area_share": 0.08605129835628111,
+   "least_compressive_MPa": {
+    "0.25": -1.6966955053996742,
+    "0.50": -26.19873454405764
+   }
+  },
+  "nut": {
+   "contact_area_mm2": 9.09607125241647,
+   "preload_mean_MPa": -109.30506513548895,
+   "worst_tension_area_share": 0.044353937441205214,
+   "least_compressive_MPa": {
+    "0.25": -56.035284793246895
+   }
+  }
+ },
+ "insert213_e116_L1": {
+  "collar": {
+   "contact_area_mm2": 12.832024246016243,
+   "preload_mean_MPa": -85.49348945359846,
+   "worst_tension_area_share": 0.04127686350147885,
+   "least_compressive_MPa": {
+    "0.25": -13.848000613229104,
+    "0.50": -29.062019199101425
+   }
+  },
+  "nut": {
+   "contact_area_mm2": 8.393916248460348,
+   "preload_mean_MPa": -121.57970657041096,
+   "worst_tension_area_share": 0.04657927210432817,
+   "least_compressive_MPa": {
+    "0.25": -71.95482059725504
+   }
+  }
+ },
+ "insert213_e103_L1": {
+  "collar": {
+   "contact_area_mm2": 17.83004522625825,
+   "preload_mean_MPa": -63.584851300895394,
+   "worst_tension_area_share": 0.11366871432722087,
+   "least_compressive_MPa": {
+    "0.25": 5.399174609483268,
+    "0.50": 0.07829932699256403
+   }
+  },
+  "nut": {
+   "contact_area_mm2": 11.61515432138643,
+   "preload_mean_MPa": -90.26395712239369,
+   "worst_tension_area_share": 0.03463370207272974,
+   "least_compressive_MPa": {
+    "0.25": -31.55077323920942,
+    "0.50": -39.692503104894236
+   }
+  }
+ },
+ "insert213_e110_L2_it": {
+  "collar": {
+   "contact_area_mm2": 15.021053389084955,
+   "preload_mean_MPa": -75.21814462847964,
+   "worst_tension_area_share": 0.09970834571407955,
+   "least_compressive_MPa": {
+    "0.25": 4.192738877242924,
+    "0.50": -22.232339939899823
+   }
+  },
+  "nut": {
+   "contact_area_mm2": 9.492055346283056,
+   "preload_mean_MPa": -113.32514269412968,
+   "worst_tension_area_share": 0.02835815929975116,
+   "least_compressive_MPa": {
+    "0.25": -56.96188024216826,
+    "0.50": -62.04306836997035
+   }
+  }
+ },
+ "insert213_e116_L2_it": {
+  "collar": {
+   "contact_area_mm2": 12.753302953845377,
+   "preload_mean_MPa": -86.39365331512238,
+   "worst_tension_area_share": 0.037413900390995194,
+   "least_compressive_MPa": {
+    "0.25": -11.118750943484272,
+    "0.50": -26.694800174898788
+   }
+  },
+  "nut": {
+   "contact_area_mm2": 8.775092449130065,
+   "preload_mean_MPa": -125.23647359249749,
+   "worst_tension_area_share": 0.031496474934646315,
+   "least_compressive_MPa": {
+    "0.25": -73.63908045472985
+   }
+  }
+ },
+ "insert213_e103_L2_it": {
+  "collar": {
+   "contact_area_mm2": 17.772056149364225,
+   "preload_mean_MPa": -64.0671779398575,
+   "worst_tension_area_share": 0.11146282719873263,
+   "least_compressive_MPa": {
+    "0.25": 7.880915804402534,
+    "0.50": 0.44215456069662906
+   }
+  },
+  "nut": {
+   "contact_area_mm2": 11.953484008670856,
+   "preload_mean_MPa": -92.46170462302416,
+   "worst_tension_area_share": 0.020794646721623025,
+   "least_compressive_MPa": {
+    "0.25": -35.46389879966825,
+    "0.50": -38.29134647294978
+   }
+  }
+ }
+}

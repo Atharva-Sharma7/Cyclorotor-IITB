@@ -1,0 +1,19 @@
+{
+ "tag": "A2_smoke",
+ "mesh": null,
+ "restart": "D:\\CYCLOROTOR\\fluent\\parts\\F2ext\\part03",
+ "libudf": "D:\\CYCLOROTOR\\fluent\\parts\\F2ext\\libudf",
+ "rpm": 2495.0,
+ "ramp": 1,
+ "deg": 0.5,
+ "ecc": 0.014,
+ "iters": 12,
+ "steps": 10,
+ "parts": 1,
+ "session": 4,
+ "wind": 0.0,
+ "part_steps": [
+  10
+ ],
+ "chord": 0.07
+}

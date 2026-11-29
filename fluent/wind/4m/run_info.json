@@ -1,0 +1,23 @@
+{
+ "tag": "WIND4m_xw4p",
+ "mesh": "D:\\CYCLOROTOR\\fluent\\mesh\\cyclo2d_e14_wind.msh",
+ "restart": null,
+ "libudf": null,
+ "rpm": 2495.0,
+ "ramp": 2.0,
+ "deg": 1.0,
+ "ecc": 0.014,
+ "iters": 8,
+ "steps": 4680,
+ "parts": 5,
+ "session": 99,
+ "wind": 4.0,
+ "part_steps": [
+  936,
+  936,
+  936,
+  936,
+  936
+ ],
+ "chord": 0.07
+}

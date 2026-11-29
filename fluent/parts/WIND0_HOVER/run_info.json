@@ -1,0 +1,21 @@
+{
+ "tag": "WIND0_HOVER",
+ "mesh": null,
+ "restart": "D:\\CYCLOROTOR\\fluent\\parts\\A_e14\\part05",
+ "libudf": "D:\\CYCLOROTOR\\fluent\\parts\\A_e14\\libudf",
+ "rpm": 2495.0,
+ "ramp": 1,
+ "deg": 1.0,
+ "ecc": 0.014,
+ "iters": 8,
+ "steps": 1080,
+ "parts": 3,
+ "session": 4,
+ "wind": 0.0,
+ "part_steps": [
+  360,
+  360,
+  360
+ ],
+ "chord": 0.07
+}

@@ -1,0 +1,22 @@
+/file/set-batch-options no yes yes no
+/file/start-transcript "part07.trn"
+; EXTENSION part 2 (28-11-2026): revolutions 15.0 -> 17.5, restarted from part06. Runs only if part06 is not settled (> 3 %).
+; GUI: File > Read > Case & Data, then Run Calculation > Calculate
+/file/read-case-data "part06.cas.h5"
+/solve/report-files/edit cyclo-forces file-name "forces_part07.out" q
+/solve/monitors/residual/convergence-criteria 1e-12 1e-12 1e-12 1e-12 1e-12
+/file/auto-save/data-frequency 0
+/solve/dual-time-iterate 540 8
+/solve/dual-time-iterate 90 8
+; GUI: File > Write > Case & Data (flow snapshot 1 of 4 in the last revolution, for the contour pictures)
+/file/write-case-data "snap1.cas.h5"
+/solve/dual-time-iterate 90 8
+/file/write-case-data "snap2.cas.h5"
+/solve/dual-time-iterate 90 8
+/file/write-case-data "snap3.cas.h5"
+/solve/dual-time-iterate 90 8
+/file/write-case-data "snap4.cas.h5"
+/file/write-case-data "part07.cas.h5"
+(display (string-append "PART-07-" "COMPLETE"))
+/file/stop-transcript
+/exit yes

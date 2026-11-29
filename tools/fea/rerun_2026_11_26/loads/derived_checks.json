@@ -1,0 +1,89 @@
+{
+ "rod_buckling": {
+  "P_cr_N": 149.04933221847452,
+  "cases": {
+   "design (SF16, mu 0.09, aero 1.0)": {
+    "compression_N": 48.66868215594668,
+    "SF": 3.0625306791928955
+   },
+   "bound (SF16, e 14.4, mu 0.09, no aero)": {
+    "compression_N": 56.36334499689998,
+    "SF": 2.644437306314455
+   }
+  },
+  "target": 2.0
+ },
+ "actuator": {
+  "design mu 0.09": {
+   "turntable_Nm": 0.6100728614445644,
+   "gearmotor_kgcm": 1.6144494496008468,
+   "margin_max_eff": 0.6194062008242116,
+   "margin_gearbox": 1.548515502060529,
+   "margin_stall": 3.097031004121058
+  },
+  "design mu 0 (SF16)": {
+   "turntable_Nm": 0.454,
+   "gearmotor_kgcm": 1.2014303478165558,
+   "margin_max_eff": 0.8323412187958883,
+   "margin_gearbox": 2.080853046989721,
+   "margin_stall": 4.161706093979442
+  },
+  "bound": {
+   "turntable_Nm": 0.7058295393661694,
+   "gearmotor_kgcm": 1.8678524867398596,
+   "margin_max_eff": 0.5353741835070686,
+   "margin_gearbox": 1.3384354587676714,
+   "margin_stall": 2.676870917535343
+  }
+ },
+ "bushing_pv": {
+  "design, L 8 mm": {
+   "pv_max": 1.9786903464313323,
+   "pv_mean": 1.1745663200964003,
+   "p_max_MPa": 3.1131713185404335,
+   "v_max": 0.6899244335292913,
+   "margin_dry_on_max": 0.6671079193268853,
+   "margin_greased_on_max": 1.3140004471590165
+  },
+  "design, L 7 mm": {
+   "pv_max": 2.261360395921523,
+   "pv_mean": 1.3423615086816003,
+   "p_max_MPa": 3.557910078331924,
+   "v_max": 0.6899244335292913,
+   "margin_dry_on_max": 0.5837194294110246,
+   "margin_greased_on_max": 1.1497503912641394
+  },
+  "bound, L 8 mm": {
+   "pv_max": 2.2009385117172355,
+   "pv_mean": 1.3116814748356476,
+   "p_max_MPa": 3.3759274562276897,
+   "v_max": 0.715190906583121,
+   "margin_dry_on_max": 0.599744151402984,
+   "margin_greased_on_max": 1.1813142376119383
+  },
+  "bound, L 7 mm": {
+   "pv_max": 2.515358299105412,
+   "pv_mean": 1.4990645426693114,
+   "p_max_MPa": 3.8582028071173595,
+   "v_max": 0.715190906583121,
+   "margin_dry_on_max": 0.524776132477611,
+   "margin_greased_on_max": 1.033649957910446
+  },
+  "design mu 0, L 8 mm": {
+   "pv_max": 2.0323866028762048,
+   "pv_mean": 1.173834507094415,
+   "p_max_MPa": 3.062021602201549,
+   "v_max": 0.6899244335292913,
+   "margin_dry_on_max": 0.6494827303683043,
+   "margin_greased_on_max": 1.279284165876963
+  },
+  "design mu 0, L 7 mm": {
+   "pv_max": 2.322727546144234,
+   "pv_mean": 1.3415251509650459,
+   "p_max_MPa": 3.4994532596589134,
+   "v_max": 0.6899244335292913,
+   "margin_dry_on_max": 0.5682973890722663,
+   "margin_greased_on_max": 1.1193736451423428
+  }
+ }
+}

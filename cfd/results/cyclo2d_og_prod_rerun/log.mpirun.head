@@ -1,0 +1,60 @@
+/*---------------------------------------------------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Website:  https://openfoam.org
+    \\  /    A nd           | Version:  14
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+Build  : 14-a4867fc914c1
+Exec   : foamRun -parallel
+Date   : Nov 21 2026
+Time   : 20:18:31
+Host   : "AK-LAP"
+PID    : 19532
+I/O    : uncollated
+Case   : /home/atharv_kshatriya/OpenFOAM/atharv_kshatriya-14/run/cyclo2d_prod
+nProcs : 6
+Slaves : 
+5
+(
+"AK-LAP.19533"
+"AK-LAP.19534"
+"AK-LAP.19535"
+"AK-LAP.19536"
+"AK-LAP.19537"
+)
+
+Pstream initialised with:
+    floatTransfer      : false
+    nProcsSimpleSum    : 0
+    commsType          : nonBlocking
+    polling iterations : 0
+sigFpe : Enabling floating point exception trapping (FOAM_SIGFPE).
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 10)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+Create mesh for time = 0
+
+patchToPatch: Calculating couplings between ...
+    source patch rotorInterface with 560 faces and ...
+    target patch farInterface with 560 faces
+    Source min/average/max coverage = 1/1/1
+    Target min/average/max coverage = 1/1/1
+    Source average openness/error/depth/angle = 1.4512492e-16/3.3521689e-10/1.7274046e-11/2.9585994e-07
+    Source max openness/error/depth/angle = 4.3812377e-16/1.2008333e-09/8.0383302e-11/1.4787793e-06
+    2240 couplings calculated in 0.013618s
+patchToPatch: Calculating couplings between ...
+    source patch bladeDisc1 with 316 faces and ...
+    target patch rotorHole1 with 316 faces
+    Source min/average/max coverage = 1/1/1
+    Target min/average/max coverage = 1/1/1
+    Source average openness/error/depth/angle = 1.2224445e-16/0.0012573328/4.7977289e-05/2.3900251e-07
+    Source max openness/error/depth/angle = 3.659544e-16/0.0014825267/5.6572907e-05/1.4787793e-06
+    1264 couplings calculated in 0.019052s
+patchToPatch: Calculating couplings between ...
+    source patch bladeDisc2 with 316 faces and ...
+    target patch rotorHole2 with 316 faces
+    Source min/average/max coverage = 1/1/1

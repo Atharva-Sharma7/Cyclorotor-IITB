@@ -1,0 +1,390 @@
+{
+ "newton_euler_SF16_2505_mu0.09_aero1": {
+  "blade1": {
+   "force": 1.6946224325913182e-09,
+   "moment_about_CG": 2.3395628315613813e-09,
+   "rod_moment_about_E": 3.8929716177190934e-15,
+   "rod_force": 1.5999911386286705e-09,
+   "energy": 3.964801401725327e-08
+  },
+  "blade2": {
+   "force": 1.6946224325913184e-09,
+   "moment_about_CG": 2.339562713153752e-09,
+   "rod_moment_about_E": 4.205799694142949e-15,
+   "rod_force": 1.59999113862867e-09,
+   "energy": 3.9648011349284695e-08
+  },
+  "blade3": {
+   "force": 1.6946224325913182e-09,
+   "moment_about_CG": 2.339562594746122e-09,
+   "rod_moment_about_E": 3.8929716177190934e-15,
+   "rod_force": 1.59999113862867e-09,
+   "energy": 3.9648010524639875e-08
+  },
+  "blade4": {
+   "force": 1.6946224325913184e-09,
+   "moment_about_CG": 2.339562713153752e-09,
+   "rod_moment_about_E": 4.205799694142949e-15,
+   "rod_force": 1.59999113862867e-09,
+   "energy": 3.9648011591827306e-08
+  },
+  "tau_mean_model": -0.3042752469233501,
+  "tau_mean_identity": -0.3042304184079648,
+  "pitching_power_W": 41.10917004729026,
+  "friction_power_W": 38.69746191637217
+ },
+ "newton_euler_U16_2505_mu0_aero1_e14.4": {
+  "blade1": {
+   "force": 1.5024248640430618e-09,
+   "moment_about_CG": 1.959430388794892e-09,
+   "rod_moment_about_E": 2.1288199417658412e-15,
+   "rod_force": 1.2471497426048222e-09,
+   "energy": 4.516953771978558e-08
+  },
+  "blade2": {
+   "force": 1.5024248640430618e-09,
+   "moment_about_CG": 1.959430388794892e-09,
+   "rod_moment_about_E": 2.1288199417658412e-15,
+   "rod_force": 1.2471497426048222e-09,
+   "energy": 4.516953771978558e-08
+  },
+  "blade3": {
+   "force": 1.5024248640430618e-09,
+   "moment_about_CG": 1.959430388794892e-09,
+   "rod_moment_about_E": 2.1288199417658412e-15,
+   "rod_force": 1.2471497426048222e-09,
+   "energy": 4.516953771978558e-08
+  },
+  "blade4": {
+   "force": 1.5024248640430618e-09,
+   "moment_about_CG": 1.959430388794892e-09,
+   "rod_moment_about_E": 2.1288199417658412e-15,
+   "rod_force": 1.2471497426048222e-09,
+   "energy": 4.516953771978558e-08
+  },
+  "tau_mean_model": -0.1619060604991385,
+  "tau_mean_identity": -0.16190606049913872,
+  "pitching_power_W": 42.47168133468586,
+  "friction_power_W": -0.0
+ },
+ "load1_limit_case": {
+  "U16": {
+   "T_rod_maxdiff_N": 1.7228531934421198e-07,
+   "F_pin_maxdiff_N": 1.6870064456497857e-07,
+   "tau_maxdiff_Nm": 2.3618090122523583e-09,
+   "T_rod_range_N": [
+    -41.3408103537884,
+    16.828610057214995
+   ],
+   "F_pin_mean_N": 46.7586400608704
+  },
+  "SF16": {
+   "T_rod_maxdiff_N": 2.2458929693769392e-07,
+   "F_pin_maxdiff_N": 2.1991634113760483e-07,
+   "tau_maxdiff_Nm": 3.078828775260334e-09,
+   "T_rod_range_N": [
+    -57.18829385062233,
+    17.70026210648597
+   ],
+   "F_pin_mean_N": 60.954063122245124
+  }
+ },
+ "centrifugal_hand_check": {
+  "m_g": 30.85820266880163,
+  "Om": 262.32298657474774,
+  "m_Om2_R_N": 233.58019064279338,
+  "model_mean_radial_N": -232.6990951322318,
+  "hand_with_mean_CG_offset_N": 232.69909513223178,
+  "model_radial_range_N": [
+   -243.11013113328346,
+   -215.4952786527903
+  ]
+ },
+ "audit_reconciliation": [
+  {
+   "step": "A03 row 1: uniform, equal pins, massless rod, 2D moment (audit 0.346)",
+   "blade": "U14",
+   "rpm": 2480.0,
+   "mu": 0.0,
+   "aero": 1.0,
+   "pin_g": 1.825,
+   "rod": "massless",
+   "tau_absmax": 0.3441604140059342,
+   "tau_mean": -0.15359966268923328,
+   "pin_mean_along": 41.26503151223625,
+   "pin_max": 63.17388987030921,
+   "rod_min": -33.503882792051705,
+   "FC_max": 33.503882792051705
+  },
+  {
+   "step": "A03 row 2: + rod and bearing mass (audit 0.368)",
+   "blade": "U14",
+   "rpm": 2480.0,
+   "mu": 0.0,
+   "aero": 1.0,
+   "pin_g": 1.825,
+   "rod": "hand: CAD rod minus 0.5 mm strip",
+   "tau_absmax": 0.36658323079443866,
+   "tau_mean": -0.1535996626892332,
+   "pin_mean_along": 46.59023109007819,
+   "pin_max": 70.85774845283012,
+   "rod_min": -26.831748546672365,
+   "FC_max": 33.61648282605037
+  },
+  {
+   "step": "A03 row 3: + friction mu 0.09 (audit 0.504)",
+   "blade": "U14",
+   "rpm": 2480.0,
+   "mu": 0.09,
+   "aero": 1.0,
+   "pin_g": 1.825,
+   "rod": "hand: CAD rod minus 0.5 mm strip",
+   "tau_absmax": 0.5021309226745314,
+   "tau_mean": -0.28063640171321996,
+   "pin_mean_along": 46.20242761936174,
+   "pin_max": 78.91881760007185,
+   "rod_min": -30.151865806784038,
+   "FC_max": 36.935163299388435
+  },
+  {
+   "step": "A03 row 6: skin+foam, aero x0.95, equal pins (audit 0.410)",
+   "blade": "SF14",
+   "rpm": 2480.0,
+   "mu": 0.0,
+   "aero": 0.95,
+   "pin_g": 1.825,
+   "rod": "hand: CAD rod minus 0.5 mm strip",
+   "tau_absmax": 0.4090388111520452,
+   "tau_mean": -0.14591967955477148,
+   "pin_mean_along": 59.97111187432593,
+   "pin_max": 89.59437862203738,
+   "rod_min": -42.54335744137096,
+   "FC_max": 48.74446510790937
+  },
+  {
+   "step": "A03 row 6: same + friction (audit 0.552)",
+   "blade": "SF14",
+   "rpm": 2480.0,
+   "mu": 0.09,
+   "aero": 0.95,
+   "pin_g": 1.825,
+   "rod": "hand: CAD rod minus 0.5 mm strip",
+   "tau_absmax": 0.5512155775821952,
+   "tau_mean": -0.2806324685009601,
+   "pin_mean_along": 59.55048040484455,
+   "pin_max": 97.60928385083564,
+   "rod_min": -46.31701361224831,
+   "FC_max": 52.51666633833605
+  },
+  {
+   "step": "step 0: 25 Nov SF basis at 2505 rpm, mu 0.0",
+   "blade": "SF14",
+   "rpm": 2505.0,
+   "mu": 0.0,
+   "aero": 0.95,
+   "pin_g": 1.825,
+   "rod": "hand: CAD rod minus 0.5 mm strip",
+   "tau_absmax": 0.41732712765825997,
+   "tau_mean": -0.14887643684933985,
+   "pin_mean_along": 61.18630110061007,
+   "pin_max": 91.40982142832178,
+   "rod_min": -43.40540965279313,
+   "FC_max": 49.7321698042012
+  },
+  {
+   "step": "step 1: + equal pins 2.7128 g, mu 0.0",
+   "blade": "SF14",
+   "rpm": 2505.0,
+   "mu": 0.0,
+   "aero": 0.95,
+   "pin_g": null,
+   "rod": "hand: CAD rod minus 0.5 mm strip",
+   "tau_absmax": 0.42782973701832844,
+   "tau_mean": -0.14887643684933985,
+   "pin_mean_along": 63.757637857900576,
+   "pin_max": 95.14727642648735,
+   "rod_min": -37.90995615243515,
+   "FC_max": 44.23267508168774
+  },
+  {
+   "step": "step 2: + 2.0 mm rod (CAD), mu 0.0",
+   "blade": "SF14",
+   "rpm": 2505.0,
+   "mu": 0.0,
+   "aero": 0.95,
+   "pin_g": null,
+   "rod": "CAD 2.0 mm",
+   "tau_absmax": 0.42977001408892035,
+   "tau_mean": -0.14887643684933985,
+   "pin_mean_along": 64.19621534839447,
+   "pin_max": 95.80713595558187,
+   "rod_min": -37.92825788473951,
+   "FC_max": 44.25246854373526
+  },
+  {
+   "step": "step 3: + aero x1.0, mu 0.0",
+   "blade": "SF14",
+   "rpm": 2505.0,
+   "mu": 0.0,
+   "aero": 1.0,
+   "pin_g": null,
+   "rod": "CAD 2.0 mm",
+   "tau_absmax": 0.43941539637421895,
+   "tau_mean": -0.1567120387887788,
+   "pin_mean_along": 64.26340146447002,
+   "pin_max": 96.11389398287214,
+   "rod_min": -37.609656923621365,
+   "FC_max": 43.93530588526502
+  },
+  {
+   "step": "step 4: + 16.13 g blade (SF16) = primary, mu 0.0",
+   "blade": "SF16",
+   "rpm": 2505.0,
+   "mu": 0.0,
+   "aero": 1.0,
+   "pin_g": null,
+   "rod": "CAD 2.0 mm",
+   "tau_absmax": 0.4543835071438198,
+   "tau_mean": -0.1567120387887788,
+   "pin_mean_along": 68.16946655042902,
+   "pin_max": 101.65131491099775,
+   "rod_min": -44.527189283832854,
+   "FC_max": 50.85152986938461
+  },
+  {
+   "step": "step 0: 25 Nov SF basis at 2505 rpm, mu 0.09",
+   "blade": "SF14",
+   "rpm": 2505.0,
+   "mu": 0.09,
+   "aero": 0.95,
+   "pin_g": 1.825,
+   "rod": "hand: CAD rod minus 0.5 mm strip",
+   "tau_absmax": 0.5623848090722093,
+   "tau_mean": -0.2863188988773474,
+   "pin_mean_along": 60.75714641363322,
+   "pin_max": 99.5871319582613,
+   "rod_min": -47.25553107801093,
+   "FC_max": 53.580806807641345
+  },
+  {
+   "step": "step 1: + equal pins 2.7128 g, mu 0.09",
+   "blade": "SF14",
+   "rpm": 2505.0,
+   "mu": 0.09,
+   "aero": 0.95,
+   "pin_g": null,
+   "rod": "hand: CAD rod minus 0.5 mm strip",
+   "tau_absmax": 0.5729271068345182,
+   "tau_mean": -0.2863165093897624,
+   "pin_mean_along": 63.336231701379376,
+   "pin_max": 103.23184327408073,
+   "rod_min": -41.763415407116646,
+   "FC_max": 48.084463012931025
+  },
+  {
+   "step": "step 2: + 2.0 mm rod (CAD), mu 0.09",
+   "blade": "SF14",
+   "rpm": 2505.0,
+   "mu": 0.09,
+   "aero": 0.95,
+   "pin_g": null,
+   "rod": "CAD 2.0 mm",
+   "tau_absmax": 0.5749567757960624,
+   "tau_mean": -0.2863176033964931,
+   "pin_mean_along": 63.77613568707844,
+   "pin_max": 103.86717596609928,
+   "rod_min": -41.78214120466988,
+   "FC_max": 48.104545684515585
+  },
+  {
+   "step": "step 3: + aero x1.0, mu 0.09",
+   "blade": "SF14",
+   "rpm": 2505.0,
+   "mu": 0.09,
+   "aero": 1.0,
+   "pin_g": null,
+   "rod": "CAD 2.0 mm",
+   "tau_absmax": 0.5841063458973483,
+   "tau_mean": -0.29356592468298065,
+   "pin_mean_along": 63.83102315258199,
+   "pin_max": 104.1797714617055,
+   "rod_min": -41.44556122722829,
+   "FC_max": 47.76947829405556
+  },
+  {
+   "step": "step 4: + 16.13 g blade (SF16) = primary, mu 0.09",
+   "blade": "SF16",
+   "rpm": 2505.0,
+   "mu": 0.09,
+   "aero": 1.0,
+   "pin_g": null,
+   "rod": "CAD 2.0 mm",
+   "tau_absmax": 0.6100728614445644,
+   "tau_mean": -0.3042752469233501,
+   "pin_mean_along": 67.71642790589537,
+   "pin_max": 110.31263635554828,
+   "rod_min": -48.66868215594668,
+   "FC_max": 54.99135046010456
+  },
+  {
+   "step": "uniform 25 Nov basis at 2505 (0.353 in fixes_2026_11_25)",
+   "blade": "U14",
+   "rpm": 2505.0,
+   "mu": 0.0,
+   "aero": 1.0,
+   "pin_g": 1.825,
+   "rod": "massless",
+   "tau_absmax": 0.3511341054073859,
+   "tau_mean": -0.15671203878877893,
+   "pin_mean_along": 42.10118112075154,
+   "pin_max": 64.45397669800941,
+   "rod_min": -34.182768944653084,
+   "FC_max": 34.182768944653084
+  },
+  {
+   "step": "uniform primary U16 at 2505",
+   "blade": "U16",
+   "rpm": 2505.0,
+   "mu": 0.0,
+   "aero": 1.0,
+   "pin_g": null,
+   "rod": "CAD 2.0 mm",
+   "tau_absmax": 0.399529653866293,
+   "tau_mean": -0.15671203878877887,
+   "pin_mean_along": 53.9740434890545,
+   "pin_max": 81.47934231842223,
+   "rod_min": -28.711855186883852,
+   "FC_max": 35.56620568849224
+  },
+  {
+   "step": "rod basis: SF14, no aero, 1.5 mm rod, pins 1.825 g, 2480",
+   "blade": "SF14",
+   "rpm": 2480.0,
+   "mu": 0.0,
+   "aero": 0.0,
+   "pin_g": 1.825,
+   "rod": "hand: CAD rod minus 0.5 mm strip",
+   "tau_absmax": 0.23224653037502355,
+   "tau_mean": 2.3200986849306975e-16,
+   "pin_mean_along": 58.71992828893616,
+   "pin_max": 84.80150094199679,
+   "rod_min": -48.69770335494655,
+   "FC_max": 54.795445500882224
+  },
+  {
+   "step": "rod: SF16, no aero, 2.0 mm rod, pins 2.7128 g, 2505",
+   "blade": "SF16",
+   "rpm": 2505.0,
+   "mu": 0.0,
+   "aero": 0.0,
+   "pin_g": null,
+   "rod": "CAD 2.0 mm",
+   "tau_absmax": 0.2641469039650056,
+   "tau_mean": 2.6507201140847493e-16,
+   "pin_mean_along": 66.82574422891798,
+   "pin_max": 96.56939312593961,
+   "rod_min": -51.18671021253333,
+   "FC_max": 57.40131504477075
+  }
+ ]
+}

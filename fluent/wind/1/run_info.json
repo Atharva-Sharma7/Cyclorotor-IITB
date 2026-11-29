@@ -1,0 +1,23 @@
+{
+ "tag": "WIND1_H2",
+ "mesh": "D:\\CYCLOROTOR\\fluent\\mesh\\cyclo2d_e14_wind_a191.47.msh",
+ "restart": null,
+ "libudf": null,
+ "rpm": 2495.0,
+ "ramp": 1.0,
+ "deg": 1.0,
+ "ecc": 0.014,
+ "iters": 8,
+ "steps": 4500,
+ "parts": 5,
+ "session": 99,
+ "wind": 2.0,
+ "part_steps": [
+  900,
+  900,
+  900,
+  900,
+  900
+ ],
+ "chord": 0.07
+}

@@ -1,0 +1,116 @@
+{
+ "C_PROJECT_15": 0.041576075642857147,
+ "C_FRAME_W": 0.008,
+ "C_STRUTS": 0.001,
+ "A2_DECK": 46.717244897959176,
+ "A2_CAD": 46.99234693877551,
+ "PIN_ARTEFACT": 0.00213,
+ "C_RIGID_D2": 0.030461592649659867,
+ "C_RIGID_D4": 0.028331592649659867,
+ "Z_SCALE": 1.01,
+ "C_ECC_PIN": 0.00016892055145522247,
+ "cases": {
+  "7.5": 0.04404947538611509,
+  "15.0": 0.04091665225686339,
+  "30.0": 0.03935024069223754
+ }
+}
+old project: {
+ "F14": 31.604583097849616,
+ "e_set": 12.393257612632464,
+ "fold_nominal_project_method": null,
+ "fold125_project_method": 2980.0,
+ "fold125_this_solver": 2983.232832397286,
+ "fold_nominal_this_solver": 3335.355702974784,
+ "expected": {
+  "e_set": 12.393,
+  "fold": null,
+  "fold125": 2980.0
+ }
+}
+SF16_mu0_a1 F(14) = ['68.17', '-11.19'] e_max 19.9
+SF16_mu0.09_a1 F(14) = ['67.72', '-21.73'] e_max 19.9
+SF16_mu0_a1.25 F(14) = ['68.51', '-13.99'] e_max 19.9
+SF16_mu0_a0 F(14) = ['66.83', '0.00'] e_max 19.9
+U16_mu0_a1 F(14) = ['53.97', '-11.19'] e_max 19.9
+SF14_mu0_a1 F(14) = ['64.26', '-11.19'] e_max 19.9
+SF16_mu0_a1     k  7.5 c 0.04405 e_t 14.0 e_set 11.032  fold 2788  +25% untrim 2494 retrim 2664 (e_set 10.295)  gain 0.411 phi -2.5
+SF16_mu0_a1     k  7.5 c 0.04405 e_t 14.4 e_set 11.261  fold 2729  +25% untrim 2441 retrim 2621 (e_set 10.480)  gain 0.446 phi -2.5
+SF16_mu0_a1     k 15.0 c 0.04092 e_t 14.0 e_set 11.242  fold 2837  +25% untrim 2537 retrim 2701 (e_set 10.556)  gain 0.382 phi -2.3
+SF16_mu0_a1     k 15.0 c 0.04092 e_t 14.4 e_set 11.483  fold 2773  +25% untrim 2480 retrim 2653 (e_set 10.757)  gain 0.414 phi -2.3
+SF16_mu0_a1     k 30.0 c 0.03935 e_t 14.0 e_set 11.347  fold 2864  +25% untrim 2562 retrim 2722 (e_set 10.688)  gain 0.367 phi -2.2
+SF16_mu0_a1     k 30.0 c 0.03935 e_t 14.4 e_set 11.594  fold 2797  +25% untrim 2502 retrim 2672 (e_set 10.896)  gain 0.399 phi -2.2
+SF16_mu0_a1     k  7.5 set 12.4: e(2495) none  fold 2436  +25% 2179  e(2495,+25%) none
+SF16_mu0_a1     k 15.0 set 12.4: e(2495) 16.394  fold 2528  +25% 2261  e(2495,+25%) none
+SF16_mu0_a1     k 30.0 set 12.4: e(2495) 15.966  fold 2577  +25% 2305  e(2495,+25%) none
+SF16_mu0.09_a1  k  7.5 c 0.04405 e_t 14.0 e_set 11.082  fold 2799  +25% untrim 2503 retrim 2672 (e_set 10.369)  gain 0.407 phi -4.9
+SF16_mu0.09_a1  k  7.5 c 0.04405 e_t 14.4 e_set 11.311  fold 2738  +25% untrim 2449 retrim 2628 (e_set 10.556)  gain 0.441 phi -4.8
+SF16_mu0.09_a1  k 15.0 c 0.04092 e_t 14.0 e_set 11.286  fold 2848  +25% untrim 2547 retrim 2710 (e_set 10.622)  gain 0.378 phi -4.5
+SF16_mu0.09_a1  k 15.0 c 0.04092 e_t 14.4 e_set 11.528  fold 2782  +25% untrim 2488 retrim 2661 (e_set 10.824)  gain 0.410 phi -4.4
+SF16_mu0.09_a1  k 30.0 c 0.03935 e_t 14.0 e_set 11.388  fold 2876  +25% untrim 2572 retrim 2732 (e_set 10.748)  gain 0.363 phi -4.3
+SF16_mu0.09_a1  k 30.0 c 0.03935 e_t 14.4 e_set 11.636  fold 2807  +25% untrim 2510 retrim 2680 (e_set 10.958)  gain 0.394 phi -4.2
+SF16_mu0.09_a1  k  7.5 set 12.4: e(2495) none  fold 2451  +25% 2192  e(2495,+25%) none
+SF16_mu0.09_a1  k 15.0 set 12.4: e(2495) 16.220  fold 2543  +25% 2274  e(2495,+25%) none
+SF16_mu0.09_a1  k 30.0 set 12.4: e(2495) 15.850  fold 2593  +25% 2319  e(2495,+25%) none
+SF16_mu0_a1.25  k  7.5 c 0.04405 e_t 14.0 e_set 11.023  fold 2782  +25% untrim 2488 retrim 2659 (e_set 10.286)  gain 0.417 phi -3.2
+SF16_mu0_a1.25  k  7.5 c 0.04405 e_t 14.4 e_set 11.250  fold 2724  +25% untrim 2436 retrim 2616 (e_set 10.469)  gain 0.452 phi -3.1
+SF16_mu0_a1.25  k 15.0 c 0.04092 e_t 14.0 e_set 11.234  fold 2830  +25% untrim 2531 retrim 2696 (e_set 10.548)  gain 0.387 phi -2.9
+SF16_mu0_a1.25  k 15.0 c 0.04092 e_t 14.4 e_set 11.472  fold 2766  +25% untrim 2474 retrim 2648 (e_set 10.746)  gain 0.420 phi -2.9
+SF16_mu0_a1.25  k 30.0 c 0.03935 e_t 14.0 e_set 11.339  fold 2857  +25% untrim 2556 retrim 2717 (e_set 10.679)  gain 0.372 phi -2.8
+SF16_mu0_a1.25  k 30.0 c 0.03935 e_t 14.4 e_set 11.584  fold 2790  +25% untrim 2496 retrim 2666 (e_set 10.885)  gain 0.404 phi -2.7
+SF16_mu0_a1.25  k  7.5 set 12.4: e(2495) none  fold 2427  +25% 2171  e(2495,+25%) none
+SF16_mu0_a1.25  k 15.0 set 12.4: e(2495) 16.497  fold 2518  +25% 2252  e(2495,+25%) none
+SF16_mu0_a1.25  k 30.0 set 12.4: e(2495) 16.022  fold 2568  +25% 2297  e(2495,+25%) none
+SF16_mu0_a0     k  7.5 c 0.04405 e_t 14.0 e_set 11.080  fold 2817  +25% untrim 2519 retrim 2686 (e_set 10.350)  gain 0.389 phi 0.0
+SF16_mu0_a0     k  7.5 c 0.04405 e_t 14.4 e_set 11.318  fold 2756  +25% untrim 2465 retrim 2641 (e_set 10.547)  gain 0.422 phi 0.0
+SF16_mu0_a0     k 15.0 c 0.04092 e_t 14.0 e_set 11.288  fold 2868  +25% untrim 2565 retrim 2726 (e_set 10.609)  gain 0.362 phi 0.0
+SF16_mu0_a0     k 15.0 c 0.04092 e_t 14.4 e_set 11.537  fold 2801  +25% untrim 2506 retrim 2675 (e_set 10.821)  gain 0.392 phi 0.0
+SF16_mu0_a0     k 30.0 c 0.03935 e_t 14.0 e_set 11.391  fold 2896  +25% untrim 2590 retrim 2748 (e_set 10.739)  gain 0.348 phi 0.0
+SF16_mu0_a0     k 30.0 c 0.03935 e_t 14.4 e_set 11.647  fold 2827  +25% untrim 2528 retrim 2695 (e_set 10.958)  gain 0.377 phi 0.0
+SF16_mu0_a0     k  7.5 set 12.4: e(2495) none  fold 2478  +25% 2216  e(2495,+25%) none
+SF16_mu0_a0     k 15.0 set 12.4: e(2495) 16.072  fold 2571  +25% 2299  e(2495,+25%) none
+SF16_mu0_a0     k 30.0 set 12.4: e(2495) 15.756  fold 2621  +25% 2345  e(2495,+25%) none
+U16_mu0_a1      k  7.5 c 0.04405 e_t 14.0 e_set 11.652  fold 2951  +25% untrim 2640 retrim 2791 (e_set 11.069)  gain 0.328 phi -2.4
+U16_mu0_a1      k  7.5 c 0.04405 e_t 14.4 e_set 11.915  fold 2875  +25% untrim 2571 retrim 2732 (e_set 11.297)  gain 0.357 phi -2.4
+U16_mu0_a1      k 15.0 c 0.04092 e_t 14.0 e_set 11.818  fold 3012  +25% untrim 2694 retrim 2840 (e_set 11.276)  gain 0.305 phi -2.2
+U16_mu0_a1      k 15.0 c 0.04092 e_t 14.4 e_set 12.091  fold 2930  +25% untrim 2621 retrim 2775 (e_set 11.517)  gain 0.331 phi -2.2
+U16_mu0_a1      k 30.0 c 0.03935 e_t 14.0 e_set 11.901  fold 3046  +25% untrim 2724 retrim 2868 (e_set 11.379)  gain 0.293 phi -2.1
+U16_mu0_a1      k 30.0 c 0.03935 e_t 14.4 e_set 12.179  fold 2961  +25% untrim 2648 retrim 2800 (e_set 11.626)  gain 0.319 phi -2.1
+U16_mu0_a1      k  7.5 set 12.4: e(2495) 15.197  fold 2734  +25% 2445  e(2495,+25%) none
+U16_mu0_a1      k 15.0 set 12.4: e(2495) 14.876  fold 2836  +25% 2537  e(2495,+25%) 16.279
+U16_mu0_a1      k 30.0 set 12.4: e(2495) 14.731  fold 2892  +25% 2587  e(2495,+25%) 15.887
+SF14_mu0_a1     k  7.5 c 0.04405 e_t 14.0 e_set 11.202  fold 2826  +25% untrim 2528 retrim 2692 (e_set 10.508)  gain 0.388 phi -2.5
+SF14_mu0_a1     k  7.5 c 0.04405 e_t 14.4 e_set 11.441  fold 2763  +25% untrim 2471 retrim 2646 (e_set 10.705)  gain 0.422 phi -2.5
+SF14_mu0_a1     k 15.0 c 0.04092 e_t 14.0 e_set 11.401  fold 2878  +25% untrim 2574 retrim 2733 (e_set 10.754)  gain 0.361 phi -2.3
+SF14_mu0_a1     k 15.0 c 0.04092 e_t 14.4 e_set 11.650  fold 2809  +25% untrim 2512 retrim 2681 (e_set 10.966)  gain 0.392 phi -2.2
+SF14_mu0_a1     k 30.0 c 0.03935 e_t 14.0 e_set 11.500  fold 2907  +25% untrim 2600 retrim 2756 (e_set 10.878)  gain 0.347 phi -2.2
+SF14_mu0_a1     k 30.0 c 0.03935 e_t 14.4 e_set 11.755  fold 2835  +25% untrim 2536 retrim 2701 (e_set 11.097)  gain 0.377 phi -2.1
+SF14_mu0_a1     k  7.5 set 12.4: e(2495) 16.659  fold 2508  +25% 2243  e(2495,+25%) none
+SF14_mu0_a1     k 15.0 set 12.4: e(2495) 15.804  fold 2602  +25% 2328  e(2495,+25%) none
+SF14_mu0_a1     k 30.0 set 12.4: e(2495) 15.535  fold 2654  +25% 2373  e(2495,+25%) none
+{
+ "SF16_mu0_a1": {
+  "c_max_for_2756_trimmed_14p4": 0.042101456251936065,
+  "c_max_for_2756_trimmed_14p0": 0.04644620940208758
+ },
+ "SF16_mu0.09_a1": {
+  "c_max_for_2756_trimmed_14p4": 0.04275414833681204,
+  "c_max_for_2756_trimmed_14p0": 0.04724920876777674
+ },
+ "SF16_mu0_a1.25": {
+  "c_max_for_2756_trimmed_14p4": 0.04166605611543537,
+  "c_max_for_2756_trimmed_14p0": 0.045987782904396576
+ },
+ "SF16_mu0_a0": {
+  "c_max_for_2756_trimmed_14p4": 0.044083627025078474,
+  "c_max_for_2756_trimmed_14p0": 0.04856151098994475
+ },
+ "U16_mu0_a1": {
+  "c_max_for_2756_trimmed_14p4": 0.05286170380722155,
+  "c_max_for_2756_trimmed_14p0": 0.05834697955244254
+ },
+ "SF14_mu0_a1": {
+  "c_max_for_2756_trimmed_14p4": 0.044598223283887226,
+  "c_max_for_2756_trimmed_14p0": 0.04920625073706261
+ }
+}

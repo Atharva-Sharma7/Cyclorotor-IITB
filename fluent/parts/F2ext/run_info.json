@@ -1,0 +1,19 @@
+{
+ "tag": "F2ext",
+ "mesh": null,
+ "restart": "..\\case\\F2_end",
+ "libudf": "..\\case\\libudf",
+ "rpm": 2480,
+ "ramp": 2.0,
+ "deg": 0.5,
+ "ecc": 0.014,
+ "iters": 12,
+ "steps": 2160,
+ "parts": 3,
+ "session": 4,
+ "part_steps": [
+  720,
+  720,
+  720
+ ]
+}

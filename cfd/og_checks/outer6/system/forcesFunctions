@@ -1,0 +1,55 @@
+forces_blade1
+{
+    type            forces;
+    libs            ("libforces.so");
+    patches         (blade1Wall);
+    rho             rhoInf;
+    rhoInf          1.2;
+    CofR            (0.110000 0.000000 0);
+    writeControl    timeStep;
+    writeInterval   1;
+}
+forces_blade2
+{
+    type            forces;
+    libs            ("libforces.so");
+    patches         (blade2Wall);
+    rho             rhoInf;
+    rhoInf          1.2;
+    CofR            (0.000000 0.110000 0);
+    writeControl    timeStep;
+    writeInterval   1;
+}
+forces_blade3
+{
+    type            forces;
+    libs            ("libforces.so");
+    patches         (blade3Wall);
+    rho             rhoInf;
+    rhoInf          1.2;
+    CofR            (-0.110000 0.000000 0);
+    writeControl    timeStep;
+    writeInterval   1;
+}
+forces_blade4
+{
+    type            forces;
+    libs            ("libforces.so");
+    patches         (blade4Wall);
+    rho             rhoInf;
+    rhoInf          1.2;
+    CofR            (-0.000000 -0.110000 0);
+    writeControl    timeStep;
+    writeInterval   1;
+}
+forces_total
+{
+    type            forces;
+    libs            ("libforces.so");
+    patches         ("blade.*Wall" shaft);
+    rho             rhoInf;
+    rhoInf          1.2;
+    CofR            (0 0 0);
+    writeControl    timeStep;
+    writeInterval   1;
+}

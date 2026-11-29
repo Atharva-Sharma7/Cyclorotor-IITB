@@ -1,0 +1,23 @@
+== per revolution, time-weighted (2D, x250 span); revs 9-12 from cyclo2d_og_prod_rerun, revs 13-20 from cyclo2d_og_prod20
+rev   T N     P W   dir deg  steps   dT %/rev  dP %/rev
+  9   12.898   205.70    7.28   2220                   
+ 10   12.974   207.40    7.94   2221     +0.59    +0.83
+ 11   13.021   209.65    8.80   2223     +0.36    +1.08
+ 12   13.049   210.84    9.34   2218     +0.22    +0.57
+ 13   13.069   213.01   10.09   2237     +0.15    +1.03
+ 14   13.249   216.06   10.51   2260     +1.38    +1.43
+ 15   13.315   217.00   10.28   2254     +0.50    +0.44
+ 16   13.262   217.03   10.45   2255     -0.40    +0.01
+ 17   13.369   216.93   10.18   2261     +0.81    -0.05
+ 18   13.280   215.13    9.63   2236     -0.67    -0.83
+ 19   13.188   213.71    9.65   2240     -0.70    -0.66
+ 20   13.183   212.37    9.00   2216     -0.03    -0.62
+revs 11-12: T 13.035 N, P 210.24 W, direction 9.07 deg
+revs 13-14: T 13.159 N, P 214.54 W, direction 10.30 deg
+revs 15-16: T 13.289 N, P 217.01 W, direction 10.36 deg
+revs 17-18: T 13.325 N, P 216.03 W, direction 9.91 deg
+revs 19-20: T 13.185 N, P 213.04 W, direction 9.33 deg
+linear trend over revs 13-20: thrust +0.04 %/rev, power -0.12 %/rev (std of rev means: T 0.70 %, P 0.88 %)
+linear trend over revs 17-20: thrust -0.49 %/rev, power -0.70 %/rev (std of rev means: T 0.67 %, P 0.91 %)
+revs 19-20 vs revs 11-12: thrust +1.16 %, power +1.33 %
+revs 13-20 window (time-weighted): T 13.239 N, P 215.16 W -> vs revs 11-12 (13.035 N, 210.24 W): T +1.57 %, P +2.34 %
