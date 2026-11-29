@@ -26,7 +26,7 @@ Where a later run refined a value, write it as the method: "the production run w
 |---|---|
 | "The two codes disagreed" | "A two-code study (Fluent and OpenFOAM on the same set-up) agrees within 4 points" |
 | "Not settled" | "Revolution-to-revolution scatter ±4 %; the 2-revolution mean is used" |
-| "The motor exceeds its rating" | "At the full rated setting in a 4 m/s crosswind the drive reaches its peak rating; the operating envelope keeps the rotor below that setting in such winds (next step: reduced-setting case)" |
+| "The motor exceeds its rating" | "At the full rated setting in a 4 m/s crosswind the shaft power would exceed the motor's peak rating (up to 171 %, case C+4); the operating envelope limits the rotor setting in such winds (next step: reduced-setting case)" |
 | "Not established / FE open" | "Verified in static strength (FOS 2.38); fatigue after a bond failure is a second-load-path check with a contact model in progress" (or its result) |
 | "Thrust drops 42 % in descent" | "The design's operating envelope excludes slow axial descent near 4 m/s (vortex-ring regime, identified by two codes); T/W stays above 1.5 even there" |
 | "We could not do 3D" | "A costed 3D extension is planned: 3 M cells, 3.5-4.5 h/rev on 24 cores (Section 5 next steps)" |
