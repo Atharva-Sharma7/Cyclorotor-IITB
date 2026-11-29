@@ -22,7 +22,7 @@ Maker ratings: motor T-Motor V2812 KV925, 41.4 A peak (read as 10 s); ESC iFligh
 **Grid effect on power.** The production mesh reads about 5 % low on power against the medium mesh (`cfd/results/unum_v21_3.txt`, openfoam-fea-v21_3 c557f3a), and the 8.1 % power allowance in the band does not cover it. With +5 %: the high edge is about 630 W, 46.5 A (112 % of the motor peak, 84 % of the ESC); case 5 about 961 W, 70.9 A (171 % / 129 %); case 7 (revs 16-17, fluent-wind-pritesh ec40d8e) about 736 W, 54.2 A (131 % / 99 %). Case 4 (revs 16-17, fluent-wind-v21_3 0bbcc67) about 541 W, 39.9 A (96 % / 73 %): inside both ratings but close to the motor peak, and still rising. The other wind cases stay well inside both ratings.
 
 **What it shows**
-- Six of the eight wind cases sit inside both ratings, below the hover current.
+- Six of the eight wind cases sit inside both ratings. Five are below the hover current; case 4 (515 W) is above it and, with the grid effect, at 96 % of the motor peak.
 - The two cases with the wind on the +n side (5 and 7) need more shaft power than the drive is rated for at the full 2495 rpm setting: case 5 is above the motor peak and the ESC continuous rating; case 7 is above the motor peak and, with the +5 % grid effect, at 99 % of the ESC rating.
 - In the same two cases the thrust is also far above hover (case 5 +113.5 %, case 7 +50.9 %), so these are full-setting results with thrust to spare, not the setting needed to hold the vehicle.
 
