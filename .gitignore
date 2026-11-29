@@ -25,3 +25,17 @@ submission/*.zip
 
 # fresh clone used to set up the GitHub remote
 Cyclorotor-IITB/
+
+# keys and local credentials (never committed)
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+.git-credentials
+.netrc
+credentials*.json
+client_secret*.json
