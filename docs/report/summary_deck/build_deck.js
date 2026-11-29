@@ -79,6 +79,17 @@ function fitImage(slide, file, x, y, w, h, opts = {}) {
   slide.addImage({ path: A(file), x: x + (w - iw) / 2, y: y + (h - ih) / 2, w: iw, h: ih,
     altText: opts.alt || file, objectName: opts.name || file });
 }
+// Show only part of a picture: keep = {l, r, t, b} are the fractions of the full image where the kept part starts
+// and ends (left to right, top to bottom); the kept part is fitted into the box x, y, w, h and centred.
+function cropImage(slide, file, x, y, w, h, keep, opts = {}) {
+  const s = imgSize(A(file));
+  const kw = s.w * (keep.r - keep.l), kh = s.h * (keep.b - keep.t);
+  const scale = Math.min(w / kw, h / kh); // inches per pixel
+  const dw = kw * scale, dh = kh * scale;
+  slide.addImage({ path: A(file), x: x + (w - dw) / 2, y: y + (h - dh) / 2, w: s.w * scale, h: s.h * scale,
+    sizing: { type: "crop", x: s.w * keep.l * scale, y: s.h * keep.t * scale, w: dw, h: dh },
+    altText: opts.alt || file, objectName: opts.name || file });
+}
 function card(slide, x, y, w, h, name) {
   slide.addShape("roundRect", { x, y, w, h, fill: { color: HEX.card }, line: { color: HEX.line, width: 0.75 },
     rectRadius: 0.08, objectName: name || "card" });
@@ -173,11 +184,13 @@ s.addNotes("Both headline requirements are met with margin. Thrust 14.84 N is th
 s = S("Requirement and design");
 s.addText("One compact module: rotor, linkage, vectoring and drive", { placeholder: "title" });
 card(s, 0.5, 1.4, 7.9, 5.3, "drawing card");
-fitImage(s, "drawing_01_general_arrangement.png", 0.6, 1.5, 7.7, 5.1, { alt: "Drawing sheet 01, general arrangement of the CycloDrone-M2 module", name: "drawing 01" });
+// cropped to the two section views and the vehicle-interface note: no border, no title block (brief: "crop to the views")
+cropImage(s, "drawing_01_general_arrangement.png", 0.6, 1.5, 7.7, 5.1, { l: 0.026, r: 0.88, t: 0.145, b: 0.829 },
+  { alt: "Drawing sheet 01, general arrangement of the CycloDrone-M2 module: sections A-A and B-B", name: "drawing 01" });
 card(s, 8.7, 1.4, 4.13, 5.3, "spec card");
 s.addText([
   { text: "Rotor", options: { bold: true, color: HEX.blue, breakLine: true } },
-  { text: "4 blades NACA 0015, chord 70, span 250, R 110 mm", options: { breakLine: true } },
+  { text: "4 blades NACA 0015, chord 70, span 250, R 110 mm", options: { breakLine: true } },
   { text: "Speed", options: { bold: true, color: HEX.blue, breakLine: true } },
   { text: "2495 ± 10 rpm, governed", options: { breakLine: true } },
   { text: "Mass", options: { bold: true, color: HEX.blue, breakLine: true } },
@@ -204,7 +217,7 @@ const pitch = [45.1, 33.5, 14.3, -3.9, -17.9, -25.8, -27.1, -26.4, -19.3, -6.0, 
 s.addChart(pres.charts.SCATTER, [{ name: "Azimuth (°)", values: az }, { name: "Blade pitch (°)", values: pitch }],
   AX({ x: 6.15, y: 1.55, w: 6.5, h: 4.15, chartColors: [HEX.orange], lineSize: 2.5, lineDataSymbol: "circle",
     lineDataSymbolSize: 6, showLegend: false, showTitle: true, title: "Blade pitch over one revolution (CAD four-bar, e 14 mm)",
-    valAxisMinVal: -40, valAxisMaxVal: 60, catAxisMinVal: 0, catAxisMaxVal: 360, catAxisMajorUnit: 30,
+    valAxisMinVal: -40, valAxisMaxVal: 60, valAxisCrossesAt: -40, catAxisMinVal: 0, catAxisMaxVal: 360, catAxisMajorUnit: 30,
     catAxisTitle: "Azimuth (°)", showCatAxisTitle: true, catAxisTitleColor: HEX.muted,
     catAxisTitleFontSize: 11, valAxisTitle: "Pitch (°)", showValAxisTitle: true, valAxisTitleColor: HEX.muted, valAxisTitleFontSize: 11,
     objectName: "pitch chart" }));
@@ -270,25 +283,25 @@ s.addNotes("Two independent codes with different meshing, motion and time-steppi
 // ===== 7. Uncertainty
 s = S("Aerodynamics");
 s.addText("The thrust prediction is converged: 1.58 % numerical uncertainty", { placeholder: "title" });
-card(s, 0.5, 1.4, 5.3, 4.75, "budget card");
+card(s, 0.5, 1.4, 5.3, 4.62, "budget card");
 s.addChart(pres.charts.BAR, [{ name: "Uncertainty (%)", labels: ["Statistics", "Grid", "Time step", "Outer iterations", "RSS total"], values: [0.25, 1.56, 0.11, 0.0, 1.58] }],
-  AX({ x: 0.65, y: 1.55, w: 5.0, h: 4.45, barDir: "col", chartColors: [HEX.muted, HEX.muted, HEX.muted, HEX.muted, HEX.blue],
+  AX({ x: 0.65, y: 1.55, w: 5.0, h: 4.32, barDir: "col", chartColors: [HEX.muted, HEX.muted, HEX.muted, HEX.muted, HEX.blue],
     showValue: true, dataLabelPosition: "outEnd", dataLabelFormatCode: "0.00", showLegend: false, showTitle: true,
     title: "Thrust uncertainty budget (%)", valAxisMinVal: 0, valAxisMaxVal: 2, catAxisLabelFontSize: 10, objectName: "budget chart" }));
-card(s, 6.05, 1.4, 6.78, 4.75, "settling card");
+card(s, 6.05, 1.4, 6.78, 4.62, "settling card");
 const revs = [9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20];
 const thr = [12.898, 12.974, 13.021, 13.049, 13.069, 13.249, 13.315, 13.262, 13.369, 13.28, 13.188, 13.183];
 s.addChart(pres.charts.LINE, [
   { name: "Thrust per revolution (N, 2D)", labels: revs.map(String), values: thr },
   { name: "Settled mean, revs 13-20", labels: revs.map(String), values: revs.map((r) => (r >= 13 ? 13.239 : null)) },
-], AX({ x: 6.2, y: 1.55, w: 6.48, h: 4.45, chartColors: [HEX.blue, HEX.green], lineSize: 2.25, lineDataSymbol: "circle",
+], AX({ x: 6.2, y: 1.55, w: 6.48, h: 4.32, chartColors: [HEX.blue, HEX.green], lineSize: 2.25, lineDataSymbol: "circle",
   lineDataSymbolSize: 5, showLegend: true, legendPos: "b", showTitle: true, title: "20-revolution production run",
   valAxisMinVal: 12.8, valAxisMaxVal: 13.5, valAxisLabelFormatCode: "0.0", catAxisTitle: "Revolution", showCatAxisTitle: true,
   catAxisTitleColor: HEX.muted, catAxisTitleFontSize: 11, objectName: "settling chart" }));
 s.addText([
   { text: "Settled mean (revs 13-20) 13.239 N · drift +0.04 %/rev · affinity-law scaling checked within 0.5 %", options: { color: HEX.text, breakLine: true } },
   { text: "Grid term from two grids; 2.6 % is the conservative alternative. Power: the production mesh reads about 5 % low, so the power band carries +5 %.", options: { color: HEX.muted, fontSize: 11 } },
-], { x: 0.5, y: 6.2, w: 12.33, h: 0.72, fontSize: 13, margin: 0, valign: "top", isTextBox: true, objectName: "uncertainty notes" });
+], { x: 0.5, y: 6.2, w: 12.33, h: 0.7, fontSize: 13, margin: 0, valign: "top", isTextBox: true, objectName: "uncertainty notes" });
 evidence(s, [["revs_9_20.txt", L.revs], ["history_prod20.csv", "https://drive.google.com/file/d/12u8poKksPPBXpJnqYaYfXSdC7-Vgk4v0/view"]]);
 s.addNotes("Numerical uncertainty 1.58 % on thrust: statistics, grid, time step and iterations combined by RSS. The production run was extended to 20 revolutions until the drift settled; the settled mean over revolutions 13-20 is used. The grid term comes from two grids, so 1.58 % is what two grids allow; with the conservative 2.6 % the band would be 13.69-16.04 N (T/W low edge 2.601; design_point_v21_3.json). For power, the production mesh reads about 5 % low against the finer mesh, so the power band carries +5 %.");
 
@@ -445,13 +458,17 @@ s.addNotes("Long-lead items (belt, gearmotor, bearings, ESC, motor) are ordered 
 s = S("Build");
 s.addText("23 g of weight headroom before T/W reaches 2.5", { placeholder: "title" });
 card(s, 0.5, 1.4, 8.8, 5.3, "headroom card");
-const mx = [500, 520, 540.9, 550, 564, 580];
+// the brief's six masses, then two extra x entries at 540.9 g that carry only the "Expected build" marker:
+// a vertical segment from 2.35 to 3.05 (plot geometry, not a claim); the other series are blank there
+const mx = [500, 520, 540.9, 550, 564, 580, 540.9, 540.9];
+const curve = (v) => v.concat([null, null]);
 s.addChart(pres.charts.SCATTER, [
   { name: "Mass (g)", values: mx },
-  { name: "T/W, central", values: [3.027, 2.910, 2.797, 2.751, 2.683, 2.609] },
-  { name: "T/W, low edge", values: [2.821, 2.712, 2.607, 2.564, 2.500, 2.431] },
-  { name: "Requirement 2.5", values: [2.5, 2.5, 2.5, 2.5, 2.5, 2.5] },
-], AX({ x: 0.6, y: 1.5, w: 8.6, h: 5.1, chartColors: [HEX.blue, HEX.green, HEX.red], lineSize: 2.25, lineDataSymbol: "circle", lineDataSymbolSize: 6,
+  { name: "T/W, central", values: curve([3.027, 2.910, 2.797, 2.751, 2.683, 2.609]) },
+  { name: "T/W, low edge", values: curve([2.821, 2.712, 2.607, 2.564, 2.500, 2.431]) },
+  { name: "Requirement 2.5", values: curve([2.5, 2.5, 2.5, 2.5, 2.5, 2.5]) },
+  { name: "Expected build 540.9 g", values: [null, null, null, null, null, null, 2.35, 3.05] },
+], AX({ x: 0.6, y: 1.5, w: 8.6, h: 5.1, chartColors: [HEX.blue, HEX.green, HEX.red, HEX.orange], lineSize: 2.25, lineDataSymbol: "circle", lineDataSymbolSize: 6,
   showLegend: true, legendPos: "b", showTitle: true, title: "T/W against build mass", valAxisMinVal: 2.3, valAxisMaxVal: 3.1,
   valAxisLabelFormatCode: "0.0", catAxisMinVal: 490, catAxisMaxVal: 590, showCatAxisTitle: true, catAxisTitle: "Build mass (g)",
   catAxisTitleColor: HEX.muted, catAxisTitleFontSize: 11, objectName: "headroom chart" }));

@@ -276,6 +276,7 @@ ALLOWED = {
     "tools/fea/rerun_2026_11_26/RESULTS_v21_3.md §2": [2.74, 1.9, 1.68, 25],
     "cfd/results/SUMMARY_v21_3.md (second flow state, +27 %)": [27],
     "slide numbers": [13, 14, 15, 16],
+    "plot geometry: ends of the 540.9 g marker segment on slide 15, not a claim": [2.35, 3.05],
 }
 
 FORBIDDEN = [  # in slide text and notes
@@ -377,6 +378,20 @@ def check_nbsp(deck, args):
     return fails
 
 
+def check_layout(deck, args):
+    """Layout points that PowerPoint's render shows but the text checks cannot (Task 3)."""
+    fails = []
+    if not any('<c:crossesAt val="-40"/>' in x for x in deck.charts[4]):
+        fails.append("slide 4: the x axis is not at the bottom of the pitch chart (no crossesAt -40)")
+    if not any('<c:tickLblPos val="low"/>' in x for x in deck.charts[8]):
+        fails.append("slide 8: the wind-case labels are not at the low end of the axis")
+    if not re.search(r'<a:srcRect\b[^>]*\b[lrtb]="[1-9]', deck.slides[3]):
+        fails.append("slide 3: sheet 01 is not cropped (no a:srcRect)")
+    if "Expected build 540.9 g" not in [s.replace(NBSP, " ") for s in chart_strings(deck, 15)]:
+        fails.append('slide 15: no "Expected build 540.9 g" marker series')
+    return fails
+
+
 CHECKS = {
     "structure": check_structure,
     "theme": check_theme,
@@ -385,6 +400,7 @@ CHECKS = {
     "links": check_links,
     "wording": check_wording,
     "nbsp": check_nbsp,
+    "layout": check_layout,
 }
 
 
