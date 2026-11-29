@@ -1,0 +1,13 @@
+28-11-2026 14.33.16.00 started part01 of 5
+28-11-2026 14.34.01.03 FAILED - see the newest log
+28-11-2026 14.36.28.72 started part01 of 5
+28-11-2026 15.52.42.26 finished part01 of 5
+28-11-2026 15.52.42.30 started part02 of 5
+28-11-2026 17.03.00.03 finished part02 of 5
+28-11-2026 17.03.00.06 started part03 of 5
+28-11-2026 18.11.52.93 finished part03 of 5
+28-11-2026 18.11.52.94 started part04 of 5
+28-11-2026 19.25.13.16 finished part04 of 5
+28-11-2026 19.25.13.19 started part05 of 5
+28-11-2026 20.35.17.87 finished part05 of 5
+28-11-2026 20.35.17.89 RUN COMPLETE
