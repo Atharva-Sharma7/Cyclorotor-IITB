@@ -1,22 +1,22 @@
 {
- "status": "v21.3 CAD 27 Nov + v21.2 performance basis (team to confirm)",
+ "status": "v21.3 CAD 29 Nov + v21.2 perf. basis, team to confirm",
  "rpm_rated": 2495,
- "mass_g": 535.7,
+ "mass_g": 536.5,
  "T_rated_N": 14.58,
  "T_lit_band_N": [
   13.14,
   16.11
  ],
- "TW_rated": 2.775,
- "TW_lit_low": 2.501,
+ "TW_rated": 2.771,
+ "TW_lit_low": 2.497,
  "static_preset_mm": 11.3,
  "source": {
   "rpm_rated": "v21.2 change package: governed 2495 +/- 10 rpm (cad/v21_2/CHANGES.md); thrust and T/W quoted at the lowest governed speed, 2485 rpm",
-  "mass_g": "expected build 534.0 g (cad/v21_2/checks/fixes_2026_11_25.py section 4: CAD 524.2 g basis, the 2.02 g unequal-pin balance masses dropped) + CAD v21.3 change +1.4 g (cad/v21_3/CHANGES.md items 1-12) + 0.3 g correction masses for the rod-stack couple (cad/v21_3/checks/balance_v21_3.py: 14.96 g mm per spider plane = 0.14 g at r 110 each)",
+  "mass_g": "expected build 534.0 g (cad/v21_2/checks/fixes_2026_11_25.py section 4: CAD 524.2 g basis, the 2.02 g unequal-pin balance masses dropped) + CAD v21.3 change +1.4 g (cad/v21_3/CHANGES.md items 1-12) + 0.3 g correction masses for the rod-stack couple (cad/v21_3/checks/balance_v21_3.py: 14.96 g mm per spider plane = 0.14 g at r 110 each) + item 17 cross-pins +0.5 g and item 17b spar extension +0.33 g (cad/v21_3/CHANGES.md, 28-29 Nov) = 536.53 g",
   "T_rated_N": "OpenFOAM report of 25 Nov (Table 5.3): 14.58 N central at 2485 rpm, 2D CFD x 3D factor",
   "T_lit_band_N": "same: band 13.14-16.11 N at 2485 rpm",
-  "TW_rated": "14.58 / (0.5357 x 9.80665) = 2.7754, rounded down",
-  "TW_lit_low": "13.14 / (0.5357 x 9.80665) = 2.5013, rounded down",
+  "TW_rated": "14.58 / (0.53653 x 9.80665) = 2.7710, rounded down",
+  "TW_lit_low": "13.14 / (0.53653 x 9.80665) = 2.4973, rounded down",
   "static_preset_mm": "cad/v21_3/CHANGES.md item 8: 11.0-11.6 from tools/fea/rerun_2026_11_26/limit_speed, nominal 11.3, trimmed on the rig"
  }
 }
