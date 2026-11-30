@@ -57,7 +57,9 @@ INCLUDE = [
     "tools/fea/rerun_2026_11_26",
 ]
 EXCLUDE_NAMES = ["CHANGES.md", "*.ps1", "stage_a.py", "switch_to_A_e14.cmd", "live_view.py", "*.bak", "*.pyc", "*.dwl", "*.dwl2", "*.tmp", "~$*", "Thumbs.db", "desktop.ini",
-                 "*.inp", "*.frd", "*.sta", "*.cvg", "*.12d", "*.rout", "spooles.out"]
+                 "*.inp", "*.frd", "*.sta", "*.cvg", "*.12d", "*.rout", "spooles.out",
+                 # superseded report drafts and a duplicate .docx of a Markdown note: the final report is the only report
+                 "Stage2_CycloProp_Report_VAYU_CRAFT*.docx", "CAD_v21_1_vs_v21_3_comparison.docx"]
 EXCLUDE_DIRS = {"__pycache__", ".pytest_cache", "decks", "ref_audit05", "cyclo2d_og_rod1135", "snaps_rev12", "snaps_rev15"}
 
 
@@ -118,7 +120,7 @@ the pitch schedule from the four-bar linkage, and (with `--tests`) the unit test
 | `docs/media/` | rotor animations (3D, and top view with thrust vectoring) |
 | `docs/report/EVIDENCE_LINKS.md` | links to the public evidence pack and the full Fluent case and data files on Google Drive |
 | `cad/v21_3/` | parametric CAD source (`cyclorotor_v21_3.lsp`), native and STEP models, mass breakdown, design point, check and BOM scripts |
-| `cad/drawings/CycloDrone-M2_RevV21.3/` | the 9 manufacturing drawings (PDF, PNG, DWG) |
+| `cad/drawings/CycloDrone-M2_RevV21.3/` | the 9 drawing sheets: 8 drawings and a parts list (PDF, PNG, DWG) |
 | `cfd/results/` | OpenFOAM force histories and per-revolution tables (production run, grid, time-step and iteration studies, uncertainty) |
 | `cfd/farm/`, `cfd/og_*` | OpenFOAM case set-ups, run scripts and the result packs of the hover reference and wind cases |
 | `fluent/` | Fluent case set-ups, journals, UDF (pitch law), meshes, hover and design-study results, and the wind study (`fluent/wind/`) |

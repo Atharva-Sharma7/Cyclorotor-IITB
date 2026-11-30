@@ -17,8 +17,8 @@
 | Crank-spar bond | share of the joint load while the bond holds | the pin carries 3.3-3.5 % | — | the pin is the second load path |
 | Eccentric pin, clamped | fatigue, FE, converged | above the collar 3.25 / 2.88; shank 5.86 / 5.54 | 1.5 | meets |
 | Turntable insert, 6061 | fatigue, FE, edge-refined | 2.32 / 2.07 (lower estimate on the sharp edge; R0.5 added on drawing 06) | 1.5 | meets |
-| Strut spigot joints | bond shear, FE | 1.48 on the 8 MPa average-shear allowable | 1.5 (allowable) | meets the average-shear rule |
-| Blade spar root (with root plug) | FE at 2490 rpm | 2.02 | 2.0 | meets |
+| Strut spigot joints | bond shear, FE, 252 N strut load | average shear 5.39 MPa: 1.48 on the 8 MPa average-shear allowable | average shear within the 8 MPa allowable | meets the average-shear rule |
+| Blade spar, 8 × 6.4 CFRP, with the root plug | static and fatigue, FE at 2490 rpm (blade and spar unchanged since CAD v21.1 rev 6) | static 2.28 on the 150 MPa allowable, mid-span governs (root peak 44.7 MPa); fatigue 5.05 | 2.0 static, 1.5 fatigue | meets (static about 2.25 at the 2505 rpm top of the band) |
 | Rods, 2.0 mm QI CFRP | buckling at 47.6 N, pinned ends | 3.13 | — | meets |
 
 ## 5.3 Checks handled at commissioning

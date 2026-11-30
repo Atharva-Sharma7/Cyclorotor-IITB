@@ -4,6 +4,8 @@ Created 21 Nov 2026. Stage 2 deadline **2 Dec 2026**.
 Reference work: the team's OpenFOAM v14 study (`..\Git_files\Cyclorotor-IITB-main`, summarised in `..\CFD_work_summary.md`).
 Goal: rebuild the 2D URANS in Fluent, simulate the **rated 2480 rpm directly** (OpenFOAM only ran 2284 rpm and scaled), and close the verification gaps listed in §4.
 
+> **Status, 30 Nov 2026.** This is the set-up plan, written for CAD v21.1 (2480 rpm). The final design runs at 2495 ± 10 rpm, with thrust and T/W quoted at 2485 rpm (14.84 N, T/W 2.797 / 2.607; `cad/v21_3/design_point_v21_3.json`). The Fluent hover run and the wind study at 2495 rpm (`wind/`) and the CAD v21.1 → v21.3 comparison (`results/CAD_v21_1_vs_v21_3_comparison.md`) carry this work to the final design.
+
 Folders: `mesh\` (Fluent mesh), `udf\` (pitch-motion UDF), `journal\` (scripted set-up), `case\` (Fluent working directory: .cas/.dat), `results\` (cyclo_forces.csv, plots, summary).
 
 ---
