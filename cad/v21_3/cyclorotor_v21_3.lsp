@@ -1,7 +1,9 @@
 ;;; cyclorotor_v21_3.lsp = v21.2 + audit fixes of 2026-11-25 (HANDOFF_CAD.md): rods 2.0 mm, equal crank
-;;;  pins 27.5 mm through the full bearing width (bearing retainer still to be chosen), pivot bushings iglidur X.
+;;;  pins 27.5 mm through the full bearing width (bonded retainer collars), pivot bushings iglidur X.
 ;;;  TT_GAP 5.5 keeps the turntable stack at its v21.2 height. Derived by script 2026-11-26
-;;;  (cad/v21_3/checks/build_v21_3.py). NOT yet run in AutoCAD.
+;;;  (cad/v21_3/checks/build_v21_3.py), then checklist items 1-19 (27-29 Nov). Built and checked in AutoCAD
+;;;  Mechanical 2027: 112 solids, 0 overlaps, 0 collisions over the full revolution; 530.8 g CAD, 540.9 g
+;;;  expected build. Final speed 2495 +/-10 rpm, static eccentric pre-set 11.0-11.6 mm (nominal 11.3).
 ;;; cyclorotor_v21_2.lsp = v21.1 + mass cuts of 2026-11-22 (cad/v21_2/CHANGES.md). NOT yet run in AutoCAD.
 ;;;  * stepped Al inner-ring spacer (body 21.2, 2 mm abutments 22, bore 20.1) instead of a plain 22 tube
 ;;;  * panel adhesive 100 g/m2 epoxy film instead of 150 g/m2 laminating epoxy, now booked
@@ -9,7 +11,7 @@
 ;;;    e_eff 14.0-14.4 mm measured at 2495 rpm (pre-set 12.4 nominal unchanged), per-blade CG ballast
 ;;;    withdrawn (unbalanced blade, whole-rotor balance only). Older rpm notes below are v21.1 history.
 ;;; ===========================================================================
-;;; CYCLOROTOR_V21_1.LSP  -  CycloDrone-M2 cyclorotor module, Rev v21.1 (FINAL SPEC)
+;;; CYCLOROTOR_V21_1.LSP  -  CycloDrone-M2 cyclorotor module, Rev v21.1 (history; superseded by v21.3 above)
 ;;; v21.1 (2026-11-13) = v21 + design_margin_study.md section 9.4 REV 4 (design_point.json final 07:36):
 ;;;  * shaft CFRP 20 x 17.5 on SKF 61804-2RS1 (20 x 32 x 7, 18 g), span 70, cartridge RO 17.5 / RO_MID 17.0 / L 77;
 ;;;    lower bearing stays ~z 270, cartridge + pulleys up 20 mm, motor riser 18.4 mm (derived)
@@ -34,7 +36,8 @@
 ;;;    pultruded CFRP tube dia 6.35 h9 / 4.0 x 20 (modelled line-on-line at 6.4), DP490 / EA 9466,
 ;;;    bonded inside each 8 x 6.4 spar flush with the BLADE-ROOT face (z blade0 .. +20, inside the blade,
 ;;;    where the FEA root peak sits; drivetrain-select 13 Nov)
-;;;    (spar root FOS 2.02 at the crank-end root); parts SparRootPlug_1..4. Crank pin bore: 0.5 x 45
+;;;    (spar root FOS 2.02 at the crank-end root without the plug; 2.28 with it, mid-span then governs);
+;;;    parts SparRootPlug_1..4. Crank pin bore: 0.5 x 45
 ;;;    exit chamfer (pin side) + H7/p6 press fit with Loctite 648 as a drawing note (sheet 05), 0 g
 ;;; v21 history below:
 ;;; v21 (2026-11-13) = v20 final (M1 + pad-root fix) + margin-study design point S
@@ -390,6 +393,8 @@
 ;; drivetrain-select (component_selection.md section 3a): iFlight BLITZ E55 Single, 55 A cont /
 ;; 60 A 10 s, 2-6S, BLHeli_32, 4.7 g (maker) + 1.0 g capacitor = 5.7 g; footprint ~35 x 13.
 ;; Fallback if rated current > 27.5 A: BLITZ E80 Single (9.5-14.5 g, weigh on receipt)
+;; v21.3 (2495 rpm): 31.0 A in hover = 56 % of the 55 A rating, 44.2 A at the 600 W high-power edge = 80 %;
+;; the E55 is kept on that check (docs/project/06_drive_and_control.md)
 (setq C211_ESC_NAME "ESC_BLITZ_E55" C211_ESC_G 5.7)
 ;; v20 cuts: L13 wiring 8 -> 6 (one 28 AWG harness), L15 Ti M2 hardware 12 -> 11.5
 (setq C211_PURCHASED (list (list C211_ESC_NAME C211_ESC_G) '("Wiring" 6.0) '("Fasteners_adhesive" 11.5)
@@ -653,7 +658,7 @@
 (defun c211:motor-pulley (x y zb / s)
   ;; HUBLESS 16T Al pulley from ZB: flange, tooth body, flange; bore dia 5 (M5 thread not modelled)
   ;; v21.3 item 7: positive torque path independent of the thread hand: lower flange face bonded to the bell hub
-  ;; face and the M5 thread set with Loctite 638 (about 5 N·m capacity against 0.43 N·m at the high-power edge)
+  ;; face and the M5 thread set with Loctite 638 (about 5 N·m capacity against 0.44 N·m at the 600 W high-power edge)
   (setq s (c211:cyl x y zb C211_MPUL_TIP_R C211_MPUL_H))
   (c211:uni s (c211:cyl x y zb C211_MPUL_FL_R C211_MPUL_FL_T))
   (c211:uni s (c211:cyl x y (- (+ zb C211_MPUL_H) C211_MPUL_FL_T) C211_MPUL_FL_R C211_MPUL_FL_T))
@@ -796,7 +801,7 @@
                                           (- (cadr C211_ECC_SLOT) 0.0)))
         ;; inner-section strip capacity in 6061-T6 (shear 207 MPa, ASM), half the pitch cylinder
         (list "strip_inner_N" (* pi 2.0 C211_SS_RP inner 0.5 207.0))
-        ;; pin force at rated 2490 rpm, design_margin_study.md 9.7
+        ;; pin force at 2490 rpm (the v21.1 rated speed), design_margin_study.md 9.7; about 37.6 N at 2495 rpm
         (list "pin_force_rated_N" 37.4)))
 (defun c211:stop-check (/ out nm)
   ;; static interference of the stop parts with every other solid in the CURRENT build

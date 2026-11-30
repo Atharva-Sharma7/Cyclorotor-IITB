@@ -1,6 +1,6 @@
 # Steering actuator and speed governor: time simulation (CAD v21.3)
 
-27 Nov 2026. Script: `tools/cyclo/steering_sim.py` (about 8 s to run). Data: `results.json`. Figures: `steering_steps.png`, `governor.png`.
+27 Nov 2026; re-run on 30 Nov with the rotor torque of the final design point (421 / 600 W). Script: `tools/cyclo/steering_sim.py` (about 8 s to run). Data: `results.json`. Figures: `steering_steps.png`, `governor.png`.
 
 These are model predictions. No hardware exists, and nothing here was measured. This answers roadmap §12-13: the actuator is judged on its torque-speed line with the real load waveform, not on one peak value, and the 102 °/s slew used earlier is replaced.
 
@@ -34,7 +34,7 @@ Negative means the load pushes the turntable clockwise, so a + (counter-clockwis
 **Governor:**
 - Rotor inertia 1.76 × 10⁻³ kg·m², from the AutoCAD v21.3 rotating solids at their densities, plus an estimate for the V2812 bell.
 - V2812 KV925 (Kt = Ke = 0.01032 N·m/A, no-load 1.16 A), 5.5:1 belt at 0.95.
-- Rotor torque 1.573 N·m central and 2.243 N·m at the high-power edge (411 / 586 W at 2495 rpm).
+- Rotor torque 1.611 N·m central and 2.296 N·m at the high-power edge (421 / 600 W at 2495 rpm).
 - PI on eRPM telemetry at 1 kHz with a 2 ms delay.
 - The motor + ESC + wiring resistance is not published, so it is swept: 0.05 / 0.10 / 0.17 Ω.
 
@@ -76,15 +76,15 @@ Times are for 0.05 g·cm²; the inertia sweep changes them by less than 0.02 s.
 
 ### Governor (2495 rpm set point, ±10 rpm band)
 
-**±10 % rotor-torque step at 22.2 V:** the largest speed deviation is 2.5 / 3.3 / 4.7 rpm for R 0.05 / 0.10 / 0.17 Ω. The ±10 rpm band holds. The throttle does not saturate.
+**±10 % rotor-torque step at 22.2 V:** the largest speed deviation is 2.6 / 3.4 / 4.9 rpm for R 0.05 / 0.10 / 0.17 Ω. The ±10 rpm band holds. The throttle does not saturate.
 
-**Steady throttle needed** (the motor current is 30.3 A central, 42.7 A at the high-power edge, independent of R):
+**Steady throttle needed** (the motor current is 31.0 A central, 43.7 A at the high-power edge, independent of R):
 
 | R (Ω) | 25.2 V central / high | 22.2 V central / high | 21.0 V central / high |
 |---|---|---|---|
-| 0.05 | 65 / 67 % | 74 / 76 % | 78 / 81 % |
-| 0.10 | 71 / 76 % | 80 / 86 % | 85 / **91 %** |
-| 0.17 | 79 / 88 % | **90 / 100 %** | **95 / 105 %** |
+| 0.05 | 65 / 68 % | 74 / 77 % | 78 / 81 % |
+| 0.10 | 71 / 76 % | 81 / 87 % | 85 / **91 %** |
+| 0.17 | 80 / 88 % | **91 / 100 %** | **96 / 106 %** |
 
 - The 85 % throttle rule late in the pack holds only if the total resistance is about 0.10 Ω or less.
 - At 0.17 Ω and the high-power edge, the motor cannot hold 2495 rpm late in the pack.
