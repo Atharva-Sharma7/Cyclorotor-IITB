@@ -54,8 +54,8 @@
    0.17
   ],
   "rotor_torque_Nm": {
-   "central": 1.573,
-   "high_edge": 2.243
+   "central": 1.611,
+   "high_edge": 2.296
   },
   "set_rpm": 2495.0,
   "battery_V": {
@@ -1000,200 +1000,200 @@
    "battery": "full",
    "Vb": 25.2,
    "power": "central",
-   "I_A": 30.32169601779578,
-   "throttle": 0.648857933969243
+   "I_A": 31.02617437041895,
+   "throttle": 0.650255708478416
   },
   {
    "R": 0.05,
    "battery": "full",
    "Vb": 25.2,
    "power": "high_edge",
-   "I_A": 42.74276170878318,
-   "throttle": 0.673502905578345
+   "I_A": 43.72532362165233,
+   "throttle": 0.6754524331832441
   },
   {
    "R": 0.05,
    "battery": "nominal",
    "Vb": 22.2,
    "power": "central",
-   "I_A": 30.32169601779578,
-   "throttle": 0.7365414385596812
+   "I_A": 31.02617437041895,
+   "throttle": 0.7381281015160398
   },
   {
    "R": 0.05,
    "battery": "nominal",
    "Vb": 22.2,
    "power": "high_edge",
-   "I_A": 42.74276170878318,
-   "throttle": 0.7645168117375809
+   "I_A": 43.72532362165233,
+   "throttle": 0.7667297890188176
   },
   {
    "R": 0.05,
    "battery": "late",
    "Vb": 21.0,
    "power": "central",
-   "I_A": 30.32169601779578,
-   "throttle": 0.7786295207630916
+   "I_A": 31.02617437041895,
+   "throttle": 0.7803068501740992
   },
   {
    "R": 0.05,
    "battery": "late",
    "Vb": 21.0,
    "power": "high_edge",
-   "I_A": 42.74276170878318,
-   "throttle": 0.808203486694014
+   "I_A": 43.72532362165233,
+   "throttle": 0.8105429198198929
   },
   {
    "R": 0.1,
    "battery": "full",
    "Vb": 25.2,
    "power": "central",
-   "I_A": 30.32169601779578,
-   "throttle": 0.7090200292426473
+   "I_A": 31.02617437041895,
+   "throttle": 0.7118155782609933
   },
   {
    "R": 0.1,
    "battery": "full",
    "Vb": 25.2,
    "power": "high_edge",
-   "I_A": 42.74276170878318,
-   "throttle": 0.7583099724608513
+   "I_A": 43.72532362165233,
+   "throttle": 0.7622090276706495
   },
   {
    "R": 0.1,
    "battery": "nominal",
    "Vb": 22.2,
    "power": "central",
-   "I_A": 30.32169601779578,
-   "throttle": 0.8048335467078699
+   "I_A": 31.02617437041895,
+   "throttle": 0.8080068726205869
   },
   {
    "R": 0.1,
    "battery": "nominal",
    "Vb": 22.2,
    "power": "high_edge",
-   "I_A": 42.74276170878318,
-   "throttle": 0.8607842930636691
+   "I_A": 43.72532362165233,
+   "throttle": 0.8652102476261427
   },
   {
    "R": 0.1,
    "battery": "late",
    "Vb": 21.0,
    "power": "central",
-   "I_A": 30.32169601779578,
-   "throttle": 0.8508240350911768
+   "I_A": 31.02617437041895,
+   "throttle": 0.8541786939131919
   },
   {
    "R": 0.1,
    "battery": "late",
    "Vb": 21.0,
    "power": "high_edge",
-   "I_A": 42.74276170878318,
-   "throttle": 0.9099719669530215
+   "I_A": 43.72532362165233,
+   "throttle": 0.9146508332047794
   },
   {
    "R": 0.17,
    "battery": "full",
    "Vb": 25.2,
    "power": "central",
-   "I_A": 30.32169601779578,
-   "throttle": 0.7932469626254134
+   "I_A": 31.02617437041895,
+   "throttle": 0.7979993959566014
   },
   {
    "R": 0.17,
    "battery": "full",
    "Vb": 25.2,
    "power": "high_edge",
-   "I_A": 42.74276170878318,
-   "throttle": 0.8770398660963602
+   "I_A": 43.72532362165233,
+   "throttle": 0.8836682599530171
   },
   {
    "R": 0.17,
    "battery": "nominal",
    "Vb": 22.2,
    "power": "central",
-   "I_A": 30.32169601779578,
-   "throttle": 0.9004424981153341
+   "I_A": 31.02617437041895,
+   "throttle": 0.905837152166953
   },
   {
    "R": 0.17,
    "battery": "nominal",
    "Vb": 22.2,
    "power": "high_edge",
-   "I_A": 42.74276170878318,
-   "throttle": 0.9955587669201926
+   "I_A": 43.72532362165233,
+   "throttle": 1.0030828896763977
   },
   {
    "R": 0.17,
    "battery": "late",
    "Vb": 21.0,
    "power": "central",
-   "I_A": 30.32169601779578,
-   "throttle": 0.951896355150496
+   "I_A": 31.02617437041895,
+   "throttle": 0.9575992751479218
   },
   {
    "R": 0.17,
    "battery": "late",
    "Vb": 21.0,
    "power": "high_edge",
-   "I_A": 42.74276170878318,
-   "throttle": 1.0524478393156322
+   "I_A": 43.72532362165233,
+   "throttle": 1.0604019119436205
   }
  ],
  "governor_dynamic": [
   {
    "R": 0.05,
    "Vb": 22.2,
-   "Q0": 1.573,
+   "Q0": 1.611,
    "dist": 0.1,
-   "max_dev_rpm": 2.5477182712199045,
+   "max_dev_rpm": 2.608371106258977,
    "throttle_saturated": false,
-   "final_throttle": 0.7635942596621237
+   "final_throttle": 0.76538706831941
   },
   {
    "R": 0.05,
    "Vb": 22.2,
-   "Q0": 1.573,
+   "Q0": 1.611,
    "dist": -0.1,
-   "max_dev_rpm": 2.5542806089317533,
+   "max_dev_rpm": 2.615250972585229,
    "throttle_saturated": false,
-   "final_throttle": 0.7501009204757118
+   "final_throttle": 0.7515677823922005
   },
   {
    "R": 0.1,
    "Vb": 22.2,
-   "Q0": 1.573,
+   "Q0": 1.611,
    "dist": 0.1,
-   "max_dev_rpm": 3.335338317569243,
+   "max_dev_rpm": 3.4138568632842565,
    "throttle_saturated": false,
-   "final_throttle": 0.8404889364143842
+   "final_throttle": 0.8440742997725742
   },
   {
    "R": 0.1,
    "Vb": 22.2,
-   "Q0": 1.573,
+   "Q0": 1.611,
    "dist": -0.1,
-   "max_dev_rpm": 3.3504248848396005,
+   "max_dev_rpm": 3.4296668137525925,
    "throttle_saturated": false,
-   "final_throttle": 0.8135039792712544
+   "final_throttle": 0.8164375322519916
   },
   {
    "R": 0.17,
    "Vb": 22.2,
-   "Q0": 1.573,
+   "Q0": 1.611,
    "dist": 0.1,
-   "max_dev_rpm": 4.72268909775434,
+   "max_dev_rpm": 4.8323238960891075,
    "throttle_saturated": false,
-   "final_throttle": 0.9481326056663706
+   "final_throttle": 0.954227119760859
   },
   {
    "R": 0.17,
    "Vb": 22.2,
-   "Q0": 1.573,
+   "Q0": 1.611,
    "dist": -0.1,
-   "max_dev_rpm": 4.755396543477364,
+   "max_dev_rpm": 4.866576629592632,
    "throttle_saturated": false,
-   "final_throttle": 0.9022622693650121
+   "final_throttle": 0.9072489033941127
   }
  ]
 }

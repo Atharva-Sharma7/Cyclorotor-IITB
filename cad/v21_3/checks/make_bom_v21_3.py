@@ -4,6 +4,8 @@ Reads  docs/research/BOM_v21_1.csv and cad/v21_3/cyclorotor_v21_3_mass_breakdown
 Writes docs/research/BOM_v21_3.csv (v21.1 file left unchanged).
 Prices: only quotes actually read are entered (igus XFM-0810-08, igus.eu 27 Nov 2026); every other new
 line is marked "to quote" and is left out of the cost total, which says how many lines it excludes.
+The cost total is the component cost only (part and purchased lines); import duty and courier, consumables,
+tooling, build equipment and labour are not in it (30 Nov 2026).
 Run: python -P -E cad/v21_3/checks/make_bom_v21_3.py
 """
 import csv
@@ -79,6 +81,20 @@ CHANGES = {
     "TurntableInsert_6061": dict(v21_3_change="Item 18: internal radius R0.5 at the boss base and the web-to-disc junctions (drawing 06)"),
 }
 
+# notes_status carries each part's design history from earlier revisions. These rows read as current values,
+# so they are restated for v21.3 (30 Nov 2026; sources: docs/project/05_structures.md and 06_drive_and_control.md,
+# cad/v21_3/CHANGES.md items 4 and 11 and the mass-cut table, docs/research/FEA_template_tables.md rev 6).
+NOTES = {
+    "Spar": "With the root plug: static FOS 2.28 against 150 MPa (mid-span governs), fatigue 5.05 (FE at 2490 rpm); crank joint bonded and cross-pinned (drawing sheet 05)",
+    "PivotBushing": "iglidur X, greased: lower-bushing peak p·v 1.98 MPa·m/s at 2505 rpm against about 2.6 greased (margin 1.31); the dry rating 1.32 is not enough, so the grease is required; wear test",
+    "Crank": "v21.3: 7075-T6 link 12 × 4.5; fatigue factor 1.85 / 1.80 at the crank-pin bore (FE, design / bound case); bonded and cross-pinned to the spar",
+    "TurntableSpigot": "v21.3 mass cut: bore Ø7, wall 1.5 mm; bending about 11 MPa at the 120 N pin load",
+    "EccentricPin": "v21.3 clamped pin: fatigue factor 3.25 / 2.88 above the collar, 5.86 / 5.54 in the shank (FE, design / bound case)",
+    "ESC_Tekko32_F4_45A": "Removed in v21: a 55 A continuous ESC was required (24.1 A was 54 % of the Tekko's 45 A); replaced by the BLITZ E55",
+    "ESC_iFlight_BLITZ_E55": "At 2495 rpm: 31.0 A in hover = 56 % of the 55 A continuous rating; 44.2 A at the 600 W high-power edge = 80 % (docs/project/06_drive_and_control.md)",
+    "SparRootPlug": "New in CAD v21.1 rev 6: spar root plug ×4, +2.43 g; the FE root peak drops from 74.1 to 44.7 MPa and the spar FOS rises from 2.02 to 2.28 (mid-span then governs)",
+}
+
 NEW = [
     ("BearingSpacer", "BearingSpacer", "1", "6061-T6 stepped tube: bore 20.1, body OD 21.2, 2 mm abutments OD 22, L 63", "AL", "CNC turned; length matched to the bearing spacing within 0.02", "Y", "make", "Local CNC", "v21.2 (was missing from the v21.1 BOM)"),
     ("Panel_film_adhesive", "purchased:Panel_film_adhesive", "1", "Epoxy film adhesive 100 g/m2 for the sandwich panels (e.g. Gurit SA 75-90)", "-", "Buy", "N", "buy", "Import (supplier to confirm)", "v21.2 (was missing from the v21.1 BOM)"),
@@ -116,6 +132,8 @@ for r in rows:
     r["v21_3_change"] = ""
     if pid in CHANGES:
         r.update(CHANGES[pid])
+    if pid in NOTES:
+        r["notes_status"] = NOTES[pid]
     # per-angle solids (Standoff_90 ...) and the renamed set screw
     pre = {"Standoff": "Standoff_", "Strut": "Strut_", "StrutFoot": "StrutFoot_"}.get(pid)
     if pre:
@@ -152,15 +170,21 @@ def num(x):
         return None
 
 
-tot_p = sum(num(r["total_inr_proto"]) or 0.0 for r in out)
-tot_b = sum(num(r["total_inr_batch5_per_module"]) or 0.0 for r in out)
+COMPONENT = ("part", "purchased")  # the cost total is the component cost only
+tot_p = sum(num(r["total_inr_proto"]) or 0.0 for r in out if r["category"] in COMPONENT)
+tot_b = sum(num(r["total_inr_batch5_per_module"]) or 0.0 for r in out if r["category"] in COMPONENT)
 unq = [r["part_id"] for r in out if r["cost_basis_or_source"] == "to quote"]
 total = {c: "" for c in cols}
 total.update(category="TOTAL", part_id="module", cad_v21_1_solid_name="CAD v21.3 + purchased",
              mass_v21_3_cad_g=MODULE,
              total_inr_proto=f"{tot_p:.0f}", total_inr_batch5_per_module=f"{tot_b:.0f}",
-             notes_status=f"Costs exclude {len(unq)} lines still to quote: {', '.join(unq)}. "
-                          f"Mass: CAD MODULE_TOTAL from cyclorotor_v21_3_mass_breakdown.csv (expected build 536.5 g, cad/v21_3/design_point_v21_3.json)")
+             cost_basis_or_source="Component cost only: the part and purchased lines. Import duty and courier, "
+                                  "consumables, tooling, build equipment and labour are not included.",
+             notes_status=f"Costs exclude {len(unq)} component lines still to quote: {', '.join(unq)}. "
+                          f"Mass: CAD MODULE_TOTAL from cyclorotor_v21_3_mass_breakdown.csv (expected build 540.9 g, "
+                          f"cad/v21_3/design_point_v21_3.json). Cost sources: 'Listed' = catalogue price with its URL; "
+                          f"[HYP] = estimate, no quote yet; [QUOTE] = needs a supplier quote. notes_status holds each "
+                          f"part's design history by revision; v21_3_change holds the v21.3 change.")
 out.append(total)
 
 with open(OUT, "w", encoding="utf-8", newline="") as f:

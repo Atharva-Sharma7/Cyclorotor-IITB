@@ -15,7 +15,7 @@
 - **Notes:** "Four blades, pitching once per revolution, driven by a four-bar from a single eccentric. Everything you see moves exactly as the CAD model does."
 
 ### 2. "Every requirement is met with margin"
-- **Big numbers:** **14.84 N** thrust (target ≥ 10 N, **+48 %**) · **T/W 2.797** (low edge 2.607; target > 2.5, **+12 %**) · **360°** vectoring
+- **Big numbers:** **14.84 N** thrust (target ≥ 10 N, **+48.4 %**) · **T/W 2.797** (low edge 2.607; target > 2.5, **+11.9 %**) · **360°** vectoring
 - **Chart (clustered bar):** Requirement vs achieved
 
   | | Target | Achieved (central) | Achieved (low edge) |
@@ -99,20 +99,20 @@
   | Eccentric pin (clamped) | 2.88 | 1.5 |
   | Turntable insert | 2.07 | 1.5 |
   | Crank bore edge | 1.80 | 1.5 |
-  | Blade spar root | 2.02 | 2.0 |
+  | Blade spar (with root plug) | 2.28 | 2.0 |
   | Pitch rods, buckling | 3.13 | — |
 - **Visuals:** `ppt_assets/s10_goodman_crank.png` (crank bore edge, analysed at 10 mm width, conservative for the 12 mm crank) and `ppt_assets/s10_goodman_insert.png`
 - **Notes:** Gmsh + CalculiX, two or three mesh levels per part, critical-plane Goodman read 0.5 mm from every singular line, worst of ten instants per revolution.
 
 ### 11. "The drive runs inside its maker ratings at hover"
 - **Chart (bar, motor current as % of the 41.4 A peak rating):** hover central 75 · hover with +5 % grid allowance 79 · wind cases 1-3, 6, 8: 26-68 · tailwind T4 92
-- **Text:** vectoring: 90° step to 90 % in 0.87 s (PD control, encoder) · speed governor holds 2495 rpm within 2.5-4.7 rpm for ±10 % torque steps · belt factor 1.66
+- **Text:** vectoring: 90° step to 90 % in 0.87 s (PD control, encoder) · speed governor holds 2495 rpm within 2.6-4.9 rpm for ±10 % torque steps · belt factor 1.62
 - **Notes:** in a strong crosswind the setting is held below full rated speed (operating envelope), so the drive stays inside its ratings.
 
 ### 12. "112 parts, zero interferences over a full revolution"
 - **Visuals:** drawing sheets 05 (crank and cross-pin) and 06 (turntable insert) PNGs from `cad/drawings/CycloDrone-M2_RevV21.3/`
 - **Big number:** **0** collisions at 36 rotor angles × 8 turntable angles
-- **Text:** parametric AutoLISP model; 9 manufacturing drawings; STEP 115 bodies; two-plane balance: static unbalance 0
+- **Text:** parametric AutoLISP model; 9 drawing sheets (8 drawings and a parts list); STEP 115 bodies; two-plane balance: static unbalance 0
 - **Notes:** the CAD is generated from source, so every number is reproducible.
 
 ### 13. "Designed to be built: few unique parts, simple processes"
@@ -120,8 +120,9 @@
 - **Text:** identical blades, spars, cranks, rods; both spiders from one CNC program; ISO 286 fits; jigs for rod length (±0.05 mm) and crank angle
 - **Footer:** Evidence: manufacturing_assembly_plan.md, BOM_v21_3.csv
 
-### 14. "Rs 90,347 and five weeks to the first module"
-- **Big numbers:** Rs 90,347 first module · Rs 52,646 per module in a batch of 5
+### 14. "Rs 64,285 in components and five weeks to the first module"
+- **Big numbers:** Rs 64,285 components for the first module · Rs 42,267 per module in a batch of 5
+- **Small text:** component cost only (parts and purchased items); labour, tooling, consumables and import duty are not included
 - **Chart (Gantt, weeks 1-5):** W1 orders + CNC RFQ + prints + mould · W2-3 panels, blades, machined parts, sub-assemblies · W4 bench test, final assembly, tap test, balancing · W5 spin programme and thrust measurements
 - **Notes:** long-lead items (belt, gearmotor, bearings, ESC, motor) ordered in week 1.
 
@@ -136,7 +137,7 @@
 
 ### 16. "Build-ready, traceable and reproducible"
 - **Text:** "The CycloDrone-M2 module is build-ready: complete CAD, drawings, costed BOM and assembly plan, every requirement predicted to be met with margin, confirmed by two CFD codes, a converged uncertainty study, an 8-case wind study and FE of the main load path."
-- **Links:** Evidence pack (Drive) · GitHub repository (`stage2-final`) · `3_Project_Files/` in this zip: run `python tools/verify_stage2.py` to re-check every headline number (10 of 10 pass)
+- **Links:** Evidence pack (Drive) · GitHub repository (`main`, the submission version) · `3_Project_Files/` in this zip: run `python tools/verify_stage2.py` to re-check every headline number (10 of 10 pass)
 - **Visual:** `docs/media/cyclorotor_3d.gif` small, or a screenshot of the verifier output.
 
 ---
