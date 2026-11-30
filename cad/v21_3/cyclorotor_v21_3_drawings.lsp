@@ -357,7 +357,7 @@
   (c211d:txt 130 222 "All 4 crank pins equal, 27.5 long (z -42.5..-15); retainers: 2 x 6061 collars 4.04/5.6 x 1 per pin, bonded." 3.0)
   (c211d:txt 130 215 "SPAR ROOT PLUG (x4): pultruded CFRP tube dia 6.35 h9 / 4.0 x 20, bonded inside the" 3.0)
   (c211d:txt 130 209 "8 x 6.4 spar flush with the BLADE-ROOT face (z 4-24, inside the blade); gap 0.025-0.04," 3.0)
-  (c211d:txt 130 203 "structural epoxy (3M DP490 or Loctite EA 9466). Spar root FOS 2.02 (FEA, 2490 rpm)." 3.0)
+  (c211d:txt 130 203 "structural epoxy (3M DP490 or Loctite EA 9466). Spar FOS 2.28 with the plug (FEA, 2490 rpm)." 3.0)
   (setq v3 (c211d:view 'TOP b2 (car q) (cadr q) (+ rz (/ C211_ROD_T 2.0)) 60 110 1))
   (c211d:sec v3 "Rod_1,RodBrg684_1,RodBrgMR84_1" 7)
   (c211d:da v3 q e 16 nil)
