@@ -35,4 +35,4 @@ Mean force per blade over the last revolution (revolution 12; 2D × 0.25 m):
 
 ![residuals](residuals.png)
 
-Contours: `contours/` (pressure, velocity magnitude and velocity vectors at 90/180/270/360° of the last revolution) from `snap1-4`, made by `make_contours.py`. Case/data files are not in git: link _to be added_.
+Contours: `contours/` (pressure, velocity magnitude and velocity vectors at 90/180/270/360° of the last revolution) from `snap1-4`, made by `make_contours.py`. Case/data files are not in git and not on the shared Drive: they are kept on the team's Fluent workstation (Akshat) and are available on request.
