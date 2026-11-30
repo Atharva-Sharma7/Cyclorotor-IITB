@@ -10,9 +10,9 @@ The rotor is modelled as a 2D section (the blade's chordwise plane) with unstead
 | Turbulence | k-ω SST | k-ω SST |
 | Motion | rotating cage + four pitching blade zones, non-conformal sliding interfaces | sliding mesh, pitch law in a UDF (`cyclo_motion.c`) |
 | Mesh | O-grid, 248,194 cells (production), 446,224 (medium) | 247,990 cells, same rotor and blade cells |
-| Time step | adaptive, maximum Courant number 12 (about 2,240 steps per revolution) | 1° per step |
+| Time step | adaptive, maximum Courant number 12 (about 2,245 steps per revolution) | 1° per step |
 | Domain | far field at 20 rotor radii | far field at 20 rotor radii |
-| Case files | `cfd/og_*`, `cfd/farm/` | `fluent/runs/`, `fluent/wind/` |
+| Case files | `cfd/og_*`, `cfd/farm/` | `fluent/case/`, `fluent/parts/`, `fluent/wind/` |
 
 **2D to 3D.** Thrust uses the factor k_T = 0.95 (band 0.90-1.00) for tip and end losses; power uses k_P = 1.35 (band 1.15-1.55) and 10 % drive losses. The span is modelled as 0.25 m.
 

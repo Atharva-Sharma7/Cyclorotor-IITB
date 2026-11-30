@@ -2,12 +2,14 @@
 
 _Prepared 27 Nov 2026 from branch cad-v21_3 (latest commit 7927bf2). Old = CAD v21.1 rev 6, the basis of the Fluent report of 27 Nov. New = CAD v21.3, built and checked in AutoCAD on 27 Nov. Nothing in the old report, runs or figures was changed; this is a new file._
 
+_Updated 30 Nov 2026: the v21.3 column and the headline numbers now give the final values (CAD v21.3 with items 1-19, settled production-CFD anchor; `cad/v21_3/design_point_v21_3.json`). The geometry and CFD-validity sections are unchanged._
+
 ## 1. Bottom line
 
 - The rotor's aerodynamic shape is identical: 4 × NACA 0015, chord 70 mm, radius 110 mm, span 250 mm, pivot at 25 % chord, crank 25 mm, rod 115.08 mm (pin centres), offset 14 mm, shaft Ø20 × 17.5. The pitch schedule is unchanged at +45.70° / −27.13°.
 - So every Fluent run stays valid: the same mesh, the same UDF and the same pitch law apply to v21.3.
-- What changed is the speed (2480 ± 25 → 2495 ± 10 rpm, thrust quoted at 2485 rpm), the mass (505.1 g → 525.6 g CAD, 535.7 g expected build) and parts outside the blade section (linkage, bearings, frame, drive details).
-- Rescaled by rpm² / rpm³, the Fluent design point gives 14.57 N at 2485 rpm, 0.1 % from the v21.3 design value of 14.58 N, and 398 W shaft at 2495 rpm, 3.2 % below the v21.3 basis of 411 W. The A2 re-runs at 2485 and 2495 rpm will replace these scaled numbers.
+- What changed is the speed (2480 ± 25 → 2495 ± 10 rpm, thrust quoted at 2485 rpm), the mass (505.1 g → 530.8 g CAD, 540.9 g expected build) and parts outside the blade section (linkage, bearings, frame, drive details).
+- Rescaled by rpm² / rpm³, the Fluent design point (F2ext, 2480 rpm) gives 14.57 N at 2485 rpm, 1.8 % below the final design value of 14.84 N (settled OpenFOAM production anchor), and 398 W shaft at 2495 rpm, 5.5 % below the final 421 W. A direct 2495 rpm Fluent hover run agrees with OpenFOAM within 0.4 % (2D thrust; `fluent/results/WIND0_HOVER_summary.json`).
 
 ## 2. Rotor geometry: unchanged
 
@@ -29,17 +31,17 @@ _Prepared 27 Nov 2026 from branch cad-v21_3 (latest commit 7927bf2). Old = CAD v
 |---|---|---|---|
 | Rotor speed | 2480 ± 25 rpm (governor cap) | 2495 ± 10 rpm governed (2485–2505), watchdog 2515 | cad/v21_2/CHANGES.md §3 fix 1 |
 | Speed for thrust and T/W | 2480 rpm | 2485 rpm (lowest governed speed); power at 2495 rpm | design_point_v21_3.json |
-| Module mass | 505.1 g (CAD solids + catalogue parts) | 525.6 g CAD; 535.7 g expected build | cyclorotor_v21_3_mass_breakdown.csv; design_point_v21_3.json |
-| Rotating mass | 216.4 g | 227.2 g | mass breakdown CSV |
-| Thrust, central / low edge | 14.55 / 13.09 N at 2480 rpm | 14.58 / 13.14 N at 2485 rpm | design_point_v21_3.json |
-| T/W, central / low edge | 2.937 / 2.642 | 2.775 / 2.501 | design_point_v21_3.json |
-| Mass limit for low-edge T/W 2.5 | — | ≈ 536.0 g (0.3 g spare) | 13.14 N ÷ (2.5 × 9.80665) |
+| Module mass | 505.1 g (CAD solids + catalogue parts) | 530.8 g CAD; 540.9 g expected build | cyclorotor_v21_3_mass_breakdown.csv; design_point_v21_3.json |
+| Rotating mass | 216.4 g | 232.4 g | mass breakdown CSV |
+| Thrust, central / low edge | 14.55 / 13.09 N at 2480 rpm | 14.84 / 13.83 N at 2485 rpm | design_point_v21_3.json |
+| T/W, central / low edge | 2.937 / 2.642 | 2.797 / 2.607 | design_point_v21_3.json |
+| Mass limit for low-edge T/W 2.5 | — | 564 g (23.2 g above the expected build) | 13.83 N ÷ (2.5 × 9.80665) |
 | Eccentric static pre-set | 12.4 mm | 11.0–11.6 mm (nominal 11.3), trimmed on the rig | cad/v21_3/CHANGES.md items 8–9 |
 | Working offset at speed | 14.0 mm at 2480 rpm | e_eff 14.0–14.4 mm at 2495 rpm (trim gate) | cad/v21_2/CHANGES.md §3 fix 2 |
 | Envelope | 331.8 × 312.5 × 465.6 mm | 331.8 × 312.5 × 454.5 mm | cad/v21_3/CHANGES.md item 3 |
-| CAD solids / static overlaps | 83 / not reported | 108 / 0 (0 collisions over 8 × 36 positions) | cad/v21_3/CHANGES.md |
-| Drawings | v21.1, 9 sheets | v21.3, 9 sheets | cad/drawings/CycloDrone-M2_RevV21.3/ |
-| BOM, prototype | Rs 85,239 | Rs 90,347 + 11 lines to quote | docs/research/BOM_v21_3.csv |
+| CAD solids / static overlaps | 83 / not reported | 112 / 0 (0 collisions over 8 × 36 positions) | cad/v21_3/CHANGES.md |
+| Drawings | v21.1, 9 sheets | v21.3, 9 sheets (8 drawings and a parts list) | cad/drawings/CycloDrone-M2_RevV21.3/ |
+| BOM, component cost, prototype | Rs 59,177 | Rs 64,285 + 12 lines to quote | docs/research/BOM_v21_3.csv |
 
 ## 4. Major CAD changes v21.1 → v21.3
 
@@ -60,15 +62,19 @@ _Prepared 27 Nov 2026 from branch cad-v21_3 (latest commit 7927bf2). Old = CAD v
 | 13 | Eccentric stop | M3 × 10 set screw (reach e 10.35) | M3 × 12 (reach e 10.0) | pre-set now 11.0–11.6 mm | +0.09 g | No |
 | 14 | Mass recovery | — | cradle, tab, spigot bore, 88T pulley hub, collar tabs | offset the fixes | −4.70 g | No |
 
+Later v21.3 items (28-29 Nov), also outside the blade section and not in the CFD: a Ø1.5 × 12 cross-pin through each crank and spar behind the bond, the spar run 3 mm below the crank face, a 12 mm wide crank ring, and an R0.5 radius in the turntable insert. With them the module reaches the final masses below.
+
 ## 5. Mass, part by part
 
-| Mass | v21.1 (g) | v21.3 (g) | Change (g) |
+| Mass | v21.1 (g) | v21.3 final (g) | Change (g) |
 |---|---|---|---|
-| CAD solids (geometric) | 476.6 | 490.0 | +13.4 |
+| CAD solids (geometric) | 476.6 | 495.1 | +18.5 |
 | Purchased parts | 28.5 | 35.7 | +7.2 (panel film adhesive) |
-| Module total (CAD) | 505.1 | 525.6 | +20.5 |
-| Rotating | 216.4 | 227.2 | +10.8 |
-| Expected build (estimated build items + 0.3 g balance) | — | 535.7 | basis of T/W |
+| Module total (CAD) | 505.1 | 530.8 | +25.7 |
+| Rotating | 216.4 | 232.4 | +16.0 |
+| Expected build (estimated build items + balance masses) | — | 540.9 | basis of T/W |
+
+The part ledger below is the state of 27 Nov, before the later items; the final masses per part are in `cad/v21_3/cyclorotor_v21_3_mass_breakdown.csv`.
 
 | Part (ledger row) | v21.1 (g) | v21.3 (g) | Change (g) | Status |
 |---|---|---|---|---|
@@ -97,7 +103,7 @@ _Prepared 27 Nov 2026 from branch cad-v21_3 (latest commit 7927bf2). Old = CAD v
 
 | Fluent result (old report) | Still valid? | Effect of v21.3 | Action |
 |---|---|---|---|
-| Design point FL-F2ext, 2480 rpm, 0.5° × 12 it | Yes: same geometry, mesh, UDF and pitch law | Speed only. Scaled: 15.33 N 2D → 14.57 N 3D at 2485 rpm (−0.1 % vs 14.58 N); 265.3 W 2D (221.3 aero + 44.0 pitching) → 398 W shaft at 2495 rpm (−3.2 % vs 411 W) | A2: re-run at 2485 and 2495 rpm, same settings |
+| Design point FL-F2ext, 2480 rpm, 0.5° × 12 it | Yes: same geometry, mesh, UDF and pitch law | Speed only. Scaled: 15.33 N 2D → 14.57 N 3D at 2485 rpm (−1.8 % vs the final 14.84 N); 265.3 W 2D (221.3 aero + 44.0 pitching) → 398 W shaft at 2495 rpm (−5.5 % vs the final 421 W) | Checked by a direct 2495 rpm Fluent hover run: within 0.4 % of OpenFOAM (2D) |
 | Design studies (offset, chord, blades, pivot) at 2480 rpm | Yes | They compare options at one speed; a 0.6 % speed change does not change the ranking | Keep as they are |
 | Code-to-code check, 2284 rpm (Fluent vs OpenFOAM) | Yes | Independent of the design speed and of the mass | Keep |
 | Time-step check (1° vs 0.5°) | Yes | Numerical check; geometry unchanged | Keep |
@@ -107,12 +113,12 @@ _Prepared 27 Nov 2026 from branch cad-v21_3 (latest commit 7927bf2). Old = CAD v
 
 - The changed parts (rods, crank pins, bushings, retainers, spar stops, cartridge, frame, drive) sit outside the 2D blade section. They change mass, structure and assembly, not the blade aerodynamics. Their small blockage was never in the 2D CFD; it is covered by the 3D factor band (k_T 0.90–1.00, k_P 1.15–1.55), which is unchanged.
 - The eccentric pre-set changed (12.4 → 11.0–11.6 mm static), but it is set so that the working offset is 14.0–14.4 mm at 2495 rpm. The CFD ran at exactly 14.0 mm, the bottom of that window, so for thrust it is the conservative end.
-- Mass changes T/W, not thrust: 14.58 N ÷ (0.5357 kg × 9.80665) = 2.775; 13.14 N ÷ the same = 2.501.
+- Mass changes T/W, not thrust: with the final values, 14.84 N ÷ (0.5409 kg × 9.80665) = 2.797; 13.83 N ÷ the same = 2.607.
 
-## 7. Still open in v21.3
+## 7. Status of the v21.3 open items (final, 30 Nov)
 
-- Low-edge T/W 2.501 is on the 2.5 line (≈ 0.3 g spare to 536.0 g). Every gram added at build must be weighed against it.
+- Mass headroom: the low-edge T/W stays above 2.5 up to 564 g, 23.2 g above the 540.9 g expected build.
 - Rotor vibration: the 10 % separation is not met in the 26 Nov model; a modal tap test (BT-5b) must come before any spin (tools/fea/rerun_2026_11_26/modes/README.md).
-- Crank pin-exit edge and crank-to-spar bond: fail screening as drawn; FE re-run in progress (cad/v21_3/CHANGES.md items 8–9, 13–14).
-- Eccentric limit speed with the 115.08 mm rod: 2621–2672 rpm against 2756 rpm needed; a 113.5 mm rod is being checked in OpenFOAM (cad/v21_3/CHANGES.md item 6). If adopted, the rod length — and so the pitch law — changes, and the Fluent design point would need a new run.
-- Motor at the high-power edge: 42.8 A, 103 % of the 41.4 A peak rating (read as 10 s). BT-11 decides.
+- Crank pin-exit edge and crank-to-spar joint: closed by FE (`docs/project/05_structures.md`): crank 1.85 / 1.80; cross-pin joint static 2.54, fatigue 3.29; crank pin 2.88 / 2.74 at Kf 1, with the fretting factor checked at inspection.
+- Eccentric limit speed: met at nominal compliance; at +25 % compliance 2618–2718 rpm against 2756 rpm needed, handled by the compliance pull test and pre-set trim at commissioning. The rod stays 115.08 mm (the 113.5 mm option was not adopted), so the pitch law and the Fluent runs are unchanged.
+- Motor at the high-power edge: about 600 W, 44.2 A, 107 % of the 41.4 A peak rating (read as 10 s); the motor bench test (BT-11) decides.

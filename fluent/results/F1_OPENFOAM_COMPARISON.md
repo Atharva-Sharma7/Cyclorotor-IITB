@@ -61,4 +61,4 @@ Pictures: `results\F1_plots.png`, `results\F1_behaviour.png`.
 - **Fluent is slightly more efficient than OpenFOAM** (aero power 3.4 % lower, FM 0.741 against 0.722). The difference is small and in the usual range between two codes with different solvers and wall treatment; it does not change any design decision.
 - **The Fluent results scale with rpm as expected.** F1 is within 1.0 % (thrust) and 1.4 % (total power) of A_e14 scaled by rpm^2 and rpm^3, so the 2480 rpm design numbers are consistent with the 2284 rpm check.
 - **F1 is well settled:** revolution-to-revolution change 0.46 %, blade spread 2.0 %.
-- T/W 2.35 here is only for 2284 rpm; the design point is 2480 rpm (A_e14 / F2ext: cautious T/W 2.77-2.80).
+- T/W 2.35 here is only for 2284 rpm; the design point on 26 Nov was 2480 rpm (A_e14 / F2ext: cautious T/W 2.77-2.80). Final design (30 Nov): 2495 ± 10 rpm, thrust and T/W quoted at 2485 rpm, T/W 2.797 / 2.607 (`cad/v21_3/design_point_v21_3.json`).

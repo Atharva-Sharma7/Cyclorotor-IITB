@@ -237,6 +237,8 @@ def test_uncertainty_on_the_coarse_baseline_uses_the_coarse_grid_index(analysed)
     assert analysed["band"]["U_num_T"] == pytest.approx(math.hypot(coarse_index, stat), rel=1e-6)
 
 
+@pytest.mark.skipif(not (ROOT / "cfd" / "rerun" / "audit_1880.py").exists(),
+                    reason="cfd/rerun is not in this folder (submission subset)")
 def test_audit_1880_prints_the_input_power():
     out = run(ROOT / "cfd" / "rerun" / "audit_1880.py").stdout
     powers = [float(x) for x in re.findall(r"revs \d+-\d+: T [\d.]+ P ([\d.]+)", out)]

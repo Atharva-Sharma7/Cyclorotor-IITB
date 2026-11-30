@@ -2,3 +2,16 @@ __pycache__/
 *.pyc
 .pytest_cache/
 submission/
+# keys and local credentials are never committed
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+.git-credentials
+.netrc
+credentials*.json
+client_secret*.json

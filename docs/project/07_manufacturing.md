@@ -28,7 +28,8 @@ The full plan is `docs/research/manufacturing_assembly_plan.md` (revision 4, CAD
 
 | | Prototype (first module) | Per module, batch of 5 |
 |---|---|---|
-| Cash (priced lines) | Rs 90,347 | Rs 52,646 |
-| Labour (Rs 300/h, not in cash) | Rs 14,100 (about 47 h) | Rs 7,800 (about 26 h) |
+| Components (parts and purchased items) | Rs 64,285 | Rs 42,267 |
+
+Component cost only, from the BOM; import duty and courier, consumables, tooling, build equipment and labour are not included. Twelve small new lines are still to quote and are not in the figure.
 
 Build plan: 5 weeks from the go-ahead, long-lead items (belt, gearmotor, bearings, ESC, motor, adhesives) ordered in week 1.

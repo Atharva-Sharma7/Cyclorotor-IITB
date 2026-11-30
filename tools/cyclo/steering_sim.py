@@ -47,7 +47,7 @@ INPUTS = {
     "motor_bell_J_kgm2": 5.0e-6,  # V2812 bell estimate (about 25 g at r 14 mm), reflected x 5.5^2
     "belt_ratio": 5.5, "belt_eff": 0.95, "kv": 925.0, "motor_I0_A": 1.16,  # I0: cad/v21_2/CHANGES.md maker data
     "phase_R_ohm": [0.05, 0.10, 0.17],  # motor + ESC + wiring: not published, swept
-    "rotor_torque_Nm": {"central": 1.573, "high_edge": 2.243},  # 411 / 586 W at 2495 rpm (report Table 8.2)
+    "rotor_torque_Nm": {"central": 1.611, "high_edge": 2.296},  # 421 / 600 W at 2495 rpm (design_point_v21_3.json power_note)
     "set_rpm": 2495.0, "battery_V": {"full": 25.2, "nominal": 22.2, "late": 21.0},
     "telemetry_delay_s": 0.002,
 }
@@ -185,7 +185,7 @@ def governor_steady(R, Vb, Q):
     return {"I_A": I, "throttle": Vneed / Vb}
 
 
-def governor(R=0.10, Vb=22.2, Q0=1.573, dist=0.10, t_end=3.0, dt=1.0e-4, kp=0.004, ki=0.04, record=False):
+def governor(R=0.10, Vb=22.2, Q0=1.611, dist=0.10, t_end=3.0, dt=1.0e-4, kp=0.004, ki=0.04, record=False):
     """PI governor on telemetry rpm. At t=1 s the rotor torque steps by dist (e.g. +10 %); from t=1.8 s the
     battery sags 0.5 V/s (end-of-pack trend, exaggerated)."""
     p = INPUTS

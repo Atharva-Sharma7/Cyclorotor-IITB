@@ -121,7 +121,7 @@ Process tolerances: profile ±0.2 mm; spar position relative to the profile ±0.
 | Rod length | 115.08 c-c | ±0.05 | jig F7 | 0.2 mm ≈ 0.5° of pitch |
 | Gear mesh 68T / 15T | centre 33.2 | +0.05/+0.10 (backlash 0.05-0.1) | cradle M2 slots | allows for printed-gear swell |
 | Gates 2MGT 12 mm 130T belt | C 74.5 (slot ±2) | tension per the Gates manual | slotted motor mount | both pulleys in the 347-361 mm plane |
-| 16T pulley on the V2812 | Ø5 / M5 | seated on the bell hub face | face bonded + Loctite 638 on the thread; witness mark | about 5 N·m against 0.43 N·m |
+| 16T pulley on the V2812 | Ø5 / M5 | seated on the bell hub face | face bonded + Loctite 638 on the thread; witness mark | about 5 N·m against 0.44 N·m |
 | Hall index gap | magnet to sensor | 1.5-2.5 mm | printed bracket on the lower plate | reliable trigger |
 
 ## 4. Fixtures and tooling
@@ -255,9 +255,9 @@ Target **ISO 21940-11 G6.3 minimum, G2.5 desired**, checked at **2505 rpm** (top
 ## 10. Cost summary (from `BOM_v21_3.csv`, INR)
 | Block | Prototype (first module) | Small batch, per module (5 modules) |
 |---|---|---|
-| **Total cash (priced lines)** | **90,347** | **52,646** |
-| Notional labour at Rs 300/h (not in the cash total) | 14,100 | 7,800 |
+| **Components (parts and purchased items)** | **64,285** | **42,267** |
 
-- Catalogue parts carry listed prices with the URL in each BOM row (motor, bearings, ESC, gearmotor, driver, rod-eye bearings, igus XFM-0810-08, hall sensor, stop screw and nut, spar-root-plug tube, DP490, Loctite 648).
+- The figure is the component cost only. Import duty and courier, consumables, tooling, build equipment, labour and the off-module controller are not included.
+- Catalogue parts carry listed prices with the URL in each BOM row (motor, bearings, ESC, gearmotor, driver, rod-eye bearings, igus XFM-0810-08, hall sensor, stop screw and nut, spar-root-plug tube).
 - Twelve small new v21.3 lines (machined rings, stops, retainers, plugs, lower lug, cradle, pin nut, cross-pins, fasteners, film adhesive) are listed as "to quote" and are not in the total; they are small turned or bought items.
-- Made parts, wiring, fasteners and consumables are estimates pending RFQs. Build equipment (dial indicator, stroboscope, adhesive applicator) and the off-module controller are outside the module total.
+- Made parts, wiring and fasteners are estimates pending RFQs.

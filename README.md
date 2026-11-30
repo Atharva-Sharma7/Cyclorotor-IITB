@@ -18,11 +18,11 @@
 
 | Requirement | Challenge target | CycloDrone-M2 (Stage 2) | Margin |
 |---|---|---|---|
-| Thrust | ≥ 10 N | **14.84 N** (band 13.83-15.88 N) at 2485 rpm | **+48 %** |
-| Thrust-to-weight | > 2.5 | **2.797** (low edge 2.607) | **+12 %** |
+| Thrust | ≥ 10 N | **14.84 N** (band 13.83-15.88 N) at 2485 rpm | **+48.4 %** |
+| Thrust-to-weight | > 2.5 | **2.797** (low edge 2.607) | **+11.9 %** |
 | Rotor type | cyclorotor with blade-pitch variation | 4-blade cyclorotor, four-bar pitch linkage | — |
 | Thrust vectoring | required | **360°** eccentric turntable, closed-loop gearmotor | — |
-| Design outcome | build-ready, CAE-supported | 112-part CAD, 9 drawings, BOM, assembly plan, CFD + FE | — |
+| Design outcome | build-ready, CAE-supported | 112-part CAD, 9 drawing sheets, BOM, assembly plan, CFD + FE | — |
 
 | Design point | Value |
 |---|---|
@@ -44,9 +44,9 @@ Every number above is traceable to a file: see [Evidence and traceability](#evid
 | CAD | Parametric AutoLISP model in AutoCAD Mechanical 2027, rebuilt from source; full-revolution collision sweep at 8 turntable angles | **112 solids, 0 overlaps, 0 collisions** | [docs/project/02_cad.md](docs/project/02_cad.md) |
 | Aerodynamics | 2D URANS CFD in **two independent codes**: OpenFOAM 14 and Ansys Fluent 2026 R1 | Hover thrust agrees within **0.4 %**; numerical uncertainty **1.58 %** (thrust) | [docs/project/03_cfd.md](docs/project/03_cfd.md) |
 | Wind study | 8 Fluent wind cases (2 and 4 m/s; head, tail, cross, oblique), 2 OpenFOAM cases and a matched two-code check | Thrust in wind mapped round the full circle; descent regime confirmed by both codes | [docs/project/04_wind_study.md](docs/project/04_wind_study.md) |
-| Structures | Gmsh + CalculiX FE of the crank, cross-pin joint, eccentric insert and frame joints; hand checks against material and maker ratings | Cross-pin joint fatigue **3.29**, static **2.54**; insert **2.07**; spar root **2.02** (target 1.5) | [docs/project/05_structures.md](docs/project/05_structures.md) |
+| Structures | Gmsh + CalculiX FE of the crank, cross-pin joint, eccentric insert and frame joints; hand checks against material and maker ratings | Cross-pin joint fatigue **3.29**, static **2.54**; insert **2.07**; blade spar **2.28** (target 2.0) | [docs/project/05_structures.md](docs/project/05_structures.md) |
 | Drive and control | Drive checked against maker ratings at every CFD operating point; vectoring and speed-governor time simulations | Hover at 75 % of the motor's peak current; 90° vectoring step to 90 % in 0.87 s | [docs/project/06_drive_and_control.md](docs/project/06_drive_and_control.md) |
-| Manufacturing | DFMA review, fits, jigs, assembly sequence, balancing to ISO 21940-11 G6.3, costed BOM | Rs 90,347 for the first module; 5-week build plan | [docs/project/07_manufacturing.md](docs/project/07_manufacturing.md) |
+| Manufacturing | DFMA review, fits, jigs, assembly sequence, balancing to ISO 21940-11 G6.3, costed BOM | Rs 64,285 in components for the first module; 5-week build plan | [docs/project/07_manufacturing.md](docs/project/07_manufacturing.md) |
 
 ## Repository map
 
@@ -54,7 +54,7 @@ Every number above is traceable to a file: see [Evidence and traceability](#evid
 cad/
   v21_3/                 FINAL module CAD: cyclorotor_v21_3.lsp (source), .dwg/.stp/.SAT, mass CSV,
                          design_point_v21_3.json, checks/ (BOM generator, balance check)
-  drawings/CycloDrone-M2_RevV21.3/   the 9 manufacturing drawings (PDF/PNG) and the drawings DWG
+  drawings/CycloDrone-M2_RevV21.3/   the 9 drawing sheets (8 drawings and a parts list; PDF/PNG) and the drawings DWG
 cfd/
   results/               OpenFOAM force histories and per-revolution tables (production, grid and time-step studies)
   farm/                  run packages and results of the OpenFOAM hover reference and wind cases
@@ -78,7 +78,7 @@ docs/
 
 ## Evidence and traceability
 
-The evidence pack is public on Google Drive (no sign-in needed): **[open the evidence pack](https://drive.google.com/drive/folders/1Yf2KuEzN20y1UnuLH4Pfy44ckcNuJeG1)**. It holds the design point, the CFD data, every wind-case summary and contour set, the FE maps, the assembly plan and BOM, the STEP model and all nine drawings. A direct link for every proof file is in [docs/report/EVIDENCE_LINKS.md](docs/report/EVIDENCE_LINKS.md); the full Fluent case and data files (about 450 MB per case) are linked there too.
+The evidence pack is public on Google Drive (no sign-in needed): **[open the evidence pack](https://drive.google.com/drive/folders/1Yf2KuEzN20y1UnuLH4Pfy44ckcNuJeG1)**. It holds the design point, the CFD data, every wind-case summary and contour set, the FE maps, the assembly plan and BOM, the STEP model and all nine drawing sheets. A direct link for every proof file is in [docs/report/EVIDENCE_LINKS.md](docs/report/EVIDENCE_LINKS.md); the full Fluent case and data files (about 450 MB per case) are linked there too.
 
 The engineering trail behind each number is in this repository:
 - design point and its derivation: [cad/v21_3/design_point_v21_3.json](cad/v21_3/design_point_v21_3.json);
