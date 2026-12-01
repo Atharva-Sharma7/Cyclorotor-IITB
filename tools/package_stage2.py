@@ -13,7 +13,7 @@ Layout of the zip (what a judge sees on opening it):
 
 Usage (from the repository root, branch stage2-final):
 
-    python tools/package_stage2.py --pptx <summary.pptx> --report <report.docx>          # build
+    python tools/package_stage2.py --pptx <summary.pptx> --report <report.docx or .pdf>  # build
     python tools/package_stage2.py --dry-run                                              # sizes only
 
 From WSL on a Windows worktree, where git cannot read the checkout, pass the tracked-file list made on
@@ -297,14 +297,14 @@ def build(pptx: Path, docx: Path) -> Path:
     det = stage / DETAILS
     det.mkdir(parents=True)
     shutil.copy2(pptx, stage / TOP_PPTX)
-    shutil.copy2(docx, stage / TOP_DOCX)
+    shutil.copy2(docx, stage / TOP_DOCX)  # TOP_DOCX takes the report's own extension (.docx or .pdf), see main()
     for q in collect():
         dst = det / q.relative_to(ROOT)
         dst.parent.mkdir(parents=True, exist_ok=True)
         copy_clean(q, dst)
     (det / "README.md").write_text(README, encoding="utf-8")
     (det / "requirements.txt").write_text(REQUIREMENTS, encoding="utf-8")
-    hits = scan(det) + scan_office(stage / TOP_PPTX) + scan_office(stage / TOP_DOCX)
+    hits = scan(det) + scan_office(stage / TOP_PPTX) + (scan_office(stage / TOP_DOCX) if TOP_DOCX.endswith(".docx") else [])
     if hits:
         print("scan found", len(hits), "lines (tool names, keys or credential files); first ones:")
         for h in hits[:20]:
@@ -366,6 +366,11 @@ def main() -> int:
     if not (a.pptx and a.report):
         print("give --pptx and --report (or --dry-run)")
         return 2
+    global TOP_DOCX
+    if a.report.suffix.lower() not in (".docx", ".pdf"):
+        print("the report must be a .docx or a .pdf")
+        return 2
+    TOP_DOCX = "2_CycloDrone-M2_Stage2_Report" + a.report.suffix.lower()  # the report goes in as given: Word or PDF
     OUT.mkdir(exist_ok=True)
     z = build(a.pptx, a.report)
     ok = self_test(z)
