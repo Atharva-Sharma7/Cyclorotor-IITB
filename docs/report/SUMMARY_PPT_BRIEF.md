@@ -100,7 +100,7 @@
   | Turntable insert | 2.07 | 1.5 |
   | Crank bore edge | 1.80 | 1.5 |
   | Blade spar (with root plug) | 2.28 | 2.0 |
-  | Pitch rods, buckling | 3.13 | — |
+  | Pitch rods, buckling | 2.64 | 2.0 |
 - **Visuals:** `ppt_assets/s10_goodman_crank.png` (crank bore edge, analysed at 10 mm width, conservative for the 12 mm crank) and `ppt_assets/s10_goodman_insert.png`
 - **Notes:** Gmsh + CalculiX, two or three mesh levels per part, critical-plane Goodman read 0.5 mm from every singular line, worst of ten instants per revolution.
 
