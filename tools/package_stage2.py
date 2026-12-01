@@ -2,7 +2,7 @@
 
 Layout of the zip (what a judge sees on opening it):
 
-    CycloDrone-M2_VAYU_CRAFT_Stage2.zip
+    Stage2_CycloProp Advanced UAV Propulsion Challenge_TM-68617291604.zip
     ├── 1_CycloDrone-M2_Summary.pptx
     ├── 2_CycloDrone-M2_Stage2_Report.docx
     └── 3_Project_Files/            the project, in the repository's own folder layout, so every script runs as-is
@@ -35,7 +35,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "submission"
-ZIP_NAME = "CycloDrone-M2_VAYU_CRAFT_Stage2.zip"
+ZIP_NAME = "Stage2_CycloProp Advanced UAV Propulsion Challenge_TM-68617291604.zip"  # required name: Stage2_<Grand Challenge Title>_<Team ID>
 TOP_PPTX = "1_CycloDrone-M2_Summary.pptx"
 TOP_DOCX = "2_CycloDrone-M2_Stage2_Report.docx"
 DETAILS = "3_Project_Files"
