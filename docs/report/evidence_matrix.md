@@ -1,5 +1,7 @@
 # Evidence Matrix (report appendix)
 
+> **Record of 13 Nov 2026 (CAD v21.1, rated 2480 rpm).** Kept as the design-evolution record. The final design is CAD v21.3 (2495 ± 10 rpm): thrust 14.84 N at 2485 rpm, T/W 2.797 (low edge 2.607), 540.9 g expected build; see [cad/v21_3/design_point_v21_3.json](../../cad/v21_3/design_point_v21_3.json) and the Stage 2 report.
+
 Team VAYU CRAFT (TM-68617291604), CycloProp module. Date 2026-11-12, last refresh 13 Nov 12:30 IST (final). **Final design: CycloDrone-M2 Rev v21.1 rev 6** (CAD v21.1 rev 6, 505.1 g, 83 solids; rated 2480 ± 25 rpm).
 
 **Purpose.** For every key number in the Stage 2 report, this appendix gives:

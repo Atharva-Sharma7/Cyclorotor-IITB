@@ -57,7 +57,7 @@ CHANGES = {
         cost_basis_or_source="igus.eu search result XFM-0810-08, 714.54 INR/pc for 1 pc (27 Nov 2026); batch price not checked",
         v21_3_change="Item 11: real igus part (was a non-catalogue OD 11 / flange 14 iglidur J); 8 mm length kept and greased; spider bores 10.1"),
     "CrankPin": dict(v21_3_change="Equal pins: all four 27.5 mm (z -42.5..-15), full bearing width; Ø4 H7 hole now cut in the crank (item 12)"),
-    "Rod": dict(v21_3_change="2.0 mm QI CFRP plate (was 1.5): buckling SF 3.13 at 47.6 N"),
+    "Rod": dict(v21_3_change="2.0 mm QI CFRP plate (was 1.5): buckling factor 3.06 / 2.64 at 48.7 / 56.4 N (design / bound, 26 Nov load set) against 2.0"),
     "EccentricPin": dict(
         material="Turned hardened pin Ø4: collar 7 x 1.5, M3 tail (custom)",
         v21_3_change="Item 3: clamped pin (collar on the boss, M3 tail into a DIN 562 square nut); replaces the plain dowel; custom turned part, to quote"),
