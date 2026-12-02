@@ -4,7 +4,7 @@ Layout of the zip (what a judge sees on opening it):
 
     Stage2_CycloProp Advanced UAV Propulsion Challenge_TM-68617291604.zip
     ├── 1_CycloDrone-M2_Summary.pptx
-    ├── 2_CycloDrone-M2_Stage2_Report.docx
+    ├── Stage2_CycloProp Advanced UAV Propulsion Challenge_TM-68617291604.pdf   (the report, .pdf or .docx)
     └── 3_Project_Files/            the project, in the repository's own folder layout, so every script runs as-is
         ├── README.md               what is where, how to re-verify, how to re-run
         ├── requirements.txt
@@ -35,9 +35,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "submission"
-ZIP_NAME = "Stage2_CycloProp Advanced UAV Propulsion Challenge_TM-68617291604.zip"  # required name: Stage2_<Grand Challenge Title>_<Team ID>
+SUBMISSION_NAME = "Stage2_CycloProp Advanced UAV Propulsion Challenge_TM-68617291604"  # required name: Stage2_<Grand Challenge Title>_<Team ID>
+ZIP_NAME = SUBMISSION_NAME + ".zip"
 TOP_PPTX = "1_CycloDrone-M2_Summary.pptx"
-TOP_DOCX = "2_CycloDrone-M2_Stage2_Report.docx"
+TOP_DOCX = SUBMISSION_NAME + ".docx"  # the report carries the required name too
 DETAILS = "3_Project_Files"
 LIMIT = 1_000_000_000
 
@@ -370,7 +371,7 @@ def main() -> int:
     if a.report.suffix.lower() not in (".docx", ".pdf"):
         print("the report must be a .docx or a .pdf")
         return 2
-    TOP_DOCX = "2_CycloDrone-M2_Stage2_Report" + a.report.suffix.lower()  # the report goes in as given: Word or PDF
+    TOP_DOCX = SUBMISSION_NAME + a.report.suffix.lower()  # the report goes in as given: Word or PDF
     OUT.mkdir(exist_ok=True)
     z = build(a.pptx, a.report)
     ok = self_test(z)
